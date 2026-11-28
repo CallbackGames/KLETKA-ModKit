@@ -25,6 +25,37 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
+def matches_authoring_project(descriptor, policy):
+    """Allow enabling the delivered optional adapters and their declared external plugins."""
+    if not policy or not isinstance(descriptor, dict):
+        return False
+    defaults = policy["Default"]
+    if {k: v for k, v in descriptor.items() if k != "Plugins"} != {k: v for k, v in defaults.items() if k != "Plugins"}:
+        return False
+    optional = set(policy["OptionalPlugins"])
+    expected = {p["Name"]: p for p in defaults["Plugins"]}
+    seen = set()
+    entries = descriptor.get("Plugins")
+    if not isinstance(entries, list):
+        return False
+    for entry in entries:
+        if not isinstance(entry, dict):
+            return False
+        name = entry.get("Name")
+        if not isinstance(name, str) or name in seen:
+            return False
+        seen.add(name)
+        if name not in optional:
+            if entry != expected.get(name):
+                return False
+            continue
+        if type(entry.get("Enabled")) is not bool or set(entry) - {"Name", "Enabled", "MarketplaceURL"}:
+            return False
+        if "MarketplaceURL" in entry and not isinstance(entry["MarketplaceURL"], str):
+            return False
+    return [entry["Name"] for entry in entries if entry["Name"] in expected] == list(expected)
+
+
 def record_dependencies(base, platform, direct, cooked_imports, author_native, receipt):
     catalog_path = base.parent / "ModCompatibility.json"
     if not catalog_path.is_file():
@@ -38,10 +69,11 @@ def record_dependencies(base, platform, direct, cooked_imports, author_native, r
     missing = set()
     # Released development registries carry editor-only imported-class metadata
     # even for runtime assets. Actual cooked imports are checked separately.
-    editor_metadata = "/Script/UnrealEd"
-    if editor_metadata in cooked_imports:
-        raise ValueError("A cooked mod package imports /Script/UnrealEd. Remove the editor-only reference from the mod.")
-    pending = (set(direct) | {"/Script/CoreUObject", "/Script/Engine", "/Script/GameFeatures"}) - {editor_metadata}
+    editor_classes = {"/Script/UnrealEd", "/Script/UMGEditor"}
+    invalid_imports = editor_classes.intersection(cooked_imports)
+    if invalid_imports:
+        raise ValueError("Cooked mod packages import editor-only classes: " + ", ".join(sorted(invalid_imports)))
+    pending = (set(direct) - editor_classes) | {"/Script/CoreUObject", "/Script/Engine", "/Script/GameFeatures"}
     while pending:
         name = pending.pop()
         if name in required or name in missing:
@@ -59,7 +91,7 @@ def record_dependencies(base, platform, direct, cooked_imports, author_native, r
         if not re.fullmatch("[0-9a-fA-F]{64}", value):
             raise ValueError("Invalid released package fingerprint for " + name)
         required[name] = value
-        pending.update(edge for edge in catalog["Dependencies"].get(name, []) if edge != editor_metadata)
+        pending.update(edge for edge in catalog["Dependencies"].get(name, []) if edge != "/Script/UnrealEd")
     receipt.update(SchemaVersion=3, CookFormat=catalog["CookFormat"], NativeImports=dict(sorted(native.items())))
     if missing:
         receipt["ExactCatalogSha256"] = sha(catalog_path)
@@ -95,7 +127,9 @@ def main():
     for entry in sdk["Files"]:
         path = project.parent / entry["Path"]
         assert path.resolve().is_relative_to(project.parent), "SDK inventory escapes its project"
-        assert sha(path) == entry["Sha256"], "SDK delivery changed: " + entry["Path"]
+        if sha(path) != entry["Sha256"]:
+            if path != project or not matches_authoring_project(read(path), sdk.get("ProjectDescriptorPolicy")):
+                raise ValueError("SDK delivery changed: " + entry["Path"])
     cook_platform = {"Win64": "Windows", "Linux": "Linux"}[args.platform]
     base = (releases / args.base_release / cook_platform / "AssetRegistry.bin").resolve(strict=True)
     assert base.is_relative_to(releases), "Base release name escapes its root"

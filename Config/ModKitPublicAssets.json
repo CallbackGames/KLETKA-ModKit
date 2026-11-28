@@ -3,44 +3,79 @@
   "Description": "Explicit allow-list of curated KLETKA reference, template, and sample assets distributed with the external ModKit.",
   "Assets": [
     {
-      "Source": "Build/ModKit/CookingBase/shipping-20261127-2f9faf7d-win64/cooking-base.json",
-      "Destination": "Releases/shipping-20261127-2f9faf7d-win64/cooking-base.json",
-      "Description": "KLETKA Win64 Shipping cooking base from the November 27 hosting hotfix (base CL 5524)."
+      "Source": "Build/ModKit/CookingBase/dev1-20261111-cl4775/cooking-base.json",
+      "Destination": "Releases/dev1-20261111-cl4775/cooking-base.json",
+      "Description": "Retained previously published cooking base."
     },
     {
-      "Source": "Build/ModKit/CookingBase/shipping-20261127-2f9faf7d-win64/Windows/AssetRegistry.bin",
-      "Destination": "Releases/shipping-20261127-2f9faf7d-win64/Windows/AssetRegistry.bin",
-      "Description": "KLETKA Win64 Shipping cooking base from the November 27 hosting hotfix (base CL 5524)."
+      "Source": "Build/ModKit/CookingBase/dev1-20261111-cl4775/Windows/AssetRegistry.bin",
+      "Destination": "Releases/dev1-20261111-cl4775/Windows/AssetRegistry.bin",
+      "Description": "Retained previously published cooking base."
     },
     {
-      "Source": "Build/ModKit/CookingBase/shipping-20261127-2f9faf7d-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
-      "Destination": "Releases/shipping-20261127-2f9faf7d-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
-      "Description": "KLETKA Win64 Shipping cooking base from the November 27 hosting hotfix (base CL 5524)."
+      "Source": "Build/ModKit/CookingBase/dev1-20261111-cl4775/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/dev1-20261111-cl4775/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Retained previously published cooking base."
     },
     {
-      "Source": "Build/ModKit/CookingBase/shipping-20261127-2f9faf7d-win64/Windows/ModCompatibility.json",
-      "Destination": "Releases/shipping-20261127-2f9faf7d-win64/Windows/ModCompatibility.json",
-      "Description": "KLETKA Win64 Shipping cooking base from the November 27 hosting hotfix (base CL 5524)."
+      "Source": "Build/ModKit/CookingBase/dev1-20261118-cl5051/cooking-base.json",
+      "Destination": "Releases/dev1-20261118-cl5051/cooking-base.json",
+      "Description": "Retained previously published cooking base."
     },
     {
-      "Source": "Build/ModKit/CookingBase/shipping-20261127-5e76391b-linux/cooking-base.json",
-      "Destination": "Releases/shipping-20261127-5e76391b-linux/cooking-base.json",
-      "Description": "KLETKA Linux Shipping cooking base from the November 27 hosting hotfix (base CL 5524)."
+      "Source": "Build/ModKit/CookingBase/dev1-20261118-cl5051/Linux/AssetRegistry.bin",
+      "Destination": "Releases/dev1-20261118-cl5051/Linux/AssetRegistry.bin",
+      "Description": "Retained previously published cooking base."
     },
     {
-      "Source": "Build/ModKit/CookingBase/shipping-20261127-5e76391b-linux/Linux/AssetRegistry.bin",
-      "Destination": "Releases/shipping-20261127-5e76391b-linux/Linux/AssetRegistry.bin",
-      "Description": "KLETKA Linux Shipping cooking base from the November 27 hosting hotfix (base CL 5524)."
+      "Source": "Build/ModKit/CookingBase/dev1-20261118-cl5051/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/dev1-20261118-cl5051/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Retained previously published cooking base."
     },
     {
-      "Source": "Build/ModKit/CookingBase/shipping-20261127-5e76391b-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
-      "Destination": "Releases/shipping-20261127-5e76391b-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
-      "Description": "KLETKA Linux Shipping cooking base from the November 27 hosting hotfix (base CL 5524)."
+      "Source": "Build/ModKit/CookingBase/dev1-20261118-cl5051/Linux/ModCompatibility.json",
+      "Destination": "Releases/dev1-20261118-cl5051/Linux/ModCompatibility.json",
+      "Description": "Retained previously published cooking base."
     },
     {
-      "Source": "Build/ModKit/CookingBase/shipping-20261127-5e76391b-linux/Linux/ModCompatibility.json",
-      "Destination": "Releases/shipping-20261127-5e76391b-linux/Linux/ModCompatibility.json",
-      "Description": "KLETKA Linux Shipping cooking base from the November 27 hosting hotfix (base CL 5524)."
+      "Source": "Build/ModKit/CookingBase/dev1-20261119-cl5105/cooking-base.json",
+      "Destination": "Releases/dev1-20261119-cl5105/cooking-base.json",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/dev1-20261119-cl5105/Windows/AssetRegistry.bin",
+      "Destination": "Releases/dev1-20261119-cl5105/Windows/AssetRegistry.bin",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/dev1-20261119-cl5105/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/dev1-20261119-cl5105/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/dev1-20261119-cl5105/Windows/ModCompatibility.json",
+      "Destination": "Releases/dev1-20261119-cl5105/Windows/ModCompatibility.json",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/dev1-20261122-cl5286/cooking-base.json",
+      "Destination": "Releases/dev1-20261122-cl5286/cooking-base.json",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/dev1-20261122-cl5286/Linux/AssetRegistry.bin",
+      "Destination": "Releases/dev1-20261122-cl5286/Linux/AssetRegistry.bin",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/dev1-20261122-cl5286/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/dev1-20261122-cl5286/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/dev1-20261122-cl5286/Linux/ModCompatibility.json",
+      "Destination": "Releases/dev1-20261122-cl5286/Linux/ModCompatibility.json",
+      "Description": "Retained previously published cooking base."
     },
     {
       "Source": "Build/ModKit/CookingBase/KletkaBeta_20261020_accolades_r1/cooking-base.json",
@@ -73,21 +108,6 @@
       "Description": "Retained previously published cooking base."
     },
     {
-      "Source": "Build/ModKit/CookingBase/KletkaModKitCapability_20261028_r3/cooking-base.json",
-      "Destination": "Releases/KletkaModKitCapability_20261028_r3/cooking-base.json",
-      "Description": "Retained previously published cooking base."
-    },
-    {
-      "Source": "Build/ModKit/CookingBase/KletkaModKitCapability_20261028_r3/Windows/AssetRegistry.bin",
-      "Destination": "Releases/KletkaModKitCapability_20261028_r3/Windows/AssetRegistry.bin",
-      "Description": "Retained previously published cooking base."
-    },
-    {
-      "Source": "Build/ModKit/CookingBase/KletkaModKitCapability_20261028_r3/Windows/Metadata/DevelopmentAssetRegistry.bin",
-      "Destination": "Releases/KletkaModKitCapability_20261028_r3/Windows/Metadata/DevelopmentAssetRegistry.bin",
-      "Description": "Retained previously published cooking base."
-    },
-    {
       "Source": "Build/ModKit/CookingBase/KletkaModKit_20261018/cooking-base.json",
       "Destination": "Releases/KletkaModKit_20261018/cooking-base.json",
       "Description": "Retained previously published cooking base."
@@ -100,6 +120,21 @@
     {
       "Source": "Build/ModKit/CookingBase/KletkaModKit_20261018/Windows/Metadata/DevelopmentAssetRegistry.bin",
       "Destination": "Releases/KletkaModKit_20261018/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/KletkaModKitCapability_20261028_r3/cooking-base.json",
+      "Destination": "Releases/KletkaModKitCapability_20261028_r3/cooking-base.json",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/KletkaModKitCapability_20261028_r3/Windows/AssetRegistry.bin",
+      "Destination": "Releases/KletkaModKitCapability_20261028_r3/Windows/AssetRegistry.bin",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/KletkaModKitCapability_20261028_r3/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/KletkaModKitCapability_20261028_r3/Windows/Metadata/DevelopmentAssetRegistry.bin",
       "Description": "Retained previously published cooking base."
     },
     {
@@ -193,78 +228,23 @@
       "Description": "Retained previously published cooking base."
     },
     {
-      "Source": "Build/ModKit/CookingBase/dev1-20261111-cl4775/cooking-base.json",
-      "Destination": "Releases/dev1-20261111-cl4775/cooking-base.json",
+      "Source": "Build/ModKit/CookingBase/modkit-local-20261120-guard-floor/cooking-base.json",
+      "Destination": "Releases/modkit-local-20261120-guard-floor/cooking-base.json",
       "Description": "Retained previously published cooking base."
     },
     {
-      "Source": "Build/ModKit/CookingBase/dev1-20261111-cl4775/Windows/AssetRegistry.bin",
-      "Destination": "Releases/dev1-20261111-cl4775/Windows/AssetRegistry.bin",
+      "Source": "Build/ModKit/CookingBase/modkit-local-20261120-guard-floor/Windows/AssetRegistry.bin",
+      "Destination": "Releases/modkit-local-20261120-guard-floor/Windows/AssetRegistry.bin",
       "Description": "Retained previously published cooking base."
     },
     {
-      "Source": "Build/ModKit/CookingBase/dev1-20261111-cl4775/Windows/Metadata/DevelopmentAssetRegistry.bin",
-      "Destination": "Releases/dev1-20261111-cl4775/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Source": "Build/ModKit/CookingBase/modkit-local-20261120-guard-floor/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/modkit-local-20261120-guard-floor/Windows/Metadata/DevelopmentAssetRegistry.bin",
       "Description": "Retained previously published cooking base."
     },
     {
-      "Source": "Build/ModKit/CookingBase/dev1-20261118-cl5051/cooking-base.json",
-      "Destination": "Releases/dev1-20261118-cl5051/cooking-base.json",
-      "Description": "Retained previously published cooking base."
-    },
-    {
-      "Source": "Build/ModKit/CookingBase/dev1-20261118-cl5051/Linux/AssetRegistry.bin",
-      "Destination": "Releases/dev1-20261118-cl5051/Linux/AssetRegistry.bin",
-      "Description": "Retained previously published cooking base."
-    },
-    {
-      "Source": "Build/ModKit/CookingBase/dev1-20261118-cl5051/Linux/Metadata/DevelopmentAssetRegistry.bin",
-      "Destination": "Releases/dev1-20261118-cl5051/Linux/Metadata/DevelopmentAssetRegistry.bin",
-      "Description": "Retained previously published cooking base."
-    },
-    {
-      "Source": "Build/ModKit/CookingBase/dev1-20261118-cl5051/Linux/ModCompatibility.json",
-      "Destination": "Releases/dev1-20261118-cl5051/Linux/ModCompatibility.json",
-      "Description": "Retained previously published cooking base."
-    },
-    {
-      "Source": "Build/ModKit/CookingBase/dev1-20261119-cl5105/cooking-base.json",
-      "Destination": "Releases/dev1-20261119-cl5105/cooking-base.json",
-      "Description": "Retained previously published cooking base."
-    },
-    {
-      "Source": "Build/ModKit/CookingBase/dev1-20261119-cl5105/Windows/AssetRegistry.bin",
-      "Destination": "Releases/dev1-20261119-cl5105/Windows/AssetRegistry.bin",
-      "Description": "Retained previously published cooking base."
-    },
-    {
-      "Source": "Build/ModKit/CookingBase/dev1-20261119-cl5105/Windows/Metadata/DevelopmentAssetRegistry.bin",
-      "Destination": "Releases/dev1-20261119-cl5105/Windows/Metadata/DevelopmentAssetRegistry.bin",
-      "Description": "Retained previously published cooking base."
-    },
-    {
-      "Source": "Build/ModKit/CookingBase/dev1-20261119-cl5105/Windows/ModCompatibility.json",
-      "Destination": "Releases/dev1-20261119-cl5105/Windows/ModCompatibility.json",
-      "Description": "Retained previously published cooking base."
-    },
-    {
-      "Source": "Build/ModKit/CookingBase/dev1-20261122-cl5286/cooking-base.json",
-      "Destination": "Releases/dev1-20261122-cl5286/cooking-base.json",
-      "Description": "Retained previously published cooking base."
-    },
-    {
-      "Source": "Build/ModKit/CookingBase/dev1-20261122-cl5286/Linux/AssetRegistry.bin",
-      "Destination": "Releases/dev1-20261122-cl5286/Linux/AssetRegistry.bin",
-      "Description": "Retained previously published cooking base."
-    },
-    {
-      "Source": "Build/ModKit/CookingBase/dev1-20261122-cl5286/Linux/Metadata/DevelopmentAssetRegistry.bin",
-      "Destination": "Releases/dev1-20261122-cl5286/Linux/Metadata/DevelopmentAssetRegistry.bin",
-      "Description": "Retained previously published cooking base."
-    },
-    {
-      "Source": "Build/ModKit/CookingBase/dev1-20261122-cl5286/Linux/ModCompatibility.json",
-      "Destination": "Releases/dev1-20261122-cl5286/Linux/ModCompatibility.json",
+      "Source": "Build/ModKit/CookingBase/modkit-local-20261120-guard-floor/Windows/ModCompatibility.json",
+      "Destination": "Releases/modkit-local-20261120-guard-floor/Windows/ModCompatibility.json",
       "Description": "Retained previously published cooking base."
     },
     {
@@ -288,23 +268,23 @@
       "Description": "Retained previously published cooking base."
     },
     {
-      "Source": "Build/ModKit/CookingBase/modkit-local-20261120-guard-floor/cooking-base.json",
-      "Destination": "Releases/modkit-local-20261120-guard-floor/cooking-base.json",
+      "Source": "Build/ModKit/CookingBase/presentation-5528/cooking-base.json",
+      "Destination": "Releases/presentation-5528/cooking-base.json",
       "Description": "Retained previously published cooking base."
     },
     {
-      "Source": "Build/ModKit/CookingBase/modkit-local-20261120-guard-floor/Windows/AssetRegistry.bin",
-      "Destination": "Releases/modkit-local-20261120-guard-floor/Windows/AssetRegistry.bin",
+      "Source": "Build/ModKit/CookingBase/presentation-5528/Windows/AssetRegistry.bin",
+      "Destination": "Releases/presentation-5528/Windows/AssetRegistry.bin",
       "Description": "Retained previously published cooking base."
     },
     {
-      "Source": "Build/ModKit/CookingBase/modkit-local-20261120-guard-floor/Windows/Metadata/DevelopmentAssetRegistry.bin",
-      "Destination": "Releases/modkit-local-20261120-guard-floor/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Source": "Build/ModKit/CookingBase/presentation-5528/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/presentation-5528/Windows/Metadata/DevelopmentAssetRegistry.bin",
       "Description": "Retained previously published cooking base."
     },
     {
-      "Source": "Build/ModKit/CookingBase/modkit-local-20261120-guard-floor/Windows/ModCompatibility.json",
-      "Destination": "Releases/modkit-local-20261120-guard-floor/Windows/ModCompatibility.json",
+      "Source": "Build/ModKit/CookingBase/presentation-5528/Windows/ModCompatibility.json",
+      "Destination": "Releases/presentation-5528/Windows/ModCompatibility.json",
       "Description": "Retained previously published cooking base."
     },
     {
@@ -468,6 +448,106 @@
       "Description": "Retained previously published cooking base."
     },
     {
+      "Source": "Build/ModKit/CookingBase/shipping-20261128-143334-01bafd03-win64/cooking-base.json",
+      "Destination": "Releases/shipping-20261128-143334-01bafd03-win64/cooking-base.json",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261128-143334-01bafd03-win64/Windows/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261128-143334-01bafd03-win64/Windows/AssetRegistry.bin",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261128-143334-01bafd03-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261128-143334-01bafd03-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261128-143334-01bafd03-win64/Windows/ModCompatibility.json",
+      "Destination": "Releases/shipping-20261128-143334-01bafd03-win64/Windows/ModCompatibility.json",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261128-143334-e4917c39-linux/cooking-base.json",
+      "Destination": "Releases/shipping-20261128-143334-e4917c39-linux/cooking-base.json",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261128-143334-e4917c39-linux/Linux/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261128-143334-e4917c39-linux/Linux/AssetRegistry.bin",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261128-143334-e4917c39-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261128-143334-e4917c39-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261128-143334-e4917c39-linux/Linux/ModCompatibility.json",
+      "Destination": "Releases/shipping-20261128-143334-e4917c39-linux/Linux/ModCompatibility.json",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261128-a61371c8-linux/cooking-base.json",
+      "Destination": "Releases/shipping-20261128-a61371c8-linux/cooking-base.json",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261128-a61371c8-linux/Linux/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261128-a61371c8-linux/Linux/AssetRegistry.bin",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261128-a61371c8-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261128-a61371c8-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261128-a61371c8-linux/Linux/ModCompatibility.json",
+      "Destination": "Releases/shipping-20261128-a61371c8-linux/Linux/ModCompatibility.json",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261128-b4b3c4d3-win64/cooking-base.json",
+      "Destination": "Releases/shipping-20261128-b4b3c4d3-win64/cooking-base.json",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261128-b4b3c4d3-win64/Windows/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261128-b4b3c4d3-win64/Windows/AssetRegistry.bin",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261128-b4b3c4d3-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261128-b4b3c4d3-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261128-b4b3c4d3-win64/Windows/ModCompatibility.json",
+      "Destination": "Releases/shipping-20261128-b4b3c4d3-win64/Windows/ModCompatibility.json",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/win64-modkit-068bdeacf72c/cooking-base.json",
+      "Destination": "Releases/win64-modkit-068bdeacf72c/cooking-base.json",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/win64-modkit-068bdeacf72c/Windows/AssetRegistry.bin",
+      "Destination": "Releases/win64-modkit-068bdeacf72c/Windows/AssetRegistry.bin",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/win64-modkit-068bdeacf72c/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/win64-modkit-068bdeacf72c/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/win64-modkit-068bdeacf72c/Windows/ModCompatibility.json",
+      "Destination": "Releases/win64-modkit-068bdeacf72c/Windows/ModCompatibility.json",
+      "Description": "Retained previously published cooking base."
+    },
+    {
       "Source": "Build/ModKit/CookingBase/windows-shipping-20261122-ca9c0f8d/cooking-base.json",
       "Destination": "Releases/windows-shipping-20261122-ca9c0f8d/cooking-base.json",
       "Description": "Retained previously published cooking base."
@@ -486,6 +566,283 @@
       "Source": "Build/ModKit/CookingBase/windows-shipping-20261122-ca9c0f8d/Windows/ModCompatibility.json",
       "Destination": "Releases/windows-shipping-20261122-ca9c0f8d/Windows/ModCompatibility.json",
       "Description": "Retained previously published cooking base."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261128-210926-CL5557-7f983587-win64/cooking-base.json",
+      "Destination": "Releases/shipping-20261128-210926-CL5557-7f983587-win64/cooking-base.json",
+      "Description": "KLETKA Win64 Shipping cooking base from the KLETKA CL 5557 integration."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261128-210926-CL5557-7f983587-win64/Windows/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261128-210926-CL5557-7f983587-win64/Windows/AssetRegistry.bin",
+      "Description": "KLETKA Win64 Shipping cooking base from the KLETKA CL 5557 integration."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261128-210926-CL5557-7f983587-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261128-210926-CL5557-7f983587-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "KLETKA Win64 Shipping cooking base from the KLETKA CL 5557 integration."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261128-210926-CL5557-7f983587-win64/Windows/ModCompatibility.json",
+      "Destination": "Releases/shipping-20261128-210926-CL5557-7f983587-win64/Windows/ModCompatibility.json",
+      "Description": "KLETKA Win64 Shipping cooking base from the KLETKA CL 5557 integration."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261128-210926-CL5557-0132626c-linux/cooking-base.json",
+      "Destination": "Releases/shipping-20261128-210926-CL5557-0132626c-linux/cooking-base.json",
+      "Description": "KLETKA Linux Shipping cooking base from the KLETKA CL 5557 integration."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261128-210926-CL5557-0132626c-linux/Linux/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261128-210926-CL5557-0132626c-linux/Linux/AssetRegistry.bin",
+      "Description": "KLETKA Linux Shipping cooking base from the KLETKA CL 5557 integration."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261128-210926-CL5557-0132626c-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261128-210926-CL5557-0132626c-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "KLETKA Linux Shipping cooking base from the KLETKA CL 5557 integration."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261128-210926-CL5557-0132626c-linux/Linux/ModCompatibility.json",
+      "Destination": "Releases/shipping-20261128-210926-CL5557-0132626c-linux/Linux/ModCompatibility.json",
+      "Description": "KLETKA Linux Shipping cooking base from the KLETKA CL 5557 integration."
+    },
+    {
+      "Source": "Content/Characters/Player/Mannequin/Animations/LinkedLayers/ALI_ItemAnimLayers.uasset",
+      "Destination": "Content/Characters/Player/Mannequin/Animations/LinkedLayers/ALI_ItemAnimLayers.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "The shared first- and third-person equipment animation layer interface at its runtime package identity."
+    },
+    {
+      "Source": "Build/ModKit/Templates/Content/AtlasExamples/Authoring/DA_ElevatorAuthoring.uasset",
+      "Destination": "Content/AtlasExamples/Authoring/DA_ElevatorAuthoring.uasset",
+      "Description": "Empty Game Feature Data used solely to register the ElevatorCore SDK projection."
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Body/PA_ModBody.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Body/PA_ModBody.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Body/SKM_ModBody.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Body/SKM_ModBody.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Body/SKM_ModBody_FP.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Body/SKM_ModBody_FP.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Body/SK_ModBody.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Body/SK_ModBody.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Character/MI_ModCharacter.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Character/MI_ModCharacter.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Item/MI_ModItem.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Item/MI_ModItem.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/MF_Frozen.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/MF_Frozen.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/MLI_Acid.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/MLI_Acid.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/MLI_Acid_Hit.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/MLI_Acid_Hit.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/MLI_Burn.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/MLI_Burn.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/MLI_Burn_Hit.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/MLI_Burn_Hit.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/MLI_Default_Hit.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/MLI_Default_Hit.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/MLI_Freeze.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/MLI_Freeze.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/MLI_Freeze_Hit.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/MLI_Freeze_Hit.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/MLI_Shock.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/MLI_Shock.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/MLI_Shock_Hit.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/MLI_Shock_Hit.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/MLI_Spoil.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/MLI_Spoil.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/ML_Acid.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/ML_Acid.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/ML_Burn.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/ML_Burn.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/ML_Character_Base.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/ML_Character_Base.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/ML_Freeze.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/ML_Freeze.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/ML_Item_Base.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/ML_Item_Base.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/ML_Shock.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/ML_Shock.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/ML_Spoil.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/ML_Spoil.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/M_Blendable_Character_Base.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/M_Blendable_Character_Base.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/M_Blendable_Item_Base.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Materials/Layers/M_Blendable_Item_Base.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/Effects/Particles/Lightning/T_Electrisity_01.uasset",
+      "Destination": "Content/Effects/Particles/Lightning/T_Electrisity_01.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/Materials/Functions/MF_DistanceFade.uasset",
+      "Destination": "Content/Materials/Functions/MF_DistanceFade.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/Materials/Functions/MF_EquipmentRenderFix.uasset",
+      "Destination": "Content/Materials/Functions/MF_EquipmentRenderFix.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/Materials/Functions/WorldAlignedTexture_PSX.uasset",
+      "Destination": "Content/Materials/Functions/WorldAlignedTexture_PSX.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/Materials/ParameterCollections/MPC_WorldState.uasset",
+      "Destination": "Content/Materials/ParameterCollections/MPC_WorldState.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/Materials/Surfaces/MainMaterial/Blendable/Functions/MLB_Add.uasset",
+      "Destination": "Content/Materials/Surfaces/MainMaterial/Blendable/Functions/MLB_Add.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/Materials/Surfaces/MainMaterial/Blendable/Functions/MLB_Spoil.uasset",
+      "Destination": "Content/Materials/Surfaces/MainMaterial/Blendable/Functions/MLB_Spoil.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/Materials/Surfaces/MainMaterial/Blendable/Layers/MLI_Default.uasset",
+      "Destination": "Content/Materials/Surfaces/MainMaterial/Blendable/Layers/MLI_Default.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/Materials/Surfaces/MainMaterial/Blendable/Layers/ML_Default.uasset",
+      "Destination": "Content/Materials/Surfaces/MainMaterial/Blendable/Layers/ML_Default.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/Materials/Surfaces/Textures/T_MacroVariation.uasset",
+      "Destination": "Content/Materials/Surfaces/Textures/T_MacroVariation.uasset",
+      "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Build/ModKit/Templates/References/Body/SKM_ModBody.fbx",
+      "Destination": "References/Body/SKM_ModBody.fbx",
+      "Description": "Weighted KLETKA body reference for DCC authoring."
+    },
+    {
+      "Source": "Build/ModKit/Templates/References/Body/SKM_ModBody_FP.fbx",
+      "Destination": "References/Body/SKM_ModBody_FP.fbx",
+      "Description": "Weighted KLETKA body reference for DCC authoring."
     },
     {
       "Source": "Plugins/GameFeatures/lyra-elevator-core/Docs/PublicApiAuthoring.md",
@@ -967,6 +1324,11 @@
       "Source": "Build/ModKit/Catalogs/KletkaLeFloorBundleDataAssets.json",
       "Destination": "Plugins/GameFeatures/lyra-elevator-core/Config/ModContent/KletkaLeFloorBundleDataAssets.json",
       "Description": "Generated referenceable KLETKA identities for public authoring; no private asset packages."
+    },
+    {
+      "Source": "Build/ModKit/Catalogs/KletkaLeFloorGenerationProfiles.json",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Config/ModContent/KletkaLeFloorGenerationProfiles.json",
+      "Description": "Published slot candidates, weights and switches for previewing game modes without loading their maps."
     },
     {
       "Source": "Build/ModKit/Catalogs/KletkaLeBiomeDataAssets.json",

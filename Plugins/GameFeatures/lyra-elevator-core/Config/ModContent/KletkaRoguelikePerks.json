@@ -194,7 +194,7 @@
 		{
 			"id": "RoguelikePerk:perk_D7C1DBCD4944877B68BE649CDF993429",
 			"displayName": "Night Shift",
-			"description": "Professional negligence: abandoning a guard post during the night shift; theft of gummy concentrates from closed retail outlets; feeding local vermin (rats).",
+			"description": "When KLETKA stops on a floor without power, items within {0} m of you become easier to see.",
 			"ownerMount": "GastronomCore"
 		},
 		{

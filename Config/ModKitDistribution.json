@@ -1,6 +1,6 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.6",
+  "ReleaseVersion": "0.1.0-rc.9",
   "PublicApiVersion": "0.8.0",
   "Engine": {
     "MajorMinor": "5.8",
@@ -1087,6 +1087,7 @@
         "Source/AtlasCosmeticsSystemRuntime/Blueprint/AtlasCosmeticBlueprintLibrary.h",
         "Source/AtlasCosmeticsSystemRuntime/BodyStyle/AtlasBodyStyleTypes.h",
         "Source/AtlasCosmeticsSystemRuntime/Components/AtlasAppearanceComponent.h",
+        "Source/AtlasCosmeticsSystemRuntime/Components/AtlasCosmeticBodyMeshComponent.h",
         "Source/AtlasCosmeticsSystemRuntime/Components/AtlasAppearanceSourceComponent.h",
         "Source/AtlasCosmeticsSystemRuntime/Definitions/AtlasAppearancePreset.h",
         "Source/AtlasCosmeticsSystemRuntime/Definitions/AtlasCosmeticDefinition.h",
@@ -1372,7 +1373,6 @@
         "AtlasPlayerCameraSystem",
         "AtlasTargetingAssistanceSystem",
         "AtlasTeamSystem",
-        "AtlasSettingsFramework",
         "GameSettings",
         "AtlasGameplayExperienceFramework",
         "AtlasStatisticsSystem",
@@ -1393,6 +1393,7 @@
         "AtlasTextChatSystem"
       ],
       "DescriptorAuthoringOnly": true,
+      "PublicContentDirectory": "ModKit/Presentation",
       "IncludeRoots": [
         "ElevatorCore.uplugin",
         "Source/ElevatorCoreContent",
@@ -1424,6 +1425,8 @@
         "Resources/Icons/FloorFragment_Quests.png",
         "Resources/Icons/FloorFragment_SpawnPolicy.png",
         "Docs/Examples/CreateFloorModExample.py",
+        "Docs/Examples/CreateBodyModExample.py",
+        "Docs/Examples/CreateItemSurfaceModExample.py",
         "Resources/DataAssetIcons/LeFloorBossPrankDataAsset.svg",
         "Resources/DataAssetIcons/LeFloorBossPrankDataAsset.png",
         "Resources/DataAssetIcons/LeFloorCommonPrankDataAsset.svg",
@@ -1460,6 +1463,9 @@
         "Docs/Examples/CapabilityModStarter.py",
         "Docs/Examples/CreateCageAddonModExample.py",
         "Docs/Examples/CreateProgressionModExample.py",
+        "Docs/Examples/CreateEquipmentModExample.py",
+        "Docs/Examples/CreatePlayerVehicleModExample.py",
+        "Docs/Examples/CreateSettingsScreenModExample.py",
         "Docs/Examples/CreateSubtitleModExample.py"
       ]
     },
@@ -2204,7 +2210,8 @@
         "AtlasVehicles/Attributes/AtlasVehicleAttributeSet.h",
         "AtlasVehicles/Control/AtlasControlledVehicleMovementComponent.h",
         "AtlasVehicles/Control/AtlasVehicleSeatControl.h",
-        "AtlasVehicles/Vehicles/AtlasGameplayVehiclePawn.h"
+        "AtlasVehicles/Vehicles/AtlasGameplayVehiclePawn.h",
+        "AtlasVehicles/Vehicles/AtlasVehicleSeatInteractionComponent.h"
       ],
       "DescriptorModulesExcluded": [],
       "IncludeRoots": [
@@ -2343,7 +2350,7 @@
       "Modules": [
         "DungeonArchitectRuntime"
       ],
-      "VersionName": "3.6.0",
+      "VersionName": "3.7.0",
       "Redistribute": false
     }
   ],

@@ -3,7 +3,16 @@
 <title>Cosmetic mod · Косметический мод | KLETKA ModKit</title><link rel="stylesheet" href="style.css"></head>
 <body><nav aria-label="ModKit guide"><a href="../../START_HERE.html">Create your first mod</a> <a href="first-mod.html">First mod · Первый мод</a> <a href="recipes.html">Authoring recipes</a> <a href="packaging.html">Package and install</a> <a href="compatibility.html">Compatibility and multiplayer</a> <a href="modules.html">Module reference</a></nav><main><h1>Cosmetic mod · Косметический мод</h1>
 <p><a href="#en">English</a> · <a href="#ru" lang="ru">Русский</a></p>
-<section id="en" lang="en"><h2>Make a hat or outfit</h2><ol>
+<section id="en" lang="en"><h2>Make a hat or outfit</h2><h3>Rigged outfits and item materials</h3><p>Choose <b>KLETKA body outfit</b> for clothing.
+Use <code>References/Body/SKM_ModBody.fbx</code> and <code>SKM_ModBody_FP.fbx</code> for weighting.
+Import your mesh into your mod with <code>SK_ModBody</code> as Skeleton. The public <code>PA_ModBody</code>
+contains the body shapes for preview. Keep outfit collision disabled. Replace the meshes below WorldView and
+FirstPersonView in the generated actor. The Cosmetic Body Mesh components follow the equipped character's bones.
+In the generated <code>MI_Outfit</code>, override <b>Diffuse Texture</b> in layer zero. Keep the generated Body slot and
+Add Mod Cosmetics action, then test selection in the Body wardrobe tab.</p>
+<p>For a pickup, choose <b>KLETKA item and material</b>. Assign your mesh under World Presentation on the item
+definition and set layer zero's <b>Tex</b> on <code>MI_Item</code>. The craftable product uses the same material on the two meshes in <code>BP_HeldItem</code>.
+Place <code>BP_IngredientPickup</code> to test the pickup action. Both public parents carry the game's effect layer stack and world state collection.</p><ol>
 <li>Open <strong>Tools → Atlas: Mod Wizard → Cosmetics &amp; UI → Mod cosmetic</strong>.
 Name your mod and click <strong>Create Mod → Open Generated Assets</strong>.
 The wizard creates a cosmetic Blueprint and definition and adds the <strong>Add Mod Cosmetics</strong> action.</li>
@@ -16,7 +25,15 @@ and leave collision disabled. Compile and save.</li>
 then <strong>Cook Mod → Install Test Copy → Launch Game</strong>. Enable the mod and select the cosmetic in the matching wardrobe tab.</li>
 </ol><p>Cosmetics use the Cosmetic Definition and the Game Feature action. Item Definitions, crafting recipes and the
 <strong>Items &amp; crafting</strong> template are optional for other kinds of mods. Check <a href="packaging.html">Package and install</a> for release steps.</p></section>
-<section id="ru" lang="ru"><h2>Как сделать головной убор или одежду</h2><ol>
+<section id="ru" lang="ru"><h2>Как сделать головной убор или одежду</h2><h3>Одежда со скелетом и материалы предметов</h3><p>Для одежды выбери <b>KLETKA body outfit</b>.
+Для скиннинга используй <code>References/Body/SKM_ModBody.fbx</code> и <code>SKM_ModBody_FP.fbx</code>.
+Импортируй меш в свой мод, выбери скелет <code>SK_ModBody</code>. В <code>PA_ModBody</code> есть физические тела
+для предпросмотра. Оставь коллизию одежды выключенной. Замени меши под WorldView и FirstPersonView.
+Компоненты Cosmetic Body Mesh следуют костям экипированного персонажа. В <code>MI_Outfit</code> задай
+<b>Diffuse Texture</b> в нулевом слое. Сохрани слот Body и действие Add Mod Cosmetics, затем надень одежду во вкладке Body.</p>
+<p>Для подбираемого предмета выбери <b>KLETKA item and material</b>. Назначь меш в World Presentation описания
+предмета и задай <b>Tex</b> в нулевом слое <code>MI_Item</code>. Оба меша экипированного предмета в <code>BP_HeldItem</code> используют тот же материал. Размести <code>BP_IngredientPickup</code> для проверки подбора.
+Оба публичных материала содержат слои эффектов и используют игровую коллекцию параметров мира.</p><ol>
 <li>Выбери <strong>Tools → Atlas: Mod Wizard → Cosmetics &amp; UI → Mod cosmetic</strong>.
 Назови мод и нажми <strong>Create Mod → Open Generated Assets</strong>. Шаблон создаст Blueprint и описание косметики
 и подключит действие <strong>Add Mod Cosmetics</strong>.</li>

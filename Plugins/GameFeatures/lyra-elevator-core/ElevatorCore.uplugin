@@ -11,7 +11,7 @@
   "MarketplaceURL": "",
   "SupportURL": "",
   "EnabledByDefault": true,
-  "CanContainContent": false,
+  "CanContainContent": true,
   "IsBetaVersion": false,
   "IsExperimentalVersion": false,
   "Installed": true,
@@ -36,6 +36,10 @@
     },
     {
       "Name": "AtlasAISystem",
+      "Enabled": true
+    },
+    {
+      "Name": "AtlasSettingsFramework",
       "Enabled": true
     },
     {
@@ -108,6 +112,48 @@
     "SchemaVersion": 1,
     "Templates": [
       {
+        "Id": "ElevatorCore.BodyOutfit",
+        "BaseTemplate": "CosmeticPack",
+        "Category": "Cosmetics & UI",
+        "Label": "KLETKA body outfit",
+        "Description": "Creates an equipable Body definition, world and first-person outfit meshes and a blendable material instance.",
+        "Recipe": "Docs/Examples/CreateBodyModExample.py",
+        "RequiredPlugins": [
+          "ElevatorCore",
+          "AtlasCosmeticsSystem"
+        ],
+        "AssetPaths": [
+          "CosmeticExample/DA_ExampleCosmetic",
+          "CosmeticExample/BP_ExampleCosmetic",
+          "CosmeticExample/MI_Outfit"
+        ],
+        "NextSteps": [
+          "Import your weighted mesh onto SK_ModBody and assign it under WorldView or FirstPersonView.",
+          "In MI_Outfit, override Diffuse Texture in the base layer. Cook and equip the Body entry in the wardrobe."
+        ]
+      },
+      {
+        "Id": "ElevatorCore.ItemSurface",
+        "Category": "Items & crafting",
+        "Label": "KLETKA item and material",
+        "Description": "Creates registered ingredient and product definitions, a recipe, and an editable item material for world presentation.",
+        "Recipe": "Docs/Examples/CreateItemSurfaceModExample.py",
+        "RequiredPlugins": [
+          "ElevatorCore",
+          "AtlasInventorySystem"
+        ],
+        "AssetPaths": [
+          "InventoryExample/DA_ExampleItem",
+          "InventoryExample/DA_Ingredient",
+          "InventoryExample/MI_Item",
+          "InventoryExample/DA_ExampleRecipe"
+        ],
+        "NextSteps": [
+          "Assign your mesh in World Presentation and override base-layer Tex in MI_Item.",
+          "Configure the station interaction, then test pickup, crafting and dropping on the host and a joining client."
+        ]
+      },
+      {
         "Id": "ElevatorCore.FloorBiome",
         "Category": "Floors & biomes",
         "Label": "Floor and biome",
@@ -156,7 +202,7 @@
         "Category": "Floors & biomes",
         "Label": "Dungeon Architect floor",
         "SortOrder": 110,
-        "Description": "KLETKA Snap Map adapter. Creates a floor, biome, quest and procedural map; author your own rooms and flow graph before cooking.",
+        "Description": "Generates two room variants, a Snap Map database and a flow locally using your installed Dungeon Architect editor.",
         "Recipe": "Docs/Examples/CreateDungeonArchitectFloorExample.py",
         "RequiredPlugins": [
           "ElevatorCoreDungeonArchitect",
@@ -169,7 +215,7 @@
           "FloorExample/L_ExampleFloor"
         ],
         "NextSteps": [
-          "Open DA_Floor > Generation > Dungeon Architect. Configure the one-player module database and flow graphs; untouched multiplayer rows inherit it.",
+          "Open DA_Floor > Generation > Dungeon Architect. Inspect the generated one-player room database and flow. Untouched multiplayer rows inherit it.",
           "Build your own Snap Map rooms and connections; tag exactly one dungeon actor KletkaModDungeon.",
           "Use Dungeon Architect 3.6.0 for Unreal 5.8, matching the target game build.",
           "Compile, validate, cook and test a generated floor, cancellation, save/restore and late joining. Do not include the DA plugin in your upload."
@@ -419,6 +465,69 @@
           "Edit the allowed purchase types, multiplier and flat adjustment. Install only one policy binding.",
           "For custom selection, derive a policy Blueprint and return only game-provided recipients. Keep selection and pricing read-only.",
           "Test preview, authoritative reservation, cancellation, feature removal and two conflicting policies. Accepted receipts never reprice or retarget."
+        ]
+      },
+      {
+        "Id": "ElevatorCore.Equipment",
+        "Category": "Items & crafting",
+        "Label": "Equipment with player animations",
+        "SortOrder": 174,
+        "Description": "Creates an equippable mod item with first- and third-person visuals, fire and reload actions, and a magazine using the published Boltspitter ammunition ID.",
+        "Recipe": "Docs/Examples/CreateEquipmentModExample.py",
+        "RequiredPlugins": [
+          "ElevatorCore",
+          "AtlasInventorySystem"
+        ],
+        "AssetPaths": [
+          "InventoryExample/DA_ItemEquipment",
+          "InventoryExample/BP_HeldItem",
+          "InventoryExample/DA_ExampleItem"
+        ],
+        "NextSteps": [
+          "Craft the item using one Scrap at a Workbench. Edit the held mesh in BP_HeldItem and the magazine in DA_ExampleItem.",
+          "Equip the item in game. The Rifle presentation style plays the host's grip, fire and reload animations in both views."
+        ]
+      },
+      {
+        "Id": "ElevatorCore.PlayerVehicle",
+        "Category": "World actors",
+        "Label": "Playable Greenhouse car",
+        "SortOrder": 176,
+        "Description": "A replicated gameplay vehicle with a mod-owned chassis and road-car tuning for the Greenhouse target.",
+        "Recipe": "Docs/Examples/CreatePlayerVehicleModExample.py",
+        "RequiredPlugins": [
+          "ElevatorCore",
+          "AtlasVehicleSystem",
+          "AtlasGameplayActorsFramework"
+        ],
+        "AssetPaths": [
+          "VehicleExample/BP_PlayerCar",
+          "VehicleExample/DA_RoadCar",
+          "VehicleExample/PA_Chassis"
+        ],
+        "NextSteps": [
+          "Open BP_PlayerCar and adjust its chassis or DA_RoadCar tuning.",
+          "Cook the mod and start a session with the Greenhouse vehicle."
+        ]
+      },
+      {
+        "Id": "ElevatorCore.SettingsScreen",
+        "Category": "UI & presentation",
+        "Label": "Settings screen with action bar",
+        "SortOrder": 177,
+        "Description": "A local, editable settings screen on the game menu layer with a CommonUI Back button and themed text.",
+        "Recipe": "Docs/Examples/CreateSettingsScreenModExample.py",
+        "RequiredPlugins": [
+          "ElevatorCore",
+          "AtlasUISystem"
+        ],
+        "AssetPaths": [
+          "UIExample/W_Settings",
+          "UIExample/W_ActionButton"
+        ],
+        "NextSteps": [
+          "Edit the expandable hints, themed text and action bar in the W_Settings Designer.",
+          "Open the hints in a local session and use Back to dismiss the screen."
         ]
       },
       {

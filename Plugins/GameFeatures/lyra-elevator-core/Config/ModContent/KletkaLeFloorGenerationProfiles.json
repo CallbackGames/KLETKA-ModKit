@@ -1,0 +1,240 @@
+{
+	"schemaVersion": 1,
+	"primaryAssetType": "LeFloorGenerationProfile",
+	"entries": [
+		{
+			"id": "LeFloorGenerationProfile:DA_CE_FloorGenerationProfile",
+			"displayName": "Campaign",
+			"description": "",
+			"ownerMount": "ElevatorCore",
+			"candidates": [
+				{
+					"slot": "Floor.Flow.Slot.Utility.Lobby",
+					"id": "LeBiomeDataAsset:DAB_Lobby",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/Lobby/DAB_Lobby.DAB_Lobby",
+					"weight": 100,
+					"switch": ""
+				},
+				{
+					"slot": "Floor.Flow.Slot.Campaign.TierOne",
+					"id": "LeBiomeDataAsset:DAB_ResidentialBlock",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/ResidentialBlock/DAB_ResidentialBlock.DAB_ResidentialBlock",
+					"weight": 100,
+					"switch": ""
+				},
+				{
+					"slot": "Floor.Flow.Slot.Campaign.TierOne",
+					"id": "LeBiomeDataAsset:DAB_Prison",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/Prison/DAB_Prison.DAB_Prison",
+					"weight": 90,
+					"switch": ""
+				},
+				{
+					"slot": "Floor.Flow.Slot.Campaign.Boss.TierOne",
+					"id": "LeBiomeDataAsset:DAB_Boss_Level_01",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/BossTiers/Level_01/DAB_Boss_Level_01.DAB_Boss_Level_01",
+					"weight": 100,
+					"switch": ""
+				},
+				{
+					"slot": "Floor.Flow.Slot.Campaign.TierTwo",
+					"id": "LeBiomeDataAsset:DAB_Factory",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/Factory/DAB_Factory.DAB_Factory",
+					"weight": 100,
+					"switch": ""
+				},
+				{
+					"slot": "Floor.Flow.Slot.Campaign.TierTwo",
+					"id": "LeBiomeDataAsset:DAB_GreenhouseUnit",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/GreenhouseUnit/DAB_GreenhouseUnit.DAB_GreenhouseUnit",
+					"weight": 90,
+					"switch": ""
+				},
+				{
+					"slot": "Floor.Flow.Slot.Campaign.Boss.TierTwo",
+					"id": "LeBiomeDataAsset:DAB_Boss_Level_02",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/BossTiers/Level_02/DAB_Boss_Level_02.DAB_Boss_Level_02",
+					"weight": 100,
+					"switch": ""
+				},
+				{
+					"slot": "Floor.Flow.Slot.Campaign.TierThree",
+					"id": "LeBiomeDataAsset:DAB_Fleshmine",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/Fleshmine/DAB_Fleshmine.DAB_Fleshmine",
+					"weight": 100,
+					"switch": ""
+				},
+				{
+					"slot": "Floor.Flow.Slot.Campaign.TierThree",
+					"id": "LeBiomeDataAsset:DAB_ResearchFacility",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/ResearchFacility/DAB_ResearchFacility.DAB_ResearchFacility",
+					"weight": 100,
+					"switch": ""
+				},
+				{
+					"slot": "Floor.Flow.Slot.Campaign.Boss.TierThree",
+					"id": "LeBiomeDataAsset:DAB_Boss_Level_03",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/BossTiers/Level_03/DAB_Boss_Level_03.DAB_Boss_Level_03",
+					"weight": 100,
+					"switch": ""
+				},
+				{
+					"slot": "Floor.Flow.Slot.Utility.Anomaly",
+					"id": "LeFloorBundleDataAsset:FB_Anomalies",
+					"bundle": "/ElevatorCore/World/Floors/Bundles/FB_Anomalies.FB_Anomalies",
+					"weight": 100,
+					"switch": ""
+				}
+			]
+		},
+		{
+			"id": "LeFloorGenerationProfile:DA_EE_FloorGenerationProfile",
+			"displayName": "Endless",
+			"description": "",
+			"ownerMount": "ElevatorCore",
+			"candidates": [
+				{
+					"slot": "Floor.Flow.Slot.Utility.Lobby",
+					"id": "LeBiomeDataAsset:DAB_Lobby",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/Lobby/DAB_Lobby.DAB_Lobby",
+					"weight": 100,
+					"switch": ""
+				},
+				{
+					"slot": "Floor.Flow.Slot.Endless",
+					"id": "LeBiomeDataAsset:DAB_ResidentialBlock",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/ResidentialBlock/DAB_ResidentialBlock.DAB_ResidentialBlock",
+					"weight": 100,
+					"switch": "KLETKA.Endless.Entity.ResidentialBlock"
+				},
+				{
+					"slot": "Floor.Flow.Slot.Endless",
+					"id": "LeBiomeDataAsset:DAB_Prison",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/Prison/DAB_Prison.DAB_Prison",
+					"weight": 95,
+					"switch": "KLETKA.Endless.Entity.Prison"
+				},
+				{
+					"slot": "Floor.Flow.Slot.Endless",
+					"id": "LeBiomeDataAsset:DAB_Factory",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/Factory/DAB_Factory.DAB_Factory",
+					"weight": 100,
+					"switch": "KLETKA.Endless.Entity.Factory"
+				},
+				{
+					"slot": "Floor.Flow.Slot.Endless",
+					"id": "LeBiomeDataAsset:DAB_GreenhouseUnit",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/GreenhouseUnit/DAB_GreenhouseUnit.DAB_GreenhouseUnit",
+					"weight": 80,
+					"switch": "KLETKA.Endless.Entity.GreenhouseUnit"
+				},
+				{
+					"slot": "Floor.Flow.Slot.Endless",
+					"id": "LeBiomeDataAsset:DAB_Fleshmine",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/Fleshmine/DAB_Fleshmine.DAB_Fleshmine",
+					"weight": 100,
+					"switch": "KLETKA.Endless.Entity.Fleshmine"
+				},
+				{
+					"slot": "Floor.Flow.Slot.Endless",
+					"id": "LeBiomeDataAsset:DAB_ResearchFacility",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/ResearchFacility/DAB_ResearchFacility.DAB_ResearchFacility",
+					"weight": 100,
+					"switch": "KLETKA.Endless.Entity.ResearchFacility"
+				},
+				{
+					"slot": "Floor.Flow.Slot.Utility.Anomaly",
+					"id": "LeFloorBundleDataAsset:FB_Anomalies",
+					"bundle": "/ElevatorCore/World/Floors/Bundles/FB_Anomalies.FB_Anomalies",
+					"weight": 100,
+					"switch": ""
+				}
+			]
+		},
+		{
+			"id": "LeFloorGenerationProfile:DA_TE_FloorGenerationProfile",
+			"displayName": "Turbo",
+			"description": "",
+			"ownerMount": "ElevatorCore",
+			"candidates": [
+				{
+					"slot": "Floor.Flow.Slot.Utility.Lobby",
+					"id": "LeBiomeDataAsset:DAB_Lobby",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/Lobby/DAB_Lobby.DAB_Lobby",
+					"weight": 100,
+					"switch": ""
+				},
+				{
+					"slot": "Floor.Flow.Slot.Campaign.TierOne",
+					"id": "LeBiomeDataAsset:DAB_ResidentialBlock",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/ResidentialBlock/DAB_ResidentialBlock.DAB_ResidentialBlock",
+					"weight": 100,
+					"switch": ""
+				},
+				{
+					"slot": "Floor.Flow.Slot.Campaign.TierOne",
+					"id": "LeBiomeDataAsset:DAB_Prison",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/Prison/DAB_Prison.DAB_Prison",
+					"weight": 90,
+					"switch": ""
+				},
+				{
+					"slot": "Floor.Flow.Slot.Campaign.Boss.TierOne",
+					"id": "LeBiomeDataAsset:DAB_Boss_Level_01",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/BossTiers/Level_01/DAB_Boss_Level_01.DAB_Boss_Level_01",
+					"weight": 100,
+					"switch": ""
+				},
+				{
+					"slot": "Floor.Flow.Slot.Campaign.TierTwo",
+					"id": "LeBiomeDataAsset:DAB_Factory",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/Factory/DAB_Factory.DAB_Factory",
+					"weight": 100,
+					"switch": ""
+				},
+				{
+					"slot": "Floor.Flow.Slot.Campaign.TierTwo",
+					"id": "LeBiomeDataAsset:DAB_GreenhouseUnit",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/GreenhouseUnit/DAB_GreenhouseUnit.DAB_GreenhouseUnit",
+					"weight": 90,
+					"switch": ""
+				},
+				{
+					"slot": "Floor.Flow.Slot.Campaign.Boss.TierTwo",
+					"id": "LeBiomeDataAsset:DAB_Boss_Level_02",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/BossTiers/Level_02/DAB_Boss_Level_02.DAB_Boss_Level_02",
+					"weight": 100,
+					"switch": ""
+				},
+				{
+					"slot": "Floor.Flow.Slot.Campaign.TierThree",
+					"id": "LeBiomeDataAsset:DAB_Fleshmine",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/Fleshmine/DAB_Fleshmine.DAB_Fleshmine",
+					"weight": 100,
+					"switch": ""
+				},
+				{
+					"slot": "Floor.Flow.Slot.Campaign.TierThree",
+					"id": "LeBiomeDataAsset:DAB_ResearchFacility",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/ResearchFacility/DAB_ResearchFacility.DAB_ResearchFacility",
+					"weight": 100,
+					"switch": ""
+				},
+				{
+					"slot": "Floor.Flow.Slot.Campaign.Boss.TierThree",
+					"id": "LeBiomeDataAsset:DAB_Boss_Level_03",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/BossTiers/Level_03/DAB_Boss_Level_03.DAB_Boss_Level_03",
+					"weight": 100,
+					"switch": ""
+				},
+				{
+					"slot": "Floor.Flow.Slot.Utility.Anomaly",
+					"id": "LeFloorBundleDataAsset:FB_Anomalies",
+					"bundle": "/ElevatorCore/World/Floors/Bundles/FB_Anomalies.FB_Anomalies",
+					"weight": 100,
+					"switch": ""
+				}
+			]
+		}
+	]
+}
