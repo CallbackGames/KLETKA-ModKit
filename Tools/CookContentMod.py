@@ -143,7 +143,7 @@ def main():
     config_files = [p for p in (plugin.parent / "Config").rglob("*") if p.is_file()]
     assert set(config_files) == set(tag_files), "Only direct Config/Tags/*.ini files are delivered; move gameplay configuration into owner assets/actions"
     output.mkdir(parents=True)
-    report = {"SchemaVersion": 1, "Success": False, "PluginName": plugin.stem,
+    report = {"SchemaVersion": 1, "Success": False, "Stage": "ValidateManifestAndAssets", "PluginName": plugin.stem,
               "SdkReleaseManifestSha256": sha(release), "BaseRelease": args.base_release, "Platform": args.platform,
               "BaseRegistrySha256": sha(base), "SdkProject": str(project), "Output": str(output)}
     try:
@@ -183,7 +183,10 @@ def main():
         with (output / "tag-preflight.log").open("w", encoding="utf-8") as log:
             code = subprocess.call(command, stdout=log, stderr=subprocess.STDOUT)
         report["TagPreflight"] = read(preflight) if preflight.is_file() else {"Success": False}
-        assert code == 0 and report["TagPreflight"]["Success"], "Manifest/asset preflight failed; inspect tag-preflight.log/json"
+        if code != 0 or not report["TagPreflight"]["Success"]:
+            reasons = report["TagPreflight"].get("Messages", [])
+            raise ValueError("Manifest/asset preflight failed. " + ("; ".join(reasons) or "See tag-preflight.log"))
+        report["Stage"] = "CookAndStage"
         tag_hashes = {str(path): sha(path) for path in tag_files}
         cmd = [str(engine / "Engine/Build/BatchFiles/RunUAT.bat"), "BuildCookRun", "-WaitForUATMutex",
                "-project=" + str(project), "-platform=" + args.platform,
@@ -218,6 +221,7 @@ def main():
         assert cooked_assets and all(path.startswith(content_prefix) for path in cooked_assets), (
             "DLC cooked assets outside its owning plugin; refuse to ship another mod or base content")
         dependencies = set(report["TagPreflight"]["Dependencies"])
+        report["Stage"] = "InspectCookedImports"
         cooked_imports = set()
         author_native = {}
         if (base.parent / "ModCompatibility.json").is_file():
@@ -236,9 +240,11 @@ def main():
             dependencies.update(cooked_imports)
             author_native = imports["NativePackages"]
         compatibility = {"BaseRegistrySha256": sha(base)}
+        report["Stage"] = "CheckCookDependencies"
         report["CookCompatibility"] = record_dependencies(base, args.platform, dependencies, cooked_imports,
                                                             author_native, compatibility)
         stage = output / "Stage"
+        report["Stage"] = "AssemblePackage"
         paks = list(stage.rglob("*.pak"))
         assert len(paks) == 1, "Expected exactly one plugin container; inspect staging before export"
         pak = paks[0]
@@ -280,7 +286,7 @@ def main():
         # Each archive delivers only the selected platform; keep other targets in the author's source.
         manifest["package"]["artifacts"] = {args.platform: artifact}
         (package / "ams_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-        report.update(Success=True, Package=str(package), CookedReceiptSha256=sha(receipt), Files=cooked["Files"])
+        report.update(Success=True, Stage="PackageCreated", Package=str(package), CookedReceiptSha256=sha(receipt), Files=cooked["Files"])
     except Exception as exc:
         report["Failure"] = str(exc)
         raise

@@ -11,6 +11,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import uuid
@@ -220,16 +221,48 @@ def worker(path):
                    "--base-release", job["BaseRelease"], "--output", job["CookRoot"]]
         with cook_lock(project):
             code = subprocess.call(command)
-        if code != 0: raise ValueError("Cook failed; inspect " + str(path.parent / "worker.log") + " and cook diagnostics.")
-        report = read(Path(job["CookRoot"]) / "result.json")
-        if not report["Success"]: raise ValueError("Cook report rejected the package: " + job["CookRoot"])
+        result_path = Path(job["CookRoot"]) / "result.json"
+        report = read(result_path) if result_path.is_file() else {}
+        if code != 0 or not report.get("Success"):
+            raise ValueError(f"{report.get('Stage', 'Cook setup')}: {report.get('Failure') or 'See ' + str(path.parent / 'worker.log')}")
         if source_fingerprint(job["Plugin"]) != job["SourceFingerprint"]:
             raise ValueError("Source files changed during cook. Save the feature and start a new build.")
         job.update(Status="cooked", Package=str(Path(job["CookRoot"]) / "Package"))
+        try:
+            job["ReceivingGameCheck"] = check_receiving_game(job, descriptors[0], path.parent / "ReceivingGame")
+        except (OSError, ValueError) as exc:
+            job["ReceivingGameCheck"] = {"Admitted": None, "Stage": "RunAdmissionCheck", "Reason": str(exc)}
     except Exception as exc:
         job.update(Status="failed", Error=str(exc))
     write(path, job)
     return job["Status"] == "cooked"
+
+
+def check_receiving_game(job, descriptor, directory):
+    """Read-only admission against the game chosen in the wizard. Never mounts or changes the package."""
+    directory.mkdir(parents=True, exist_ok=True)
+    game = Path(job["GameBinary"]).parents[2]
+    catalog = game / "Build/ModCompatibility/Current.json"
+    if not catalog.is_file():
+        return {"Admitted": None, "Stage": "ReadGameCatalog", "Reason": "The selected game has no compatibility catalog."}
+    shutil.copyfile(job["GameRegistry"], directory / "AssetRegistry.bin")
+    shutil.copyfile(catalog, directory / "ModCompatibility.json")
+    report = directory / "admission.json"
+    log = directory / "admission.log"
+    command = [str(Path(job["Engine"]) / "Engine/Binaries/Win64/UnrealEditor-Cmd.exe"), str(descriptor),
+               "-run=AtlasModCookContract", "-PlatformKey=Win64", "-Base=" + str(directory),
+               "-CheckPackage=" + job["Package"], "-Output=" + str(report), "-abslog=" + str(log),
+               "-UserDir=" + str(directory / "User"), "-nullrhi", "-unattended", "-nop4", "-multiprocess"]
+    legacy = catalog.with_name("Legacy.json")
+    if legacy.is_file():
+        command.append("-LegacyRules=" + str(legacy))
+    with (directory / "console.log").open("w", encoding="utf-8") as console:
+        code = subprocess.call(command, stdout=console, stderr=subprocess.STDOUT)
+    if report.is_file():
+        result = read(report)
+        if result.get("Admitted") is False or (code == 0 and result.get("Admitted") is True):
+            return result
+    return {"Admitted": None, "Stage": "RunAdmissionCheck", "Reason": f"Editor exited with code {code}. See {log}."}
 
 
 def release_summary(project, manifest, receipt=None, job=None):
@@ -258,10 +291,15 @@ def release_summary(project, manifest, receipt=None, job=None):
     mode = ("dependency fingerprints checked at load" if "RequiredPackages" in receipt
             and "ExactCatalogSha256" not in receipt else "exact base required")
     listed = lambda values: ", ".join(values) or "none"
+    admission = (job or {}).get("ReceivingGameCheck", {})
+    receiving = ("Package checks passed. Runtime mounting and equipping require a playtest."
+                 if admission.get("Admitted") is True else
+                 f"{admission.get('Stage', 'Validation')}: {admission.get('Reason')}" if admission else "Not checked.")
     return {
         "Platforms": listed(f"{p} ({'cooked' if p == target else 'declared only' if p in artifacts else 'no artifact'})"
                             for p in platforms),
         "Cook compatibility": (f"{receipt.get('BaseRelease')} / {mode}" + (f" | {base_warning}" if base_warning else "")) if receipt else "pending cook",
+        "Selected game admission": receiving,
         "Game build limits": "{} to {}; branches: {}".format(limits.get("minGameBuild") or "unbounded",
             limits.get("maxGameBuild") or "unbounded", listed(limits.get("supportedBranches", [])) if limits.get("supportedBranches") else "any"),
         "Runtime format": package.get("runtimeFormat", "unspecified"),
@@ -292,14 +330,41 @@ def record_playtest(path, passed):
     return job["AuthorPlaytest"]["Verdict"]
 
 
-def current_job(project, plugin):
+def current_job(project, plugin, *, required=True):
     root = Path(project).resolve() / "Saved/AtlasAuthoring/Builds"
+    plugin = Path(plugin).resolve()
     candidates = []
     for path in root.glob("*/job.json"):
-        data = read(path)
-        if Path(data.get("Plugin", "")).resolve() == Path(plugin).resolve(): candidates.append(path)
-    if not candidates: raise ValueError("No build exists for this feature. Save it and choose Cook Mod first.")
+        try:
+            data = read(path)
+        except (ValueError, OSError):
+            # start() names attempts <plugin>-<uuid>. Retain a broken current
+            # attempt for diagnostics without blocking other features' cooks.
+            if path.parent.name.rpartition("-")[0] == plugin.stem:
+                candidates.append(path)
+            continue
+        if isinstance(data, dict) and isinstance(data.get("Plugin"), str) and Path(data["Plugin"]).resolve() == plugin:
+            candidates.append(path)
+    if not candidates:
+        if required:
+            raise ValueError("No build exists for this feature. Save it and choose Cook Mod first.")
+        return None
     return max(candidates, key=lambda p: p.stat().st_mtime_ns)
+
+
+def playtest_command(job, user):
+    """Configure the selected Windows Shipping game in this launch's fresh user directory."""
+    installed = Path(job["InstalledRoot"]).resolve(strict=True)
+    state = user / "Saved/AdvancedModdingSystem"
+    config = user / "Saved/Config/Windows/Game.ini"
+    config.parent.mkdir(parents=True, exist_ok=True)
+    # Client Shipping builds do not apply -ini:Game command-line overrides.
+    with config.open("x", encoding="utf-8-sig") as settings:
+        settings.write("[/Script/AtlasModdingSystemRuntime.AtlasModdingDeveloperSettings]\n")
+        settings.write(f'InstalledContentRoot=(Path="{installed.as_posix()}")\n')
+        settings.write(f'UserStateRoot=(Path="{state.as_posix()}")\n')
+    return [job["GameBinary"], "-windowed", "-ResX=1280", "-ResY=720", "-nosplash", "-log",
+            "-SaveToUserDir", "-UserDir=" + user.as_posix() + "/", "-abslog=" + str(user / "game.log")]
 
 
 def installed_fingerprint(root):

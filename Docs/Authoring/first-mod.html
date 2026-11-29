@@ -3,6 +3,13 @@
 <title>First mod · Первый мод | KLETKA ModKit</title><link rel="stylesheet" href="style.css"></head>
 <body><nav aria-label="ModKit guide"><a href="../../START_HERE.html">Create your first mod</a> <a href="cosmetics.html">Cosmetic mod · Косметический мод</a> <a href="recipes.html">Authoring recipes</a> <a href="packaging.html">Package and install</a> <a href="compatibility.html">Compatibility and multiplayer</a> <a href="modules.html">Module reference</a></nav><main><h1>First mod · Первый мод</h1>
 <p><a href="#en">English</a> · <a href="#ru" lang="ru">Русский</a></p>
+<p><b>Windows “Bad Image”, 0xc000012f:</b> check <code>Binaries/Win64/UnrealEditor-AtlasEquipment.dll</code>
+against the size and SHA-256 in <code>Config/ModKitReleaseManifest.json</code>. A file starting with
+<code>version https://git-lfs.github.com/spec/v1</code> is a Git LFS pointer. If you installed from a ZIP,
+download a fresh ZIP from the intended ModKit tag or branch with <strong>Code → Download ZIP</strong>
+and extract it into a new folder. If you cloned the repository, enable Git LFS and run
+<code>git lfs pull</code> inside the clone. Check the restored DLL against the manifest before opening the editor.
+Keep your own mod plugin when moving to the fresh SDK.</p>
 <section id="en" lang="en"><h2>Turn a cube into a sphere</h2><ol>
 <li>Open <strong>Tools → Atlas: Mod Wizard</strong>. Choose <strong>World objects &amp; vehicles → World actor and test placement</strong>.
 Choose a unique Content Id (e.g. <code>yourname.firstsphere</code>) and Mod Folder Name (e.g. <code>FirstSphere</code>). Click <strong>Create Mod</strong>.</li>
@@ -13,7 +20,7 @@ Enable <strong>Show Engine Content</strong> in the picker if needed. Set Scale X
 It points to your Blueprint. The floor creates this placement during gameplay.</li>
 <li>Fill in the mod card and version. Open <strong>Release → Cook &amp; Publish...</strong>, select the matching installed KLETKA executable under <strong>Packaged Game</strong>,
 then choose <strong>Cook Mod → Build Status → Install Test Copy → Launch Game</strong>. Enable the mod, include it in the session and visit its example floor. Look for the sphere at the layout anchor.</li>
-<li>For a first upload, choose a store, leave the item ID empty and choose <strong>Publish Privately...</strong>. Open the returned page.
+<li>After cooking, open <strong>Store &amp; Export</strong>, choose a store, leave the item ID empty and choose <strong>Publish Privately...</strong>. Open the returned page.
 For your next release save a new version, cook again, enter and confirm that store’s item ID and choose <strong>Update Existing Release...</strong>.</li>
 </ol></section>
 <figure><img width="300" src="../../Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/FirstModCube.png" alt="ExampleBody: Cube"> <img width="300" src="../../Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/FirstModSphere.png" alt="ExampleBody: Sphere"><figcaption>ExampleBody in Unreal · Cube → Sphere</figcaption></figure>
@@ -28,7 +35,7 @@ For your next release save a new version, cook again, enter and confirm that sto
 <li>Заполни карточку мода и версию. На вкладке <strong>Release</strong> нажми <strong>Cook &amp; Publish...</strong>.
 В <strong>Packaged Game</strong> укажи установленную KLETKA подходящей версии, нажми <strong>Cook Mod</strong> и проверь <strong>Build Status</strong>.
 После успешного cook нажми <strong>Install Test Copy → Launch Game</strong>. Включи мод в игре и при создании сессии. На тестовом этаже проверь сферу у точки размещения.</li>
-<li>Для первой загрузки выбери площадку, оставь ID пустым и нажми <strong>Publish Privately...</strong>. Открой страницу из результата.
+<li>После cook открой <strong>Store &amp; Export</strong>, выбери площадку, оставь ID пустым и нажми <strong>Publish Privately...</strong>. Открой страницу из результата.
 При обновлении сохрани новую версию, повтори cook, введи и подтверди ID этой страницы и выбери <strong>Update Existing Release...</strong>. Видимость страницы сохранится.</li>
 </ol></section><p><a href="packaging.html">Package and install</a></p>
 <section lang="en"><h2>Make a guard hit harder</h2><p>Create an Enemy template. Open

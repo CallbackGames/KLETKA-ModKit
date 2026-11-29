@@ -9,6 +9,7 @@ import importlib.util
 import os
 import json
 import re
+import runpy
 import subprocess
 import uuid
 from pathlib import Path
@@ -34,6 +35,75 @@ def load(path, cls):
     if obj is None or not isinstance(obj, cls):
         raise ValueError("Select an existing " + cls.__name__ + ": " + str(path))
     return obj
+
+
+def operation_journal(project, feature_name, name):
+    key = hashlib.sha256((feature_name + "/" + name).encode("utf-8")).hexdigest()
+    return project / "Saved/AtlasAuthoring/Operations" / (key + ".json")
+
+
+def inspect_workflow(project, feature_path, asset_name, executable):
+    """Cheap UI hints. Mutating operations still verify the selected assets and package."""
+    name = feature_path.split("/")[1]
+    journal = operation_journal(project, name, asset_name)
+    state = {"journal": str(journal)}
+    if journal.is_file():
+        try:
+            data = json.loads(journal.read_text(encoding="utf-8"))
+            if data.get("feature") == feature_path:
+                state["phase"] = data.get("phase", "")
+        except (ValueError, OSError) as exc:
+            state["error"] = f"Could not read save journal {journal}: {exc}"
+    tool = project / "Tools/ContentModWorkflow.py"
+    if not tool.is_file():
+        return state
+    # Use the owning descriptor even if the plugin sits inside a category folder.
+    roots = project / "Plugins/GameFeatures"
+    plugin_dir = unreal.PluginBlueprintLibrary.get_plugin_base_dir(name)
+    descriptor = (Path(unreal.Paths.convert_relative_path_to_full(plugin_dir)) if plugin_dir else roots / name) / (name + ".uplugin")
+    if not descriptor.is_file() or not descriptor.resolve().is_relative_to(roots.resolve()):
+        return state
+    state["packaged"] = True
+    workflow = runpy.run_path(str(tool))
+    path = workflow["current_job"](project, descriptor, required=False)
+    if path is None:
+        return state
+    state["job"] = str(path)
+    try:
+        job = workflow["read"](path)
+        recorded_game = job["GameExecutable"]
+        status = job["Status"]
+    except (ValueError, OSError, TypeError, KeyError) as exc:
+        state["error"] = f"Could not read build record {path}: {exc}. Choose Cook Mod to start a new build."
+        return state
+    if executable and Path(executable).resolve() != Path(recorded_game).resolve():
+        return state
+    state["status"] = status
+    if job.get("Error"):
+        state["error"] = job["Error"]
+    state["verdict"] = job.get("AuthorPlaytest", {}).get("Verdict", "")
+    package = job.get("Package")
+    installed = job.get("InstalledModRoot")
+    state["package"] = bool(package and (Path(package) / "ams_cooked.json").is_file())
+    state["installed"] = bool(installed and (Path(installed) / "ams_manifest.json").is_file())
+    state["launch"] = bool(job.get("LastLaunch") and Path(job["LastLaunch"]).is_file())
+    return state
+
+
+def refresh_workflow(form):
+    feature = prop(form, "game_feature")
+    project = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()))
+    try:
+        state = inspect_workflow(project, feature.get_path_name(), prop(form, "name"),
+                                 prop(prop(form, "game_executable"), "file_path")) if feature else {}
+        if feature and hasattr(unreal, "LeEnemyArchetypeDefinition"):
+            mount = "/" + feature.get_path_name().split("/")[1]
+            registry = unreal.AssetRegistryHelpers.get_asset_registry()
+            state["enemy"] = any(str(row.asset_class_path.asset_name) == "LeEnemyArchetypeDefinition"
+                                 for row in registry.get_assets_by_path(mount, recursive=True))
+    except (ValueError, OSError, KeyError) as exc:
+        state = {"error": str(exc)}
+    form.set_editor_property("workflow_snapshot", json.dumps(state))
 
 
 class Authoring:
@@ -220,8 +290,7 @@ class Authoring:
         self.pending_scans.append(dict(type=asset_type, cls=cls.static_class().get_path_name(), assets=[a.get_path_name() for a in assets]))
 
     def journal_path(self, feature_name, name):
-        key = hashlib.sha256((feature_name + "/" + name).encode("utf-8")).hexdigest()
-        return self.project / "Saved/AtlasAuthoring/Operations" / (key + ".json")
+        return operation_journal(self.project, feature_name, name)
 
     def write_journal(self):
         self.journal_file.parent.mkdir(parents=True, exist_ok=True)
@@ -736,7 +805,6 @@ class Authoring:
         self.result.update(success=True, summary="Remote-player test started. Result: " + str(output / "result.json"), pid=process.pid)
 
     def packaged(self):
-        import runpy
         tool_path = self.project / "Tools/ContentModWorkflow.py"
         if not tool_path.is_file():
             raise ValueError("Cook & Test requires a generated ModKit with Tools/ContentModWorkflow.py.")
@@ -788,6 +856,10 @@ class Authoring:
             return
         job_path = tools["current_job"](self.project, plugin)
         job = tools["read"](job_path)
+        admission = job.get("ReceivingGameCheck", {})
+        admission_note = ""
+        if admission.get("Reason"):
+            admission_note = f" Selected game ({admission.get('Stage', 'admission')}): {admission['Reason']}"
         if operation in ("playtest_pass", "playtest_fail"):
             verdict = tools["record_playtest"](job_path, operation == "playtest_pass")
             self.result.update(success=True, summary="Private gameplay test: " + verdict)
@@ -802,7 +874,7 @@ class Authoring:
                 "installed": "Choose Launch Game to test the installed copy.",
                 "launched-unverified": "Check the change in the game, then publish privately or update the existing release.",
             }.get(job["Status"], "Inspect the job log.")
-            self.result.update(success=job["Status"] != "failed", summary=f'Build: {job["Status"]}. {next_action}', job=job)
+            self.result.update(success=job["Status"] != "failed", summary=f'Build: {job["Status"]}.{admission_note} {next_action}', job=job)
             return
         job = tools["check_ready"](job_path)
         if operation in ("publish_mod", "update_release"):
@@ -850,25 +922,23 @@ class Authoring:
                 settings.set_editor_property("installed_content_root", previous)
         if operation == "install_mod":
             self.message("Installed an isolated test copy using the native installer. Journal: " + job["InstallAttempt"])
-            self.result.update(success=True, summary="Test copy installed. Choose Launch Game to play it.", job=job)
+            self.result.update(success=True, summary="Test copy installed. Choose Launch Game and open Mods → Installed." + admission_note, job=job)
             return
         # Every launch receives a separate user directory; normal saves and content preferences stay outside it.
         user = job_path.parent / ("Play-" + uuid.uuid4().hex)
         user.mkdir()
-        executable = Path(job["GameExecutable"])
-        command = [str(executable), "-windowed", "-ResX=1280", "-ResY=720", "-nosplash", "-log",
-                   "-UserDir=" + str(user) + "/", "-abslog=" + str(user / "game.log"),
-                   '-ini:Game:[/Script/AtlasModdingSystemRuntime.AtlasModdingDeveloperSettings]:InstalledContentRoot=(Path="' + installed.as_posix() + '")']
+        command = tools["playtest_command"](job, user)
         if self.request.get("headless", False):
             command.extend(["-nullrhi", "-unattended", "-nosound", "-NoSteam"])
-        process = subprocess.Popen(command, cwd=executable.parent)
-        launch = dict(Status="launched-unverified", Pid=process.pid, Command=command, UserDir=str(user), Log=str(user / "game.log"))
+        process = subprocess.Popen(command, cwd=Path(command[0]).parent)
+        launch = dict(Status="launched-unverified", Pid=process.pid, Command=command, UserDir=str(user),
+                      InstalledModRoot=job["InstalledModRoot"], Log=str(user / "game.log"))
         tools["write"](user / "launch.json", launch)
         job.update(Status="launched-unverified", LastLaunch=str(user / "launch.json"))
         job.pop("AuthorPlaytest", None)
         tools["write"](job_path, job)
         self.message("Game launched with the isolated mod installation. In Mods, enable the mod if disabled; include it when hosting a local session. Launching alone does not prove activation or gameplay. Log: " + launch["Log"])
-        self.result.update(success=True, summary="Game launched; activation and gameplay still require a playtest.", launch=launch)
+        self.result.update(success=True, summary="Game launched. Open Mods → Installed to inspect the test copy." + admission_note, launch=launch)
 
     def run(self):
         try:

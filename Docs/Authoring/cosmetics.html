@@ -4,11 +4,18 @@
 <body><nav aria-label="ModKit guide"><a href="../../START_HERE.html">Create your first mod</a> <a href="first-mod.html">First mod · Первый мод</a> <a href="recipes.html">Authoring recipes</a> <a href="packaging.html">Package and install</a> <a href="compatibility.html">Compatibility and multiplayer</a> <a href="modules.html">Module reference</a></nav><main><h1>Cosmetic mod · Косметический мод</h1>
 <p><a href="#en">English</a> · <a href="#ru" lang="ru">Русский</a></p>
 <section id="en" lang="en"><h2>Make a hat or outfit</h2><h3>Rigged outfits and item materials</h3><p>Choose <b>KLETKA body outfit</b> for clothing.
+In the Content Browser, enable <b>Settings → Show Plugin Content</b> and select <b>All</b>.
+Find <code>SK_ModBody</code> and <code>PA_ModBody</code> under <code>/ElevatorCore/ModKit/Presentation/Body/</code>.
+On your imported skeletal mesh, choose <code>PA_ModBody</code> in <b>Asset Details → Physics Asset</b> to preview the body shapes.</p><p>
 Use <code>References/Body/SKM_ModBody.fbx</code> and <code>SKM_ModBody_FP.fbx</code> for weighting.
 Import your mesh into your mod with <code>SK_ModBody</code> as Skeleton. The public <code>PA_ModBody</code>
 contains the body shapes for preview. Keep outfit collision disabled. Replace the meshes below WorldView and
 FirstPersonView in the generated actor. The Cosmetic Body Mesh components follow the equipped character's bones.
-In the generated <code>MI_Outfit</code>, override <b>Diffuse Texture</b> in layer zero. Keep the generated Body slot and
+The outfit starter creates <code>CosmeticExample/MI_Outfit</code> inside your mod. For an existing mod, create a Material Instance in its Content folder
+and set its Parent to <code>/ElevatorCore/ModKit/Presentation/Materials/Character/MI_ModCharacter</code>.
+When converting the generic cone example to use these KLETKA assets, add <code>{"Name": "ElevatorCore", "Enabled": true}</code>
+to the existing <code>Plugins</code> array in your mod's own <code>.uplugin</code>. Keep its other entries and ContentId. Save and cook again.
+In that instance, override <b>Diffuse Texture</b> in layer zero. Assign the instance to your outfit material slots under both views. Keep the Body slot and
 Add Mod Cosmetics action, then test selection in the Body wardrobe tab.</p>
 <p>For a pickup, choose <b>KLETKA item and material</b>. Assign your mesh under World Presentation on the item
 definition and set layer zero's <b>Tex</b> on <code>MI_Item</code>. The craftable product uses the same material on the two meshes in <code>BP_HeldItem</code>.
@@ -26,6 +33,13 @@ then <strong>Cook Mod → Install Test Copy → Launch Game</strong>. Enable the
 </ol><p>Cosmetics use the Cosmetic Definition and the Game Feature action. Item Definitions, crafting recipes and the
 <strong>Items &amp; crafting</strong> template are optional for other kinds of mods. Check <a href="packaging.html">Package and install</a> for release steps.</p></section>
 <section id="ru" lang="ru"><h2>Как сделать головной убор или одежду</h2><h3>Одежда со скелетом и материалы предметов</h3><p>Для одежды выбери <b>KLETKA body outfit</b>.
+В Content Browser включи <b>Settings → Show Plugin Content</b> и выбери <b>All</b>.
+Скелет <code>SK_ModBody</code> и физический ассет <code>PA_ModBody</code> лежат в <code>/ElevatorCore/ModKit/Presentation/Body/</code>.
+Чтобы проверить физические тела на своей модели, открой её Skeletal Mesh и выбери <code>PA_ModBody</code> в поле <b>Asset Details → Physics Asset</b>.</p><p>
+Шаблон одежды создаёт <code>CosmeticExample/MI_Outfit</code> в папке твоего мода. В существующем моде можно создать Material Instance,
+выбрать родителем <code>/ElevatorCore/ModKit/Presentation/Materials/Character/MI_ModCharacter</code> и назначить экземпляр в слоты материала одежды под WorldView и FirstPersonView.
+При переходе с примера с конусом на ассеты KLETKA добавь <code>{"Name": "ElevatorCore", "Enabled": true}</code>
+в существующий массив <code>Plugins</code> своего <code>.uplugin</code>. Сохрани остальные зависимости и ContentId, затем повтори cook.
 Для скиннинга используй <code>References/Body/SKM_ModBody.fbx</code> и <code>SKM_ModBody_FP.fbx</code>.
 Импортируй меш в свой мод, выбери скелет <code>SK_ModBody</code>. В <code>PA_ModBody</code> есть физические тела
 для предпросмотра. Оставь коллизию одежды выключенной. Замени меши под WorldView и FirstPersonView.

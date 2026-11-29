@@ -279,6 +279,10 @@
       "Enabled": true
     },
     {
+      "Name": "PluginBrowser",
+      "Enabled": true
+    },
+    {
       "Name": "ACLPlugin",
       "Enabled": true
     },
