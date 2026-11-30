@@ -14,6 +14,12 @@
       "Description": "Empty Game Feature Data used solely to register the ElevatorCore SDK projection."
     },
     {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Parts/Visuals/Textures/t_ggTextures.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Parts/Visuals/Textures/t_ggTextures.uasset",
+      "Description": "The stock hero diffuse atlas at its runtime identity. The shared character material uses it in layer zero.",
+      "RequireClosedDependencies": true
+    },
+    {
       "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Body/PA_ModBody.uasset",
       "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Body/PA_ModBody.uasset",
       "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
@@ -1394,6 +1400,66 @@
       "Source": "Build/ModKit/CookingBase/shipping-20261128-210926-CL5557-0132626c-linux/Linux/ModCompatibility.json",
       "Destination": "Releases/shipping-20261128-210926-CL5557-0132626c-linux/Linux/ModCompatibility.json",
       "Description": "KLETKA Linux Shipping cooking base from the KLETKA CL 5557 integration."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261129-cl5607-c3e25f6c-win64/cooking-base.json",
+      "Destination": "Releases/shipping-20261129-cl5607-c3e25f6c-win64/cooking-base.json",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 5607."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261129-cl5607-c3e25f6c-win64/Windows/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261129-cl5607-c3e25f6c-win64/Windows/AssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 5607."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261129-cl5607-c3e25f6c-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261129-cl5607-c3e25f6c-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 5607."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261129-cl5607-41fb55bd-linux/cooking-base.json",
+      "Destination": "Releases/shipping-20261129-cl5607-41fb55bd-linux/cooking-base.json",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 5607."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261129-cl5607-41fb55bd-linux/Linux/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261129-cl5607-41fb55bd-linux/Linux/AssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 5607."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261129-cl5607-41fb55bd-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261129-cl5607-41fb55bd-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 5607."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261130-cl5676-439b77c3-win64/cooking-base.json",
+      "Destination": "Releases/shipping-20261130-cl5676-439b77c3-win64/cooking-base.json",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 5676."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261130-cl5676-439b77c3-win64/Windows/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261130-cl5676-439b77c3-win64/Windows/AssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 5676."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261130-cl5676-439b77c3-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261130-cl5676-439b77c3-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 5676."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261130-cl5676-40be79b1-linux/cooking-base.json",
+      "Destination": "Releases/shipping-20261130-cl5676-40be79b1-linux/cooking-base.json",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 5676."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261130-cl5676-40be79b1-linux/Linux/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261130-cl5676-40be79b1-linux/Linux/AssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 5676."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261130-cl5676-40be79b1-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261130-cl5676-40be79b1-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 5676."
     }
   ]
 }

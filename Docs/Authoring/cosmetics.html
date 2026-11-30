@@ -9,13 +9,20 @@ Find <code>SK_ModBody</code> and <code>PA_ModBody</code> under <code>/ElevatorCo
 On your imported skeletal mesh, choose <code>PA_ModBody</code> in <b>Asset Details → Physics Asset</b> to preview the body shapes.</p><p>
 Use <code>References/Body/SKM_ModBody.fbx</code> and <code>SKM_ModBody_FP.fbx</code> for weighting.
 Import your mesh into your mod with <code>SK_ModBody</code> as Skeleton. The public <code>PA_ModBody</code>
-contains the body shapes for preview. Keep outfit collision disabled. Replace the meshes below WorldView and
-FirstPersonView in the generated actor. The Cosmetic Body Mesh components follow the equipped character's bones.
+contains the body shapes for preview. Keep outfit collision disabled. In the outfit actor, select
+<code>OutfitWorldView</code> under <code>WorldView</code> and assign your third-person Skeletal Mesh Asset.
+Use <code>OutfitFirstPersonView</code> for the first-person mesh. Both are <b>Cosmetic Body Mesh</b> components
+and follow the character's pose automatically. If you started from the cone, add this component under the appropriate view.
 The outfit starter creates <code>CosmeticExample/MI_Outfit</code> inside your mod. For an existing mod, create a Material Instance in its Content folder
 and set its Parent to <code>/ElevatorCore/ModKit/Presentation/Materials/Character/MI_ModCharacter</code>.
 When converting the generic cone example to use these KLETKA assets, add <code>{"Name": "ElevatorCore", "Enabled": true}</code>
 to the existing <code>Plugins</code> array in your mod's own <code>.uplugin</code>. Keep its other entries and ContentId. Save and cook again.
-In that instance, override <b>Diffuse Texture</b> in layer zero. Assign the instance to your outfit material slots under both views. Keep the Body slot and
+Leave <b>Diffuse Texture</b> unchecked in layer zero to use the stock hero atlas
+(<code>/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_ggTextures</code>).
+For your own colors, import a texture into your mod, enable that override in <code>MI_Outfit</code> and select the texture.
+Under <b>Materials</b> on each outfit component, replace the starter's <code>MI_Outfit</code> override with your instance
+or clear the override to use the material saved on the mesh. A component override takes precedence when you swap meshes.
+Keep the Body slot and
 Add Mod Cosmetics action, then test selection in the Body wardrobe tab.</p>
 <p>For a pickup, choose <b>KLETKA item and material</b>. Assign your mesh under World Presentation on the item
 definition and set layer zero's <b>Tex</b> on <code>MI_Item</code>. The craftable product uses the same material on the two meshes in <code>BP_HeldItem</code>.
@@ -42,9 +49,15 @@ then <strong>Cook Mod → Install Test Copy → Launch Game</strong>. Enable the
 в существующий массив <code>Plugins</code> своего <code>.uplugin</code>. Сохрани остальные зависимости и ContentId, затем повтори cook.
 Для скиннинга используй <code>References/Body/SKM_ModBody.fbx</code> и <code>SKM_ModBody_FP.fbx</code>.
 Импортируй меш в свой мод, выбери скелет <code>SK_ModBody</code>. В <code>PA_ModBody</code> есть физические тела
-для предпросмотра. Оставь коллизию одежды выключенной. Замени меши под WorldView и FirstPersonView.
-Компоненты Cosmetic Body Mesh следуют костям экипированного персонажа. В <code>MI_Outfit</code> задай
-<b>Diffuse Texture</b> в нулевом слое. Сохрани слот Body и действие Add Mod Cosmetics, затем надень одежду во вкладке Body.</p>
+для предпросмотра. Оставь коллизию одежды выключенной. В акторе костюма выбери <code>OutfitWorldView</code> под
+<code>WorldView</code> и назначь свой меш от третьего лица в Skeletal Mesh Asset. Для вида от первого лица выбери
+<code>OutfitFirstPersonView</code>. Оба компонента имеют тип <b>Cosmetic Body Mesh</b> и следуют позе персонажа.
+Если начал с примера с конусом, добавь компонент этого типа под нужный вид. Чтобы использовать штатную текстуру героя
+(<code>/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_ggTextures</code>), оставь флажок <b>Diffuse Texture</b>
+в нулевом слое <code>MI_Outfit</code> снятым. Для своей расцветки импортируй текстуру в папку мода, включи этот флажок
+и выбери импортированную текстуру. В разделе <b>Materials</b> каждого компонента замени <code>MI_Outfit</code>
+своим экземпляром или очисти переопределение, чтобы использовать материал самого меша. При замене меша материал,
+назначенный на компоненте, сохраняет приоритет. Сохрани слот Body и действие Add Mod Cosmetics, затем надень одежду во вкладке Body.</p>
 <p>Для подбираемого предмета выбери <b>KLETKA item and material</b>. Назначь меш в World Presentation описания
 предмета и задай <b>Tex</b> в нулевом слое <code>MI_Item</code>. Оба меша экипированного предмета в <code>BP_HeldItem</code> используют тот же материал. Размести <code>BP_IngredientPickup</code> для проверки подбора.
 Оба публичных материала содержат слои эффектов и используют игровую коллекцию параметров мира.</p><ol>

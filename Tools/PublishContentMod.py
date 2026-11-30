@@ -85,6 +85,16 @@ def validate_package(root):
                 or any(not name.startswith("/Script/") or not isinstance(value, str)
                        or not re.fullmatch("[a-fA-F0-9]{40}", value) for name, value in native.items())):
             raise ValueError("The cooked mod has incomplete authoring SDK fingerprints.")
+        if "NativeContracts" in receipt:
+            contracts = receipt["NativeContracts"]
+            if not isinstance(contracts, dict) or not contracts or not isinstance(required, dict):
+                raise ValueError("The cooked mod has invalid native import contracts.")
+            for module, entries in contracts.items():
+                if module not in native or module not in required or not isinstance(entries, dict) or not entries:
+                    raise ValueError("Invalid native import contract for " + module)
+                for path, value in entries.items():
+                    if not path.startswith(module + ".") or not isinstance(value, str) or not re.fullmatch("[a-fA-F0-9]{64}", value):
+                        raise ValueError("Invalid native type or function fingerprint: " + path)
     if receipt.get("ContentId") != content_id or receipt.get("PluginName") != name:
         raise ValueError("The cooked receipt belongs to another mod.")
     if not receipt.get("BaseRelease") or not re.fullmatch(r"[a-fA-F0-9]{64}", receipt.get("BaseRegistrySha256", "")):

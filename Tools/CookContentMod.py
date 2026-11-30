@@ -56,7 +56,65 @@ def matches_authoring_project(descriptor, policy):
     return [entry["Name"] for entry in entries if entry["Name"] in expected] == list(expected)
 
 
-def record_dependencies(base, platform, direct, cooked_imports, author_native, receipt):
+def verify_sdk_inputs(project, sdk, release, platform_folder, packages, declared_plugins):
+    """Verify the released files used to author this plugin. Product-wide drift is checked at release."""
+    root = project.parent
+    inventory = {entry["Path"]: entry["Sha256"] for entry in sdk["Files"]}
+    mounts = {"Game": "Content"}
+    descriptors = {}
+    for relative in inventory:
+        path = Path(relative)
+        if path.suffix == ".uplugin":
+            descriptors[path.stem] = path.parent.as_posix()
+            mounts[path.stem] = (path.parent / "Content").as_posix()
+
+    used_files = {project.name, "Tools/CookContentMod.py"}
+    plugins = {"AtlasModdingSystem", *declared_plugins}
+    modules = {"AtlasModdingSystemRuntime", "AtlasModdingSystemEditor"}
+    for package in packages:
+        mount, _, asset = package.lstrip("/").partition("/")
+        if mount == "Script":
+            modules.add(asset)
+        elif asset and mount in mounts:
+            plugins.add(mount)
+            used_files.update(mounts[mount] + "/" + asset + ext for ext in (".uasset", ".umap", ".ubulk", ".uexp"))
+    for relative in inventory:
+        path = Path(relative)
+        if path.suffix.lower() == ".dll" and path.stem.removeprefix("UnrealEditor-") in modules:
+            used_files.add(relative)
+            plugins.update(name for name, directory in descriptors.items() if relative.startswith(directory + "/"))
+    # Check config and descriptors for plugins on the declared dependency chain.
+    pending = list(plugins.intersection(descriptors))
+    visited = set()
+    while pending:
+        name = pending.pop()
+        if name in visited:
+            continue
+        visited.add(name)
+        directory = descriptors[name]
+        relative = directory + "/" + name + ".uplugin"
+        used_files.add(relative)
+        source = (root / relative).resolve()
+        if not source.is_relative_to(root) or not source.is_file() or sha(source) != inventory[relative]:
+            raise ValueError("SDK delivery changed: " + relative)
+        pending.extend(p["Name"] for p in read(source).get("Plugins", []) if p.get("Enabled") and p["Name"] in descriptors)
+        used_files.update(p for p in inventory if p.startswith(directory + "/Config/"))
+    prefix = "Releases/" + release + "/"
+    used_files.update(p for p in inventory if p.startswith("Config/") or p.startswith(prefix + platform_folder + "/")
+                      or p == prefix + "cooking-base.json")
+    verified = []
+    for relative in sorted(used_files.intersection(inventory)):
+        path = (root / relative).resolve()
+        if not path.is_relative_to(root):
+            raise ValueError("SDK inventory escapes its project: " + relative)
+        if not path.is_file() or sha(path) != inventory[relative]:
+            if path != project or not path.is_file() or not matches_authoring_project(read(path), sdk.get("ProjectDescriptorPolicy")):
+                raise ValueError("SDK delivery changed: " + relative)
+        verified.append(relative)
+    return verified
+
+
+def record_dependencies(base, platform, direct, cooked_imports, author_native, receipt, contracts=None):
     catalog_path = base.parent / "ModCompatibility.json"
     if not catalog_path.is_file():
         return "This cooking base predates dependency catalogs; the original exact-base receipt was retained."
@@ -64,6 +122,15 @@ def record_dependencies(base, platform, direct, cooked_imports, author_native, r
     if (catalog.get("SchemaVersion") != 1 or catalog["Platform"] != platform
             or catalog["BaseRegistrySha256"] != receipt["BaseRegistrySha256"] or not catalog["CookFormat"]):
         raise ValueError("Mod compatibility catalog does not match the selected platform and base registry.")
+    released_contracts = {}
+    companion_path = base.parent / "NativeContracts.json"
+    if contracts and companion_path.is_file():
+        companion = read(companion_path)
+        if (companion.get("SchemaVersion") != 1 or companion.get("CatalogSha256") != sha(catalog_path)
+                or not isinstance(companion.get("NativeContracts"), dict)):
+            raise ValueError("The native contract catalog does not match this cooking base.")
+        released_contracts = companion["NativeContracts"]
+    verified_contracts = {}
     required = {}
     native = {}
     missing = set()
@@ -80,7 +147,17 @@ def record_dependencies(base, platform, direct, cooked_imports, author_native, r
             continue
         if name.startswith("/Script/"):
             observed = author_native.get(name)
-            if not isinstance(observed, str) or not re.fullmatch("[0-9A-Fa-f]{40}", observed) or observed != catalog["NativePackages"].get(name):
+            used = (contracts or {}).get(name)
+            released = released_contracts.get(name)
+            if not isinstance(observed, str) or not re.fullmatch("[0-9A-Fa-f]{40}", observed):
+                raise ValueError("Missing authoring module fingerprint: " + name)
+            if used and released and name in cooked_imports:
+                for path, fingerprint in used.items():
+                    if (not path.startswith(name + ".") or not re.fullmatch("[0-9a-f]{64}", fingerprint)
+                            or released.get(path) != fingerprint):
+                        raise ValueError("The mod uses a native type or function incompatible with this cooking base: " + path)
+                verified_contracts[name] = dict(sorted(used.items()))
+            elif observed != catalog["NativePackages"].get(name):
                 raise ValueError("The ModKit native layout does not match this cooking base: " + name
                                  + ". Use the SDK released with the base. The mod was not packaged for delivery.")
             native[name] = observed
@@ -97,6 +174,8 @@ def record_dependencies(base, platform, direct, cooked_imports, author_native, r
         receipt["ExactCatalogSha256"] = sha(catalog_path)
         return "Exact-base only; no released fingerprint for " + ", ".join(sorted(missing))
     receipt["RequiredPackages"] = dict(sorted(required.items()))
+    if verified_contracts:
+        receipt["NativeContracts"] = dict(sorted(verified_contracts.items()))
     return "Recorded %d released game and native dependencies." % len(required)
 
 
@@ -123,14 +202,9 @@ def main():
     assert descriptor.get("ExplicitlyLoaded") and descriptor.get("CanContainContent"), "Expected a content Game Feature"
     release = project.parent / "Config/ModKitReleaseManifest.json"
     sdk = read(release)
-    # Verify the delivered SDK without treating user-authored extra plugins as SDK files.
-    for entry in sdk["Files"]:
-        path = project.parent / entry["Path"]
-        assert path.resolve().is_relative_to(project.parent), "SDK inventory escapes its project"
-        if sha(path) != entry["Sha256"]:
-            if path != project or not matches_authoring_project(read(path), sdk.get("ProjectDescriptorPolicy")):
-                raise ValueError("SDK delivery changed: " + entry["Path"])
     cook_platform = {"Win64": "Windows", "Linux": "Linux"}[args.platform]
+    declared_plugins = {p["Name"] for p in descriptor.get("Plugins", []) if p.get("Enabled")}
+    verify_sdk_inputs(project, sdk, args.base_release, cook_platform, set(), declared_plugins)
     base = (releases / args.base_release / cook_platform / "AssetRegistry.bin").resolve(strict=True)
     assert base.is_relative_to(releases), "Base release name escapes its root"
     assert (base.parent / "Metadata/DevelopmentAssetRegistry.bin").is_file(), "IoStore requires the base development registry"
@@ -224,6 +298,7 @@ def main():
         report["Stage"] = "InspectCookedImports"
         cooked_imports = set()
         author_native = {}
+        contracts = {}
         if (base.parent / "ModCompatibility.json").is_file():
             imports_path = output / "cooked-imports.json"
             inspect = [str(engine / "Engine/Binaries/Win64/UnrealEditor-Cmd.exe"), str(project), "-run=AtlasModCookContract",
@@ -239,10 +314,13 @@ def main():
             cooked_imports.update(imports["Imports"])
             dependencies.update(cooked_imports)
             author_native = imports["NativePackages"]
+            contracts = imports.get("NativeContracts", {})
         compatibility = {"BaseRegistrySha256": sha(base)}
         report["Stage"] = "CheckCookDependencies"
         report["CookCompatibility"] = record_dependencies(base, args.platform, dependencies, cooked_imports,
-                                                            author_native, compatibility)
+                                                            author_native, compatibility, contracts)
+        inputs = dependencies.union(compatibility.get("RequiredPackages", {}))
+        report["VerifiedSdkInputs"] = verify_sdk_inputs(project, sdk, args.base_release, cook_platform, inputs, declared_plugins)
         stage = output / "Stage"
         report["Stage"] = "AssemblePackage"
         paks = list(stage.rglob("*.pak"))

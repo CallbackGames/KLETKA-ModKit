@@ -134,9 +134,8 @@ def select_base(project, executable, engine=None):
             raise ValueError("Cooking-base directory and release identity disagree: " + str(receipt))
         files = {}
         for entry in data.get("Files", []):
-            source = (receipt.parent / entry["Path"]).resolve(strict=True)
-            if not source.is_relative_to(receipt.parent.resolve()) or digest(source) != entry["Sha256"]:
-                raise ValueError("Delivered cooking base was changed: " + str(source))
+            if not (receipt.parent / entry["Path"]).resolve().is_relative_to(receipt.parent.resolve()):
+                raise ValueError("Delivered cooking base was changed: " + str(receipt))
             files[entry["Path"]] = entry["Sha256"]
         if not {"Windows/AssetRegistry.bin", "Windows/Metadata/DevelopmentAssetRegistry.bin"} <= files.keys():
             continue
@@ -149,6 +148,11 @@ def select_base(project, executable, engine=None):
     if not candidates:
         raise ValueError("This ModKit has no complete Windows cooking base. Restore its original Releases directory.")
     exact, _, _, release = max(candidates)
+    selected = releases / release
+    for entry in read(selected / "cooking-base.json")["Files"]:
+        source = (selected / entry["Path"]).resolve()
+        if not source.is_relative_to(selected.resolve()) or not source.is_file() or digest(source) != entry["Sha256"]:
+            raise ValueError("Delivered cooking base was changed: " + str(source))
     warning = "" if exact else (
         f"The installed game differs from the delivered cooking base {release}. "
         "The mod will be cooked against that base. The game checks the resulting dependencies when installing the mod."
@@ -247,6 +251,12 @@ def check_receiving_game(job, descriptor, directory):
         return {"Admitted": None, "Stage": "ReadGameCatalog", "Reason": "The selected game has no compatibility catalog."}
     shutil.copyfile(job["GameRegistry"], directory / "AssetRegistry.bin")
     shutil.copyfile(catalog, directory / "ModCompatibility.json")
+    companion = catalog.with_name("NativeContracts.json")
+    copied = directory / companion.name
+    if companion.is_file():
+        shutil.copyfile(companion, copied)
+    elif copied.is_file():
+        copied.unlink()
     report = directory / "admission.json"
     log = directory / "admission.log"
     command = [str(Path(job["Engine"]) / "Engine/Binaries/Win64/UnrealEditor-Cmd.exe"), str(descriptor),

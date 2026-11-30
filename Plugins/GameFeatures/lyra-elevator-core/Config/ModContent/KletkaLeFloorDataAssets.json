@@ -654,6 +654,13 @@
 			"ownerMount": "ElevatorCore"
 		},
 		{
+			"id": "LeFloorDataAsset:floor_073A290742934440E33F6B86C38820B7",
+			"displayName": "DAF_GS_Simple_03",
+			"description": "",
+			"role": "Regular",
+			"ownerMount": "GastronomCore"
+		},
+		{
 			"id": "LeFloorDataAsset:floor_158E88E04AF6D54EFD9102AB6B72B14C",
 			"displayName": "DAF_GS_Simple_06",
 			"description": "",
@@ -666,6 +673,13 @@
 			"description": "",
 			"role": "Anomaly",
 			"ownerMount": "GastronomCore"
+		},
+		{
+			"id": "LeFloorDataAsset:floor_4CE12A324D3742D14F16B5BB28C6BD0B",
+			"displayName": "DAF_Anomaly_MovingRoom",
+			"description": "",
+			"role": "Anomaly",
+			"ownerMount": "ElevatorCore"
 		},
 		{
 			"id": "LeFloorDataAsset:floor_5954BBEF4A28980FA18AA69F21D561C5",
@@ -715,6 +729,13 @@
 			"description": "",
 			"role": "Boss",
 			"ownerMount": "GastronomCore"
+		},
+		{
+			"id": "LeFloorDataAsset:floor_C8AFAE4443847BE27546EC89382F8A43",
+			"displayName": "DAF_Anomaly_NewBackrooms",
+			"description": "",
+			"role": "Anomaly",
+			"ownerMount": "ElevatorCore"
 		},
 		{
 			"id": "LeFloorDataAsset:floor_C95D1B9D4BD704A442588D9944F1B8F5",
