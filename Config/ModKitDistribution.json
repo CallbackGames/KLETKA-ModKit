@@ -1,6 +1,6 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.13",
+  "ReleaseVersion": "0.1.0-rc.15",
   "PublicApiVersion": "0.8.0",
   "Engine": {
     "MajorMinor": "5.8",
@@ -54,7 +54,8 @@
     "ElevatorCoreDungeonArchitect",
     "AtlasProgressionSystem",
     "AtlasSubtitleSystem",
-    "AtlasSubtitleUI"
+    "AtlasSubtitleUI",
+    "GastronomCore"
   ],
   "ForbiddenPlugins": [
     "DungeonArchitect",
@@ -121,6 +122,8 @@
     "ModularGameplay",
     "Niagara",
     "BinkMedia",
+    "AnimationData",
+    "Interchange",
     "AnimationLocomotionLibrary",
     "AnimationWarping",
     "MotionWarping",
@@ -1440,6 +1443,7 @@
         "Resources/DataAssetIcons/LeSamosborPrankDataAsset.png",
         "Config/Tags/WorldPlacement/ElevatorCorePlacementTags.ini",
         "Config/Tags/PublicContent/ElevatorFloorFlowTags.ini",
+        "Config/Tags/PublicContent/ElevatorDeviceTags.ini",
         "Config/Tags/PublicContent/ElevatorSessionSettings.ini",
         "Config/Tags/PublicContent/ElevatorPerkPoolTags.ini",
         "Docs/Examples/CreateRespawnPolicyExample.py",
@@ -1634,7 +1638,8 @@
         "RoguelikeCore.uplugin",
         "Source/RoguelikeCoreContent",
         "Source/RoguelikeCoreComponents"
-      ]
+      ],
+      "PublicContentDirectory": "Characters/Player/Physics"
     },
     {
       "Name": "ElevatorCoreDungeonArchitect",
@@ -1748,6 +1753,31 @@
       "IncludeRoots": [
         "AtlasSubtitleUI.uplugin",
         "Source/AtlasSubtitleSystemUI"
+      ]
+    },
+    {
+      "Name": "GastronomCore",
+      "Path": "Plugins/GameFeatures/GastronomCore",
+      "Owner": "KLETKA",
+      "Disposition": "PublicGameplay",
+      "Modules": [],
+      "NativeSdkModules": [],
+      "DescriptorAuthoringOnly": true,
+      "PublicContentDirectory": "World/Environment",
+      "DescriptorPluginDependenciesExcluded": [
+        "AtlasLocomotionSystem",
+        "AtlasCosmeticsSystem",
+        "StateTree",
+        "GameplayStateTree",
+        "AtlasGameplayActorsFramework",
+        "ElevatorCore",
+        "RoguelikeCore",
+        "DungeonArchitect",
+        "AtlasUISystem",
+        "AtlasFirstPerson"
+      ],
+      "IncludeRoots": [
+        "GastronomCore.uplugin"
       ]
     }
   ],

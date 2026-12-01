@@ -14,6 +14,58 @@
       "Description": "Empty Game Feature Data used solely to register the ElevatorCore SDK projection."
     },
     {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Cosmetics/Hero_00/Visuals/Skeletal/SKMP_Hero_00_Body.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Cosmetics/Hero_00/Visuals/Skeletal/SKMP_Hero_00_Body.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock third-person outfit mesh, including its material, rig and physics asset at game paths."
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Cosmetics/Hero_00/Visuals/Skeletal/SKMP_Hero_00_Body_FP.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Cosmetics/Hero_00/Visuals/Skeletal/SKMP_Hero_00_Body_FP.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock first-person outfit mesh."
+    },
+    {
+      "Source": "Content/Characters/Player/Mannequin/Visuals/Skeletal/SK_Mannequin.uasset",
+      "Destination": "Content/Characters/Player/Mannequin/Visuals/Skeletal/SK_Mannequin.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock rig with the outfit mesh as its authoring preview.",
+      "StockOutfitSourceSha256": "fc7b342e785327032b52290f7babeb7d055ebf819b2387df87a38dad49d61404"
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Physics/PA_Manny_Elevator.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Physics/PA_Manny_Elevator.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock collision bodies and constraints for outfit authoring.",
+      "StockOutfitSourceSha256": "277a62516ae1d699eaf3e0a8afe92ef49fb0b89a8ee893baf1b0df540e4a2cdc"
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Parts/Visuals/Materials/MI_Hero_00.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Parts/Visuals/Materials/MI_Hero_00.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock outfit material instance at its runtime package identity.",
+      "StockOutfitSourceSha256": "ac48f14cb66c42573f383d56ca0100f4d1f2ce8ad6c267006cba12000078e08c"
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Parts/Visuals/Materials/MI_ElevatorHero_Base.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Parts/Visuals/Materials/MI_ElevatorHero_Base.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Hero material parameters with the public blendable layers for editor preview.",
+      "StockOutfitSourceSha256": "ef15342edb6c38551bf27d577eda8048412f8be52216d088d1ba946ef7a98fdd"
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Visuals/Textures/t_ggTextures_colorMap.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Visuals/Textures/t_ggTextures_colorMap.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock hero colour mask."
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock hero opacity and emissive mask."
+    },
+    {
       "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Parts/Visuals/Textures/t_ggTextures.uasset",
       "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Parts/Visuals/Textures/t_ggTextures.uasset",
       "Description": "The stock hero diffuse atlas at its runtime identity. The shared character material uses it in layer zero.",
@@ -427,6 +479,11 @@
       "Description": "Existing KLETKA wardrobe slot tags for mod cosmetic definitions."
     },
     {
+      "Source": "Plugins/GameFeatures/GastronomCore/Config/Tags/GastronomCore_Perks.ini",
+      "Destination": "Config/Tags/GastronomCore_Perks.ini",
+      "Description": "Existing Gastronom perk tags for authoring. Mods that use them in gameplay declare a dependency on kletka.dlc.gastronom."
+    },
+    {
       "Source": "Scripts/ModKit/SteamWorkshopMetadata.py",
       "Destination": "Tools/SteamWorkshopMetadata.py",
       "Description": "Verify Atlas release metadata through the installed game's Steamworks API after SteamCMD upload."
@@ -449,12 +506,28 @@
     {
       "Source": "Build/ModKit/Templates/Config/DefaultGame.ini",
       "Destination": "Config/DefaultGame.ini",
-      "Description": "Minimal public authoring configuration. Game Feature plugins register their own content paths."
+      "Description": "Minimal public authoring configuration. Game Feature plugins register their own content paths.",
+      "GameConfigSections": {
+        "/Script/CommonInput.CommonInputSettings": [
+          "InputData",
+          "bEnableEnhancedInputSupport",
+          "bEnableDefaultInputConfig"
+        ]
+      }
     },
     {
       "Source": "Build/ModKit/Templates/Config/DefaultEngine.ini",
       "Destination": "Config/DefaultEngine.ini",
-      "Description": "Public Source type redirects preserving authored inventory and crafting profiles across owner-module migrations."
+      "Description": "Public Source type redirects preserving authored inventory and crafting profiles across owner-module migrations.",
+      "GameConfigSections": {
+        "/Script/Engine.CollisionProfile": [
+          "Profiles",
+          "DefaultChannelResponses",
+          "EditProfiles",
+          "ProfileRedirects",
+          "CollisionChannelRedirects"
+        ]
+      }
     },
     {
       "Source": "Build/ModKit/Templates/Plugins/GameFeatures/AtlasInventoryExample/ams_manifest.json",
@@ -724,7 +797,14 @@
     {
       "Source": "Build/ModKit/Templates/Config/DefaultInput.ini",
       "Destination": "Config/DefaultInput.ini",
-      "Description": "Input mappings for the public playable playground; gameplay execution remains in canonical owner components."
+      "Description": "Input mappings for the public playable playground; gameplay execution remains in canonical owner components.",
+      "GameConfigSections": {
+        "/Script/CommonUI.CommonUIInputSettings": [
+          "InputActions",
+          "bLinkCursorToGamepadFocus",
+          "UIActionProcessingPriority"
+        ]
+      }
     },
     {
       "Source": "Scripts/ModKit/CreatePlayground.py",
@@ -1460,6 +1540,257 @@
       "Source": "Build/ModKit/CookingBase/shipping-20261130-cl5676-40be79b1-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
       "Destination": "Releases/shipping-20261130-cl5676-40be79b1-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
       "Description": "Verified Linux Shipping cooking base for KLETKA CL 5676."
+    },
+    {
+      "Source": "Plugins/Gameplay/AtlasLocomotionSystem/Content/MetaHumans/Common/Materials/RigidBody_PhysicsMaterial.uasset",
+      "Destination": "Plugins/Gameplay/AtlasLocomotionSystem/Content/MetaHumans/Common/Materials/RigidBody_PhysicsMaterial.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock physical material at its runtime package path."
+    },
+    {
+      "Source": "Content/Characters/Player/Physics/PhysMat_Player.uasset",
+      "Destination": "Content/Characters/Player/Physics/PhysMat_Player.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock physical material at its runtime package path."
+    },
+    {
+      "Source": "Content/Characters/Player/Physics/PhysMat_Player_WeakSpot.uasset",
+      "Destination": "Content/Characters/Player/Physics/PhysMat_Player_WeakSpot.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock physical material at its runtime package path."
+    },
+    {
+      "Source": "Content/Physics/PhysicalMaterials/PM_Character.uasset",
+      "Destination": "Content/Physics/PhysicalMaterials/PM_Character.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock physical material at its runtime package path."
+    },
+    {
+      "Source": "Content/Physics/PhysicalMaterials/PM_Concrete.uasset",
+      "Destination": "Content/Physics/PhysicalMaterials/PM_Concrete.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock physical material at its runtime package path."
+    },
+    {
+      "Source": "Content/Physics/PhysicalMaterials/PM_ConveyorBelt.uasset",
+      "Destination": "Content/Physics/PhysicalMaterials/PM_ConveyorBelt.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock physical material at its runtime package path."
+    },
+    {
+      "Source": "Content/Physics/PhysicalMaterials/PM_Dirt.uasset",
+      "Destination": "Content/Physics/PhysicalMaterials/PM_Dirt.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock physical material at its runtime package path."
+    },
+    {
+      "Source": "Content/Physics/PhysicalMaterials/PM_Glass.uasset",
+      "Destination": "Content/Physics/PhysicalMaterials/PM_Glass.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock physical material at its runtime package path."
+    },
+    {
+      "Source": "Content/Physics/PhysicalMaterials/PM_Grass.uasset",
+      "Destination": "Content/Physics/PhysicalMaterials/PM_Grass.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock physical material at its runtime package path."
+    },
+    {
+      "Source": "Content/Physics/PhysicalMaterials/PM_Jelly.uasset",
+      "Destination": "Content/Physics/PhysicalMaterials/PM_Jelly.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock physical material at its runtime package path."
+    },
+    {
+      "Source": "Content/Physics/PhysicalMaterials/PM_Junk.uasset",
+      "Destination": "Content/Physics/PhysicalMaterials/PM_Junk.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock physical material at its runtime package path."
+    },
+    {
+      "Source": "Content/Physics/PhysicalMaterials/PM_Metal.uasset",
+      "Destination": "Content/Physics/PhysicalMaterials/PM_Metal.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock physical material at its runtime package path."
+    },
+    {
+      "Source": "Content/Physics/PhysicalMaterials/PM_Plastic.uasset",
+      "Destination": "Content/Physics/PhysicalMaterials/PM_Plastic.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock physical material at its runtime package path."
+    },
+    {
+      "Source": "Content/Physics/PhysicalMaterials/PM_Sand.uasset",
+      "Destination": "Content/Physics/PhysicalMaterials/PM_Sand.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock physical material at its runtime package path."
+    },
+    {
+      "Source": "Content/Physics/PhysicalMaterials/PM_Snow.uasset",
+      "Destination": "Content/Physics/PhysicalMaterials/PM_Snow.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock physical material at its runtime package path."
+    },
+    {
+      "Source": "Content/Physics/PhysicalMaterials/PM_Water.uasset",
+      "Destination": "Content/Physics/PhysicalMaterials/PM_Water.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock physical material at its runtime package path."
+    },
+    {
+      "Source": "Content/Physics/PhysicalMaterials/PM_Wood.uasset",
+      "Destination": "Content/Physics/PhysicalMaterials/PM_Wood.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock physical material at its runtime package path."
+    },
+    {
+      "Source": "Content/Physics/PhysicalMaterials/PM_Wool.uasset",
+      "Destination": "Content/Physics/PhysicalMaterials/PM_Wool.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock physical material at its runtime package path."
+    },
+    {
+      "Source": "Plugins/GameFeatures/GastronomCore/Content/World/Environment/Furnishings/ShoppingCart/Physics/PM_ShoppingCart.uasset",
+      "Destination": "Plugins/GameFeatures/GastronomCore/Content/World/Environment/Furnishings/ShoppingCart/Physics/PM_ShoppingCart.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock physical material at its runtime package path."
+    },
+    {
+      "Source": "Plugins/GameFeatures/GastronomCore/Content/World/Environment/Machinery/Escalator/Physics/PM_EscalatorDrive01.uasset",
+      "Destination": "Plugins/GameFeatures/GastronomCore/Content/World/Environment/Machinery/Escalator/Physics/PM_EscalatorDrive01.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock physical material at its runtime package path."
+    },
+    {
+      "Source": "Plugins/GameFeatures/RoguelikeCore/Content/Characters/Player/Physics/PhysMat_Player_ExtremitiesSpot.uasset",
+      "Destination": "Plugins/GameFeatures/RoguelikeCore/Content/Characters/Player/Physics/PhysMat_Player_ExtremitiesSpot.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock physical material at its runtime package path."
+    },
+    {
+      "Source": "Plugins/GameFeatures/RoguelikeCore/Content/Characters/Player/Physics/PhysMat_Player_StrongSpot.uasset",
+      "Destination": "Plugins/GameFeatures/RoguelikeCore/Content/Characters/Player/Physics/PhysMat_Player_StrongSpot.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock physical material at its runtime package path."
+    },
+    {
+      "Source": "Config/Tags/AtlasCombatSystemTags.ini",
+      "Destination": "Config/Tags/AtlasCombatSystemTags.ini",
+      "Description": "Canonical Atlas Combat gameplay tags, including the hit zones stored on character physical materials."
+    },
+    {
+      "Source": "Build/ModKit/Templates/Content/AtlasExamples/Authoring/DA_RoguelikeAuthoring.uasset",
+      "Destination": "Content/AtlasExamples/Authoring/DA_RoguelikeAuthoring.uasset",
+      "Description": "Empty editor-only registration data for the RoguelikeCore SDK mount."
+    },
+    {
+      "Source": "Build/ModKit/Templates/Content/AtlasExamples/Authoring/DA_GastronomAuthoring.uasset",
+      "Destination": "Content/AtlasExamples/Authoring/DA_GastronomAuthoring.uasset",
+      "Description": "Empty editor-only registration data for the GastronomCore SDK mount."
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Cosmetics/Hero_00/Visuals/Skeletal/SKMP_Hero_00_Head.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Cosmetics/Hero_00/Visuals/Skeletal/SKMP_Hero_00_Head.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Stock wardrobe head for fitting hats and masks."
+    },
+    {
+      "Source": "Content/Characters/Player/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Idle_Ready.uasset",
+      "Destination": "Content/Characters/Player/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Idle_Ready.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Standing idle on the stock outfit rig.",
+      "StockOutfitSourceSha256": "f628800c7860ac4fca19231c5be306db90cc708dacfa5d69d10f60042645b2a3"
+    },
+    {
+      "Source": "Content/Characters/Player/Mannequin/Animations/Locomotion/Unarmed/Walk/MM_Unarmed_Walk_Fwd.uasset",
+      "Destination": "Content/Characters/Player/Mannequin/Animations/Locomotion/Unarmed/Walk/MM_Unarmed_Walk_Fwd.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Forward walk for checking outfit weighting.",
+      "StockOutfitSourceSha256": "d39f95bcf290a5128599869b079d8630dec02d76b7aa477849a06d4cf63ae196"
+    },
+    {
+      "Source": "Content/Characters/Player/Mannequin/Animations/Locomotion/Rifle/Crouch/MM_Rifle_Crouch_Entry.uasset",
+      "Destination": "Content/Characters/Player/Mannequin/Animations/Locomotion/Rifle/Crouch/MM_Rifle_Crouch_Entry.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Crouch transition for checking outfit deformation."
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Animations/A_Flashlight_FP_Idle.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Animations/A_Flashlight_FP_Idle.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "First-person flashlight grip on the stock outfit rig.",
+      "StockOutfitSourceSha256": "0876fb91651685cc3c4b31a48ee8b5d4f7ad417fbad78cb1f4d8ec43540b1018"
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Input/Mappings/IMC_GenericActions.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Input/Mappings/IMC_GenericActions.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "KLETKA CommonUI accept and back input dependencies."
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Input/Actions/IA_Generic_Back.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Input/Actions/IA_Generic_Back.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "KLETKA CommonUI accept and back input dependencies."
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Input/Actions/IA_Generic_Accept.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Input/Actions/IA_Generic_Accept.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "KLETKA CommonUI accept and back input dependencies."
+    },
+    {
+      "Source": "Content/UI/Common/Input/B_CommonInputData.uasset",
+      "Destination": "Content/UI/Common/Input/B_CommonInputData.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "KLETKA CommonUI accept and back input dependencies."
+    },
+    {
+      "Source": "Content/UI/Common/Input/DT_UniversalActions.uasset",
+      "Destination": "Content/UI/Common/Input/DT_UniversalActions.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "KLETKA CommonUI accept and back input dependencies."
+    },
+    {
+      "Source": "Content/StringTables/ST_Actions.uasset",
+      "Destination": "Content/StringTables/ST_Actions.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "KLETKA CommonUI accept and back input dependencies."
+    },
+    {
+      "Source": "Build/ModKit/Templates/Config/Tags/KletkaPublicResourceTags.ini",
+      "Destination": "Config/Tags/KletkaPublicResourceTags.ini",
+      "Description": "Stock resource rarity and scanner filters for the public resource definition."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261202-cl5853-a13bd068-win64/cooking-base.json",
+      "Destination": "Releases/shipping-20261202-cl5853-a13bd068-win64/cooking-base.json",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 5853."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261202-cl5853-a13bd068-win64/Windows/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261202-cl5853-a13bd068-win64/Windows/AssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 5853."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261202-cl5853-a13bd068-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261202-cl5853-a13bd068-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 5853."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261202-cl5853-00b68150-linux/cooking-base.json",
+      "Destination": "Releases/shipping-20261202-cl5853-00b68150-linux/cooking-base.json",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 5853."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261202-cl5853-00b68150-linux/Linux/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261202-cl5853-00b68150-linux/Linux/AssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 5853."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261202-cl5853-00b68150-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261202-cl5853-00b68150-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 5853."
     }
   ]
 }

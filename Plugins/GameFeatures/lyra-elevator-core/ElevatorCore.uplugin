@@ -55,6 +55,13 @@
       "Enabled": true
     },
     {
+      "Name": "AtlasCosmeticsSystem",
+      "Enabled": true,
+      "TargetAllowList": [
+        "Editor"
+      ]
+    },
+    {
       "Name": "AtlasInventorySystem",
       "Enabled": true
     },
@@ -116,7 +123,7 @@
         "BaseTemplate": "CosmeticPack",
         "Category": "Cosmetics & UI",
         "Label": "KLETKA body outfit",
-        "Description": "Creates an equipable Body definition, world and first-person outfit meshes and a blendable material instance.",
+        "Description": "Creates a wardrobe outfit. Choose a skeletal mesh and an optional texture in its cosmetic definition.",
         "Recipe": "Docs/Examples/CreateBodyModExample.py",
         "RequiredPlugins": [
           "ElevatorCore",
@@ -124,12 +131,11 @@
         ],
         "AssetPaths": [
           "CosmeticExample/DA_ExampleCosmetic",
-          "CosmeticExample/BP_ExampleCosmetic",
-          "CosmeticExample/MI_Outfit"
+          "CosmeticExample/BP_ExampleCosmetic"
         ],
         "NextSteps": [
-          "Import your weighted mesh onto SK_ModBody and assign it under WorldView or FirstPersonView.",
-          "In MI_Outfit, override Diffuse Texture in the base layer. Cook and equip the Body entry in the wardrobe."
+          "Import your weighted mesh using SK_ModBody. Open DA_ExampleCosmetic and select Outfit Mesh.",
+          "Keep the materials on your mesh or choose an Outfit Texture. Save All, then cook and equip the outfit."
         ]
       },
       {

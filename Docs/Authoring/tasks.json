@@ -1426,6 +1426,18 @@
       ]
     },
     {
+      "Owner": "GastronomCore",
+      "Entry": "Контентная Game Feature",
+      "Modules": [],
+      "Workflow": [
+        "Inspect the existing GameFeatureData root and declare its required feature dependencies.",
+        "Add concrete content through the same owner actions used by the game; keep new assets in their owning feature.",
+        "Compile, activate and deactivate in the selected Experience; inspect dependency and asset validation errors."
+      ],
+      "Types": [],
+      "Examples": []
+    },
+    {
       "Owner": "RoguelikeCore",
       "Entry": "Perk Definition and its presentation, ability, magnitude and eligibility fragments",
       "Modules": [

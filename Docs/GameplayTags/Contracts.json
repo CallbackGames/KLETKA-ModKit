@@ -662,6 +662,7 @@
     "syntax": "Only [/Script/GameplayTags.GameplayTagsList], GameplayTagList=(Tag=\"...\",DevComment=\"...\") and GameplayTagRedirects=(OldTagName=\"...\",NewTagName=\"...\"); no + prefix: these are standalone source lists, not config hierarchy array overrides. Use Unreal serialized field order. No arbitrary settings or array removals.",
     "redirects": "Both names belong to the same ContentId under approved roots. Target is declared by the mod; old name is no longer declared. No chains, cycles, duplicate or self redirects.",
     "use_existing": "Referencing an existing tag does not require permission to redeclare it. Do not copy base definitions into your mod.",
+    "bundled_tags": "Trusted built-in plugins may declare the exact names the game assigns to them in BuiltInContentTagOwners. Store declarations in the owning plugin's Config/Tags. This does not open a new extension root to external mods.",
     "delivery": "CookContentMod runs native manifest validation before cook. Receipt v2 hashes ContentId and all delivered tag files. Runtime revalidates ownership and hashes before registration; arbitrary Config files are rejected.",
     "lifetime": "Dictionary entries may stay resident after deactivation. Release effect/count/listener/content handles separately; resident name is never an activation test.",
     "compatibility": "Receipt v1 without loose Config remains supported. New tag declarations require v2."

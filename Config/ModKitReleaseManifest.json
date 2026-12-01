@@ -1,13 +1,13 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.13",
+  "ReleaseVersion": "0.1.0-rc.15",
   "PublicApiVersion": "0.8.0",
   "DistributionKind": "BlueprintBinary",
   "Engine": {
     "MajorMinor": "5.8",
     "Root": "K:/Programs/UE_5.8"
   },
-  "SourceManifestSha256": "3d8b8301a9be57405d32648c25bc0716b2bd900b0aeb00cf41622f41b41a4f30",
+  "SourceManifestSha256": "f4930abcb7b372e8abf77cf1b026ff81495dc8d23c27994dd877b418aed1584f",
   "ProjectDescriptorPolicy": {
     "Default": {
       "FileVersion": 3,
@@ -270,6 +270,10 @@
           "Enabled": true
         },
         {
+          "Name": "GastronomCore",
+          "Enabled": true
+        },
+        {
           "Name": "OnlineSubsystem",
           "Enabled": true
         },
@@ -323,6 +327,14 @@
         },
         {
           "Name": "BinkMedia",
+          "Enabled": true
+        },
+        {
+          "Name": "AnimationData",
+          "Enabled": true
+        },
+        {
+          "Name": "Interchange",
           "Enabled": true
         },
         {
@@ -424,9 +436,9 @@
       "ElevatorCoreDungeonArchitect"
     ]
   },
-  "LatestSubmittedKletkaChange": 5708,
+  "LatestSubmittedKletkaChange": 5853,
   "RequireCleanSource": false,
-  "FileCount": 921,
+  "FileCount": 979,
   "Files": [
     {
       "Path": "Binaries/Win64/KLETKA_ModKitEditor.target",
@@ -435,8 +447,8 @@
     },
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasAI.dll",
-      "Size": 2198016,
-      "Sha256": "cd222a22b461807a8bdfb0f22557020cdac1d32e92126da7e6e37b4b173b8b89"
+      "Size": 2199040,
+      "Sha256": "22f0e1f9f1fd85993db6e0ab408736305fc410f2dd54a0d4ee68715f85cee693"
     },
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasAIEditor.dll",
@@ -445,8 +457,8 @@
     },
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasCombat.dll",
-      "Size": 4118528,
-      "Sha256": "39ee2e3b10cb52fcd6144b6984792f863de62dedc79784f1f84b95d00336f3e8"
+      "Size": 4121088,
+      "Sha256": "01860cf690af23af06374d8e39c5145dea7287657dc526d75405c554a3e4803b"
     },
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasCombatEditor.dll",
@@ -465,8 +477,8 @@
     },
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasEquipment.dll",
-      "Size": 2220544,
-      "Sha256": "c7bb71a0e9f6e00bc8c115c9a8fc10f58d8305383c4045880a393ed9e0d7431d"
+      "Size": 2220032,
+      "Sha256": "31d852b53cd6d9a50c8eac61a93b859befb8f87878880554e2a8ded7268d40a7"
     },
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasEquipmentEditor.dll",
@@ -506,7 +518,7 @@
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasSettingsAudio.dll",
       "Size": 356352,
-      "Sha256": "5d05540c99e5f6b3692bc277b5ab9eccdf74a66282cb4fbd0ee045b730a055bb"
+      "Sha256": "b956570a9b9db6c82cb231a2c3b8d81200635115cd679e08491de41dc9dacf7a"
     },
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasSettingsEditor.dll",
@@ -516,7 +528,7 @@
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasSettingsPresentation.dll",
       "Size": 1200640,
-      "Sha256": "c62bd437a8bd577519d45781ba53c1be66bc1cf2089e4124e49dedd6a9c51c7f"
+      "Sha256": "443c3f1314d779144a3018e2d32501244097cedda586f33ebd31d6dbc9414ae8"
     },
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasSettingsUI.dll",
@@ -525,8 +537,8 @@
     },
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasVehicles.dll",
-      "Size": 401920,
-      "Sha256": "19f7be03ac49091ab5447cfc71d4ee31034439cbd3c84a8e00ef754c772a31f9"
+      "Size": 402944,
+      "Sha256": "81df15783f92843463851ab00d1a80172fc16b3a836add952d91a11cd8cd356d"
     },
     {
       "Path": "Binaries/Win64/UnrealEditor.modules",
@@ -535,13 +547,13 @@
     },
     {
       "Path": "Build/ModKit/Generated/KletkaModKitPublicApiInventory.json",
-      "Size": 12482113,
-      "Sha256": "c11154f0b5af60f4668fea878734dc2e870cd640164675cda06bbfb2b4064d62"
+      "Size": 12487823,
+      "Sha256": "f813354d49a9f57c9133e102897adda0d404885917f3ec63d2b8bf0e63bbee17"
     },
     {
       "Path": "Build/ModKit/Generated/ModKitSourceInputs.json",
-      "Size": 677770,
-      "Sha256": "538640779a3f30076dd37e46e3267961a8ec2df4f73430672a11c78e47f5b71a"
+      "Size": 689185,
+      "Sha256": "433ed425209d84e30515f7d88e782e4289cf45c8a71b27da8fcf5a693f15154d"
     },
     {
       "Path": "Config/AtlasSaveHostCatalog.ini",
@@ -550,18 +562,18 @@
     },
     {
       "Path": "Config/DefaultEngine.ini",
-      "Size": 9120,
-      "Sha256": "acfd141ce7b6396951d8ad667b47a45d777ca10e8f8f27fe32e4c27625dd199e"
+      "Size": 32378,
+      "Sha256": "a7614bfb93b4d3312d3531e39e7b80a3058311d7c51a093b475a43741e6f22a2"
     },
     {
       "Path": "Config/DefaultGame.ini",
-      "Size": 7509,
-      "Sha256": "c1cc5cf30697671e3e5d7adb73cc035654b82f3db5e545ebcda325faab68722b"
+      "Size": 7820,
+      "Sha256": "507bfd8afe85a2e254551c96017f01b8e42a29b6448c5411b4a6a9b41c33a5b3"
     },
     {
       "Path": "Config/DefaultInput.ini",
-      "Size": 645,
-      "Sha256": "3e02e2b7978066b9dee689beb7426ed1096f5c43882ac9f9a6e8c5762bbe12d1"
+      "Size": 905,
+      "Sha256": "b95967cd8af3bf9158d4b864b879282c9b51ee3cd1c84f3689b7925b35e16c41"
     },
     {
       "Path": "Config/KletkaSessionGateCatalog.ini",
@@ -570,18 +582,23 @@
     },
     {
       "Path": "Config/ModKitDistribution.json",
-      "Size": 101153,
-      "Sha256": "3d8b8301a9be57405d32648c25bc0716b2bd900b0aeb00cf41622f41b41a4f30"
+      "Size": 102073,
+      "Sha256": "f4930abcb7b372e8abf77cf1b026ff81495dc8d23c27994dd877b418aed1584f"
     },
     {
       "Path": "Config/ModKitPublicAssets.json",
-      "Size": 89971,
-      "Sha256": "cc750bc05424f272a0eb7294f4bc731353e4c0202d70cb27ae979a679410c956"
+      "Size": 108207,
+      "Sha256": "c09b36b274162d4793344dd5518dfdd75e7d6d656d1da78045eca61803b024b2"
     },
     {
       "Path": "Config/ModKitPublishing.json",
       "Size": 226,
       "Sha256": "a74a8e0b698bad8ad2f86a99c37d775b41c3e402d231c337a4d5c2ce00281f3e"
+    },
+    {
+      "Path": "Config/Tags/AtlasCombatSystemTags.ini",
+      "Size": 7806,
+      "Sha256": "ada456dade74bd66d40938dc8d571aa7d131fe9a74399763d3e5fb98dd15f894"
     },
     {
       "Path": "Config/Tags/AtlasEquipmentSystemTags.ini",
@@ -599,6 +616,16 @@
       "Sha256": "cf844a242fe4531f09a76caa90531a1d1529e84f41adb1688f64a2782be02851"
     },
     {
+      "Path": "Config/Tags/GastronomCore_Perks.ini",
+      "Size": 352,
+      "Sha256": "078d76a98924c1a109e95cbd76c260a0e644774074fe37d4adcd30130a72c541"
+    },
+    {
+      "Path": "Config/Tags/KletkaPublicResourceTags.ini",
+      "Size": 544,
+      "Sha256": "f6fff41d770720717a22ffc478cb8a26513a9442923bb6ee9ded080a9051de4b"
+    },
+    {
       "Path": "Config/Tags/KletkaPublicScreenRoles.ini",
       "Size": 359,
       "Sha256": "79ef170e6644ad95752e27ddf760a0da18ee117a5f4f577d203db2c7035b11f4"
@@ -612,6 +639,16 @@
       "Path": "Content/AtlasExamples/Authoring/DA_ElevatorAuthoring.uasset",
       "Size": 1292,
       "Sha256": "1f1833fe246031b12f9ddae3ea6fbabc16a172f01983b40a1f258e7070ac4fd1"
+    },
+    {
+      "Path": "Content/AtlasExamples/Authoring/DA_GastronomAuthoring.uasset",
+      "Size": 1297,
+      "Sha256": "81ea5af3829bb0e25d4ff5f5ed0dab31a889bf8f406bf069580a8339089df40f"
+    },
+    {
+      "Path": "Content/AtlasExamples/Authoring/DA_RoguelikeAuthoring.uasset",
+      "Size": 1297,
+      "Sha256": "96a43eaacd06ff79b9110e01bcd9942d565de515206916bdec45b91215f13fba"
     },
     {
       "Path": "Content/AtlasExamples/Cosmetics/BP_ExamplePart.uasset",
@@ -814,6 +851,36 @@
       "Sha256": "500aba0909bc1c1a7fea78aa2e80b264356d8d0024d483f91d38b1fdbee0cda4"
     },
     {
+      "Path": "Content/Characters/Player/Mannequin/Animations/Locomotion/Rifle/Crouch/MM_Rifle_Crouch_Entry.uasset",
+      "Size": 253119,
+      "Sha256": "66f1ab88bab0715a89209ffaf7472f95b96d37a5ffa2f97c08e55b6d23a80b67"
+    },
+    {
+      "Path": "Content/Characters/Player/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Idle_Ready.uasset",
+      "Size": 1444974,
+      "Sha256": "3e49dce1863f0b1b999dc63a3a4ee8917453c337c6532d7f351e06ca21a88ca5"
+    },
+    {
+      "Path": "Content/Characters/Player/Mannequin/Animations/Locomotion/Unarmed/Walk/MM_Unarmed_Walk_Fwd.uasset",
+      "Size": 495581,
+      "Sha256": "7035ffc9c9d396f1951fbc5297f8bcc81ea92f6984bf8d54df48fcbb89ae9b72"
+    },
+    {
+      "Path": "Content/Characters/Player/Mannequin/Visuals/Skeletal/SK_Mannequin.uasset",
+      "Size": 176091,
+      "Sha256": "8b0688a54b9902ac9128cc1e6f4a2fefc592f1d9f4a3900b50bbce7e8ecbf99c"
+    },
+    {
+      "Path": "Content/Characters/Player/Physics/PhysMat_Player_WeakSpot.uasset",
+      "Size": 1921,
+      "Sha256": "e79062862bc6174ef3a5d02f6e2813f4d7d207b85e68710ac73bc19b0d6d030b"
+    },
+    {
+      "Path": "Content/Characters/Player/Physics/PhysMat_Player.uasset",
+      "Size": 1571,
+      "Sha256": "0c085486be3067c787e343bf20f75f56afc772ca49614b2224d8e38e4ca3c235"
+    },
+    {
       "Path": "Content/Effects/Particles/Lightning/T_Electrisity_01.uasset",
       "Size": 435269,
       "Sha256": "c06379283c40f03ce8db2dbd416aab3c73e189cd139c5bea8a96504dbbd7781d"
@@ -864,6 +931,96 @@
       "Sha256": "23d1b63e59a0e1c8207666121a7cd01e839c4e9ff96208f48fa691567be71b6d"
     },
     {
+      "Path": "Content/Physics/PhysicalMaterials/PM_Character.uasset",
+      "Size": 1824,
+      "Sha256": "0b3ef278157aed3c9d3f042ad5b82cdeb5358fda632c4dfea258193e90c1aecf"
+    },
+    {
+      "Path": "Content/Physics/PhysicalMaterials/PM_Concrete.uasset",
+      "Size": 1702,
+      "Sha256": "93ef942ff9e3fd7a32c4046c54f881a735b45a88c8f1db43ea5a5b9f1641a95c"
+    },
+    {
+      "Path": "Content/Physics/PhysicalMaterials/PM_ConveyorBelt.uasset",
+      "Size": 1888,
+      "Sha256": "40fd27dcfaa46a96c33b7713df6640040291d1c847a839cf5107500f2ee3323c"
+    },
+    {
+      "Path": "Content/Physics/PhysicalMaterials/PM_Dirt.uasset",
+      "Size": 1683,
+      "Sha256": "d19e18108a5d798eefb1bd65e0b27d84f5392ad9b38d8dac17c793f2854d8079"
+    },
+    {
+      "Path": "Content/Physics/PhysicalMaterials/PM_Glass.uasset",
+      "Size": 1687,
+      "Sha256": "b41bb0ab4c2e2d5e4a76e3066c022278ce5caaa811e402870df0773d97cd0651"
+    },
+    {
+      "Path": "Content/Physics/PhysicalMaterials/PM_Grass.uasset",
+      "Size": 1688,
+      "Sha256": "e460e74a03b81b5307ee75843bb98fc33cfb0a56cb6d8f25c9fb30946c3e9c52"
+    },
+    {
+      "Path": "Content/Physics/PhysicalMaterials/PM_Jelly.uasset",
+      "Size": 1804,
+      "Sha256": "0800fa0eb406a181a6c6b0189153fe22e56eda15745ba36fb6e440cfbb12671b"
+    },
+    {
+      "Path": "Content/Physics/PhysicalMaterials/PM_Junk.uasset",
+      "Size": 1950,
+      "Sha256": "0c6fb36e3a5a6a7277bc0ebd438afc79c006e2065e19f2468ed28f93e6ad1c3b"
+    },
+    {
+      "Path": "Content/Physics/PhysicalMaterials/PM_Metal.uasset",
+      "Size": 1955,
+      "Sha256": "226a7224d486e7be1fe5e70650b6616fa61f0f437df9bdb8b60607bbe6254e0e"
+    },
+    {
+      "Path": "Content/Physics/PhysicalMaterials/PM_Plastic.uasset",
+      "Size": 1919,
+      "Sha256": "157d9f99cfcdf5568d00b6c8795ce3db855da03d2d2c1e529b1b5b7a48b24bb4"
+    },
+    {
+      "Path": "Content/Physics/PhysicalMaterials/PM_Sand.uasset",
+      "Size": 1683,
+      "Sha256": "0da53c65afa3e70bc2ad86a3bd88e0e46cdb155ca48efc44492a83e28eabc773"
+    },
+    {
+      "Path": "Content/Physics/PhysicalMaterials/PM_Snow.uasset",
+      "Size": 1683,
+      "Sha256": "46af61709e7c03280c7a15fea14bce3313a74ab7925e70f828073bd75c259ce5"
+    },
+    {
+      "Path": "Content/Physics/PhysicalMaterials/PM_Water.uasset",
+      "Size": 1687,
+      "Sha256": "9f45f3502eda0b5fd5273aadb75551001ba7640280f66a568473a8b8fe01bd8e"
+    },
+    {
+      "Path": "Content/Physics/PhysicalMaterials/PM_Wood.uasset",
+      "Size": 1898,
+      "Sha256": "9033a39c8b43e0647650688e0cd1a88c2b9381f9d1e130e17806b403e7204577"
+    },
+    {
+      "Path": "Content/Physics/PhysicalMaterials/PM_Wool.uasset",
+      "Size": 1852,
+      "Sha256": "84a8058227710f0c31237decec6030aa178e7a8392a2d6a0b66fd7bec9befc38"
+    },
+    {
+      "Path": "Content/StringTables/ST_Actions.uasset",
+      "Size": 15433,
+      "Sha256": "8777c8291b86f2032aa746e8b42b95f2f983b7722716c3c601a04fb192ff240e"
+    },
+    {
+      "Path": "Content/UI/Common/Input/B_CommonInputData.uasset",
+      "Size": 6686,
+      "Sha256": "e7e8ef7b7d508878760d7345e9613c78df22fd9a7c7abccb1c98a7e32cfcec51"
+    },
+    {
+      "Path": "Content/UI/Common/Input/DT_UniversalActions.uasset",
+      "Size": 79669,
+      "Sha256": "fbd94c90fd1a638ce7fbfb5bc9f7dc3f5674a20953eeac65af1d3f8e379e476d"
+    },
+    {
       "Path": "Docs/Authoring/accolade-catalog.json",
       "Size": 17047,
       "Sha256": "813c6bbab8e8d6e9dc0356b5944d530531d0f9a86213dffad39c7ffe89c39766"
@@ -875,8 +1032,8 @@
     },
     {
       "Path": "Docs/Authoring/cosmetics.html",
-      "Size": 11374,
-      "Sha256": "af74ba34493cb639bd1eded76f34861e4510789245df9a49a9cf58eb04bed5bc"
+      "Size": 10599,
+      "Sha256": "2e675832e8b88be3ea1607f6612a3ab288b02770e7362e1862454bd1a81cdbf6"
     },
     {
       "Path": "Docs/Authoring/first-mod.html",
@@ -885,23 +1042,23 @@
     },
     {
       "Path": "Docs/Authoring/index.html",
-      "Size": 80504,
-      "Sha256": "35b38be9fd019ce454385aa5eea0c97dd558893369c49ef046fc0ebd8b35dd38"
+      "Size": 81060,
+      "Sha256": "c671650354e22feca7fa3ab4750abf332504c9a3d1311fca22a150bd56ec67c8"
     },
     {
       "Path": "Docs/Authoring/modules.html",
-      "Size": 8770,
-      "Sha256": "a998754fd2f858be5b459c26bcf4c7ff22fc466ea5344be00eada84ceb540f6b"
+      "Size": 8853,
+      "Sha256": "0b24cd099fd7bdc1e0add4c44363aa8c6f533069fd27ec6fa9a10b966c89e557"
     },
     {
       "Path": "Docs/Authoring/packaging.html",
-      "Size": 11016,
-      "Sha256": "0654c25d025a9ee7ad597667d229619e335d3d67c05e65cecf263a9f2141a4cc"
+      "Size": 11306,
+      "Sha256": "a6221369ba6a99681d4309f76a9ecc572ffda2427a96d28fcbdf6b6e7e6a96d5"
     },
     {
       "Path": "Docs/Authoring/recipes.html",
-      "Size": 18225,
-      "Sha256": "cca86a5aa53d61624b661498f62ec54ed077308a38435e7531c777117e97bcb5"
+      "Size": 18175,
+      "Sha256": "d8dfbbcee57f26f30d5beb654029d344ff58958f765002b153a217ae0c78350a"
     },
     {
       "Path": "Docs/Authoring/style.css",
@@ -910,13 +1067,13 @@
     },
     {
       "Path": "Docs/Authoring/surface.json",
-      "Size": 51537,
-      "Sha256": "b569990151e79db704faa166a119d261359b663f6c77143aab52d996a0232ae6"
+      "Size": 53930,
+      "Sha256": "f59d25d825dca6f74de92cc9aed539f0a24b4a05502df05ac174153b5ba4e7b1"
     },
     {
       "Path": "Docs/Authoring/tasks.json",
-      "Size": 96601,
-      "Sha256": "3fd1dfc0a90cbfc7426066509868b33e38b48df91f32c7abf524fc0f2affe210"
+      "Size": 97141,
+      "Sha256": "9f91c5dbd39e33c690f5c3af8d60ddc89148d21513253464f5aac9beec32b79e"
     },
     {
       "Path": "Docs/GameplayTags/Catalog.json",
@@ -925,8 +1082,8 @@
     },
     {
       "Path": "Docs/GameplayTags/Contracts.json",
-      "Size": 38823,
-      "Sha256": "e282efddc95af404b96225b4c72ff80e84babe0b9826128e9952f5c1ff9c44fe"
+      "Size": 39735,
+      "Sha256": "6e741c28000e1b711ff99629f8a253cb6a56738e7e634838510eabaec27775a9"
     },
     {
       "Path": "Docs/GameplayTags/index.html",
@@ -935,8 +1092,8 @@
     },
     {
       "Path": "KLETKA_ModKit.uproject",
-      "Size": 8016,
-      "Sha256": "06cd93728e4d7d0a07ddced7ba1a4afab466ff52c13faa08e869051783aa1c22"
+      "Size": 8224,
+      "Sha256": "f6993091394961b8f4855cff5dcb6ff8eea3eed5bb9b207204ba7575c16ed686"
     },
     {
       "Path": "Legal/AtlasLuaFramework-source.zip",
@@ -1020,8 +1177,8 @@
     },
     {
       "Path": "Plugins/Framework/AtlasGameplayActorsFramework/Binaries/Win64/UnrealEditor-AtlasGameplayActorsFrameworkRuntime.dll",
-      "Size": 889344,
-      "Sha256": "11dc9e8df2198c1ffaf1f789e2e518f2864523310cde13680da92d90ea275cc9"
+      "Size": 889856,
+      "Sha256": "9a1943016d8ce8adda6512d796e1028763770fe325edfc6d6cd2f5ccb087e361"
     },
     {
       "Path": "Plugins/Framework/AtlasGameplayActorsFramework/Binaries/Win64/UnrealEditor.modules",
@@ -1365,8 +1522,8 @@
     },
     {
       "Path": "Plugins/Framework/AtlasSettingsFramework/Binaries/Win64/UnrealEditor-AtlasSettingsFrameworkRuntime.dll",
-      "Size": 1764352,
-      "Sha256": "837cb759a8336ff2ae67670186948267494e6f2db945865cecd51ae420bda8ef"
+      "Size": 1771008,
+      "Sha256": "265860cc124fa7a5b927e322c44aefa4b1a2557c9fa3d3f217ac4f47d6a630a9"
     },
     {
       "Path": "Plugins/Framework/AtlasSettingsFramework/Binaries/Win64/UnrealEditor.modules",
@@ -1544,14 +1701,29 @@
       "Sha256": "43739c566e26fd7cb88f69d3864ea34740372f5ee99acac169e090beffbce5c6"
     },
     {
+      "Path": "Plugins/GameFeatures/GastronomCore/Content/World/Environment/Furnishings/ShoppingCart/Physics/PM_ShoppingCart.uasset",
+      "Size": 1881,
+      "Sha256": "d3e7c4b5f813d5ed57eeeec42530a494bb6767388885af39d8598989e75dcc73"
+    },
+    {
+      "Path": "Plugins/GameFeatures/GastronomCore/Content/World/Environment/Machinery/Escalator/Physics/PM_EscalatorDrive01.uasset",
+      "Size": 2366,
+      "Sha256": "98e0e4256c048c16e0c9d34efc0defa75e7fae9a9b456b011d71b7b3d693df25"
+    },
+    {
+      "Path": "Plugins/GameFeatures/GastronomCore/GastronomCore.uplugin",
+      "Size": 604,
+      "Sha256": "80c8a2712d7fa2283c1cc5f73dcfcc48663c8e058b262ef8ca7bff3dfaa56768"
+    },
+    {
       "Path": "Plugins/GameFeatures/lyra-elevator-core/Binaries/Win64/UnrealEditor-ElevatorCoreContent.dll",
       "Size": 1575424,
       "Sha256": "8c8f26dec3cd0656d886dc2f24cd846f98ec39654b3896234a55776c7563339f"
     },
     {
       "Path": "Plugins/GameFeatures/lyra-elevator-core/Binaries/Win64/UnrealEditor-ElevatorCoreContentEditor.dll",
-      "Size": 1074688,
-      "Sha256": "77abeae659edac94cba714a16185f1c7e33fd79e9c999d0192826f0c6698a39a"
+      "Size": 1101312,
+      "Sha256": "5dc973085a13332a3ec44357b8bef9b6203442df0a4cfdb4d28ce4d42435efa1"
     },
     {
       "Path": "Plugins/GameFeatures/lyra-elevator-core/Binaries/Win64/UnrealEditor.modules",
@@ -1629,6 +1801,11 @@
       "Sha256": "4a104d217be3f10d71d17ea413b4f91b47d669b1bd2e78c0d43640e882defb42"
     },
     {
+      "Path": "Plugins/GameFeatures/lyra-elevator-core/Config/Tags/PublicContent/ElevatorDeviceTags.ini",
+      "Size": 1147,
+      "Sha256": "0437face4f431c5ccf3474466e685b9409a8cd77f90a30cb3863381abcd3f5b9"
+    },
+    {
       "Path": "Plugins/GameFeatures/lyra-elevator-core/Config/Tags/PublicContent/ElevatorFloorFlowTags.ini",
       "Size": 1827,
       "Sha256": "8b10f60ac55fa77c2cfe0881f0b29598d5cb62faba45839167e014f7b958cbd9"
@@ -1654,9 +1831,69 @@
       "Sha256": "f968de5615030c0ab1e339f364594a150959091d89479ba2a1382574b6a98bd3"
     },
     {
+      "Path": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Cosmetics/Hero_00/Visuals/Skeletal/SKMP_Hero_00_Body_FP.uasset",
+      "Size": 170422,
+      "Sha256": "55968ad785efc0ba3f7f4176ad6a4f9f2bc53e033fc08543a26179b97042e5cd"
+    },
+    {
+      "Path": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Cosmetics/Hero_00/Visuals/Skeletal/SKMP_Hero_00_Body.uasset",
+      "Size": 379073,
+      "Sha256": "92b0b07a38f27ca89023e01e24a9f90d70a0fcca4eb9722c6e6b0868692232dc"
+    },
+    {
+      "Path": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Cosmetics/Hero_00/Visuals/Skeletal/SKMP_Hero_00_Head.uasset",
+      "Size": 315859,
+      "Sha256": "79172bcaa336762aec2bbd6fa08acf3d63f44580730d4d75f65644a69adb9bbb"
+    },
+    {
+      "Path": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Animations/A_Flashlight_FP_Idle.uasset",
+      "Size": 213658,
+      "Sha256": "b8ce12ab2e1fe38bc8f3b02f0af5b61a328c5ac7f33a02c96c5a5d87f44b1ecb"
+    },
+    {
+      "Path": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Input/Actions/IA_Generic_Accept.uasset",
+      "Size": 1218,
+      "Sha256": "863c106bcbc2c4386e46c8118bcf67dea03d20301b10cbe7a453447178a7835c"
+    },
+    {
+      "Path": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Input/Actions/IA_Generic_Back.uasset",
+      "Size": 1283,
+      "Sha256": "6d1f3ed0016abe84eb204f51ac355000428bf6996252674af301153fd36e9497"
+    },
+    {
+      "Path": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Input/Mappings/IMC_GenericActions.uasset",
+      "Size": 3582,
+      "Sha256": "1e127eb5ce6d8f11d96aa8fb79e0f4318dd3a966420fb05a7032637a984cd596"
+    },
+    {
+      "Path": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Parts/Visuals/Materials/MI_ElevatorHero_Base.uasset",
+      "Size": 13605,
+      "Sha256": "83d6b37c6ab494ca379108ea3be434e3b91cad1b51ec8b0f4e6df0c5fea54f02"
+    },
+    {
+      "Path": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Parts/Visuals/Materials/MI_Hero_00.uasset",
+      "Size": 10731,
+      "Sha256": "cbb53d9ef12cedad94db0b6348f0522fceca55ac13039bba5be1f259a33e9eb0"
+    },
+    {
+      "Path": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.uasset",
+      "Size": 184269,
+      "Sha256": "b69ade550a40e02693e01b3d9b0336306de1a0fdae7e6faa6819f8e06419656c"
+    },
+    {
       "Path": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Parts/Visuals/Textures/t_ggTextures.uasset",
       "Size": 178411,
       "Sha256": "017da58f9737a7b9d69860f92ad23d57a42e1f97dfce96c2dc771286aabbaadb"
+    },
+    {
+      "Path": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Physics/PA_Manny_Elevator.uasset",
+      "Size": 69506,
+      "Sha256": "774a5546f06f4c53e4f03fcb355e714c5073c92bd1897dd5c6dc228b3d0fa994"
+    },
+    {
+      "Path": "Plugins/GameFeatures/lyra-elevator-core/Content/Characters/Player/Visuals/Textures/t_ggTextures_colorMap.uasset",
+      "Size": 20876,
+      "Sha256": "d1b885e564154b307d321a48b88168412e7f88075d1b8a721581a3951ae7f930"
     },
     {
       "Path": "Plugins/GameFeatures/lyra-elevator-core/Content/ModKit/Presentation/Body/PA_ModBody.uasset",
@@ -1800,8 +2037,8 @@
     },
     {
       "Path": "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateBodyModExample.py",
-      "Size": 2755,
-      "Sha256": "d46d33dd165b92fce6c3f86d9f86dd408b579db70d1952e1c7cc3834929ad2e9"
+      "Size": 2118,
+      "Sha256": "a2bb5a671ee447ee65b7508a0f8778f7c618d262a76c643b61a9b0ad9bd028a1"
     },
     {
       "Path": "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateBossModExample.py",
@@ -1935,8 +2172,8 @@
     },
     {
       "Path": "Plugins/GameFeatures/lyra-elevator-core/ElevatorCore.uplugin",
-      "Size": 24940,
-      "Sha256": "10a2f5a7ed548a771757aed93ef8e061828f13e9f4f8cfc257474133f3a8964a"
+      "Size": 25023,
+      "Sha256": "77941af7161188d37eb32863bf38b49fcc349c8314efadfc1fe9d402a424fcf3"
     },
     {
       "Path": "Plugins/GameFeatures/lyra-elevator-core/Resources/DataAssetIcons/LeBiomeDataAsset.png",
@@ -2134,9 +2371,19 @@
       "Sha256": "83b2621d1e6ba0a97dd4d4ce98aa6d184df30c1155b83c1724450c14302406b7"
     },
     {
+      "Path": "Plugins/GameFeatures/RoguelikeCore/Content/Characters/Player/Physics/PhysMat_Player_ExtremitiesSpot.uasset",
+      "Size": 1974,
+      "Sha256": "3b25f067c3ddfc1db3b69f12a915c27914e635ca00042bbf6e0bf056ce672769"
+    },
+    {
+      "Path": "Plugins/GameFeatures/RoguelikeCore/Content/Characters/Player/Physics/PhysMat_Player_StrongSpot.uasset",
+      "Size": 1949,
+      "Sha256": "0534e072b500fd3eefa6203ead134801f704903af05f61e951ed31cc872b04ff"
+    },
+    {
       "Path": "Plugins/GameFeatures/RoguelikeCore/RoguelikeCore.uplugin",
-      "Size": 1272,
-      "Sha256": "06199d35b988968e111189ec6943eafe6210edfcb070f1af3363e269de9b2ba1"
+      "Size": 1271,
+      "Sha256": "285649f3625714fb7027ae1f48c8e1fb46cf80bae4923708f663c5f88d534824"
     },
     {
       "Path": "Plugins/Gameplay/AtlasAbilitiesSystem/AtlasAbilitiesSystem.uplugin",
@@ -3034,6 +3281,11 @@
       "Sha256": "60a1e0140345e46f5385692d52caea52bcdebce6a899260234bcb4c3a0647d57"
     },
     {
+      "Path": "Plugins/Gameplay/AtlasLocomotionSystem/Content/MetaHumans/Common/Materials/RigidBody_PhysicsMaterial.uasset",
+      "Size": 1944,
+      "Sha256": "58654c98920798b28903026a71ea22bf00d86231002fd1aad3be47284facd690"
+    },
+    {
       "Path": "Plugins/Gameplay/AtlasLocomotionSystem/Resources/DataAssetIcons/AtlasLocomotionProfile.png",
       "Size": 13206,
       "Sha256": "db523315ecf3835ed64c26e30b4635c11a88f2a8b62d3d666a07cb40aed7d520"
@@ -3446,12 +3698,12 @@
     {
       "Path": "Plugins/Modding/AtlasModdingSystem/Binaries/Win64/UnrealEditor-AtlasModdingSystemEditor.dll",
       "Size": 522240,
-      "Sha256": "2a7703e132ad017e25526dd9d348e70dedc95bb5f24de162f194eb27578f5d6a"
+      "Sha256": "8e2343609ca1afd310f610e20f585fa11f49de80f3d85af1b2e24216173ae24e"
     },
     {
       "Path": "Plugins/Modding/AtlasModdingSystem/Binaries/Win64/UnrealEditor-AtlasModdingSystemRuntime.dll",
-      "Size": 2006528,
-      "Sha256": "9e582ba1da6a3ea25067d6a79c46aa992597b2d3a599737c333521990aa2e191"
+      "Size": 2008576,
+      "Sha256": "9a34a729eee8d77110ad00ae8aaa6922d88d1c74b00bdcafc947e2513eb92c1d"
     },
     {
       "Path": "Plugins/Modding/AtlasModdingSystem/Binaries/Win64/UnrealEditor.modules",
@@ -3511,7 +3763,7 @@
     {
       "Path": "Plugins/Modding/AtlasModdingSystemAuthoring/Binaries/Win64/UnrealEditor-AtlasModdingSystemAuthoringEditor.dll",
       "Size": 2349568,
-      "Sha256": "b8fb5cc7d4e79bf7c437de7fb6e53da7f5637deda5947fec50f4c42fd07aa12c"
+      "Sha256": "bed810c565b6a5666c02db859107b4425d3061af2243c52c43af1b43e6258508"
     },
     {
       "Path": "Plugins/Modding/AtlasModdingSystemAuthoring/Binaries/Win64/UnrealEditor.modules",
@@ -3605,8 +3857,8 @@
     },
     {
       "Path": "Plugins/Presentation/AtlasUISystem/Binaries/Win64/UnrealEditor-AtlasUISystemRuntime.dll",
-      "Size": 1263616,
-      "Sha256": "a36fab3681633227cd3204d30e524bc83c3331856e74b74d7aae84785db9e2e8"
+      "Size": 1269760,
+      "Sha256": "20e6202edb05b57137e9640fe38af6ebef6323cc9d8af477a133ce159e29765a"
     },
     {
       "Path": "Plugins/Presentation/AtlasUISystem/Binaries/Win64/UnrealEditor-AtlasUISystemTypes.dll",
@@ -3720,8 +3972,8 @@
     },
     {
       "Path": "Plugins/Product/ElevatorCoreDungeonArchitect/Binaries/Win64/UnrealEditor-ElevatorCoreDungeonArchitect.dll",
-      "Size": 532480,
-      "Sha256": "f398ac60930605ebaa7ccf1a5b3320a318b0f6131f5ca29e66c625a446c66fbb"
+      "Size": 532992,
+      "Sha256": "e4ec22238176d553b9603ae71cc9c559081c8d47439779b5f0ca9a37158792c5"
     },
     {
       "Path": "Plugins/Product/ElevatorCoreDungeonArchitect/Binaries/Win64/UnrealEditor-ElevatorCoreDungeonArchitectEditor.dll",
@@ -4417,6 +4669,56 @@
       "Path": "Releases/shipping-20261130-cl5676-439b77c3-win64/Windows/NativeContracts.json",
       "Size": 7547309,
       "Sha256": "6a034d0568bf156cb3e98ea7382912c4e2430b0891b7f0a1568536379481032b"
+    },
+    {
+      "Path": "Releases/shipping-20261202-cl5853-00b68150-linux/cooking-base.json",
+      "Size": 899,
+      "Sha256": "a74e6cbf1af53616bcd93cc28cded416eae3548b54f2f3131ed8f2cc5b9345e5"
+    },
+    {
+      "Path": "Releases/shipping-20261202-cl5853-00b68150-linux/Linux/AssetRegistry.bin",
+      "Size": 5378404,
+      "Sha256": "8e2dd0688407353f2d656684a80d14ad6f276aa9b09996e8e37c2dda52f51814"
+    },
+    {
+      "Path": "Releases/shipping-20261202-cl5853-00b68150-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Size": 14492037,
+      "Sha256": "f102eb6c30fb0b333dbfc14b3780551025b4fb372b359109f94161fa68537efe"
+    },
+    {
+      "Path": "Releases/shipping-20261202-cl5853-00b68150-linux/Linux/ModCompatibility.json",
+      "Size": 8284073,
+      "Sha256": "6b7cb4c04ad0ceb7df1da7017dc06005ad877552c5d7ded5699629d1a43c3686"
+    },
+    {
+      "Path": "Releases/shipping-20261202-cl5853-00b68150-linux/Linux/NativeContracts.json",
+      "Size": 7549813,
+      "Sha256": "57c9bf14dc02cb6f5a2e51f9d1bb927b2ccd60b5aa4bf51466f52614e8d3ea60"
+    },
+    {
+      "Path": "Releases/shipping-20261202-cl5853-a13bd068-win64/cooking-base.json",
+      "Size": 907,
+      "Sha256": "ff733af28b6ed48f21c5a63c6b11acef294c0226c28ddb160d0a0054887f7b07"
+    },
+    {
+      "Path": "Releases/shipping-20261202-cl5853-a13bd068-win64/Windows/AssetRegistry.bin",
+      "Size": 5378404,
+      "Sha256": "960c31463e3351503d2f4db75fc6a81064860e0744c52f02bf81207d24edcb14"
+    },
+    {
+      "Path": "Releases/shipping-20261202-cl5853-a13bd068-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Size": 14492053,
+      "Sha256": "37e94869486402a46ae7228eced7c8e0176b790aef49536ee9754461535a34fe"
+    },
+    {
+      "Path": "Releases/shipping-20261202-cl5853-a13bd068-win64/Windows/ModCompatibility.json",
+      "Size": 8284073,
+      "Sha256": "e6883abcd3355ebec4265f839974b8d30d49f4a9613d2cbe03f906b88a3927ea"
+    },
+    {
+      "Path": "Releases/shipping-20261202-cl5853-a13bd068-win64/Windows/NativeContracts.json",
+      "Size": 7549813,
+      "Sha256": "920c1cbdc4bd34081a22a2d4c07268031b69e5548fded1f8cb60494bc1357912"
     },
     {
       "Path": "Releases/win64-modkit-068bdeacf72c/cooking-base.json",

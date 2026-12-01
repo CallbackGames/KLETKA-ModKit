@@ -1,0 +1,21 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "GastronomCore",
+  "Description": "KLETKA GASTRONOM biome, enemies, items, and encounters.",
+  "Category": "Game Features|DLC",
+  "CreatedBy": "Callback Games",
+  "CreatedByURL": "https://callbackgames.com/",
+  "EnabledByDefault": false,
+  "CanContainContent": true,
+  "IsBetaVersion": false,
+  "IsExperimentalVersion": false,
+  "Installed": true,
+  "ExplicitlyLoaded": false,
+  "BuiltInInitialFeatureState": "Installed",
+  "Plugins": [],
+  "DocsURL": "",
+  "MarketplaceURL": "",
+  "SupportURL": ""
+}

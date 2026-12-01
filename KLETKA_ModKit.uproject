@@ -259,6 +259,10 @@
       "Enabled": true
     },
     {
+      "Name": "GastronomCore",
+      "Enabled": true
+    },
+    {
       "Name": "OnlineSubsystem",
       "Enabled": true
     },
@@ -312,6 +316,14 @@
     },
     {
       "Name": "BinkMedia",
+      "Enabled": true
+    },
+    {
+      "Name": "AnimationData",
+      "Enabled": true
+    },
+    {
+      "Name": "Interchange",
       "Enabled": true
     },
     {
