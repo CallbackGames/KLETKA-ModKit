@@ -685,12 +685,50 @@ class Authoring:
         self.result.update(success=change == expected, summary=f"Authoritative player inventory changed {change}; expected {expected} (ingredient, product).",
                            before=previous[1], after=amounts, recipe=recipe.get_path_name())
 
-    def validate(self):
+    def offer_dependency_repair(self, messages):
+        errors = [m["message"] for m in messages if m["severity"] == "error"
+                  and "(AssetValidator_AssetReferenceRestrictions)" in m["message"]]
+        if not errors:
+            return False
+        tool = self.project / "Tools/CookContentMod.py"
+        receipt = self.project / "Config/ModKitReleaseManifest.json"
+        if not tool.is_file() or not receipt.is_file():
+            return False
+        base = unreal.PluginBlueprintLibrary.get_plugin_base_dir(self.feature_name)
+        if not base:
+            return False
+        plugin = (Path(unreal.Paths.convert_relative_path_to_full(base)) / (self.feature_name + ".uplugin")).resolve()
+        if not plugin.is_relative_to((self.project / "Plugins/GameFeatures").resolve()) or not (plugin.parent / "ams_manifest.json").is_file():
+            return False
+        cooker = runpy.run_path(str(tool))
+        detect = cooker.get("missing_public_plugin_dependencies")
+        if not detect:
+            return False
+        sdk = cooker["read"](receipt)
+        if any(self.project / entry["Path"] == plugin for entry in sdk["Files"]):
+            return False
+        missing = detect(cooker["read"](plugin), sdk, self.project / "Config/ModKitPublicAssets.json", errors, for_repair=True)
+        if not missing:
+            return False
+        owners = sorted(missing)
+        examples = "\n".join(f"{owner}: {missing[owner][0]}" for owner in owners)
+        prompt = (f"These public assets need plugin dependencies in {plugin.name}:\n\n{examples}\n\n"
+                  "Add or enable the listed dependencies in this mod and validate again?")
+        if unreal.EditorDialog.show_message("Repair mod dependencies?", prompt, unreal.AppMsgType.YES_NO,
+                                            unreal.AppReturnType.NO) != unreal.AppReturnType.YES:
+            return False
+        error = unreal.AtlasContentAuthoringOptions.enable_feature_content_dependencies(self.feature_name, owners)
+        if error:
+            raise ValueError(f"Could not update {plugin.name}: {error}")
+        return True
+
+    def validate(self, allow_repair=True):
         self.feature = load(self.request.get("feature"), unreal.GameFeatureData)
         self.feature_name = self.feature.get_path_name().split("/")[1]
         if self.feature_name == "Game":
             raise ValueError("Select a feature in its own plugin mount.")
         self.result["feature"] = self.feature.get_path_name()
+        first_message = len(self.result["messages"])
         registry = unreal.AssetRegistryHelpers.get_asset_registry()
         data = registry.get_assets_by_path("/" + self.feature_name, recursive=True)
         for entry in data:
@@ -706,6 +744,11 @@ class Authoring:
                     station_type = getattr(unreal, "AtlasCraftingStationComponent", None)
                     if station_type and any(isinstance(c, station_type) for c in components) and not (target_type and any(isinstance(c, target_type) for c in components)):
                         self.message("This starter station has no Interaction Target component. Connect an authorized Submit Craft through the station or the host and verify it with Measure crafting exchange.", asset, "warning")
+        if (allow_repair and self.request.get("interactive_dependency_repair")
+                and self.offer_dependency_repair(self.result["messages"][first_message:])):
+            del self.result["messages"][first_message:]
+            self.message(f"Updated {self.feature_name}.uplugin and repeated asset validation.", self.feature)
+            return self.validate(allow_repair=False)
         inventory = getattr(unreal, "AtlasProjectValidationLibrary", None)
         if inventory:
             for issue in inventory.validate_inventory_project_assets_in_roots(["/" + self.feature_name], True):

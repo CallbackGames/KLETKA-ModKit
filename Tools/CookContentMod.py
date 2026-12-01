@@ -25,6 +25,45 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
+def missing_public_plugin_dependencies(descriptor, sdk, public_manifest, messages, *, for_repair=False):
+    """Map rejected public packages to the undeclared plugins that own them in this SDK."""
+    rejected = set()
+    for message in messages:
+        if "(AssetValidator_AssetReferenceRestrictions)" in message:
+            # Unreal includes the referring object first, then the referenced object.
+            paths = re.findall(r"'(/[^'.]+)\.[^'/]+'", message)
+            rejected.update(paths[1:])
+    missing = {}
+    if rejected and public_manifest.is_file():
+        owners = {path.parent.as_posix(): path.stem for entry in sdk["Files"]
+                  if (path := Path(entry["Path"])).suffix == ".uplugin"}
+        declared = {p["Name"].casefold() for p in descriptor.get("Plugins", []) if p.get("Enabled")}
+        for asset in read(public_manifest)["Assets"]:
+            directory, _, relative = asset["Destination"].rpartition("/Content/")
+            owner = owners.get(directory)
+            if owner and Path(relative).suffix in (".uasset", ".umap"):
+                package = "/" + owner + "/" + Path(relative).with_suffix("").as_posix()
+                if package in rejected and owner.casefold() not in declared:
+                    missing.setdefault(owner, []).append(package)
+    if for_repair:
+        # A plugin dependency grants a whole reference domain. Do not repair a mixed
+        # rejection automatically if doing so would also clear a private reference.
+        for owner, packages in list(missing.items()):
+            if any(path.startswith("/" + owner + "/") for path in rejected.difference(packages)):
+                del missing[owner]
+    return missing
+
+
+def describe_preflight_failure(plugin, descriptor, sdk, public_manifest, messages):
+    """Keep Unreal's diagnostics and add one descriptor fix per rejected public asset owner."""
+    hints = []
+    for owner in sorted(missing_public_plugin_dependencies(descriptor, sdk, public_manifest, messages)):
+        entry = json.dumps({"Name": owner, "Enabled": True})
+        hints.append(f"In {plugin.name}, add or enable {entry} in the existing Plugins array. "
+                     "Restart the ModKit editor and validate again.")
+    return " ".join(hints + ["; ".join(messages) or "See tag-preflight.log"])
+
+
 def matches_authoring_project(descriptor, policy):
     """Allow enabling the delivered optional adapters and their declared external plugins."""
     if not policy or not isinstance(descriptor, dict):
@@ -259,7 +298,8 @@ def main():
         report["TagPreflight"] = read(preflight) if preflight.is_file() else {"Success": False}
         if code != 0 or not report["TagPreflight"]["Success"]:
             reasons = report["TagPreflight"].get("Messages", [])
-            raise ValueError("Manifest/asset preflight failed. " + ("; ".join(reasons) or "See tag-preflight.log"))
+            detail = describe_preflight_failure(plugin, descriptor, sdk, project.parent / "Config/ModKitPublicAssets.json", reasons)
+            raise ValueError("Manifest/asset preflight failed. " + detail)
         report["Stage"] = "CookAndStage"
         tag_hashes = {str(path): sha(path) for path in tag_files}
         cmd = [str(engine / "Engine/Build/BatchFiles/RunUAT.bat"), "BuildCookRun", "-WaitForUATMutex",

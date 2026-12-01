@@ -1,13 +1,13 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.12",
+  "ReleaseVersion": "0.1.0-rc.13",
   "PublicApiVersion": "0.8.0",
   "DistributionKind": "BlueprintBinary",
   "Engine": {
     "MajorMinor": "5.8",
     "Root": "K:/Programs/UE_5.8"
   },
-  "SourceManifestSha256": "6d99aa246abcab4affa1a7d5b564592ad2bd6b50ba9d1bb9483b2db1ed2883ff",
+  "SourceManifestSha256": "3d8b8301a9be57405d32648c25bc0716b2bd900b0aeb00cf41622f41b41a4f30",
   "ProjectDescriptorPolicy": {
     "Default": {
       "FileVersion": 3,
@@ -424,7 +424,7 @@
       "ElevatorCoreDungeonArchitect"
     ]
   },
-  "LatestSubmittedKletkaChange": 5676,
+  "LatestSubmittedKletkaChange": 5708,
   "RequireCleanSource": false,
   "FileCount": 921,
   "Files": [
@@ -460,8 +460,8 @@
     },
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasContentEditor.dll",
-      "Size": 594432,
-      "Sha256": "457fd7f3e7d855630c0be70a445a80d3a578661361dea65492293c4318d8e474"
+      "Size": 602624,
+      "Sha256": "f66044871fbec1b3a501c14419a073632778f6d04c8ca8b2b307caaeb9e8a4c1"
     },
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasEquipment.dll",
@@ -535,13 +535,13 @@
     },
     {
       "Path": "Build/ModKit/Generated/KletkaModKitPublicApiInventory.json",
-      "Size": 12481387,
-      "Sha256": "c6468467cd7f728633787d2c396098e738f61f1aea1982ca65d077f23a4076cb"
+      "Size": 12482113,
+      "Sha256": "c11154f0b5af60f4668fea878734dc2e870cd640164675cda06bbfb2b4064d62"
     },
     {
       "Path": "Build/ModKit/Generated/ModKitSourceInputs.json",
       "Size": 677770,
-      "Sha256": "0e54b1c1f52690c125da7585e532f28e0d484112c618b4243b810f24cb248183"
+      "Sha256": "538640779a3f30076dd37e46e3267961a8ec2df4f73430672a11c78e47f5b71a"
     },
     {
       "Path": "Config/AtlasSaveHostCatalog.ini",
@@ -571,7 +571,7 @@
     {
       "Path": "Config/ModKitDistribution.json",
       "Size": 101153,
-      "Sha256": "6d99aa246abcab4affa1a7d5b564592ad2bd6b50ba9d1bb9483b2db1ed2883ff"
+      "Sha256": "3d8b8301a9be57405d32648c25bc0716b2bd900b0aeb00cf41622f41b41a4f30"
     },
     {
       "Path": "Config/ModKitPublicAssets.json",
@@ -875,8 +875,8 @@
     },
     {
       "Path": "Docs/Authoring/cosmetics.html",
-      "Size": 10684,
-      "Sha256": "12258cc80d3ea80e1aa34f3cecdb81c60fc74439f5faa9d87412725592c2853c"
+      "Size": 11374,
+      "Sha256": "af74ba34493cb639bd1eded76f34861e4510789245df9a49a9cf58eb04bed5bc"
     },
     {
       "Path": "Docs/Authoring/first-mod.html",
@@ -3511,7 +3511,7 @@
     {
       "Path": "Plugins/Modding/AtlasModdingSystemAuthoring/Binaries/Win64/UnrealEditor-AtlasModdingSystemAuthoringEditor.dll",
       "Size": 2349568,
-      "Sha256": "0508cb8bd9441cc19de8e4347619bd27ee319bd187636745083ff07d597faecd"
+      "Sha256": "b8fb5cc7d4e79bf7c437de7fb6e53da7f5637deda5947fec50f4c42fd07aa12c"
     },
     {
       "Path": "Plugins/Modding/AtlasModdingSystemAuthoring/Binaries/Win64/UnrealEditor.modules",
@@ -4460,8 +4460,8 @@
     },
     {
       "Path": "Source/AtlasGame/Framework/AtlasContent/AtlasContentEditor/Resources/atlas_authoring.py",
-      "Size": 67428,
-      "Sha256": "0a503480c905609b9b5e5a9fd877dfc4570787f2ab4a3165d824fdb52e15ce5a"
+      "Size": 70059,
+      "Sha256": "c13e10925675c64023375b372c7a895c8b0f663a9d0bbb46461dad5c548afb9c"
     },
     {
       "Path": "Source/AtlasGame/Framework/AtlasSettings/AtlasSettingsEditor/Resources/DataAssetIcons/AtlasAudioOutputOptionSource.png",
@@ -5000,8 +5000,8 @@
     },
     {
       "Path": "Tools/CookContentMod.py",
-      "Size": 24439,
-      "Sha256": "33b833e65def6642dfe2e0ec642d1fa01843d57d8662c9b96bf032b1d5313f94"
+      "Size": 26876,
+      "Sha256": "1cb7b8906c8d2b389250c83032f307bc263bc38c6f1d1db0d19dbdd58a16bf8f"
     },
     {
       "Path": "Tools/CreatePlayground.py",

@@ -15,8 +15,11 @@ Use <code>OutfitFirstPersonView</code> for the first-person mesh. Both are <b>Co
 and follow the character's pose automatically. If you started from the cone, add this component under the appropriate view.
 The outfit starter creates <code>CosmeticExample/MI_Outfit</code> inside your mod. For an existing mod, create a Material Instance in its Content folder
 and set its Parent to <code>/ElevatorCore/ModKit/Presentation/Materials/Character/MI_ModCharacter</code>.
-When converting the generic cone example to use these KLETKA assets, add <code>{"Name": "ElevatorCore", "Enabled": true}</code>
-to the existing <code>Plugins</code> array in your mod's own <code>.uplugin</code>. Keep its other entries and ContentId. Save and cook again.
+When converting the cone example, open <b>Content, Cook &amp; Publish → Validate Feature</b>.
+If your mod uses public KLETKA assets and lacks their plugin dependency, the wizard shows the plugin name and an affected asset.
+Choose <b>Yes</b> to update your mod and repeat validation. <b>Cook Mod</b> offers the same repair.
+For older editors, add or enable <code>{"Name": "ElevatorCore", "Enabled": true}</code> in the existing <code>Plugins</code>
+array of your mod's own <code>.uplugin</code>, restart the editor and validate again.
 Leave <b>Diffuse Texture</b> unchecked in layer zero to use the stock hero atlas
 (<code>/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_ggTextures</code>).
 For your own colors, import a texture into your mod, enable that override in <code>MI_Outfit</code> and select the texture.
@@ -45,8 +48,11 @@ then <strong>Cook Mod → Install Test Copy → Launch Game</strong>. Enable the
 Чтобы проверить физические тела на своей модели, открой её Skeletal Mesh и выбери <code>PA_ModBody</code> в поле <b>Asset Details → Physics Asset</b>.</p><p>
 Шаблон одежды создаёт <code>CosmeticExample/MI_Outfit</code> в папке твоего мода. В существующем моде можно создать Material Instance,
 выбрать родителем <code>/ElevatorCore/ModKit/Presentation/Materials/Character/MI_ModCharacter</code> и назначить экземпляр в слоты материала одежды под WorldView и FirstPersonView.
-При переходе с примера с конусом на ассеты KLETKA добавь <code>{"Name": "ElevatorCore", "Enabled": true}</code>
-в существующий массив <code>Plugins</code> своего <code>.uplugin</code>. Сохрани остальные зависимости и ContentId, затем повтори cook.
+При переходе с конуса на ассеты KLETKA открой <b>Content, Cook &amp; Publish → Validate Feature</b>.
+Если для публичного ассета нужна зависимость, визард покажет имя плагина и путь к ассету.
+Нажми <b>Yes</b>, чтобы записать зависимость в мод и повторить проверку. <b>Cook Mod</b> предлагает ту же починку.
+В старой версии редактора добавь или включи <code>{"Name": "ElevatorCore", "Enabled": true}</code> в массиве
+<code>Plugins</code> своего <code>.uplugin</code>, перезапусти редактор и повтори проверку.
 Для скиннинга используй <code>References/Body/SKM_ModBody.fbx</code> и <code>SKM_ModBody_FP.fbx</code>.
 Импортируй меш в свой мод, выбери скелет <code>SK_ModBody</code>. В <code>PA_ModBody</code> есть физические тела
 для предпросмотра. Оставь коллизию одежды выключенной. В акторе костюма выбери <code>OutfitWorldView</code> под
