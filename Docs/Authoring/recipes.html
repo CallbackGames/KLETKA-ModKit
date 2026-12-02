@@ -25,7 +25,8 @@ The game must provide settings presentation and a Global save profile that accep
 <li><code>/Game/AtlasExamples/NPC/BP_Guard</code>: an NPC authoring example.</li></ul>
 <p>The game supplies equipment and ability components, crafting stations, interaction execution
 and NPC spawning. The inventory example creates configured station and ingredient-pickup Blueprints; place them in a host map and add its interaction/visuals. Cosmetic definitions do not grant account entitlements.</p>
-<h2>Local multiplayer</h2><p>The public playground supports a listen server and additional PIE clients through the engine IP driver and NULL subsystem. Choose Play As Listen Server and two players. This tests gameplay replication; Steam/EOS authentication, invitations, entitlements and voice still require the matching game/provider environment.</p>
+<h2>Play your mod in the editor</h2><p>Press <strong>Play</strong> on the startup playground. Use WASD to move, the mouse to look, E to interact and F1/F2 to switch cameras. In the Mod Wizard, open <strong>Content, Cook &amp; Publish → Test in Editor</strong> to activate your selected mod. If your mod contains several outfits or items, select the one you want in the Content Browser first.</p>
+<p>Under <strong>Editor Playtest</strong>, enable <strong>Add a second player</strong> for a listen server and client. Stop PIE to continue editing. For the packaged game, select an installed game executable and choose <strong>Cook &amp; Test → Test in Game</strong>. Enable the mod in the isolated game copy and start a session.</p>
 <h2>Floors</h2><p>Use ordinary Engine WorldSettings and an Actor with the ElevatorCore
 component <strong>Le Floor Layout</strong> (<code>ULeFloorLayoutComponent</code>).
 Find it in the Actor Blueprint's <strong>Add Component</strong> menu. The generated

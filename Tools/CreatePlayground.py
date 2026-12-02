@@ -2,11 +2,27 @@
 """Generate a neutral, editable host using public Atlas owners and engine shapes.
 
 Run unattended on Entry with AtlasGameplayWorldSettings selected for new maps.
+When using -run=pythonscript, pass
+-ini:Engine:[/Script/NavigationSystem.NavigationSystemV1]:bWaitForAsyncLoadingBeforeBuildingNavigationAutomatically=False
+to allow the synchronous navmesh bake in a commandlet without editor ticks.
 The output directory must be new. No KLETKA art or private gameplay types are used.
 """
 import json
 from pathlib import Path
 import unreal
+
+
+def prepare_playground_world(world):
+    settings = world.get_world_settings()
+    settings.set_editor_property("force_no_precomputed_lighting", True)
+    for light_class in (unreal.DirectionalLight, unreal.SkyLight):
+        for actor in unreal.GameplayStatics.get_all_actors_of_class(world, light_class):
+            actor.modify()
+            actor.root_component.set_mobility(unreal.ComponentMobility.MOVABLE)
+    unreal.SystemLibrary.execute_console_command(world, "RebuildNavigation")
+    library = unreal.get_default_object(unreal.load_class(None, "/Script/AtlasContentEditor.AtlasPlaygroundAuthoringLibrary"))
+    if not library.call_method("HasWalkablePoint", (world, unreal.Vector(0, 0, 50), unreal.Vector(120, 120, 200))):
+        raise RuntimeError("The Playground player start has no walkable navigation.")
 
 
 def add_npc_loot(blueprint, pickup_class, item):
@@ -271,6 +287,7 @@ def create_playground(folder="/Game/AtlasExamples/Playground"):
     assets.extend([controller, hud])
     pawn = blueprint("BP_PlaygroundCharacter", unreal.AtlasModularCharacter)
     cube_component(pawn, "Body", (0.45, 0.45, 1.4))
+    component(pawn, unreal.AtlasAppearanceComponent, "Appearance")
     _, asc = component(pawn, unreal.AtlasAbilitySystemComponent, "AbilitySystem")
     asc.set_editor_property("replicates", True)
     component(pawn, unreal.AtlasPawnExtensionComponent, "PawnExtension")
@@ -423,6 +440,7 @@ def create_playground(folder="/Game/AtlasExamples/Playground"):
     actors.spawn_actor_from_class(npc_bp.generated_class(), unreal.Vector(800, 0, 110))
     nav = actors.spawn_actor_from_class(unreal.NavMeshBoundsVolume, unreal.Vector(500, 0, 150))
     nav.set_actor_scale3d(unreal.Vector(25, 25, 5))
+    prepare_playground_world(world)
     for asset in assets:
         if not unreal.EditorAssetLibrary.save_loaded_asset(asset, only_if_is_dirty=False):
             raise RuntimeError("Save failed: " + asset.get_path_name())

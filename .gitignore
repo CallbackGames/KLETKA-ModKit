@@ -533,6 +533,7 @@
 !/Build/ModKit/Generated/KletkaModKitPublicApiInventory.json
 !/Build/ModKit/Generated/ModKitSourceInputs.json
 !/Config/AtlasSaveHostCatalog.ini
+!/Config/DefaultEditorPerProjectUserSettings.ini
 !/Config/DefaultEngine.ini
 !/Config/DefaultGame.ini
 !/Config/DefaultInput.ini

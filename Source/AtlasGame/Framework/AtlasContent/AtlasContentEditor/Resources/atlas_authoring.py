@@ -8,9 +8,11 @@ import hashlib
 import importlib.util
 import os
 import json
+import math
 import re
 import runpy
 import subprocess
+import time
 import uuid
 from pathlib import Path
 
@@ -813,7 +815,7 @@ class Authoring:
                 fragment = prop(entry, "fragment")
                 if isinstance(fragment, unreal.AtlasGameplayGameFeatureFragment):
                     activated.update(prop(fragment, "plugin_names"))
-            if self.feature_name not in activated:
+            if self.feature_name not in activated and self.request.get("operation") != "preview_mod":
                 self.message("Selected Experience does not activate this feature. Add its independent Game Features pack before play.", experience, "error")
             self.message("Host-policy plan resolved. This does not prove actor capabilities, station reachability or gameplay execution.", experience)
         else:
@@ -852,6 +854,195 @@ class Authoring:
         (output / "launch.json").write_text(json.dumps(receipt, indent=2), encoding="utf-8")
         self.message("Separate play process launched. Check the Ready Experience and perform the recipe's gameplay steps. Log: " + str(output / "game.log"))
         self.result.update(success=True, summary="Play launched; gameplay acceptance has NOT been recorded.", launch=receipt)
+
+    def preview_mod(self):
+        self.validate()
+        mount = "/" + self.feature_name + "/"
+        registry = unreal.AssetRegistryHelpers.get_asset_registry()
+        rows = registry.get_assets_by_path(mount.rstrip("/"), recursive=True)
+        supported = ("AtlasCosmeticDefinition", "LeEnemyArchetypeDefinition", "AtlasInventoryItemDefinition",
+                     "AtlasGameplayExperienceLaunchDefinition", "World")
+        selected = {a.get_path_name() for a in unreal.EditorUtilityLibrary.get_selected_assets()}
+        candidates = []
+        for row in rows:
+            kind = str(row.asset_class_path.asset_name)
+            if kind in supported:
+                obj = row.get_asset()
+                if obj:
+                    candidates.append((kind, obj))
+        chosen = [entry for entry in candidates if entry[1].get_path_name() in selected]
+        # A mode's entry world and its launch definition form one scenario.
+        if not chosen:
+            for kind in ("AtlasGameplayExperienceLaunchDefinition", "AtlasCosmeticDefinition",
+                         "LeEnemyArchetypeDefinition", "AtlasInventoryItemDefinition", "World"):
+                chosen = [entry for entry in candidates if entry[0] == kind]
+                if chosen:
+                    break
+        if not selected.intersection(obj.get_path_name() for _, obj in chosen) and len(chosen) > 1 and chosen[0][0] == "AtlasInventoryItemDefinition":
+            # The item/recipe starter contains both the crafted product and its ingredient.
+            products = set()
+            for row in rows:
+                if str(row.asset_class_path.asset_name) == "AtlasCraftingRecipeDefinition":
+                    for effect in prop(row.get_asset(), "effects"):
+                        if isinstance(effect, unreal.AtlasCraftingProduceItemsEffect):
+                            products.update(prop(spec, "item_definition") for spec in prop(effect, "product_specs"))
+            outputs = [entry for entry in chosen if entry[1] in products]
+            if len(outputs) == 1:
+                chosen = outputs
+        if len(chosen) > 1:
+            names = ", ".join(sorted(obj.get_name() for _, obj in chosen))
+            raise ValueError(f"Select one asset in {mount} in the Content Browser to playtest: {names}")
+        kind, subject = chosen[0] if chosen else ("", None)
+        map_path = self.request.get("test_map") or ""
+        experience = unreal.load_asset(self.request["test_experience"]) if self.request.get("test_experience") else None
+        if kind == "AtlasGameplayExperienceLaunchDefinition":
+            entry = prop(subject, "entry_map")
+            if not map_path and entry:
+                map_path = entry.get_path_name()
+            if not experience:
+                exp_id = prop(subject, "gameplay_experience_id")
+                modes = [row.get_asset() for row in rows if str(row.asset_class_path.asset_name) == "AtlasGameplayExperienceDefinition"]
+                experience = next((mode for mode in modes if mode and unreal.SystemLibrary.get_primary_asset_id_from_object(mode) == exp_id), None)
+                if not experience:
+                    experience = unreal.SystemLibrary.get_soft_object_reference_from_primary_asset_id(exp_id)
+                if not experience:
+                    raise ValueError(f"Mode {subject.get_name()} cannot resolve its Experience {exp_id}.")
+        elif kind == "World" and not map_path:
+            map_path = subject.get_path_name()
+        playground = "/Game/AtlasExamples/Playground/"
+        map_path = map_path or playground + "L_Playground.L_Playground"
+        if not experience and not self.request.get("test_map") and kind != "World":
+            experience = unreal.load_asset(playground + "DA_PlaygroundExperience")
+        exp_id = unreal.SystemLibrary.get_primary_asset_id_from_object(experience) if experience else unreal.PrimaryAssetId()
+        api = unreal.get_default_object(unreal.AtlasContentAuthoringOptions)
+        error = api.call_method("StartModPreview", (self.feature, map_path, exp_id, bool(self.request.get("second_player"))))
+        if error:
+            raise ValueError(f"{self.feature_name}: {error}")
+        started = time.monotonic()
+        applied = False
+        equipped_pawn = None
+        rigs = {}
+        next_update = 0.0
+        appearance = None
+        def watch(_delta):
+            nonlocal applied, appearance, next_update, equipped_pawn
+            now = time.monotonic()
+            if now < next_update:
+                return
+            next_update = now + 0.1
+            try:
+                status = str(api.call_method("ModPreviewStatus"))
+                worlds = list(unreal.EditorLevelLibrary.get_pie_worlds(False))
+                if status in ("Playtest stopped.", "Editor playtest closed."):
+                    unreal.unregister_slate_post_tick_callback(handle)
+                    return
+                if not status.startswith(("Activating ", "Starting PIE ")):
+                    raise RuntimeError(status)
+                server = next((w for w in worlds if unreal.GameplayStatics.get_game_state(w)
+                               and unreal.GameplayStatics.get_game_state(w).has_authority()), None)
+                player = unreal.GameplayStatics.get_player_controller(server, 0) if server else None
+                pawn = player.get_controlled_pawn() if player else None
+                if not pawn:
+                    if time.monotonic() - started > 90:
+                        raise RuntimeError(f"No possessed player on {map_path} after 90 seconds.")
+                    return
+                if kind == "AtlasCosmeticDefinition":
+                    self.update_preview_rigs(worlds, pawn, rigs, subject)
+                    if equipped_pawn != pawn:
+                        applied = False
+                        appearance = None
+                        equipped_pawn = pawn
+                if not applied:
+                    appearance = self.place_preview_subject(server, pawn, kind, subject)
+                    applied = True
+                if appearance:
+                    owner, registration = appearance
+                    realization = owner.get_realization_result(registration)
+                    if realization.failure:
+                        raise ValueError(f"{subject.get_name()}: {realization.failure}")
+                    if not owner.get_spawned_part_actors_for_handle(registration):
+                        if now - started > 90:
+                            raise ValueError(f"{subject.get_name()}: the appearance actor did not spawn.")
+                        return
+                    appearance = None
+                    unreal.log(f"Mod playtest equipped {subject.get_path_name()} on {pawn.get_path_name()}.")
+                if kind != "AtlasCosmeticDefinition":
+                    unreal.log(f"Mod playtest ready: {mount} on {map_path}, previewing {subject or self.feature}")
+                    unreal.unregister_slate_post_tick_callback(handle)
+            except Exception as exc:
+                unreal.unregister_slate_post_tick_callback(handle)
+                message = f"Mod playtest {self.feature_name}: {exc}"
+                unreal.log_error(message)
+                if not self.request.get("headless"):
+                    unreal.EditorDialog.show_message("Mod playtest", message, unreal.AppMsgType.OK)
+        handle = unreal.register_slate_post_tick_callback(watch)
+        self.result.update(success=True, summary=f"Starting {self.feature_name} on {map_path}.")
+
+    def update_preview_rigs(self, worlds, host, rigs, subject):
+        # The stock fitting assets live in the public kit. Keep all changes on PIE pawns.
+        for world in worlds:
+            for pawn in unreal.GameplayStatics.get_all_actors_of_class(world, unreal.Character):
+                if not pawn.player_state or pawn.player_state.get_editor_property("PlayerId") != host.player_state.get_editor_property("PlayerId"):
+                    continue
+                mesh = pawn.mesh
+                key = pawn.get_path_name()
+                if key not in rigs:
+                    if mesh.skeletal_mesh_asset:
+                        continue
+                    body = unreal.load_asset("/ElevatorCore/Characters/Cosmetics/Hero_00/Visuals/Skeletal/SKMP_Hero_00_Body")
+                    root = "/Game/Characters/Player/Mannequin/Animations/Locomotion/Unarmed/"
+                    idle = unreal.load_asset(root + "MM_Unarmed_Idle_Ready")
+                    walk = unreal.load_asset(root + "Walk/MM_Unarmed_Walk_Fwd")
+                    if not all((body, idle, walk)):
+                        raise ValueError("The stock fitting mesh or idle/walk animation is missing from this kit.")
+                    mesh.set_skeletal_mesh_asset(body)
+                    mesh.set_relative_location_and_rotation(unreal.Vector(0,0,-pawn.capsule_component.get_scaled_capsule_half_height()),
+                                                           unreal.Rotator(yaw=-90), False, True)
+                    mesh.set_editor_property("visibility_based_anim_tick_option", unreal.VisibilityBasedAnimTickOption.ALWAYS_TICK_POSE_AND_REFRESH_BONES,
+                                             notify_mode=unreal.PropertyAccessChangeNotifyMode.NEVER)
+                    # A head or accessory needs a visible body underneath it.
+                    mesh.set_visibility(subject.slot_tag != tag("AccountEconomy.Equipment.Slot.Body"), False)
+                    for component in pawn.get_components_by_class(unreal.StaticMeshComponent):
+                        if component.get_name().removesuffix("_GEN_VARIABLE") == "Body":
+                            component.set_visibility(False, False)
+                    rigs[key] = [idle, walk, None]
+                rig = rigs[key]
+                velocity = pawn.get_velocity()
+                moving = math.hypot(velocity.x, velocity.y) > 5
+                if rig[2] != moving:
+                    mesh.play_animation(rig[int(moving)], True)
+                    rig[2] = moving
+
+    def place_preview_subject(self, world, pawn, kind, subject):
+        if kind == "AtlasCosmeticDefinition":
+            owner = pawn.get_component_by_class(unreal.AtlasAppearanceComponent)
+            if not owner:
+                raise ValueError("The test pawn needs an Atlas Appearance component to wear this cosmetic.")
+            registered = unreal.get_engine_subsystem(unreal.AtlasModCosmeticRegistry).get_selectable_cosmetics()
+            if not registered or subject not in registered[0]:
+                raise ValueError(f"{subject.get_name()} is absent from the active mod wardrobe registry.")
+            handle = owner.add_cosmetic_definition(subject, tag("Cosmetic.Source.User.Mod"), unreal.GameplayTag())
+            return owner, handle
+        elif kind in ("LeEnemyArchetypeDefinition", "AtlasInventoryItemDefinition"):
+            cls = prop(subject, "pawn_class") if kind == "LeEnemyArchetypeDefinition" else unreal.load_class(
+                None, "/Game/AtlasExamples/Playground/BP_IngredientPickup.BP_IngredientPickup_C")
+            if not cls:
+                raise ValueError(f"No spawn class for {subject.get_path_name()}")
+            location = pawn.get_actor_location() + pawn.get_actor_forward_vector() * 220
+            transform = unreal.Transform(location=location)
+            gameplay = unreal.get_default_object(unreal.GameplayStatics)
+            actor = gameplay.call_method("BeginDeferredActorSpawnFromClass", (world, cls, transform,
+                        unreal.SpawnActorCollisionHandlingMethod.ADJUST_IF_POSSIBLE_BUT_DONT_SPAWN_IF_COLLIDING))
+            if not actor:
+                raise ValueError("No clear space in front of the player for " + subject.get_name())
+            gameplay.call_method("FinishSpawningActor", (actor, transform))
+            if kind == "LeEnemyArchetypeDefinition":
+                actor.spawn_default_controller()
+            else:
+                actor.replace_world_item(subject, 1)
+                if actor.get_item_definition() != subject:
+                    actor.destroy_actor()
+                    raise ValueError(f"Pickup could not initialize {subject.get_path_name()}")
 
     def test_enemy_client(self):
         feature = load(self.request.get("feature"), unreal.GameFeatureData)
@@ -932,19 +1123,29 @@ class Authoring:
             summary = tools["release_summary"](self.project, manifest, receipt, job)
             self.result.update(success=True, summary="\n".join(f"{k}: {v}" for k, v in summary.items()), release=summary)
             return
-        if operation in ("cook_mod", "prepare_publish", "publish_mod", "update_release"):
+        if operation in ("cook_mod", "test_in_game", "prepare_publish", "publish_mod", "update_release"):
+            if operation == "test_in_game":
+                for entry in unreal.AssetRegistryHelpers.get_asset_registry().get_assets_by_path("/" + name, recursive=True):
+                    asset = entry.get_asset()
+                    if asset and self.require("AtlasContentAuthoringOptions").is_asset_dirty(asset):
+                        self.save_asset(asset)
             self.validate()
             for entry in unreal.AssetRegistryHelpers.get_asset_registry().get_assets_by_path("/" + name, recursive=True):
                 asset = entry.get_asset()
                 if not asset or self.require("AtlasContentAuthoringOptions").is_asset_dirty(asset):
                     raise ValueError("Save this asset before cooking: " + str(entry.object_path if hasattr(entry, "object_path") else entry.package_name))
-        if operation == "cook_mod":
+        if operation in ("cook_mod", "test_in_game"):
             engine = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.engine_dir()))
             job_path = tools["start"](self.project, plugin, engine, self.request.get("game_executable", ""))
             self.message("Cook started in the background. Use Build Status; diagnostics: " + str(job_path.parent))
             self.result.update(success=True, summary="Cook started. Editing can continue, but changing this mod invalidates the result.", job=str(job_path))
+            if operation == "test_in_game":
+                self.follow_test_cook(tools, plugin, job_path)
+                self.result["summary"] = "Cooking this mod. Its isolated test copy will open in the game when ready."
             return
         job_path = tools["current_job"](self.project, plugin)
+        if self.request.get("expected_job") and str(job_path) != self.request["expected_job"]:
+            raise ValueError("This playtest was superseded by a newer cook.")
         job = tools["read"](job_path)
         admission = job.get("ReceivingGameCheck", {})
         admission_note = ""
@@ -1030,6 +1231,35 @@ class Authoring:
         self.message("Game launched with the isolated mod installation. In Mods, enable the mod if disabled; include it when hosting a local session. Launching alone does not prove activation or gameplay. Log: " + launch["Log"])
         self.result.update(success=True, summary="Game launched. Open Mods → Installed to inspect the test copy." + admission_note, launch=launch)
 
+    def follow_test_cook(self, tools, plugin, job_path):
+        next_check = 0.0
+        def watch(_delta):
+            nonlocal next_check
+            now = time.monotonic()
+            if now < next_check:
+                return
+            next_check = now + 1
+            try:
+                job = tools["read"](job_path)
+                if job["Status"] in ("starting", "cooking"):
+                    return
+                if job["Status"] != "cooked":
+                    raise ValueError(job.get("Error") or job["Status"])
+                request = dict(self.request, operation="launch_mod", expected_job=str(job_path))
+                result = Authoring(request).run()
+                if not result["success"]:
+                    raise ValueError(result["summary"])
+                unreal.log("Mod playtest: " + result["summary"])
+            except Exception as exc:
+                unreal.unregister_slate_post_tick_callback(handle)
+                message = f"Test in Game stopped for {plugin.stem}: {exc}\n{job_path}"
+                unreal.log_error(message)
+                if not self.request.get("headless"):
+                    unreal.EditorDialog.show_message("Test in Game", message, unreal.AppMsgType.OK)
+                return
+            unreal.unregister_slate_post_tick_callback(handle)
+        handle = unreal.register_slate_post_tick_callback(watch)
+
     def run(self):
         try:
             operation = self.request.get("operation", "preview")
@@ -1046,9 +1276,9 @@ class Authoring:
                 self.measure_shot()
             elif operation in ("capture_setting", "compare_setting"):
                 self.profile_setting(operation == "capture_setting")
-            elif operation in ("check_modio_target", "release_summary", "cook_mod", "cook_status", "install_mod", "launch_mod", "playtest_pass", "playtest_fail", "prepare_publish", "publish_mod", "update_release"):
+            elif operation in ("check_modio_target", "release_summary", "cook_mod", "test_in_game", "cook_status", "install_mod", "launch_mod", "playtest_pass", "playtest_fail", "prepare_publish", "publish_mod", "update_release"):
                 self.packaged()
-            elif operation in ("create", "resume", "validate", "play", "test_enemy_client"):
+            elif operation in ("create", "resume", "validate", "play", "preview_mod", "test_enemy_client"):
                 getattr(self, operation)()
             else:
                 raise ValueError("Unknown operation: " + operation)

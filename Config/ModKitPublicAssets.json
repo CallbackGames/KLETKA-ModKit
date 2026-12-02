@@ -822,6 +822,11 @@
       "Description": "Editor-driven asynchronous cook and compatible-game workflow; uses canonical cooker and native install journal."
     },
     {
+      "Source": "Build/ModKit/Templates/Config/DefaultEditorPerProjectUserSettings.ini",
+      "Destination": "Config/DefaultEditorPerProjectUserSettings.ini",
+      "Description": "Give the playground keyboard and mouse focus on the first Play."
+    },
+    {
       "Source": "Build/ModKit/Templates/Config/DefaultInput.ini",
       "Destination": "Config/DefaultInput.ini",
       "Description": "Input mappings for the public playable playground; gameplay execution remains in canonical owner components.",
