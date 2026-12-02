@@ -192,11 +192,11 @@ def populate_entity(plugin_name, content_id, kind):
     assets = []
     parent = unreal.Actor
     if kind in ("Enemy", "Boss"):
-        examples = unreal.AtlasNPCExampleLibrary.create_combat_guard(folder + "/NPC")
+        examples = unreal.AtlasNPCExampleLibrary.create_combat_guard(folder + "/NPC", plugin_name + "_Guard")
         if not examples or examples[1]:
             raise RuntimeError("Combat guard authoring failed: " + str(examples))
         assets.extend(examples[0])
-        parent = next(a for a in assets if a.get_name() == "BP_ExampleGuard").generated_class()
+        parent = next(a for a in assets if a.get_name() == "BP_" + plugin_name + "_Guard").generated_class()
     factory = unreal.BlueprintFactory()
     factory.set_editor_property("parent_class", parent)
     actor = tools.create_asset("BP_Example" + kind, folder, unreal.Blueprint, factory)

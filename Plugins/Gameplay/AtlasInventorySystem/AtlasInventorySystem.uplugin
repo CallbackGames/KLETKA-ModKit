@@ -53,7 +53,7 @@
         "Id": "AtlasInventory.ItemRecipe",
         "Category": "Items & crafting",
         "Label": "Item and recipe",
-        "Description": "Creates two item definitions, a crafting recipe, a registered inventory content set, and station/pickup Blueprints. Supply game visuals and authorized interaction.",
+        "Description": "Creates two item definitions, a crafting recipe, a registered inventory content set, and station/pickup Blueprints. Includes an editable player-inventory access policy and a server-side workbench interaction.",
         "Recipe": "Docs/Examples/CreateInventoryModExample.py",
         "RequiredPlugins": [
           "AtlasInventorySystem"
@@ -67,7 +67,7 @@
           "InventoryExample/BP_IngredientPickup"
         ],
         "NextSteps": [
-          "Place BP_ExampleStation and BP_IngredientPickup in your test host. Connect the player's authorized interaction to Submit Craft before trying the station.",
+          "Place BP_ExampleStation and BP_IngredientPickup in your test host. Interact with the workbench while carrying the ingredient. Edit BP_WorkbenchPolicy to change access and GA_WorkbenchCraft to change the exchange.",
           "Pick up one DA_Ingredient on the PIE host. In Content, Cook & Publish choose PIE gameplay checks > Measure crafting exchange, use the station once, then measure again. The default recipe should show ingredient -1 and product +1. Verify the inventory on a joining client as well.",
           "Edit DA_Ingredient, DA_ExampleItem and DA_ExampleRecipe, then repeat the exchange before cooking. Add Inventory Content already registers both item definitions."
         ]

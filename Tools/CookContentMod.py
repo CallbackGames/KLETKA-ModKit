@@ -7,6 +7,8 @@ runtime certification; retain the receipt and test the result in its base game.
 import argparse
 import hashlib
 import json
+import os
+import tempfile
 import re
 from pathlib import Path
 import shutil
@@ -139,7 +141,7 @@ def verify_sdk_inputs(project, sdk, release, platform_folder, packages, declared
         pending.extend(p["Name"] for p in read(source).get("Plugins", []) if p.get("Enabled") and p["Name"] in descriptors)
         used_files.update(p for p in inventory if p.startswith(directory + "/Config/"))
     prefix = "Releases/" + release + "/"
-    used_files.update(p for p in inventory if p.startswith("Config/") or p.startswith(prefix + platform_folder + "/")
+    used_files.update(p for p in inventory if (p.startswith("Config/") and p != "Config/ModKitPublishing.json") or p.startswith(prefix + platform_folder + "/")
                       or p == prefix + "cooking-base.json")
     verified = []
     for relative in sorted(used_files.intersection(inventory)):
@@ -218,6 +220,81 @@ def record_dependencies(base, platform, direct, cooked_imports, author_native, r
     return "Recorded %d released game and native dependencies." % len(required)
 
 
+def provider_index(project, platform, plugin_name):
+    return project.parent / "Saved/AtlasAuthoring/CookedDependencies" / platform / (plugin_name + ".json")
+
+
+def source_asset_fingerprints(content):
+    return {p.relative_to(content).as_posix(): sha(p) for p in content.rglob("*")
+            if p.suffix.lower() in (".umap", ".uasset") and p.is_file()}
+
+
+def save_provider_index(project, plugin, platform, package, cooked_assets, content_prefix, source_hashes, manifest_hash):
+    # This local index is only an authoring aid. The installed package keeps its usual AMS receipt.
+    content = plugin.parent / "Content"
+    files = {}
+    for cooked_path in cooked_assets:
+        relative = cooked_path[len(content_prefix):]
+        if relative not in source_hashes or sha(content / relative) != source_hashes[relative]:
+            raise ValueError(f"{relative} changed during cook. Save your changes and cook again.")
+        files[relative] = source_hashes[relative]
+    index = provider_index(project, platform, plugin.stem)
+    index.parent.mkdir(parents=True, exist_ok=True)
+    data = {"Package": str(package), "ReceiptSha256": sha(package / "ams_cooked.json"),
+            "SourceManifestSha256": manifest_hash, "Assets": files}
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=index.parent, delete=False) as tmp:
+        json.dump(data, tmp, sort_keys=True)
+    os.replace(tmp.name, index)
+
+
+def find_cooked_providers(project, plugin, manifest, declared_plugins, platform, base_hash, packages):
+    external = {}
+    root = project.parent / "Plugins/GameFeatures"
+    required_ids = set(manifest["package"].get("dependencies", []))
+    for mount in sorted({p.split("/")[1] for p in packages if p.startswith("/") and p.count("/") >= 2}):
+        if mount == plugin.stem:
+            continue
+        provider = root / mount
+        source_manifest = provider / "ams_manifest.json"
+        if not source_manifest.is_file():
+            continue
+        identity = read(source_manifest)["contentId"]
+        if mount not in declared_plugins or identity not in required_ids:
+            raise ValueError(f"Assets from {mount} require an enabled {mount}.uplugin dependency and AMS content dependency {identity}.")
+        help_text = f"Cook {mount} ({identity}) for this platform and cooking base first."
+        index = provider_index(project, platform, mount)
+        if not index.is_file():
+            raise ValueError(help_text)
+        info = read(index)
+        package = Path(info["Package"])
+        receipt_path = package / "ams_cooked.json"
+        if (not receipt_path.is_file() or sha(receipt_path) != info["ReceiptSha256"]
+                or sha(source_manifest) != info["SourceManifestSha256"]):
+            raise ValueError(help_text)
+        receipt = read(receipt_path)
+        if (receipt["ContentId"] != identity or receipt["PluginName"] != mount or receipt["Platform"] != platform
+                or receipt["BaseRegistrySha256"] != base_hash):
+            raise ValueError(help_text)
+        for payload in receipt["Files"]:
+            path = (package / payload["Path"]).resolve()
+            if not path.is_relative_to(package) or not path.is_file() or sha(path) != payload["Sha256"]:
+                raise ValueError(help_text)
+        if sha(provider / (mount + ".uplugin")) != sha(package / (mount + ".uplugin")):
+            raise ValueError(help_text)
+        content = (provider / "Content").resolve()
+        for relative, fingerprint in info["Assets"].items():
+            source = (content / relative).resolve()
+            if (not source.is_relative_to(content) or source.suffix not in (".umap", ".uasset")
+                    or not source.is_file() or sha(source) != fingerprint):
+                raise ValueError(help_text)
+            name = "/" + mount + "/" + source.relative_to(content).with_suffix("").as_posix()
+            external[name] = source
+        missing = {p for p in packages if p.startswith("/" + mount + "/")} - external.keys()
+        if missing:
+            raise ValueError(f"{mount} did not export {', '.join(sorted(missing))}. " + help_text)
+    return external
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sdk-project", type=Path, required=True)
@@ -248,18 +325,22 @@ def main():
     assert base.is_relative_to(releases), "Base release name escapes its root"
     assert (base.parent / "Metadata/DevelopmentAssetRegistry.bin").is_file(), "IoStore requires the base development registry"
     source_manifest = plugin.parent / "ams_manifest.json"
+    manifest_hash = sha(source_manifest)
+    descriptor_hash = sha(plugin)
     manifest = read(source_manifest)
     assert manifest["package"]["pluginName"] == plugin.stem, "Manifest and descriptor names differ"
     assert args.platform in manifest["package"]["artifacts"], "Author an explicit artifact for the selected target platform first"
     # Only narrowly validated tag configuration belongs to an external cooked mod.
     tag_files = sorted((plugin.parent / "Config/Tags").glob("*.ini"))
     config_files = [p for p in (plugin.parent / "Config").rglob("*") if p.is_file()]
-    assert set(config_files) == set(tag_files), "Only direct Config/Tags/*.ini files are delivered; move gameplay configuration into owner assets/actions"
     output.mkdir(parents=True)
     report = {"SchemaVersion": 1, "Success": False, "Stage": "ValidateManifestAndAssets", "PluginName": plugin.stem,
               "SdkReleaseManifestSha256": sha(release), "BaseRelease": args.base_release, "Platform": args.platform,
               "BaseRegistrySha256": sha(base), "SdkProject": str(project), "Output": str(output)}
     try:
+        unsupported = set(config_files).difference(tag_files, [plugin.parent / "Config/AtlasSaveSchemas.json"])
+        if unsupported:
+            raise ValueError("Unsupported mod configuration: " + ", ".join(sorted(str(p.relative_to(plugin.parent)) for p in unsupported)))
         # The editor and runtime share the same native validator; do not maintain a
         # second parser in this cooker. Its output is required before starting UAT.
         declared_contract = manifest["package"].get("compatibilityHash")
@@ -279,7 +360,6 @@ def main():
             + "for asset in assets:\n"
             + "    direct.add(str(asset.asset_class_path.package_name))\n"
             + "    direct.update(str(p) for p in registry.get_dependencies(asset.package_name, options) or [])\n"
-            + "    if str(asset.asset_class_path.asset_name) == 'World': continue\n"
             + "    state, errors, warnings = validator.is_asset_valid(asset, unreal.DataValidationUsecase.MANUAL)\n"
             + "    messages.extend(str(asset.package_name) + ': ' + str(e) for e in errors)\n"
             + "    valid = valid and state != unreal.DataValidationResult.INVALID and not errors\n"
@@ -301,6 +381,7 @@ def main():
             detail = describe_preflight_failure(plugin, descriptor, sdk, project.parent / "Config/ModKitPublicAssets.json", reasons)
             raise ValueError("Manifest/asset preflight failed. " + detail)
         report["Stage"] = "CookAndStage"
+        source_hashes = source_asset_fingerprints(plugin.parent / "Content")
         tag_hashes = {str(path): sha(path) for path in tag_files}
         cmd = [str(engine / "Engine/Build/BatchFiles/RunUAT.bat"), "BuildCookRun", "-WaitForUATMutex",
                "-project=" + str(project), "-platform=" + args.platform,
@@ -312,12 +393,19 @@ def main():
                "-stagingdirectory=" + str(output / "Stage"), "-cookoutputdir=" + str(output / "Cook" / cook_platform),
                # Keep tag config only in its individually hashed loose delivery.
                # UAT otherwise also stages plugin Config inside the PAK.
-               '-ini:PakFileRules:[AtlasModLooseTags]:bExcludeFromPaks=true,[AtlasModLooseTags]:bOverrideChunkManifest=true,[AtlasModLooseTags]:Files=.../Config/Tags/*.ini',
+               '-ini:PakFileRules:[AtlasModLooseTags]:bExcludeFromPaks=true,[AtlasModLooseTags]:bOverrideChunkManifest=true,[AtlasModLooseTags]:Files=.../Config/Tags/*.ini,[AtlasModAuthoringSchema]:bExcludeFromPaks=true,[AtlasModAuthoringSchema]:bOverrideChunkManifest=true,[AtlasModAuthoringSchema]:Files=.../Config/AtlasSaveSchemas.json',
                '-AdditionalCookerOptions=-CookAgainstFixedBase -SkipZenStore -CookSkipRequests -CookDir="'
                + str(plugin.parent / "Content") + '" -NoLogTimes -nullrhi -RenderOffScreen -unattended -UserDir="'
                # UAT strips a trailing quote from this whole option value. Keep a
                # final standalone flag so the inner UserDir quote remains paired.
                + str(output / "CookerUser") + '" -NoSplash']
+        providers = find_cooked_providers(project, plugin, manifest, declared_plugins, args.platform,
+                                          report["BaseRegistrySha256"], report["TagPreflight"]["Dependencies"])
+        if providers:
+            assets_file = output / "dependency-assets.txt"
+            assets_file.write_text("\n".join(sorted(path.as_posix() for path in providers.values())) + "\n", encoding="utf-8")
+            cmd[-1] += ' -ExtraReleaseVersionAssets="' + assets_file.as_posix() + '" -NoSplash'
+            report["CookedProviderPackages"] = sorted(providers)
         report["Command"] = cmd
         with (output / "uat.log").open("w", encoding="utf-8") as log:
             code = subprocess.call(cmd, stdout=log, stderr=subprocess.STDOUT)
@@ -385,12 +473,14 @@ def main():
             contracts = imports.get("NativeContracts", {})
         compatibility = {"BaseRegistrySha256": sha(base)}
         report["Stage"] = "CheckCookDependencies"
-        report["CookCompatibility"] = record_dependencies(base, args.platform, dependencies, cooked_imports,
+        report["CookCompatibility"] = record_dependencies(base, args.platform, dependencies - providers.keys(), cooked_imports,
                                                             author_native, compatibility, contracts)
         inputs = dependencies.union(compatibility.get("RequiredPackages", {}))
         report["VerifiedSdkInputs"] = verify_sdk_inputs(project, sdk, args.base_release, cook_platform, inputs, declared_plugins)
         stage = output / "Stage"
         report["Stage"] = "AssemblePackage"
+        if sha(source_manifest) != manifest_hash or sha(plugin) != descriptor_hash:
+            raise ValueError("The manifest or plugin descriptor changed during cook. Save your changes and cook again.")
         paks = list(stage.rglob("*.pak"))
         assert len(paks) == 1, "Expected exactly one plugin container; inspect staging before export"
         pak = paks[0]
@@ -432,6 +522,7 @@ def main():
         # Each archive delivers only the selected platform; keep other targets in the author's source.
         manifest["package"]["artifacts"] = {args.platform: artifact}
         (package / "ams_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        save_provider_index(project, plugin, args.platform, package, cooked_assets, content_prefix, source_hashes, manifest_hash)
         report.update(Success=True, Stage="PackageCreated", Package=str(package), CookedReceiptSha256=sha(receipt), Files=cooked["Files"])
     except Exception as exc:
         report["Failure"] = str(exc)

@@ -94,29 +94,11 @@ def populate_template(plugin_name, content_id, *, catalog_firearm=False):
             item.set_editor_property("fragments", [*item.get_editor_property("fragments"), equippable])
         assets.append(item)
     pickup = unreal.load_asset(folder + "/BP_IngredientPickup")
-    unreal.BlueprintEditorLibrary.reparent_blueprint(pickup, unreal.AtlasInteractiveWorldCollectable)
-    add_mesh(pickup, "PickupMesh", None, mesh, material)
-    if not unreal.BlueprintEditorLibrary.compile_blueprint(pickup):
-        raise RuntimeError("Could not compile the pickup.")
-    defaults = unreal.get_default_object(pickup.generated_class())
-    ref = unreal.ComponentReference()
-    ref.set_editor_property("component_property", "PickupMesh")
-    defaults.set_editor_property("item_presentation_mesh", ref)
-    seed = unreal.AtlasContainerInitialItem()
-    seed.set_editor_property("item_definition", unreal.load_asset(folder + "/DA_Ingredient"))
-    seed.set_editor_property("stack_count", 1)
-    container = defaults.get_component_by_class(unreal.AtlasInventorySingleItemContainerComponent)
-    container.set_editor_property("initial_contents_mode", unreal.AtlasContainerInitialContentsMode.AUTHORED_ITEMS)
-    container.set_editor_property("initial_item", seed)
-    option = data_asset("IO_PickupItem", unreal.AtlasInteractionOption)
-    option.set_editor_property("default_display_text", "Pick up ingredient")
-    execution = option.get_editor_property("execution")
-    if not execution.import_text('/Script/AtlasInteraction.AtlasInteractionActionExecution(Endpoint=Target,Action=(TagName="Interaction.Operation.Inventory.Pickup"))'):
-        raise RuntimeError("The public pickup action is unavailable.")
-    option.set_editor_property("execution", execution)
-    profile = data_asset("IP_ItemPickup", unreal.AtlasInteractionProfile)
-    profile.set_editor_property("options", [option])
-    defaults.get_component_by_class(unreal.AtlasInteractionTargetComponent).set_editor_property("interaction_profile", profile)
+    sub = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    lib = unreal.SubobjectDataBlueprintFunctionLibrary
+    meshes = [lib.get_object_for_blueprint(lib.get_data(h), pickup) for h in sub.k2_gather_subobject_data_for_blueprint(pickup)]
+    pickup_mesh = next(c for c in meshes if isinstance(c, unreal.StaticMeshComponent) and c.get_name().startswith("PickupMesh"))
+    pickup_mesh.set_material(0, material)
     assets.append(pickup)
     for asset in assets:
         if not unreal.EditorAssetLibrary.save_loaded_asset(asset, only_if_is_dirty=False):

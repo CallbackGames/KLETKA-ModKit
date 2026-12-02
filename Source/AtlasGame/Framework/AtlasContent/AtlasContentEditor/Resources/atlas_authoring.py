@@ -206,7 +206,16 @@ class Authoring:
             self.source = load(r.get("base_experience"), self.require("AtlasGameplayExperienceDefinition"))
             if not prop(self.source, "pack_ids") and prop(self.source, "packs"):
                 raise ValueError("Migrate legacy Packs to Pack IDs using the owner tool before creating a variant.")
-            self.names = ["DA_" + self.feature_name + "_" + self.name, "PACK_" + self.feature_name + "_" + self.name]
+            suffix = self.feature_name + "_" + self.name
+            self.names = [prefix + suffix for prefix in ("DA_", "PACK_", "Launch_", "L_")]
+            self.playground_pawn = None
+            for fragment in prop(self.source, "fragments"):
+                if isinstance(fragment, unreal.PawnSetupFragment):
+                    pawn_class = prop(fragment, "default_pawn_class")
+                    if pawn_class and pawn_class.get_path_name() == "/Game/AtlasExamples/Playground/BP_PlaygroundCharacter.BP_PlaygroundCharacter_C":
+                        self.playground_pawn = load("/Game/AtlasExamples/Playground/BP_PlaygroundCharacter", unreal.Blueprint)
+                        self.names.extend(["BP_" + suffix + "_Character", "DA_" + suffix + "_EquipmentRig"])
+                        break
         else:
             raise ValueError("Unsupported recipe: " + self.recipe)
         if self.source:
@@ -305,7 +314,10 @@ class Authoring:
         if not package.startswith(prefix):
             raise ValueError("Operation asset is outside its feature: " + asset_path)
         base = self.descriptor_paths[self.feature_name].parent / "Content"
-        path = (base / (package[len(prefix):] + ".uasset")).resolve()
+        relative = package[len(prefix):]
+        path = (base / (relative + ".uasset")).resolve()
+        if path.with_suffix(".umap").is_file():
+            path = path.with_suffix(".umap")
         if not path.is_relative_to(base.resolve()):
             raise ValueError("Invalid operation asset path.")
         return path
@@ -342,8 +354,22 @@ class Authoring:
 
     def save_asset(self, asset):
         # A single seam for failure-injection acceptance; production always uses the owner editor save.
-        if not unreal.EditorAssetLibrary.save_loaded_asset(asset, only_if_is_dirty=False):
+        saved = (unreal.AtlasContentAuthoringOptions.save_mode_entry_map(asset) if isinstance(asset, unreal.World)
+                 else unreal.EditorAssetLibrary.save_loaded_asset(asset, only_if_is_dirty=False))
+        if not saved:
             raise RuntimeError("Could not save " + asset.get_path_name() + ". Review the operation journal, then Resume Save; no asset is recreated.")
+
+    def save_operation_asset(self, asset):
+        path = asset.get_path_name()
+        previous = self.journal["saved"].get(path)
+        if previous:
+            if self.disk_hash(path) != previous or unreal.AtlasContentAuthoringOptions.is_asset_dirty(asset):
+                raise RuntimeError("Previously saved operation asset changed; preserved without overwrite: " + path)
+            return
+        self.save_asset(asset)
+        self.journal["saved"][path] = self.disk_hash(path)
+        self.write_journal()
+        self.message("Saved", asset)
 
     def commit(self):
         prepared_types = []
@@ -366,22 +392,20 @@ class Authoring:
         primary_assets = [asset for asset in self.assets if asset.get_path_name() in primary_paths]
         if not registration.refresh_created_primary_assets(primary_assets):
             raise RuntimeError("Primary Asset registration failed. Check the owner's type in Asset Manager settings and resolve conflicting IDs before Resume Save.")
+        # Owner validators resolve preloaded classes through the on-disk Asset Registry.
+        for path in self.journal.get("preload_assets", []):
+            blueprint = next(asset for asset in self.assets if asset.get_path_name() == path)
+            self.validate_asset(blueprint)
+            self.fail_if_errors()
+            self.save_operation_asset(blueprint)
+            unreal.AssetRegistryHelpers.get_asset_registry().scan_modified_asset_files([str(self.disk_path(path))])
         for asset in self.assets:
             self.validate_asset(asset)
         self.fail_if_errors()
         self.journal["phase"] = "saving"
         self.write_journal()
         for asset in self.assets:
-            path = asset.get_path_name()
-            previous = self.journal["saved"].get(path)
-            if previous:
-                if self.disk_hash(path) != previous or unreal.AtlasContentAuthoringOptions.is_asset_dirty(asset):
-                    raise RuntimeError("Previously saved operation asset changed; preserved without overwrite: " + path)
-                continue
-            self.save_asset(asset)
-            self.journal["saved"][path] = self.disk_hash(path)
-            self.write_journal()
-            self.message("Saved", asset)
+            self.save_operation_asset(asset)
         if self.disk_hash(self.feature.get_path_name()) != self.journal["feature_before"]:
             raise RuntimeError("The Game Feature changed on disk after preparation. Preserved without overwriting its actions; review the journal.")
         if unreal.AtlasContentAuthoringOptions.is_asset_dirty(self.feature):
@@ -474,6 +498,23 @@ class Authoring:
             self.message("Place BP_LuaActor in your floor and call TriggerScript from an authorized interaction. It reads Door State, passes a copied context to Lua API 2, filters the returned channel and calls Set Door Opened. Live changes and quiet restore project the same panel pose. SaveState uses world group " + self.lua_group + "; disk writes remain explicit. BeginPlay only reads the door state; it does not run Lua.", blueprint)
         else:
             experience = self.duplicate(self.source, self.names[0])
+            if self.playground_pawn:
+                pawn = self.duplicate(self.playground_pawn, self.names[4])
+                # The public playground pawn carries a demo weapon and equipment rig that only exist in the SDK.
+                sub = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+                lib = unreal.SubobjectDataBlueprintFunctionLibrary
+                components = (lib.get_object_for_blueprint(lib.get_data(h), pawn) for h in sub.k2_gather_subobject_data_for_blueprint(pawn))
+                equipment = next(c for c in components if isinstance(c, unreal.AtlasPlayerEquipmentComponent))
+                rig = self.duplicate(prop(equipment, "presentation_profile"), self.names[5])
+                rig.set_editor_property("rig_id", self.namespace + ".Rig")
+                equipment.set_editor_property("presentation_profile", rig)
+                equipment.set_editor_property("fallback_equipment", [])
+                if not unreal.BlueprintEditorLibrary.compile_blueprint(pawn):
+                    raise RuntimeError("The new mode's pawn did not compile.")
+                self.journal["preload_assets"] = [pawn.get_path_name()]
+                for setup in prop(experience, "fragments"):
+                    if isinstance(setup, unreal.PawnSetupFragment) and prop(setup, "default_pawn_class") == self.playground_pawn.generated_class():
+                        setup.set_editor_property("default_pawn_class", pawn.generated_class())
             pack = self.create_data(self.names[1], unreal.AtlasGameplayExperiencePack, unreal.AtlasGameplayExperiencePackFactory())
             fragment = unreal.new_object(unreal.AtlasGameplayGameFeatureFragment, outer=pack)
             fragment.set_editor_property("contribution_id", self.namespace)
@@ -486,7 +527,15 @@ class Authoring:
             experience.set_editor_property("pack_ids", ids)
             self.add_scan("AtlasGameplayExperience", unreal.AtlasGameplayExperienceDefinition, [experience])
             self.add_scan("AtlasGameplayExperiencePack", unreal.AtlasGameplayExperiencePack, [pack])
-            self.message("Independent Experience snapshot plus feature Pack. Later edits to the base root are not inherited; referenced packs remain shared.", experience)
+            entry_map = self.remember(unreal.AtlasContentAuthoringOptions.create_mode_entry_map(self.folder + "/" + self.names[3]))
+            launch = self.create_data(self.names[2], unreal.AtlasGameplayExperienceLaunchDefinition)
+            launch.set_editor_property("entry_map", entry_map)
+            launch.set_editor_property("gameplay_experience_id", unreal.PrimaryAssetId(unreal.PrimaryAssetType("AtlasGameplayExperience"), prop(experience, "experience_id")))
+            presentation = prop(launch, "presentation")
+            presentation.set_editor_property("title", self.name)
+            launch.set_editor_property("presentation", presentation)
+            self.add_scan("AtlasGameplayExperienceLaunch", unreal.AtlasGameplayExperienceLaunchDefinition, [launch])
+            self.message("Edit the entry map and launch title, then select the new mode in session setup.", launch)
         self.journal.update(phase="prepared", assets=[a.get_path_name() for a in self.assets],
                             inventory_content=self.pending_actions, scans=self.pending_scans)
         self.write_journal()
@@ -732,18 +781,16 @@ class Authoring:
         registry = unreal.AssetRegistryHelpers.get_asset_registry()
         data = registry.get_assets_by_path("/" + self.feature_name, recursive=True)
         for entry in data:
-            # Map/world traversal is deliberately outside an asset-only validation pass.
-            if str(entry.asset_class_path.asset_name) != "World":
-                asset = entry.get_asset()
-                self.validate_asset(asset)
-                if asset and isinstance(asset, unreal.Blueprint) and asset.get_name() == "BP_ExampleStation":
-                    sub = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
-                    lib = unreal.SubobjectDataBlueprintFunctionLibrary
-                    components = [lib.get_object_for_blueprint(lib.get_data(h), asset) for h in sub.k2_gather_subobject_data_for_blueprint(asset)]
-                    target_type = getattr(unreal, "AtlasInteractionTargetComponent", None)
-                    station_type = getattr(unreal, "AtlasCraftingStationComponent", None)
-                    if station_type and any(isinstance(c, station_type) for c in components) and not (target_type and any(isinstance(c, target_type) for c in components)):
-                        self.message("This starter station has no Interaction Target component. Connect an authorized Submit Craft through the station or the host and verify it with Measure crafting exchange.", asset, "warning")
+            asset = entry.get_asset()
+            self.validate_asset(asset)
+            if asset and isinstance(asset, unreal.Blueprint) and asset.get_name() == "BP_ExampleStation":
+                sub = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+                lib = unreal.SubobjectDataBlueprintFunctionLibrary
+                components = [lib.get_object_for_blueprint(lib.get_data(h), asset) for h in sub.k2_gather_subobject_data_for_blueprint(asset)]
+                target_type = getattr(unreal, "AtlasInteractionTargetComponent", None)
+                station_type = getattr(unreal, "AtlasCraftingStationComponent", None)
+                if station_type and any(isinstance(c, station_type) for c in components) and not (target_type and any(isinstance(c, target_type) for c in components)):
+                    self.message("This starter station has no Interaction Target component. Connect an authorized Submit Craft through the station or the host and verify it with Measure crafting exchange.", asset, "warning")
         if (allow_repair and self.request.get("interactive_dependency_repair")
                 and self.offer_dependency_repair(self.result["messages"][first_message:])):
             del self.result["messages"][first_message:]

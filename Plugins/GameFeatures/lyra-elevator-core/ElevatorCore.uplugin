@@ -134,7 +134,7 @@
           "CosmeticExample/BP_ExampleCosmetic"
         ],
         "NextSteps": [
-          "Import your weighted mesh using SK_ModBody. Open DA_ExampleCosmetic and select Outfit Mesh.",
+          "Import your weighted mesh using /Game/Characters/Player/Mannequin/Visuals/Skeletal/SK_Mannequin. Open DA_ExampleCosmetic and select Outfit Mesh.",
           "Keep the materials on your mesh or choose an Outfit Texture. Save All, then cook and equip the outfit."
         ]
       },
@@ -248,12 +248,10 @@
           "EntityExample/BP_ExampleEnemy",
           "FloorExample/L_ExampleFloor",
           "FloorExample/DA_Biome",
-          "EntityExample/NPC/NPC_ExampleGuard",
-          "EntityExample/NPC/ST_ExampleGuard",
-          "EntityExample/NPC/GA_ExampleGuardAttack"
+          "EntityExample/NPC"
         ],
         "NextSteps": [
-          "Open NPC_ExampleGuard to tune range and cooldown, and GA_ExampleGuardAttack to tune Apply Combat Damage and knockback. Test Enemy on Client runs the attack against a remote player.",
+          "Open your generated NPC definition in EntityExample/NPC to tune range and cooldown, and GA_ExampleGuardAttack to tune Apply Combat Damage and knockback. Test Enemy on Client runs the attack against a remote player.",
           "Tune DeathLoot and DA_ExampleDrop. DropLoot consumes only confirmed units; never use Ignore Remaining Amount or force a new roll to retry. The example registers its inventory content.",
           "The enemy has an Add Enemy Content identity.",
           "Test the example floor in game, persistent identity, health/AI restore, loot and pickup state, repeated callbacks, failed placement and late join before publishing."
@@ -305,12 +303,10 @@
           "EntityExample/BP_ExampleBoss",
           "FloorExample/L_ExampleFloor",
           "FloorExample/DA_Biome",
-          "EntityExample/NPC/NPC_ExampleGuard",
-          "EntityExample/NPC/ST_ExampleGuard",
-          "EntityExample/NPC/GA_ExampleGuardAttack"
+          "EntityExample/NPC"
         ],
         "NextSteps": [
-          "Open NPC_ExampleGuard to tune range and cooldown, and GA_ExampleGuardAttack to tune Apply Combat Damage and knockback. Test Enemy on Client runs the attack against a remote player.",
+          "Open your generated NPC definition in EntityExample/NPC to tune range and cooldown, and GA_ExampleGuardAttack to tune Apply Combat Damage and knockback. Test Enemy on Client runs the attack against a remote player.",
           "Tune DeathLoot and DA_ExampleDrop. DropLoot consumes only confirmed units; never use Ignore Remaining Amount or force a new roll to retry. The example registers its inventory content.",
           "Encounter starts only from NotStarted, enters phase Two at half health and finishes on server NPC death. A successful live finish requests the cached trophy drop; restored/replicated state cannot grant it.",
           "Test the example floor in game, persistent identity, health/AI restore, loot and pickup state, repeated callbacks, failed placement and late join before publishing."

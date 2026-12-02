@@ -1,6 +1,6 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.16",
+  "ReleaseVersion": "0.1.0-rc.17",
   "PublicApiVersion": "0.8.0",
   "Engine": {
     "MajorMinor": "5.8",
@@ -2373,7 +2373,9 @@
   "GlobalExcludedFilePatterns": [
     "*.evidence.json",
     "*.log",
-    "*.pyc"
+    "*.pyc",
+    "UnrealEditor-*-[0-9][0-9][0-9][0-9].exp",
+    "UnrealEditor-*-[0-9][0-9][0-9][0-9].lib"
   ],
   "AuthoringCatalog": "Config/AtlasAuthoringTasks.json",
   "ExternalProviders": [

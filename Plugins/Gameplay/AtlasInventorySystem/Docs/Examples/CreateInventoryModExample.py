@@ -29,6 +29,247 @@ def create_example(plugin_name="AtlasInventoryExample", content_id="atlas.invent
     return created
 
 
+class CraftGraph:
+    """Write editable Blueprint functions using only public runtime nodes."""
+    def __init__(self, bp, function=None, event="K2_ActivateAbilityFromEvent"):
+        self.editor = unreal.BlueprintEditorLibrary
+        self.pins = unreal.BlueprintGraphPin
+        if function:
+            graph = self.editor.add_function_override(bp, function)
+            self.graph = unreal.BlueprintGraphEditor.get_graph_editor(graph)
+            nodes = self.graph.list_all_nodes()
+            self.entry = next(n for n in nodes if n.get_class().get_name() == "K2Node_FunctionEntry")
+            self.result = next(n for n in nodes if n.get_class().get_name() == "K2Node_FunctionResult")
+            self.graph.remove_nodes([n for n in nodes if n not in (self.entry, self.result)])
+        else:
+            self.graph = unreal.BlueprintGraphEditor.get_graph_editor_by_name(bp, "EventGraph")
+            self.entry = self.editor.add_event_override(bp, event, unreal.IntPoint(0, 0))
+
+    def pin(self, node, name):
+        pins = self.editor.list_all_pins(node)
+        for pin in pins:
+            if str(self.pins.get_pin_name(pin)) == name:
+                return pin
+        raise RuntimeError(f"{node.get_name()}: missing {name}; pins: {[str(self.pins.get_pin_name(p)) for p in pins]}")
+
+    def link(self, source, output, target, key):
+        if not self.pins.try_create_connection(self.pin(source, output), self.pin(target, key)):
+            raise RuntimeError(f"Could not connect {source.get_name()}.{output} to {target.get_name()}.{key}")
+
+    def value(self, node, key, value):
+        if not self.pins.set_pin_value(self.pin(node, key), value):
+            raise RuntimeError(f"Could not set {node.get_name()}.{key} to {value}")
+
+    def call(self, name):
+        node = self.graph.add_call_function_node("/Script/" + name)
+        if not node:
+            raise RuntimeError("Unavailable Blueprint function " + name)
+        return node
+
+    def action(self, name):
+        choices = [str(n) for n in self.graph.list_available_nodes([]) if str(n).split("|")[-1].casefold() == name.casefold()]
+        if len(choices) != 1:
+            raise RuntimeError("Unavailable Blueprint node " + name)
+        return self.graph.create_node_from_name(choices[0], unreal.Vector2D(0, 0), [])
+
+    def backpack(self, actor, output):
+        lookup = self.call("AtlasInventorySystemRuntime.AtlasInventoryBlueprintLibrary:GetContainerComponentFromActor")
+        self.link(actor, output, lookup, "Actor")
+        self.value(lookup, "ContainerClass", unreal.AtlasMainInventoryContainerComponent.static_class().get_path_name())
+        return lookup
+
+    def finish(self, bp):
+        for i, node in enumerate(self.graph.list_all_nodes()):
+            self.editor.set_node_pos(node, unreal.IntPoint((i % 5) * 360, (i // 5) * 245))
+        if not self.editor.compile_blueprint(bp):
+            raise RuntimeError("Workbench Blueprint did not compile: " + bp.get_path_name())
+
+
+def create_workbench(folder, plugin_name, station, recipe):
+    tools = unreal.AssetToolsHelpers.get_asset_tools()
+    def blueprint(name, parent):
+        factory = unreal.BlueprintFactory()
+        factory.set_editor_property("parent_class", parent)
+        bp = tools.create_asset(name, folder, unreal.Blueprint, factory)
+        if not bp:
+            raise RuntimeError("Could not create " + folder + "/" + name)
+        return bp
+
+    policy = blueprint("BP_WorkbenchPolicy", unreal.AtlasCraftingRequestPolicy)
+    g = CraftGraph(policy, "FindRequesterIdentity")
+    pawn = g.action("CastToPawn")
+    g.link(g.entry, "then", pawn, "execute")
+    g.link(g.entry, "RequesterActor", pawn, "Object")
+    player = g.call("Engine.Pawn:IsPlayerControlled")
+    g.link(pawn, "AsPawn", player, "self")
+    owner = g.call("Engine.ActorComponent:GetOwner")
+    g.link(g.entry, "Station", owner, "self")
+    distance = g.call("Engine.Actor:GetDistanceTo")
+    g.link(pawn, "AsPawn", distance, "self")
+    g.link(owner, "ReturnValue", distance, "OtherActor")
+    close = g.call("Engine.KismetMathLibrary:LessEqual_DoubleDouble")
+    g.link(distance, "ReturnValue", close, "A")
+    g.value(close, "B", "350")
+    allowed = g.call("Engine.KismetMathLibrary:BooleanAND")
+    g.link(close, "ReturnValue", allowed, "A")
+    g.link(player, "ReturnValue", allowed, "B")
+    controller = g.call("Engine.Pawn:GetController")
+    g.link(pawn, "AsPawn", controller, "self")
+    identity = g.call("Engine.KismetSystemLibrary:GetPathName")
+    g.link(controller, "ReturnValue", identity, "Object")
+    g.link(identity, "ReturnValue", g.result, "OutOwnerId")
+    g.link(allowed, "ReturnValue", g.result, "ReturnValue")
+    g.link(pawn, "then", g.result, "execute")
+    g.finish(policy)
+
+    g = CraftGraph(policy, "CanStartJob")
+    backpack = g.backpack(g.entry, "RequesterActor")
+    matches = []
+    for key in ("SourceContainer", "OutputContainer", "Recipe"):
+        eq = g.call("Engine.KismetMathLibrary:EqualEqual_ObjectObject")
+        g.link(g.entry, key, eq, "A")
+        if key == "Recipe":
+            g.value(eq, "B", recipe.get_path_name())
+        else:
+            g.link(backpack, "ReturnValue", eq, "B")
+        matches.append(eq)
+    valid = g.call("Engine.KismetSystemLibrary:IsValid")
+    g.link(backpack, "ReturnValue", valid, "Object")
+    for test in matches:
+        both = g.call("Engine.KismetMathLibrary:BooleanAND")
+        g.link(valid, "ReturnValue", both, "A")
+        g.link(test, "ReturnValue", both, "B")
+        valid = both
+    g.link(g.entry, "then", g.result, "execute")
+    g.link(valid, "ReturnValue", g.result, "ReturnValue")
+    g.finish(policy)
+
+    ability = blueprint("GA_WorkbenchCraft", unreal.AtlasGameplayAbility_Interaction)
+    defaults = unreal.get_default_object(ability.generated_class())
+    defaults.set_editor_property("net_execution_policy", unreal.GameplayAbilityNetExecutionPolicy.SERVER_ONLY)
+    g = CraftGraph(ability)
+    pawn = g.call("GameplayAbilities.GameplayAbility:GetAvatarActorFromActorInfo")
+    backpack = g.backpack(pawn, "ReturnValue")
+    target = g.call("AtlasInteraction.AtlasGameplayAbility_Interaction:GetCurrentInteractionTarget")
+    owner = g.call("Engine.ActorComponent:GetOwner")
+    g.link(target, "ReturnValue", owner, "self")
+    component = g.call("Engine.Actor:GetComponentByClass")
+    g.link(owner, "ReturnValue", component, "self")
+    g.value(component, "ComponentClass", unreal.AtlasCraftingStationComponent.static_class().get_path_name())
+    submit = g.call("AtlasInventorySystemRuntime.AtlasCraftingStationComponent:SubmitCraft")
+    g.link(component, "ReturnValue", submit, "self")
+    g.link(pawn, "ReturnValue", submit, "RequesterActor")
+    g.link(backpack, "ReturnValue", submit, "SourceContainer")
+    g.link(backpack, "ReturnValue", submit, "OptionalOutputContainer")
+    g.value(submit, "Recipe", recipe.get_path_name())
+    previous, route = g.entry, "then"
+    failure = g.call("AtlasInteraction.AtlasGameplayAbility_Interaction:FailInteraction")
+    reason = g.call("Engine.KismetTextLibrary:Conv_StringToText")
+    g.value(reason, "InString", "Move closer to the workbench with an ingredient in your backpack.")
+    g.link(reason, "ReturnValue", failure, "FailureReason")
+    for value in (pawn, target, backpack, component):
+        valid = g.call("Engine.KismetSystemLibrary:IsValid")
+        g.link(value, "ReturnValue", valid, "Object")
+        guard = g.graph.add_branch_node()
+        g.link(previous, route, guard, "execute")
+        g.link(valid, "ReturnValue", guard, "Condition")
+        g.link(guard, "else", failure, "execute")
+        previous, route = guard, "then"
+    g.link(previous, route, submit, "execute")
+    outcome = g.action("BreakAtlasCraftingSubmissionReceipt")
+    g.link(submit, "ReturnValue", outcome, "AtlasCraftingSubmissionReceipt")
+    branch = g.graph.add_branch_node()
+    g.link(submit, "then", branch, "execute")
+    g.link(outcome, "bAccepted", branch, "Condition")
+    done = g.call("AtlasInteraction.AtlasGameplayAbility_Interaction:CompleteInteractionSuccessfully")
+    g.link(branch, "then", done, "execute")
+    g.link(branch, "else", failure, "execute")
+    end = g.call("GameplayAbilities.GameplayAbility:K2_EndAbility")
+    g.link(done, "then", end, "execute")
+    g.link(failure, "then", end, "execute")
+    g.finish(ability)
+
+    def data(prefix, cls):
+        factory = unreal.DataAssetFactory()
+        factory.set_editor_property("data_asset_class", cls)
+        return tools.create_asset(prefix + "_" + plugin_name + "_Workbench", folder, cls, factory)
+    option = data("IO", unreal.AtlasInteractionOption)
+    option.set_editor_property("default_display_text", "Craft example item")
+    execution = option.get_editor_property("execution")
+    if not execution.import_text('/Script/AtlasInteraction.AtlasInteractionAbilityExecution(Ability="' + ability.generated_class().get_path_name() + '",CompletionPolicy=ExplicitOutcome)'):
+        raise RuntimeError("Could not configure the workbench ability on its interaction.")
+    option.set_editor_property("execution", execution)
+    profile = data("IP", unreal.AtlasInteractionProfile)
+    profile.set_editor_property("options", [option])
+    sub = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    lib = unreal.SubobjectDataBlueprintFunctionLibrary
+    handles = sub.k2_gather_subobject_data_for_blueprint(station)
+    def add(cls, name):
+        params = unreal.AddNewSubobjectParams(parent_handle=handles[0], new_class=cls, blueprint_context=station)
+        handle, error = sub.add_new_subobject(params)
+        if str(error):
+            raise RuntimeError(str(error))
+        sub.rename_subobject(handle, name)
+        return lib.get_object_for_blueprint(lib.get_data(handle), station)
+    mesh = add(unreal.StaticMeshComponent, "WorkbenchMesh")
+    mesh.set_editor_property("static_mesh", unreal.load_asset("/Engine/BasicShapes/Cube"))
+    mesh.set_editor_property("relative_scale3d", unreal.Vector(1.2, 0.8, 0.7))
+    add(unreal.AtlasInteractionTargetComponent, "InteractionTarget").set_editor_property("interaction_profile", profile)
+    templates = [lib.get_object_for_blueprint(lib.get_data(h), station) for h in handles]
+    station_template = next(c for c in templates if isinstance(c, unreal.AtlasCraftingStationComponent))
+    if not unreal.AtlasInventoryModAuthoringLibrary.set_station_policy_template(station_template, policy.generated_class()):
+        raise RuntimeError("Could not assign the workbench request policy to its component template.")
+    if not unreal.BlueprintEditorLibrary.compile_blueprint(station):
+        raise RuntimeError("Could not compile the configured workbench Blueprint.")
+    unreal.get_default_object(station.generated_class()).set_editor_property("replicates", True)
+    return [policy, ability, option, profile]
+
+
+def configure_pickup(pickup, plugin_name, folder, ingredient):
+    tools = unreal.AssetToolsHelpers.get_asset_tools()
+    assets = []
+    def data_asset(name, cls):
+        factory = unreal.DataAssetFactory()
+        factory.set_editor_property("data_asset_class", cls)
+        asset = tools.create_asset(name, folder, cls, factory)
+        assets.append(asset)
+        return asset
+    unreal.BlueprintEditorLibrary.reparent_blueprint(pickup, unreal.AtlasInteractiveWorldCollectable)
+    subs = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+    parent = subs.k2_gather_subobject_data_for_blueprint(pickup)[0]
+    handle, error = subs.add_new_subobject(unreal.AddNewSubobjectParams(parent_handle=parent, new_class=unreal.StaticMeshComponent, blueprint_context=pickup))
+    if str(error):
+        raise RuntimeError(str(error))
+    subs.rename_subobject(handle, "PickupMesh")
+    lib = unreal.SubobjectDataBlueprintFunctionLibrary
+    mesh = lib.get_object_for_blueprint(lib.get_data(handle), pickup)
+    mesh.set_static_mesh(unreal.load_asset("/Engine/BasicShapes/Cube"))
+    mesh.set_editor_property("relative_scale3d", unreal.Vector(0.18, 0.1, 0.1))
+    mesh.set_collision_profile_name("BlockAllDynamic")
+    if not unreal.BlueprintEditorLibrary.compile_blueprint(pickup):
+        raise RuntimeError("Could not compile the pickup.")
+    defaults = unreal.get_default_object(pickup.generated_class())
+    ref = unreal.ComponentReference()
+    ref.set_editor_property("component_property", "PickupMesh")
+    defaults.set_editor_property("item_presentation_mesh", ref)
+    seed = unreal.AtlasContainerInitialItem()
+    seed.set_editor_property("item_definition", ingredient)
+    seed.set_editor_property("stack_count", 1)
+    container = defaults.get_component_by_class(unreal.AtlasInventorySingleItemContainerComponent)
+    container.set_editor_property("initial_contents_mode", unreal.AtlasContainerInitialContentsMode.AUTHORED_ITEMS)
+    container.set_editor_property("initial_item", seed)
+    option = data_asset("IO_" + plugin_name + "_PickupItem", unreal.AtlasInteractionOption)
+    option.set_editor_property("default_display_text", "Pick up ingredient")
+    execution = option.get_editor_property("execution")
+    if not execution.import_text('/Script/AtlasInteraction.AtlasInteractionActionExecution(Endpoint=Target,Action=(TagName="Interaction.Operation.Inventory.Pickup"))'):
+        raise RuntimeError("The public pickup action is unavailable.")
+    option.set_editor_property("execution", execution)
+    profile = data_asset("IP_" + plugin_name + "_ItemPickup", unreal.AtlasInteractionProfile)
+    profile.set_editor_property("options", [option])
+    defaults.get_component_by_class(unreal.AtlasInteractionTargetComponent).set_editor_property("interaction_profile", profile)
+    return assets
+
+
 def populate_template(plugin_name, content_id):
     """Populate a new mounted Game Feature; never overwrite an asset or alter a map."""
     folder = "/" + plugin_name + "/InventoryExample"
@@ -78,8 +319,9 @@ def populate_template(plugin_name, content_id):
     station, pickup, failure = actor_result
     if station is None or pickup is None or str(failure):
         raise RuntimeError(str(failure))
-    unreal.log_warning("The new station has a crafting component only. Bind the player's authorized interaction to Submit Craft before testing the inventory exchange.")
-    assets = [ingredient, item, recipe, content, data, station, pickup]
+    workbench = create_workbench(folder, plugin_name, station, recipe)
+    pickup_assets = configure_pickup(pickup, plugin_name, folder, ingredient)
+    assets = [ingredient, item, recipe, content, data, *workbench, *pickup_assets, station, pickup]
     for asset in assets:
         if not unreal.EditorAssetLibrary.save_loaded_asset(asset, only_if_is_dirty=False):
             raise RuntimeError("Could not save " + asset.get_path_name())
