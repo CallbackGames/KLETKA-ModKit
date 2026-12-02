@@ -322,12 +322,40 @@ def main():
         with (output / "uat.log").open("w", encoding="utf-8") as log:
             code = subprocess.call(cmd, stdout=log, stderr=subprocess.STDOUT)
         report["ExitCode"] = code
-        assert code == 0, "Unreal DLC cook/stage failed; inspect uat.log"
         critical = re.compile(r"Failed to find script package|Failed to load Outer|LogBlueprint.*Error:|LogCook.*Error:|No files found to cook", re.I)
-        report["CriticalDiagnostics"] = [line.rstrip() for line in (output / "uat.log").read_text(
-            encoding="utf-8", errors="replace").splitlines() if critical.search(line)]
-        assert not report["CriticalDiagnostics"], "Cook returned success with unresolved assets; inspect critical diagnostics"
+        lines = (output / "uat.log").read_text(encoding="utf-8", errors="replace").splitlines()
+        mod_path = "/" + plugin.stem.casefold() + "/"
+        diagnostics = []
+        for index, line in enumerate(lines):
+            if "default material will be used in game" in line.casefold() and mod_path in line.replace("\\", "/").casefold():
+                reason = [line.strip()]
+                for detail in lines[index+1:index+9]:
+                    if not detail.strip() or not detail[0].isspace():
+                        break
+                    reason.append(detail.strip())
+                diagnostics.append("\n".join(reason))
+            elif critical.search(line):
+                diagnostics.append(line.strip())
+        report["CriticalDiagnostics"] = diagnostics
+        archive = re.compile(r"Save IoStoreShaderCodeArchive '" + re.escape(plugin.stem) + r"-([^-']+)-[^']+'")
+        report["PackagedShaderFormats"] = sorted({match[1] for line in lines if (match := archive.search(line))})
+        if report["CriticalDiagnostics"]:
+            raise ValueError(report["CriticalDiagnostics"][0] + " (see uat.log)")
+        assert code == 0, "Unreal DLC cook/stage failed; inspect uat.log"
         content_prefix = project.stem + "/Plugins/GameFeatures/" + plugin.parent.name + "/Content/"
+        shader_formats = {}
+        info_prefix = "ShaderAssetInfo-" + plugin.stem + "-"
+        for info in (output / "Cook" / cook_platform / content_prefix).glob(info_prefix + "*.assetinfo.json"):
+            shader_format = info.name.removeprefix(info_prefix).split("-", 1)[0]
+            for entry in read(info)["ShaderCodeToAssets"]:
+                for asset in entry["Assets"]:
+                    if asset.startswith("/" + plugin.stem + "/"):
+                        shader_formats.setdefault(asset, set()).add(shader_format)
+        report["MaterialShaderFormats"] = {asset: sorted(formats) for asset, formats in sorted(shader_formats.items())}
+        for asset, formats in shader_formats.items():
+            missing = formats.difference(report["PackagedShaderFormats"])
+            if missing:
+                raise ValueError(f"{asset}: shader code was cooked for {', '.join(sorted(missing))} but its library was not staged in IoStore. See uat.log.")
         cooked_assets = [path.relative_to(output / "Cook" / cook_platform).as_posix()
                          for path in (output / "Cook" / cook_platform).rglob("*")
                          if path.suffix in (".uasset", ".umap")]

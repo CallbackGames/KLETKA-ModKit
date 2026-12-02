@@ -479,8 +479,8 @@
       "Description": "Existing KLETKA wardrobe slot tags for mod cosmetic definitions."
     },
     {
-      "Source": "Plugins/GameFeatures/GastronomCore/Config/Tags/GastronomCore_Perks.ini",
-      "Destination": "Config/Tags/GastronomCore_Perks.ini",
+      "Source": "Plugins/GameFeatures/GastronomCore/Config/Tags/GastronomCoreTags.ini",
+      "Destination": "Config/Tags/GastronomCoreTags.ini",
       "Description": "Existing Gastronom perk tags for authoring. Mods that use them in gameplay declare a dependency on kletka.dlc.gastronom."
     },
     {
@@ -520,6 +520,33 @@
       "Destination": "Config/DefaultEngine.ini",
       "Description": "Public Source type redirects preserving authored inventory and crafting profiles across owner-module migrations.",
       "GameConfigSections": {
+        "/Script/WindowsTargetPlatform.WindowsTargetSettings": [
+          "DefaultGraphicsRHI",
+          "D3D12TargetedShaderFormats",
+          "D3D11TargetedShaderFormats",
+          "VulkanTargetedShaderFormats"
+        ],
+        "/Script/Engine.RendererSettings": [
+          "r.SkinCache.CompileShaders",
+          "r.SkinCache.DefaultBehavior",
+          "r.GPUSkin.Support16BitBoneIndex",
+          "r.GPUSkin.UnlimitedBoneInfluences",
+          "r.VirtualTextures",
+          "r.VirtualTexturedLightmaps",
+          "r.SupportMaterialLayers",
+          "r.AllowStaticLighting",
+          "r.ClearCoatNormal",
+          "r.ForwardShading",
+          "r.GenerateMeshDistanceFields",
+          "r.SupportSkyAtmosphereAffectsHeightFog",
+          "r.DynamicGlobalIlluminationMethod",
+          "r.ReflectionMethod",
+          "r.Shadow.Virtual.Enable",
+          "r.RayTracing",
+          "r.Nanite.ProjectEnabled",
+          "r.EarlyZPass",
+          "r.EarlyZPassOnlyMaterialMasking"
+        ],
         "/Script/Engine.CollisionProfile": [
           "Profiles",
           "DefaultChannelResponses",
@@ -1791,6 +1818,36 @@
       "Source": "Build/ModKit/CookingBase/shipping-20261202-cl5853-00b68150-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
       "Destination": "Releases/shipping-20261202-cl5853-00b68150-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
       "Description": "Verified Linux Shipping cooking base for KLETKA CL 5853."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261202-cl5874-7f1ed3be-win64/cooking-base.json",
+      "Destination": "Releases/shipping-20261202-cl5874-7f1ed3be-win64/cooking-base.json",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 5874."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261202-cl5874-7f1ed3be-win64/Windows/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261202-cl5874-7f1ed3be-win64/Windows/AssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 5874."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261202-cl5874-7f1ed3be-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261202-cl5874-7f1ed3be-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 5874."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261202-cl5874-2e7e89e7-linux/cooking-base.json",
+      "Destination": "Releases/shipping-20261202-cl5874-2e7e89e7-linux/cooking-base.json",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 5874."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261202-cl5874-2e7e89e7-linux/Linux/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261202-cl5874-2e7e89e7-linux/Linux/AssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 5874."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261202-cl5874-2e7e89e7-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261202-cl5874-2e7e89e7-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 5874."
     }
   ]
 }

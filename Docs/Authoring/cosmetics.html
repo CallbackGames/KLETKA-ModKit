@@ -13,7 +13,10 @@ Import your weighted mesh into your mod using <code>SK_Mannequin</code>. Open <c
 and set <b>Outfit Mesh</b>. The wardrobe and other players use this mesh and its materials.
 For a recolor, choose <b>Outfit Texture</b> to use the game's character material on slot zero of both views.
 Clear the texture to restore the mesh material. Under the Outfit category's advanced settings you can choose a separate
-<b>First Person Mesh</b>. Use <b>Save All</b> before cooking.</p><p>
+<b>First Person Mesh</b>. To replace a material, choose the named <b>World / … Material</b> slot.
+For a custom surface on the character material, choose <b>Surface Layer</b> in that slot.
+Its optional <b>Layer Mask</b> uses red (white applies the layer). The character effects and fade still apply.
+Use <b>Save All</b>, cook again and install the new test copy.</p><p>
 When converting the cone example, open <b>Content, Cook &amp; Publish → Validate Feature</b>.
 If your mod uses public KLETKA assets and lacks their plugin dependency, the wizard shows the plugin name and an affected asset.
 Choose <b>Yes</b> to update your mod and repeat validation. <b>Cook Mod</b> offers the same repair.
@@ -46,7 +49,10 @@ then <strong>Cook Mod → Install Test Copy → Launch Game</strong>. Enable the
 видны в гардеробе и другим игрокам. Для перекраски выбери <b>Outfit Texture</b>. Редактор назначит материал
 персонажа с твоей текстурой в нулевой слот обоих видов. Очисти поле, чтобы вернуть материал меша.
 В дополнительных настройках категории Outfit можно выбрать отдельный <b>First Person Mesh</b>.
-Перед cook нажми <b>Save All</b>.</p><p>
+Для полной замены материала выбери нужный слот <b>World / … Material</b>.
+Чтобы добавить слой к материалу персонажа, выбери <b>Surface Layer</b> в этом слоте.
+Необязательная <b>Layer Mask</b> использует красный канал (белый применяет слой).
+Эффекты персонажа и его плавное исчезновение сохраняются. Нажми <b>Save All</b>, повтори cook и установи новую тестовую копию.</p><p>
 При переходе с конуса на ассеты KLETKA открой <b>Content, Cook &amp; Publish → Validate Feature</b>.
 Если для публичного ассета нужна зависимость, визард покажет имя плагина и путь к ассету.
 Нажми <b>Yes</b>, чтобы записать зависимость в мод и повторить проверку. <b>Cook Mod</b> предлагает ту же починку.
