@@ -673,6 +673,14 @@
 			"ownerMount": "ElevatorCore",
 			"resourceType": "Resource.Type.Loot.Tool.Weapon",
 			"rarity": "None"
+		},
+		{
+			"id": "Resource:resource_666207D945248519A02B7A8388E1F100",
+			"displayName": "DAR_RAMik",
+			"description": "",
+			"ownerMount": "GastronomCore",
+			"resourceType": "Resource.Type.Loot.Extra",
+			"rarity": "None"
 		}
 	]
 }

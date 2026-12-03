@@ -1,6 +1,6 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.19",
+  "ReleaseVersion": "0.1.0-rc.20",
   "PublicApiVersion": "0.8.0",
   "Engine": {
     "MajorMinor": "5.8",
@@ -856,6 +856,7 @@
         "Source/AtlasInventorySystemRuntime/World/Actors/AtlasInventoryWorldCollectable.h",
         "Source/AtlasInventorySystemRuntime/World/AtlasInventoryExchangeComponent.h",
         "Source/AtlasInventorySystemRuntime/World/Actors/AtlasInventoryWorldContainer.h",
+        "Source/AtlasInventorySystemUI/UI/AtlasInventoryCursorWidget.h",
         "Source/AtlasInventorySystemUI/UI/AtlasInventoryDragDropOperation.h",
         "Source/AtlasInventorySystemUI/UI/Interfaces/AtlasDragAndDropWidgetInterface.h",
         "Source/AtlasInventorySystemRuntime/Items/AtlasItemStatValue.h",

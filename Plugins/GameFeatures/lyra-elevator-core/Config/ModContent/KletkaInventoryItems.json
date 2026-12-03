@@ -481,6 +481,16 @@
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
 		{
+			"id": "InventoryItem:item_4BB1D94A4F033A7955A718BB4D921315",
+			"displayName": "RAMik",
+			"description": "A status symbol among the Khrushchevka's wealthier residents. It lost its value after the nuclear war, so now it is used as a throwing weapon.",
+			"role": "Inventory.Item.Category.Weapon",
+			"ownerMount": "GastronomCore",
+			"gameplayRevision": 1,
+			"editContract": "InventoryContent.ItemEdits.TargetId",
+			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
+		},
+		{
 			"id": "InventoryItem:item_4F0244D6444DFB597F11BBBF59B7DEAA",
 			"displayName": "Extinguisher",
 			"description": "",
