@@ -1,0 +1,31 @@
+{
+  "SchemaVersion": 1,
+  "Release": "shipping-20261203-cl5978-4fbec7fc-linux",
+  "Engine": "5.8",
+  "Platform": "Linux",
+  "Files": [
+    {
+      "Path": "Linux/AssetRegistry.bin",
+      "Sha256": "015470151bce4327aa167acae7b4d2a8cfff251e5bbff771ec42b3bb43eb2e03"
+    },
+    {
+      "Path": "Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Sha256": "f20135e5f3117d220731cb61924657b602211037ec49597a7c08200c7dbfb5f3"
+    },
+    {
+      "Path": "Linux/ModCompatibility.json",
+      "Sha256": "49ceaa579452176e9ff238dc8589b95421ccdb04c79742d7ca05be2b79a224e2"
+    },
+    {
+      "Path": "Linux/NativeContracts.json",
+      "Sha256": "b69621688e65a048122cd09e20ddc41818c1130b8fccd900e7d81a74949fa8d0"
+    }
+  ],
+  "GameExecutables": [
+    {
+      "Configuration": "Shipping",
+      "Target": "KLETKA",
+      "Sha256": "4fbec7fc8287bb8a8a3bd1559e9be781c6fe32a364d4f525b03a518d9e9f2fae"
+    }
+  ]
+}
