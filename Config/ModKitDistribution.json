@@ -1,6 +1,6 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.20",
+  "ReleaseVersion": "0.1.0-rc.21",
   "PublicApiVersion": "0.8.0",
   "Engine": {
     "MajorMinor": "5.8",
@@ -2213,7 +2213,8 @@
         "AtlasGameplayAbilities/ContextualActions/World/AtlasWorldEquipmentLayout.h",
         "AtlasGameplayAbilities/Photography/AtlasPhotographyProfile.h",
         "AtlasGameplayAbilities/Photography/AtlasPhotographyComponent.h",
-        "AtlasGameplayAbilities/Photography/AtlasStudioPoseCatalog.h"
+        "AtlasGameplayAbilities/Photography/AtlasStudioPoseCatalog.h",
+        "AtlasGameplayAbilities/Photography/AtlasStudioPoseActor.h"
       ],
       "DescriptorModulesExcluded": [],
       "IncludeRoots": [

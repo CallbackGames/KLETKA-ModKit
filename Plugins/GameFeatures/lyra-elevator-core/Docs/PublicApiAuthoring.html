@@ -33,14 +33,22 @@ Both targets and the DLC dependency are documented in the <a href="Examples/Gast
 <li>After a released change to the enemy's saved gameplay contract, review <strong>GameplayRevision</strong> on the archetype and run the save/restore scenario. Cosmetic adjustments alone do not establish incompatible behavior.</li>
 </ol>
 <h3 id="boss-encounter-definitions">Boss encounter definitions</h3>
-<p>Assign a <code>RoBossEncounterDefinition</code> to the encounter component before starting or restoring
-the actor. Give it a stable, mod-namespaced <code>DefinitionId</code>, positive <code>GameplayRevision</code>,
+<p>Use one <code>RoBossEncounterComponent</code> per fight. The Boss wizard places it on the example
+boss. For an arena with several participating actors, place it on the arena actor and
+bind those actors to named slots. Set phases, transitions and music in that component's
+<code>RoBossEncounterDefinition</code> before starting or restoring the fight.</p>
+<p>Give the definition a stable, mod-namespaced <code>DefinitionId</code>, positive <code>GameplayRevision</code>,
 an <code>InitialPhase</code> and unique phase rows. Each row has ordered signal/value transitions:
 <code>Any</code>, <code>AtMost</code> or <code>AtLeast</code>; the first matching transition wins. <code>Running</code> selects another
 declared phase; <code>Completed</code>, <code>Failed</code> or <code>Cancelled</code> requires an empty target phase.
-The component snapshots the definition per encounter instance. Editing the source asset
-does not change an already configured instance. Health, animation and arena capabilities
-supply <code>SubmitSignal</code> calls on authority; the encounter does not poll or own those systems.</p>
+The component snapshots the definition per encounter instance. Edits to the source
+asset take effect on subsequently configured instances.</p>
+<p>Use <code>BindArenaSlot</code> before starting when a phase action targets a door, mechanic or other
+actor. Send health, animation and arena events to the same component with <code>SubmitSignal</code>
+on the server. Use <code>OnPhaseAction</code> for one-time gameplay and <code>OnEncounterStateChanged</code>
+to update presentation from the current state on clients and after restore. A confirmed
+death can complete the fight. An encounter cancelled because its boss disappeared
+should clear the arena and music without granting a completion reward.</p>
 <p><code>EnterActions</code> and <code>ExitActions</code> are semantic requests through the authority-only
 <code>OnPhaseAction</code> delegate. Bind handlers to existing capabilities for spawning, animation,
 doors and other mechanics. <code>Context.ActionPhase</code> identifies the phase being exited or
