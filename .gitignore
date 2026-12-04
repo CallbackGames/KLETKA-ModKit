@@ -77,6 +77,8 @@
 !/Releases/shipping-20261203-cl6054-e1751f3f-win64/
 !/Releases/shipping-20261204-cl6098-27a9f8fc-win64/
 !/Releases/shipping-20261204-cl6098-c90de47f-linux/
+!/Releases/shipping-20261205-cl6126-38002005-linux/
+!/Releases/shipping-20261205-cl6126-cff4e1e2-win64/
 !/Releases/win64-modkit-068bdeacf72c/
 !/Releases/windows-shipping-20261122-ca9c0f8d/
 !/Source/AtlasGame/
@@ -181,6 +183,8 @@
 !/Releases/shipping-20261203-cl6054-e1751f3f-win64/Windows/
 !/Releases/shipping-20261204-cl6098-27a9f8fc-win64/Windows/
 !/Releases/shipping-20261204-cl6098-c90de47f-linux/Linux/
+!/Releases/shipping-20261205-cl6126-38002005-linux/Linux/
+!/Releases/shipping-20261205-cl6126-cff4e1e2-win64/Windows/
 !/Releases/win64-modkit-068bdeacf72c/Windows/
 !/Releases/windows-shipping-20261122-ca9c0f8d/Windows/
 !/Source/AtlasGame/Framework/
@@ -346,6 +350,8 @@
 !/Releases/shipping-20261203-cl6054-e1751f3f-win64/Windows/Metadata/
 !/Releases/shipping-20261204-cl6098-27a9f8fc-win64/Windows/Metadata/
 !/Releases/shipping-20261204-cl6098-c90de47f-linux/Linux/Metadata/
+!/Releases/shipping-20261205-cl6126-38002005-linux/Linux/Metadata/
+!/Releases/shipping-20261205-cl6126-cff4e1e2-win64/Windows/Metadata/
 !/Releases/win64-modkit-068bdeacf72c/Windows/Metadata/
 !/Releases/windows-shipping-20261122-ca9c0f8d/Windows/Metadata/
 !/Source/AtlasGame/Framework/AtlasContent/
@@ -1425,6 +1431,16 @@
 !/Releases/shipping-20261204-cl6098-c90de47f-linux/Linux/ModCompatibility.json
 !/Releases/shipping-20261204-cl6098-c90de47f-linux/Linux/NativeContracts.json
 !/Releases/shipping-20261204-cl6098-c90de47f-linux/cooking-base.json
+!/Releases/shipping-20261205-cl6126-38002005-linux/Linux/AssetRegistry.bin
+!/Releases/shipping-20261205-cl6126-38002005-linux/Linux/Metadata/DevelopmentAssetRegistry.bin
+!/Releases/shipping-20261205-cl6126-38002005-linux/Linux/ModCompatibility.json
+!/Releases/shipping-20261205-cl6126-38002005-linux/Linux/NativeContracts.json
+!/Releases/shipping-20261205-cl6126-38002005-linux/cooking-base.json
+!/Releases/shipping-20261205-cl6126-cff4e1e2-win64/Windows/AssetRegistry.bin
+!/Releases/shipping-20261205-cl6126-cff4e1e2-win64/Windows/Metadata/DevelopmentAssetRegistry.bin
+!/Releases/shipping-20261205-cl6126-cff4e1e2-win64/Windows/ModCompatibility.json
+!/Releases/shipping-20261205-cl6126-cff4e1e2-win64/Windows/NativeContracts.json
+!/Releases/shipping-20261205-cl6126-cff4e1e2-win64/cooking-base.json
 !/Releases/win64-modkit-068bdeacf72c/Windows/AssetRegistry.bin
 !/Releases/win64-modkit-068bdeacf72c/Windows/Metadata/DevelopmentAssetRegistry.bin
 !/Releases/win64-modkit-068bdeacf72c/Windows/ModCompatibility.json
