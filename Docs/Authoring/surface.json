@@ -438,6 +438,14 @@
       "NativeSdkModules": []
     },
     {
+      "Name": "AtlasContentCuratorSystem",
+      "Owner": "Atlas Content Curator System",
+      "Modules": [
+        "AtlasContentCuratorSystemEditor"
+      ],
+      "NativeSdkModules": []
+    },
+    {
       "Name": "AtlasEquipment",
       "Owner": "Atlas Equipment System",
       "Modules": [
@@ -1839,6 +1847,68 @@
     },
     {
       "SchemaVersion": 1,
+      "Release": "shipping-20261205-cl6200-a93a9583-win64",
+      "Engine": "5.8",
+      "Platform": "Win64",
+      "Files": [
+        {
+          "Path": "Windows/AssetRegistry.bin",
+          "Sha256": "51dafe27769a103ac7d67ecee310eceb3fb831e4215c9eb2a927c9b05783df77"
+        },
+        {
+          "Path": "Windows/Metadata/DevelopmentAssetRegistry.bin",
+          "Sha256": "5bdfd63ea6965d6471e6c1065e1d5c29139928cf7ab353fd80ac4ec13e6d369c"
+        },
+        {
+          "Path": "Windows/ModCompatibility.json",
+          "Sha256": "17c87cb4ca251c3ff60531828bd8b0d42f899ea370efb795c582acf20e9d7ba6"
+        },
+        {
+          "Path": "Windows/NativeContracts.json",
+          "Sha256": "37175268ca433ec1da786954f9945012862c5fcb1cf0e43b17d8265f671a8c71"
+        }
+      ],
+      "GameExecutables": [
+        {
+          "Configuration": "Shipping",
+          "Target": "KLETKA",
+          "Sha256": "a93a95832121fda9d7abd2242fddd80a5a6b3c62cb89abf06f4e60dc0d65a062"
+        }
+      ]
+    },
+    {
+      "SchemaVersion": 1,
+      "Release": "shipping-20261205-cl6200-d8f3aa6a-linux",
+      "Engine": "5.8",
+      "Platform": "Linux",
+      "Files": [
+        {
+          "Path": "Linux/AssetRegistry.bin",
+          "Sha256": "51dafe27769a103ac7d67ecee310eceb3fb831e4215c9eb2a927c9b05783df77"
+        },
+        {
+          "Path": "Linux/Metadata/DevelopmentAssetRegistry.bin",
+          "Sha256": "b411460c436f53e004c03076418fecd4ada12d1e973553dbae1641540e934db5"
+        },
+        {
+          "Path": "Linux/ModCompatibility.json",
+          "Sha256": "149dcb0ff1a1526771896364bb731f588467117e30bbd358b51947381cd0f6f3"
+        },
+        {
+          "Path": "Linux/NativeContracts.json",
+          "Sha256": "bed12e630a7210dd7755ae093851a5cfd29e32abf7bf8fb9134856ef1d4bd887"
+        }
+      ],
+      "GameExecutables": [
+        {
+          "Configuration": "Shipping",
+          "Target": "KLETKA",
+          "Sha256": "d8f3aa6ac21322a42dd32669b5298bdf7ba1bb03f150b3e09642565ad968f3c6"
+        }
+      ]
+    },
+    {
+      "SchemaVersion": 1,
       "Release": "win64-modkit-068bdeacf72c",
       "Engine": "5.8",
       "Platform": "Win64",
@@ -1981,6 +2051,8 @@
     "Releases/shipping-20261204-cl6098-c90de47f-linux/cooking-base.json",
     "Releases/shipping-20261205-cl6126-38002005-linux/cooking-base.json",
     "Releases/shipping-20261205-cl6126-cff4e1e2-win64/cooking-base.json",
+    "Releases/shipping-20261205-cl6200-a93a9583-win64/cooking-base.json",
+    "Releases/shipping-20261205-cl6200-d8f3aa6a-linux/cooking-base.json",
     "Releases/win64-modkit-068bdeacf72c/cooking-base.json",
     "Releases/windows-shipping-20261122-ca9c0f8d/cooking-base.json",
     "START_HERE.html",

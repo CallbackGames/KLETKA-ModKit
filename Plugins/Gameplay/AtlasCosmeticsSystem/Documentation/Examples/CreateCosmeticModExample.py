@@ -4,10 +4,10 @@ import unreal
 
 
 def create_cosmetic_assets(plugin_name, content_id, slot_names, add_geometry, title, description):
-    folder = "/" + plugin_name + "/CosmeticExample"
-    names = ("BP_ExampleCosmetic", "DA_ExampleCosmetic")
-    for name in names:
-        path = folder + "/" + name
+    folder = "/" + plugin_name + "/Characters/Cosmetics/ExampleOutfit"
+    names = ("B_ExampleCosmetic", "DA_ExampleCosmetic")
+    for name, role in zip(names, ("Visuals", "Definitions")):
+        path = folder + "/" + role + "/" + name
         if unreal.EditorAssetLibrary.does_asset_exist(path) or unreal.find_object(None, path + "." + name):
             raise RuntimeError("Cosmetic starter destination already contains " + path)
     feature = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
@@ -23,15 +23,15 @@ def create_cosmetic_assets(plugin_name, content_id, slot_names, add_geometry, ti
     tools = unreal.AssetToolsHelpers.get_asset_tools()
     factory = unreal.BlueprintFactory()
     factory.set_editor_property("parent_class", unreal.AtlasCosmeticActor)
-    actor = tools.create_asset(names[0], folder, unreal.Blueprint, factory)
+    actor = tools.create_asset(names[0], folder + "/Visuals", unreal.Blueprint, factory)
     if actor is None:
         raise RuntimeError("Could not create the public cosmetic actor Blueprint.")
-    extra_assets = add_geometry(actor, folder)
+    extra_assets = add_geometry(actor, folder + "/Visuals")
     if not unreal.BlueprintEditorLibrary.compile_blueprint(actor):
         raise RuntimeError("Cosmetic actor Blueprint does not compile.")
     factory = unreal.DataAssetFactory()
     factory.set_editor_property("data_asset_class", unreal.AtlasCosmeticDefinition)
-    definition = tools.create_asset(names[1], folder, unreal.AtlasCosmeticDefinition, factory)
+    definition = tools.create_asset(names[1], folder + "/Definitions", unreal.AtlasCosmeticDefinition, factory)
     if definition is None:
         raise RuntimeError("Could not create the cosmetic definition.")
     definition.set_editor_property("slot_tag", slot)

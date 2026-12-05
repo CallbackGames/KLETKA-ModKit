@@ -4,7 +4,7 @@ import unreal
 
 
 def populate_template(plugin_name, content_id):
-    folder = '/' + plugin_name + '/VehicleExample'
+    folder = '/' + plugin_name + '/World/Vehicles/ExampleVehicle'
     feature = unreal.load_asset('/' + plugin_name + '/' + plugin_name)
     if not feature or feature.get_editor_property('actions') or unreal.EditorAssetLibrary.does_directory_have_assets(folder):
         raise RuntimeError('Choose a new vehicle mod.')
@@ -31,7 +31,7 @@ def populate_template(plugin_name, content_id):
         raise RuntimeError('Could not build the mod-owned chassis collision.')
     factory = unreal.BlueprintFactory()
     factory.set_editor_property('parent_class', unreal.AtlasGameplayVehiclePawn)
-    car = tools.create_asset('BP_PlayerCar', folder, unreal.Blueprint, factory)
+    car = tools.create_asset('B_PlayerCar', folder, unreal.Blueprint, factory)
     if not car:
         raise RuntimeError('Could not create the gameplay vehicle Blueprint.')
     subsystem = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)

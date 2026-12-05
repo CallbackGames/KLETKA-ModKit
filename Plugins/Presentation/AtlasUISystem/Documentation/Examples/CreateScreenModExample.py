@@ -4,7 +4,7 @@ import unreal
 
 
 def populate_template(plugin_name, content_id):
-    folder = "/" + plugin_name + "/ScreenExample"
+    folder = "/" + plugin_name + "/UI/FrontEnd/ExampleScreen"
     name = "W_ExampleMainScreen"
     destination = folder + "/" + name
     if unreal.EditorAssetLibrary.does_asset_exist(destination):

@@ -272,9 +272,9 @@ def configure_pickup(pickup, plugin_name, folder, ingredient):
 
 def populate_template(plugin_name, content_id):
     """Populate a new mounted Game Feature; never overwrite an asset or alter a map."""
-    folder = "/" + plugin_name + "/InventoryExample"
+    folder = "/" + plugin_name + "/Inventory/Crafting/ExampleItem"
     names = ("DA_Ingredient", "DA_ExampleItem", "DA_ExampleRecipe", "DA_InventoryContent",
-             "BP_ExampleStation", "BP_IngredientPickup")
+             "B_ExampleStation", "B_IngredientPickup")
     if any(unreal.EditorAssetLibrary.does_asset_exist(folder + "/" + name) or
            unreal.find_object(None, folder + "/" + name + "." + name) for name in names):
         raise RuntimeError("Inventory starter destination already contains assets.")

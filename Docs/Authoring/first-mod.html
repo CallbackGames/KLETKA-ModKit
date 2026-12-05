@@ -13,10 +13,10 @@ Keep your own mod plugin when moving to the fresh SDK.</p>
 <section id="en" lang="en"><h2>Turn a cube into a sphere</h2><ol>
 <li>Open <strong>Tools → Atlas: Mod Wizard</strong>. Choose <strong>World objects &amp; vehicles → World actor and test placement</strong>.
 Choose a unique Content Id (e.g. <code>yourname.firstsphere</code>) and Mod Folder Name (e.g. <code>FirstSphere</code>). Click <strong>Create Mod</strong>.</li>
-<li>Click <strong>Open Generated Assets</strong>. In your mod’s <code>EntityExample</code> folder open <code>BP_ExampleWorldActor</code>.
+<li>Click <strong>Open Generated Assets</strong>. In your mod’s <code>EntityExample</code> folder open <code>B_ExampleWorldActor</code>.
 Select <strong>ExampleBody</strong> in Components. In Details → Static Mesh replace Cube with <strong>Sphere</strong> from <code>/Engine/BasicShapes</code>.
 Enable <strong>Show Engine Content</strong> in the picker if needed. Set Scale X, Y and Z to 1. Click <strong>Compile</strong> and <strong>Save</strong>. Check the Blueprint viewport for the round shape.</li>
-<li>Open <code>FloorExample/L_ExampleFloor</code>. Select its layout actor and inspect <strong>ExamplePlacement → Default Actor Class</strong>.
+<li>Open <code>World/Floors/Regular/ExampleFloor/L_ExampleFloor</code>. Select its layout actor and inspect <strong>ExamplePlacement → Default Actor Class</strong>.
 It points to your Blueprint. The floor creates this placement during gameplay.</li>
 <li>Fill in the mod card and version. Open <strong>Release → Cook &amp; Publish...</strong>, select the matching installed KLETKA executable under <strong>Packaged Game</strong>,
 then choose <strong>Cook Mod → Build Status → Install Test Copy → Launch Game</strong>. Enable the mod, include it in the session and visit its example floor. Look for the sphere at the layout anchor.</li>
@@ -27,10 +27,10 @@ For your next release save a new version, cook again, enter and confirm that sto
 <section id="ru" lang="ru"><h2>Первый мод — заменяем куб на сферу</h2><ol>
 <li>Открой <strong>Tools → Atlas: Mod Wizard</strong>. Выбери <strong>World objects &amp; vehicles → World actor and test placement</strong>.
 Введи свой Content Id (например, <code>yourname.firstsphere</code>) и имя папки (например, <code>FirstSphere</code>). Нажми <strong>Create Mod</strong>.</li>
-<li>Нажми <strong>Open Generated Assets</strong>. В папке мода <code>EntityExample</code> открой <code>BP_ExampleWorldActor</code>. В Components выбери <strong>ExampleBody</strong>.
+<li>Нажми <strong>Open Generated Assets</strong>. В папке мода <code>EntityExample</code> открой <code>B_ExampleWorldActor</code>. В Components выбери <strong>ExampleBody</strong>.
 В Details → Static Mesh выбери <strong>Sphere</strong> из <code>/Engine/BasicShapes</code>. Если меши движка скрыты, включи <strong>Show Engine Content</strong> в настройках списка ассетов.
 Поставь Scale по трём осям в 1, нажми <strong>Compile</strong> и <strong>Save</strong>. В окне Blueprint увидишь сферу.</li>
-<li>Открой <code>FloorExample/L_ExampleFloor</code>. У актора разметки этажа выбери <strong>ExamplePlacement</strong>.
+<li>Открой <code>World/Floors/Regular/ExampleFloor/L_ExampleFloor</code>. У актора разметки этажа выбери <strong>ExamplePlacement</strong>.
 В <strong>Default Actor Class</strong> уже задан изменённый Blueprint. Этаж создаёт этот объект во время игры.</li>
 <li>Заполни карточку мода и версию. На вкладке <strong>Release</strong> нажми <strong>Cook &amp; Publish...</strong>.
 В <strong>Packaged Game</strong> укажи установленную KLETKA подходящей версии, нажми <strong>Cook Mod</strong> и проверь <strong>Build Status</strong>.
@@ -47,7 +47,7 @@ health received by the player. Resistances can change the final amount.</p>
 Save it inside your mod. For a custom skeleton select the joints, then click <b>Generate Fragments</b>.
 Use <b>Preview Generated Fragment</b> to inspect a part. Add <b>Atlas Limb Damage</b> to the enemy
 Blueprint and assign the profile. Damage To Detach is the accumulated health loss for one limb.</p>
-<h2>Replay a floor</h2><p>Create a Floor template, open FloorExample/DA_Floor, choose a seed and run its
+<h2>Replay a floor</h2><p>Create a Floor template, open World/Floors/Regular/ExampleFloor/DA_Floor, choose a seed and run its
 floor preview. Save the result before changing the layout. Repeat with the same seed and compare placement
 identities after reload.</p></section>
 <section lang="ru"><h2>Изменить урон охранника</h2><p>Создай мод из шаблона Enemy. В
@@ -60,7 +60,7 @@ identities after reload.</p></section>
 Кнопка <b>Preview Generated Fragment</b> откроет выбранную часть. Добавь в Blueprint врага компонент
 <b>Atlas Limb Damage</b> и назначь ему профиль. Damage To Detach задаёт, сколько здоровья враг должен
 потерять от попаданий в одну конечность для её отделения.</p>
-<h2>Повторить этаж</h2><p>Создай мод этажа и открой FloorExample/DA_Floor. Задай seed, запусти
+<h2>Повторить этаж</h2><p>Создай мод этажа и открой World/Floors/Regular/ExampleFloor/DA_Floor. Задай seed, запусти
 предпросмотр и сохрани результат. После правки запусти тот же seed и сравни идентификаторы
 размещённых объектов после загрузки.</p></section><p><a href="../../Plugins/GameFeatures/lyra-elevator-core/Docs/PublicApiAuthoring.html">Enemy, placement and floor reference</a></p></main>
 <footer>KLETKA ModKit · BlueprintBinary · API 0.8.0<br>

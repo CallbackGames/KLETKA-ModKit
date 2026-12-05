@@ -33,7 +33,7 @@ def populate_template(plugin_name, content_id, *, catalog_firearm=False):
     mesh = unreal.load_asset("/Engine/BasicShapes/Cube")
     if not parent or not mesh:
         raise RuntimeError("Missing the public item material or the engine starter mesh.")
-    folder = "/" + plugin_name + "/InventoryExample"
+    folder = "/" + plugin_name + "/Inventory/Crafting/ExampleItem"
     if unreal.EditorAssetLibrary.does_asset_exist(folder + "/MI_Item"):
         raise RuntimeError("MI_Item already exists.")
     result = owner["populate_template"](plugin_name, content_id)
@@ -55,7 +55,7 @@ def populate_template(plugin_name, content_id, *, catalog_firearm=False):
 
     factory = unreal.BlueprintFactory()
     factory.set_editor_property("parent_class", unreal.AtlasEquipmentActor)
-    held = tools.create_asset("BP_HeldItem", folder, unreal.Blueprint, factory)
+    held = tools.create_asset("B_HeldItem", folder, unreal.Blueprint, factory)
     if not held:
         raise RuntimeError("Could not create the equipment visual.")
     for role in ("WorldView", "FirstPersonView"):
@@ -93,7 +93,7 @@ def populate_template(plugin_name, content_id, *, catalog_firearm=False):
             equippable.set_editor_property("equipment_definition", equipment)
             item.set_editor_property("fragments", [*item.get_editor_property("fragments"), equippable])
         assets.append(item)
-    pickup = unreal.load_asset(folder + "/BP_IngredientPickup")
+    pickup = unreal.load_asset(folder + "/B_IngredientPickup")
     sub = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
     lib = unreal.SubobjectDataBlueprintFunctionLibrary
     meshes = [lib.get_object_for_blueprint(lib.get_data(h), pickup) for h in sub.k2_gather_subobject_data_for_blueprint(pickup)]

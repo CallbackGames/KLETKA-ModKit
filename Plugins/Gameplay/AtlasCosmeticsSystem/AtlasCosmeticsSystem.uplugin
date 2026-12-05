@@ -69,11 +69,11 @@
           "AtlasCosmeticsSystem"
         ],
         "AssetPaths": [
-          "CosmeticExample/BP_ExampleCosmetic",
-          "CosmeticExample/DA_ExampleCosmetic"
+          "Characters/Cosmetics/ExampleOutfit/Visuals/B_ExampleCosmetic",
+          "Characters/Cosmetics/ExampleOutfit/Definitions/DA_ExampleCosmetic"
         ],
         "NextSteps": [
-          "Replace the marker under BP_ExampleCosmetic.WorldView with your own mesh. Keep collision disabled and fit the attachment socket/offset to your character.",
+          "Replace the marker under B_ExampleCosmetic.WorldView with your own mesh. Keep collision disabled and fit the attachment socket/offset to your character.",
           "Edit the name and slot in DA_ExampleCosmetic. In KLETKA, use the Head or Body slot used by the wardrobe.",
           "Compile and save. Cook the mod in Release → Cook & Publish, install the test copy, and enable it in game. Select it in the matching wardrobe tab."
         ]

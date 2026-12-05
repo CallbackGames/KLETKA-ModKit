@@ -9,7 +9,7 @@ Search for <code>SKMP_Hero_00_Body</code> to inspect the stock outfit. Its mesh 
 Use <code>SKMP_Hero_00_Head</code> to fit hats and masks. To check a weighted outfit, open its mesh in the Skeletal Mesh Editor and preview <code>MM_Unarmed_Idle_Ready</code>, <code>MM_Unarmed_Walk_Fwd</code> and <code>MM_Rifle_Crouch_Entry</code>. For first-person hands, preview <code>A_Flashlight_FP_Idle</code> on your first-person mesh.
 On your imported skeletal mesh, choose <code>PA_Manny_Elevator</code> in <b>Asset Details → Physics Asset</b> to preview the body shapes.</p><p>
 Use <code>References/Body/SKM_ModBody.fbx</code> and <code>SKM_ModBody_FP.fbx</code> for weighting.
-Import your weighted mesh into your mod using <code>SK_Mannequin</code>. Open <code>CosmeticExample/DA_ExampleCosmetic</code>
+Import your weighted mesh into your mod using <code>SK_Mannequin</code>. Open <code>Characters/Cosmetics/ExampleOutfit/Definitions/DA_ExampleCosmetic</code>
 and set <b>Outfit Mesh</b>. The wardrobe and other players use this mesh and its materials.
 For a recolor, choose <b>Outfit Texture</b> to use the game's character material on slot zero of both views.
 Clear the texture to restore the mesh material. Under the Outfit category's advanced settings you can choose a separate
@@ -25,12 +25,12 @@ array of your mod's own <code>.uplugin</code>, restart the editor and validate a
 The stock hero atlas is <code>/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_ggTextures</code>.
 For multiple meshes or custom materials per view you can still edit the cosmetic actor Blueprint.</p>
 <p>For a pickup, choose <b>KLETKA item and material</b>. Assign your mesh under World Presentation on the item
-definition and set layer zero's <b>Tex</b> on <code>MI_Item</code>. The craftable product uses the same material on the two meshes in <code>BP_HeldItem</code>.
-Place <code>BP_IngredientPickup</code> to test the pickup action. Both public parents carry the game's effect layer stack and world state collection.</p><h3>Static hats and accessories</h3><ol>
+definition and set layer zero's <b>Tex</b> on <code>MI_Item</code>. The craftable product uses the same material on the two meshes in <code>B_HeldItem</code>.
+Place <code>B_IngredientPickup</code> to test the pickup action. Both public parents carry the game's effect layer stack and world state collection.</p><h3>Static hats and accessories</h3><ol>
 <li>Open <strong>Tools → Atlas: Mod Wizard → Cosmetics &amp; UI → Mod cosmetic</strong>.
 Name your mod and click <strong>Create Mod → Open Generated Assets</strong>.
 The wizard creates a cosmetic Blueprint and definition and adds the <strong>Add Mod Cosmetics</strong> action.</li>
-<li>Import your mesh and materials into the mod folder. Open <code>CosmeticExample/BP_ExampleCosmetic</code> and replace
+<li>Import your mesh and materials into the mod folder. Open <code>Characters/Cosmetics/ExampleOutfit/Visuals/B_ExampleCosmetic</code> and replace
 the mesh on <strong>ExampleMarker</strong> under <strong>WorldView</strong>. Adjust its transform to fit the character
 and leave collision disabled. Compile and save.</li>
 <li>Open <code>DA_ExampleCosmetic</code> and set the display name. Use
@@ -45,7 +45,7 @@ then <strong>Cook Mod → Install Test Copy → Launch Game</strong>. Enable the
 Для подгонки головных уборов и масок используй <code>SKMP_Hero_00_Head</code>. Чтобы проверить веса костюма, открой свой меш в Skeletal Mesh Editor и проиграй <code>MM_Unarmed_Idle_Ready</code>, <code>MM_Unarmed_Walk_Fwd</code> и <code>MM_Rifle_Crouch_Entry</code>. На меше для первого лица проверь хват по клипу <code>A_Flashlight_FP_Idle</code>.
 Чтобы проверить физические тела на своей модели, открой её Skeletal Mesh и выбери <code>PA_Manny_Elevator</code> в поле <b>Asset Details → Physics Asset</b>.</p><p>
 Импортируй меш с весами в папку мода и выбери скелет <code>SK_Mannequin</code>. Открой
-<code>CosmeticExample/DA_ExampleCosmetic</code> и выбери <b>Outfit Mesh</b>. Этот меш и его материалы
+<code>Characters/Cosmetics/ExampleOutfit/Definitions/DA_ExampleCosmetic</code> и выбери <b>Outfit Mesh</b>. Этот меш и его материалы
 видны в гардеробе и другим игрокам. Для перекраски выбери <b>Outfit Texture</b>. Редактор назначит материал
 персонажа с твоей текстурой в нулевой слот обоих видов. Очисти поле, чтобы вернуть материал меша.
 В дополнительных настройках категории Outfit можно выбрать отдельный <b>First Person Mesh</b>.
@@ -62,12 +62,12 @@ then <strong>Cook Mod → Install Test Copy → Launch Game</strong>. Enable the
 Штатная текстура героя лежит в <code>/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_ggTextures</code>.
 Для нескольких мешей или отдельных материалов по видам можно редактировать Blueprint костюма.</p>
 <p>Для подбираемого предмета выбери <b>KLETKA item and material</b>. Назначь меш в World Presentation описания
-предмета и задай <b>Tex</b> в нулевом слое <code>MI_Item</code>. Оба меша экипированного предмета в <code>BP_HeldItem</code> используют тот же материал. Размести <code>BP_IngredientPickup</code> для проверки подбора.
+предмета и задай <b>Tex</b> в нулевом слое <code>MI_Item</code>. Оба меша экипированного предмета в <code>B_HeldItem</code> используют тот же материал. Размести <code>B_IngredientPickup</code> для проверки подбора.
 Оба публичных материала содержат слои эффектов и используют игровую коллекцию параметров мира.</p><h3>Статические головные уборы и аксессуары</h3><ol>
 <li>Выбери <strong>Tools → Atlas: Mod Wizard → Cosmetics &amp; UI → Mod cosmetic</strong>.
 Назови мод и нажми <strong>Create Mod → Open Generated Assets</strong>. Шаблон создаст Blueprint и описание косметики
 и подключит действие <strong>Add Mod Cosmetics</strong>.</li>
-<li>Импортируй меш и материалы в папку мода. В <code>CosmeticExample/BP_ExampleCosmetic</code> замени меш
+<li>Импортируй меш и материалы в папку мода. В <code>Characters/Cosmetics/ExampleOutfit/Visuals/B_ExampleCosmetic</code> замени меш
 компонента <strong>ExampleMarker</strong> под <strong>WorldView</strong>. Подгони положение и масштаб, оставь коллизию выключенной.
 Нажми Compile и Save.</li>
 <li>В <code>DA_ExampleCosmetic</code> задай название и слот. <code>AccountEconomy.Equipment.Slot.Head</code> — голова,

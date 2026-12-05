@@ -92,6 +92,56 @@ def inspect_workflow(project, feature_path, asset_name, executable):
     return state
 
 
+def enemy_pawn(archetype):
+    cls = prop(archetype, "pawn_class") or prop(archetype, "actor_class")
+    return unreal.get_default_object(cls) if cls else None
+
+
+def enemy_npc(pawn):
+    owner = pawn.get_component_by_class(unreal.AtlasNPCComponent) if pawn else None
+    return prop(owner, "definition") if owner else None
+
+
+def blueprint_for(cls):
+    if not cls or not cls.get_path_name().endswith("_C"):
+        return None
+    return unreal.load_asset(cls.get_path_name()[:-2])
+
+
+def movement_choice(npc):
+    return "".join(word.title() for word in prop(npc, "movement_preset").name.split("_"))
+
+
+def read_enemy_form(form, mount, enemies):
+    archetype = prop(form, "enemy_archetype")
+    if archetype not in enemies:
+        archetype = enemies[0] if len(enemies) == 1 else None
+        form.set_editor_property("enemy_archetype", archetype)
+    if not archetype:
+        form.set_editor_property("loaded_enemy", "")
+        return
+    if prop(form, "loaded_enemy") == archetype.get_path_name():
+        return
+    pawn = enemy_pawn(archetype)
+    npc = enemy_npc(pawn)
+    if not npc or not npc.get_path_name().startswith(mount + "/") or not isinstance(pawn, unreal.Character):
+        form.set_editor_property("loaded_enemy", "")
+        return
+    mesh = pawn.mesh
+    attacks = prop(npc, "attacks")
+    for field, value in {
+        "enemy_name": prop(archetype, "display_name"),
+        "enemy_movement": movement_choice(npc),
+        "enemy_mesh": prop(mesh, "skeletal_mesh_asset"),
+        "enemy_animation": blueprint_for(prop(mesh, "anim_class")),
+        "sight_range": prop(prop(npc, "senses"), "sight_distance"),
+        "attack_range": prop(attacks[0], "max_distance") if attacks else 0,
+        "attack_cooldown": prop(attacks[0], "cooldown") if attacks else 0,
+        "loaded_enemy": archetype.get_path_name()
+    }.items():
+        form.set_editor_property(field, value)
+
+
 def refresh_workflow(form):
     feature = prop(form, "game_feature")
     project = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()))
@@ -101,8 +151,11 @@ def refresh_workflow(form):
         if feature and hasattr(unreal, "LeEnemyArchetypeDefinition"):
             mount = "/" + feature.get_path_name().split("/")[1]
             registry = unreal.AssetRegistryHelpers.get_asset_registry()
-            state["enemy"] = any(str(row.asset_class_path.asset_name) == "LeEnemyArchetypeDefinition"
-                                 for row in registry.get_assets_by_path(mount, recursive=True))
+            registry.scan_paths_synchronous([mount])
+            enemies = [row.get_asset() for row in registry.get_assets_by_path(mount, recursive=True)
+                       if str(row.asset_class_path.asset_name) == "LeEnemyArchetypeDefinition"]
+            state["enemy"] = bool(enemies)
+            read_enemy_form(form, mount, enemies)
     except (ValueError, OSError, KeyError) as exc:
         state = {"error": str(exc)}
     form.set_editor_property("workflow_snapshot", json.dumps(state))
@@ -154,7 +207,11 @@ class Authoring:
             raise ValueError("Plugin already exists. Select its GameFeatureData instead: " + self.feature_name)
         if not self.feature and (self.project / "Plugins/GameFeatures" / self.feature_name).exists():
             raise ValueError("Feature directory already exists; it will not be overwritten: " + self.feature_name)
-        self.folder = "/" + self.feature_name + "/" + self.name
+        folders = {"ItemRecipe": "Inventory/Crafting", "NPC": "Characters/Enemies", "InteractiveObject": "World/Interaction",
+                   "LuaBehavior": "System/Scripts", "ExperienceVariant": "Experiences/Modes"}
+        if self.recipe not in folders:
+            raise ValueError("Unknown linked asset recipe: " + self.recipe)
+        self.folder = "/" + self.feature_name + "/" + folders[self.recipe] + "/" + self.name
         self.namespace = self.feature_name.lower() + "." + self.name.lower()
         self.owner_name = self.feature_name + "_" + self.name
         self.source = None
@@ -165,7 +222,7 @@ class Authoring:
             self.station = tag(r.get("station_tag", ""))
             if not r.get("station_tag"):
                 raise ValueError("Select the station tag used by your test host's AvailableList crafting station.")
-            self.names = ["DA_ExampleItem", "DA_ExampleRecipe", "DA_InventoryContent", "BP_ExampleStation", "BP_IngredientPickup"]
+            self.names = ["DA_ExampleItem", "DA_ExampleRecipe", "DA_InventoryContent", "B_ExampleStation", "B_IngredientPickup"]
         elif self.recipe == "NPC":
             self.require("AtlasNPCAuthoringLibrary")
             # AI composition is a Source family, not a fictitious plugin dependency.
@@ -174,7 +231,7 @@ class Authoring:
             self.work_action = tag(r.get("work_action", ""))
             if r.get("behavior") == "Worker" and not r.get("work_action"):
                 raise ValueError("Worker requires the exact Work Action tag from a target Interaction Option.")
-            self.names = ["NPC_" + self.owner_name, "ST_" + self.owner_name, "BP_" + self.owner_name]
+            self.names = ["NPC_" + self.owner_name, "ST_" + self.owner_name, "B_" + self.owner_name]
         elif self.recipe == "InteractiveObject":
             self.source = load(r.get("source_option"), self.require("AtlasInteractionOption"))
             self.actor_template = load(r.get("actor_template"), unreal.Blueprint)
@@ -185,7 +242,7 @@ class Authoring:
             root = self.actor_template.get_path_name().split("/")[1]
             if root not in ("Game", "Engine", self.feature_name):
                 self.dependencies.add(root)
-            self.names = ["IO_" + self.owner_name, "IP_" + self.owner_name, "BP_" + self.owner_name]
+            self.names = ["IO_" + self.owner_name, "IP_" + self.owner_name, "B_" + self.owner_name]
         elif self.recipe == "LuaBehavior":
             self.require("AtlasLuaScript")
             self.require("AtlasDoorComponent")
@@ -202,7 +259,7 @@ class Authoring:
                 self.lua_group = groups[0]
             if self.lua_group.lower() not in {group.lower() for group in groups}:
                 raise ValueError("Choose a World Save Group from the host catalogue or a loaded mod world fragment before creating this actor.")
-            self.names = ["DA_LuaBehavior", "BP_LuaActor"]
+            self.names = ["DA_LuaBehavior", "B_LuaActor"]
         elif self.recipe == "ExperienceVariant":
             self.dependencies.add("AtlasGameplayExperienceFramework")
             self.source = load(r.get("base_experience"), self.require("AtlasGameplayExperienceDefinition"))
@@ -216,7 +273,7 @@ class Authoring:
                     pawn_class = prop(fragment, "default_pawn_class")
                     if pawn_class and pawn_class.get_path_name() == "/Game/AtlasExamples/Playground/BP_PlaygroundCharacter.BP_PlaygroundCharacter_C":
                         self.playground_pawn = load("/Game/AtlasExamples/Playground/BP_PlaygroundCharacter", unreal.Blueprint)
-                        self.names.extend(["BP_" + suffix + "_Character", "DA_" + suffix + "_EquipmentRig"])
+                        self.names.extend(["B_" + suffix + "_Character", "DA_" + suffix + "_EquipmentRig"])
                         break
         else:
             raise ValueError("Unsupported recipe: " + self.recipe)
@@ -471,7 +528,7 @@ class Authoring:
             if not station or not pickup or str(failure):
                 raise RuntimeError(str(failure))
             self.remember(station); self.remember(pickup)
-            self.message("Content contribution linked. Place BP_ExampleStation and BP_IngredientPickup in the test host. Add game visuals and route an authorized interaction to Submit Craft; the recipe consumes one ingredient and produces one item.", content)
+            self.message("Content contribution linked. Place B_ExampleStation and B_IngredientPickup in the test host. Add game visuals and route an authorized interaction to Submit Craft; the recipe consumes one ingredient and produces one item.", content)
         elif self.recipe == "NPC":
             result = unreal.AtlasNPCAuthoringLibrary.create_npc_template_assets(
                 self.folder, self.owner_name, self.movement, self.behavior, self.work_action)
@@ -497,7 +554,7 @@ class Authoring:
             example = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(example)
             blueprint = example.create_actor(self.folder, script, self.lua_event, self.lua_group, self.remember)
-            self.message("Place BP_LuaActor in your floor and call TriggerScript from an authorized interaction. It reads Door State, passes a copied context to Lua API 2, filters the returned channel and calls Set Door Opened. Live changes and quiet restore project the same panel pose. SaveState uses world group " + self.lua_group + "; disk writes remain explicit. BeginPlay only reads the door state; it does not run Lua.", blueprint)
+            self.message("Place B_LuaActor in your floor and call TriggerScript from an authorized interaction. It reads Door State, passes a copied context to Lua API 2, filters the returned channel and calls Set Door Opened. Live changes and quiet restore project the same panel pose. SaveState uses world group " + self.lua_group + "; disk writes remain explicit. BeginPlay only reads the door state; it does not run Lua.", blueprint)
         else:
             experience = self.duplicate(self.source, self.names[0])
             if self.playground_pawn:
@@ -785,7 +842,7 @@ class Authoring:
         for entry in data:
             asset = entry.get_asset()
             self.validate_asset(asset)
-            if asset and isinstance(asset, unreal.Blueprint) and asset.get_name() == "BP_ExampleStation":
+            if asset and isinstance(asset, unreal.Blueprint) and asset.get_name() in ("B_ExampleStation", "BP_ExampleStation"):
                 sub = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
                 lib = unreal.SubobjectDataBlueprintFunctionLibrary
                 components = [lib.get_object_for_blueprint(lib.get_data(h), asset) for h in sub.k2_gather_subobject_data_for_blueprint(asset)]
@@ -870,7 +927,11 @@ class Authoring:
                 obj = row.get_asset()
                 if obj:
                     candidates.append((kind, obj))
+        if self.request.get("enemy_subject"):
+            selected = {self.request["enemy_subject"]}
         chosen = [entry for entry in candidates if entry[1].get_path_name() in selected]
+        if self.request.get("enemy_subject") and not chosen:
+            raise ValueError("The selected enemy is absent from the active mod.")
         # A mode's entry world and its launch definition form one scenario.
         if not chosen:
             for kind in ("AtlasGameplayExperienceLaunchDefinition", "AtlasCosmeticDefinition",
@@ -1024,12 +1085,45 @@ class Authoring:
             handle = owner.add_cosmetic_definition(subject, tag("Cosmetic.Source.User.Mod"), unreal.GameplayTag())
             return owner, handle
         elif kind in ("LeEnemyArchetypeDefinition", "AtlasInventoryItemDefinition"):
-            cls = prop(subject, "pawn_class") if kind == "LeEnemyArchetypeDefinition" else unreal.load_class(
+            cls = (prop(subject, "pawn_class") or prop(subject, "actor_class")) if kind == "LeEnemyArchetypeDefinition" else unreal.load_class(
                 None, "/Game/AtlasExamples/Playground/BP_IngredientPickup.BP_IngredientPickup_C")
             if not cls:
                 raise ValueError(f"No spawn class for {subject.get_path_name()}")
-            location = pawn.get_actor_location() + pawn.get_actor_forward_vector() * 220
-            transform = unreal.Transform(location=location)
+            distance = 550 if kind == "LeEnemyArchetypeDefinition" else 220
+            origin = pawn.get_actor_location()
+            forward = pawn.get_actor_forward_vector()
+            location = origin + forward * distance
+            rotation = unreal.Rotator(yaw=pawn.get_actor_rotation().yaw + 180) if kind == "LeEnemyArchetypeDefinition" else unreal.Rotator()
+            if kind == "LeEnemyArchetypeDefinition" and not self.request.get("test_map"):
+                setup = enemy_npc(unreal.get_default_object(cls))
+                if setup and prop(setup, "movement_preset") == unreal.AtlasNPCMovementPreset.FLYING:
+                    location += unreal.Vector(0, 0, 140)
+                if setup and prop(setup, "movement_preset") == unreal.AtlasNPCMovementPreset.WALL_CRAWLER:
+                    # The surface motor probes during pawn startup, before ordinary gravity can land the pawn.
+                    hit = unreal.SystemLibrary.line_trace_single(
+                        world, location + unreal.Vector(0, 0, 160), location - unreal.Vector(0, 0, 1500),
+                        unreal.TraceTypeQuery.TRACE_TYPE_QUERY1, False, [pawn], unreal.DrawDebugTrace.NONE, True)
+                    if not hit:
+                        raise ValueError("No supporting surface at the crawler spawn point.")
+                    impact = unreal.get_default_object(unreal.GameplayStatics).call_method("BreakHitResult", (hit,))[5]
+                    half_height = unreal.get_default_object(cls).capsule_component.get_scaled_capsule_half_height()
+                    # Start on the ledge. Pursuit leads over its edge and down its vertical face.
+                    wall_pose = unreal.Transform(location=impact + unreal.Vector(0, 0, 95),
+                                                 rotation=pawn.get_actor_rotation(), scale=unreal.Vector(2.4, 3, 1.9))
+                    gameplay = unreal.get_default_object(unreal.GameplayStatics)
+                    wall = gameplay.call_method("BeginDeferredActorSpawnFromClass", (world, unreal.StaticMeshActor, wall_pose,
+                                unreal.SpawnActorCollisionHandlingMethod.ALWAYS_SPAWN))
+                    if not wall:
+                        raise ValueError("Could not place the crawler's Playground wall.")
+                    wall.set_replicates(True)
+                    wall.static_mesh_component.set_is_replicated(True)
+                    wall.static_mesh_component.set_mobility(unreal.ComponentMobility.MOVABLE)
+                    wall.static_mesh_component.set_static_mesh(unreal.load_asset("/Engine/BasicShapes/Cube"))
+                    wall.static_mesh_component.set_collision_profile_name("BlockAll")
+                    wall.static_mesh_component.set_mobility(unreal.ComponentMobility.STATIC)
+                    gameplay.call_method("FinishSpawningActor", (wall, wall_pose))
+                    location = impact - forward * 65 + unreal.Vector(0, 0, 190 + half_height + 2)
+            transform = unreal.Transform(location=location,rotation=rotation)
             gameplay = unreal.get_default_object(unreal.GameplayStatics)
             actor = gameplay.call_method("BeginDeferredActorSpawnFromClass", (world, cls, transform,
                         unreal.SpawnActorCollisionHandlingMethod.ADJUST_IF_POSSIBLE_BUT_DONT_SPAWN_IF_COLLIDING))
@@ -1037,12 +1131,79 @@ class Authoring:
                 raise ValueError("No clear space in front of the player for " + subject.get_name())
             gameplay.call_method("FinishSpawningActor", (actor, transform))
             if kind == "LeEnemyArchetypeDefinition":
-                actor.spawn_default_controller()
+                if isinstance(actor, unreal.Pawn) and not actor.get_controller():
+                    actor.spawn_default_controller()
             else:
                 actor.replace_world_item(subject, 1)
                 if actor.get_item_definition() != subject:
                     actor.destroy_actor()
                     raise ValueError(f"Pickup could not initialize {subject.get_path_name()}")
+
+    def edit_enemy(self, operation):
+        form = unreal.find_object(None, self.request["form"])
+        archetype = prop(form, "enemy_archetype")
+        feature = prop(form, "game_feature")
+        mount = "/" + feature.get_path_name().split("/")[1] + "/"
+        if not archetype or not archetype.get_path_name().startswith(mount):
+            raise ValueError("Choose an enemy archetype inside the current mod.")
+        pawn = enemy_pawn(archetype)
+        bp = blueprint_for(pawn.get_class()) if pawn else None
+        npc = enemy_npc(pawn)
+        if operation.startswith("open_enemy_"):
+            assets = {"open_enemy_pawn": bp, "open_enemy_behavior": npc}
+            if npc and prop(npc, "attacks"):
+                assets["open_enemy_attack"] = blueprint_for(prop(prop(npc, "attacks")[0], "ability"))
+            asset = assets.get(operation)
+            if not asset:
+                raise ValueError("This enemy has no editable asset for that action.")
+            unreal.get_editor_subsystem(unreal.AssetEditorSubsystem).open_editor_for_assets([asset])
+            self.result.update(success=True, summary=asset.get_path_name())
+            return
+        if not bp or not npc or not all(a.get_path_name().startswith(mount) for a in (bp, npc)):
+            raise ValueError("The pawn Blueprint and NPC definition must belong to this mod to edit their defaults.")
+        mesh = prop(form, "enemy_mesh")
+        animation = prop(form, "enemy_animation")
+        component = pawn.mesh
+        old_anim = blueprint_for(prop(component, "anim_class"))
+        visuals_changed = mesh != prop(component, "skeletal_mesh_asset") or animation != old_anim
+        if visuals_changed and animation and (not mesh or prop(animation,"target_skeleton") != prop(mesh,"skeleton")):
+            raise ValueError("The mesh and animation Blueprint have different skeletons. Select a matching AnimBP.")
+        attacks = list(prop(npc, "attacks"))
+        name = prop(form, "enemy_name")
+        if not str(name).strip():
+            raise ValueError("Enter a display name for the enemy.")
+        movement = prop(form, "enemy_movement")
+        change_movement = movement != movement_choice(npc)
+        if change_movement and prop(npc, "movement_profile"):
+            raise ValueError("This enemy uses a movement profile. Open Behavior to edit or clear that profile first.")
+        with unreal.ScopedEditorTransaction("Configure mod enemy"):
+            archetype.modify()
+            archetype.set_editor_property("display_name", name)
+            npc.modify()
+            if change_movement:
+                enum_name = re.sub(r"(?<!^)(?=[A-Z])", "_", movement).upper()
+                npc.set_editor_property("movement_preset", getattr(unreal.AtlasNPCMovementPreset, enum_name))
+                npc.call_method("ApplySelectedMovementPreset")
+            senses = prop(npc, "senses")
+            senses.set_editor_property("sight_distance", prop(form, "sight_range"))
+            npc.set_editor_property("senses", senses)
+            if attacks:
+                attacks[0].set_editor_property("max_distance", prop(form, "attack_range"))
+                attacks[0].set_editor_property("cooldown", prop(form, "attack_cooldown"))
+                npc.set_editor_property("attacks", attacks)
+            if visuals_changed:
+                bp.modify()
+                component.modify()
+                component.set_skeletal_mesh_asset(mesh)
+                component.set_anim_instance_class(animation.generated_class() if animation else None)
+        for obj in [npc, archetype] + ([bp] if visuals_changed else []):
+            if not unreal.EditorAssetLibrary.save_loaded_asset(obj, only_if_is_dirty=False):
+                raise ValueError("Could not save " + obj.get_path_name())
+        if operation == "preview_enemy":
+            self.request.update(enemy_subject=archetype.get_path_name(), test_map="", test_experience="")
+            self.preview_mod()
+        else:
+            self.result.update(success=True, summary="Saved " + archetype.get_path_name())
 
     def test_enemy_client(self):
         feature = load(self.request.get("feature"), unreal.GameFeatureData)
@@ -1266,6 +1427,8 @@ class Authoring:
             if operation == "preview":
                 self.preflight()
                 self.result.update(success=True, summary="Preflight passed. Planned assets are listed below; nothing was created.")
+            elif operation in ("save_enemy", "preview_enemy", "open_enemy_behavior", "open_enemy_attack", "open_enemy_pawn"):
+                self.edit_enemy(operation)
             elif operation == "craft_exchange":
                 self.craft_exchange()
             elif operation in ("capture_quest", "compare_quest"):

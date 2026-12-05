@@ -212,6 +212,28 @@ def add_progress_hud(hud):
         raise RuntimeError("Live progress HUD does not compile")
 
 
+def configure_player_health(folder, asc, health):
+    factory = unreal.DataTableFactory()
+    factory.set_editor_property("struct", unreal.AttributeMetaData.static_struct())
+    table = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
+        "DT_PlaygroundVitals", folder, unreal.DataTable, factory)
+    if not table:
+        raise RuntimeError("Could not create the playground's starting attributes.")
+    rows = [{"Name": "AtlasHealthSet." + key, "BaseValue": 100}
+            for key in ("MaxHealth", "Health")]
+    if not unreal.DataTableFunctionLibrary.fill_data_table_from_json_string(table, json.dumps(rows)):
+        raise RuntimeError("Could not set the playground's starting health.")
+    defaults = list(asc.get_editor_property("default_starting_data"))
+    for cls in (unreal.AtlasHealthSet, unreal.AtlasCombatSet):
+        entry = unreal.AttributeDefaults()
+        entry.set_editor_property("attributes", cls)
+        entry.set_editor_property("default_starting_table", table)
+        defaults.append(entry)
+    asc.set_editor_property("default_starting_data", defaults)
+    health.set_editor_property("auto_initialize_from_owner", True)
+    return table
+
+
 def create_playground(folder="/Game/AtlasExamples/Playground"):
     if not unreal.SystemLibrary.is_unattended():
         raise RuntimeError("Generate from a fresh unattended editor; the recipe changes the current map.")
@@ -290,6 +312,8 @@ def create_playground(folder="/Game/AtlasExamples/Playground"):
     component(pawn, unreal.AtlasAppearanceComponent, "Appearance")
     _, asc = component(pawn, unreal.AtlasAbilitySystemComponent, "AbilitySystem")
     asc.set_editor_property("replicates", True)
+    _, health = component(pawn, unreal.AtlasHealthComponent, "Health")
+    assets.append(configure_player_health(folder, asc, health))
     component(pawn, unreal.AtlasPawnExtensionComponent, "PawnExtension")
     component(pawn, unreal.AtlasAbilityExecutionComponent, "AbilityExecution")
     component(pawn, unreal.AtlasCombatActionStateComponent, "CombatActionState")

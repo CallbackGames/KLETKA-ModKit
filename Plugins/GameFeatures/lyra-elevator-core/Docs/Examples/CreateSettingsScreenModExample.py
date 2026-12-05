@@ -4,7 +4,7 @@ import unreal
 
 
 def populate_template(plugin_name, content_id):
-    folder = '/' + plugin_name + '/UIExample'
+    folder = '/' + plugin_name + '/UI/Settings/ExampleSettings'
     feature = unreal.load_asset('/' + plugin_name + '/' + plugin_name)
     if not feature or feature.get_editor_property('actions') or unreal.EditorAssetLibrary.does_directory_have_assets(folder):
         raise RuntimeError('Choose a new screen mod.')

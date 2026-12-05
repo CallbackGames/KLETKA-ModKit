@@ -723,6 +723,14 @@
 			"ownerMount": "GastronomCore"
 		},
 		{
+			"id": "Prank:prank_D3621B9F46752A98A86CE6891E8F3197",
+			"displayName": "DAP_Samosbor_Gastronom",
+			"assetName": "DAP_Samosbor_Gastronom",
+			"description": "",
+			"role": "Common",
+			"ownerMount": "GastronomCore"
+		},
+		{
 			"id": "Prank:prank_D7FA5354494812F02FC876937C31A5A6",
 			"displayName": "Cloppy",
 			"assetName": "DAP_Cloppy",

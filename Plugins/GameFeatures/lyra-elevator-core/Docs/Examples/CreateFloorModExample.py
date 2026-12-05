@@ -58,8 +58,8 @@ def quest_asset_name(plugin_name):
 
 def populate_template(plugin_name, content_id, _create_map=None):
     """Populate a new mounted Game Feature; preserve every existing editor world."""
-    folder = "/" + plugin_name + "/FloorExample"
-    names = ("BP_FloorLayout", quest_asset_name(plugin_name), "DA_Floor", "DA_Bundle", "DA_Biome", "L_ExampleFloor")
+    folder = "/" + plugin_name + "/World/Floors/Regular/ExampleFloor"
+    names = ("B_FloorLayout", quest_asset_name(plugin_name), "DA_Floor", "DA_Bundle", "DA_Biome", "L_ExampleFloor")
     if any(unreal.EditorAssetLibrary.does_asset_exist(folder + "/" + name) or
            unreal.find_object(None, folder + "/" + name + "." + name) for name in names):
         raise RuntimeError("Floor starter destination already contains assets.")
@@ -81,7 +81,7 @@ def populate_template(plugin_name, content_id, _create_map=None):
 
     factory = unreal.BlueprintFactory()
     factory.set_editor_property("parent_class", unreal.Actor)
-    anchor_bp = create("BP_FloorLayout", unreal.Blueprint, factory)
+    anchor_bp = create("B_FloorLayout", unreal.Blueprint, factory)
     subobjects = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
     handles = subobjects.k2_gather_subobject_data_for_blueprint(anchor_bp)
     params = unreal.AddNewSubobjectParams()
@@ -186,7 +186,9 @@ def inspect_open_floor():
 
 def verify_example(plugin_name, expected_quest_asset_name=None):
     """Read back authored values and the public map; never saves or activates gameplay."""
-    folder = "/" + plugin_name + "/FloorExample"
+    folder = "/" + plugin_name + "/World/Floors/Regular/ExampleFloor"
+    if not unreal.EditorAssetLibrary.does_asset_exist(folder + "/DA_Floor"):
+        folder = "/" + plugin_name + "/FloorExample"
     feature = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
     floor = unreal.load_asset(folder + "/DA_Floor")
     bundle = unreal.load_asset(folder + "/DA_Bundle")

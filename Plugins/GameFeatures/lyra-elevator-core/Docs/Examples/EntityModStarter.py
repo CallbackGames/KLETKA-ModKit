@@ -182,24 +182,99 @@ def author_enemy_drop(blueprint):
     g.compile()
 
 
-def populate_entity(plugin_name, content_id, kind):
+def create_creature(plugin_name, folder, preset):
+    choices = {"Ground Stalker (Biped)": unreal.AtlasNPCMovementPreset.GROUND,
+               "Ground Beast (Quadruped)": unreal.AtlasNPCMovementPreset.GROUND,
+               "Flying Hunter": unreal.AtlasNPCMovementPreset.FLYING,
+               "Wall Crawler": unreal.AtlasNPCMovementPreset.WALL_CRAWLER}
+    if preset not in choices:
+        raise ValueError(f"Unknown enemy preset {preset}")
+    tool = importlib.util.spec_from_file_location("_training_rig", Path(__file__).with_name("EnemyTrainingRig.py"))
+    rig = importlib.util.module_from_spec(tool)
+    tool.loader.exec_module(rig)
+    root = Path(unreal.Paths.convert_relative_path_to_full(unreal.PluginBlueprintLibrary.get_plugin_base_dir(plugin_name)))
+    source = root / "SourceArt" / "SKM_TrainingCreature.glb"
+    source.parent.mkdir(parents=True, exist_ok=True)
+    rig.write_rig(source, preset)
+    task = unreal.AssetImportTask()
+    task.filename = str(source)
+    task.destination_path = folder + "/Visuals"
+    task.automated = True
+    task.save = False
+    tools = unreal.AssetToolsHelpers.get_asset_tools()
+    tools.import_asset_tasks([task])
+    assets = list(task.get_objects())
+    def imported(cls):
+        return next(a for a in assets if isinstance(a, cls))
+    mesh = imported(unreal.SkeletalMesh)
+    skeleton = imported(unreal.Skeleton)
+    clips = {a.get_name().removeprefix("SKM_").removeprefix("TrainingCreature"): a for a in assets if isinstance(a, unreal.AnimSequence)}
+    # Keep the imported references together and apply the active project convention before saving.
+    rules = unreal.get_default_object(unreal.load_class(None, "/Script/AtlasContentCuratorSystemEditor.AtlasContentSettings")).get_editor_property("DefaultRuleSet")
+    naming = rules.get_editor_property("NamingConvention") if rules else None
+    if naming:
+        renames = []
+        for asset in assets:
+            suggested = naming.call_method("GetSuggestedNameForAsset", (asset,))
+            if suggested:
+                parent = asset.get_path_name().rsplit("/", 1)[0]
+                renames.append(unreal.AssetRenameData(asset, parent, suggested))
+        if renames and not tools.rename_assets(renames):
+            raise RuntimeError("Could not apply the project naming rules to the new creature rig.")
+    art = task.destination_path
+    # Keep the cosmetic surface independent of the editor importer's template materials.
+    material = tools.create_asset("M_TrainingColors", art, unreal.Material, unreal.MaterialFactoryNew())
+    color = unreal.MaterialEditingLibrary.create_material_expression(material, unreal.MaterialExpressionVertexColor)
+    unreal.MaterialEditingLibrary.connect_material_property(color, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
+    material.set_editor_property("used_with_skeletal_mesh", True)
+    unreal.MaterialEditingLibrary.recompile_material(material)
+    unreal.MaterialEditingLibrary.set_material_instance_parent(imported(unreal.MaterialInstanceConstant), material)
+    factory = unreal.AnimBlueprintFactory()
+    factory.set_editor_property("target_skeleton", skeleton)
+    animation = tools.create_asset("ABP_Creature", art, unreal.AnimBlueprint, factory)
+    issues = unreal.AtlasNPCExampleLibrary.build_creature_anim_graph(animation, clips["Idle"], clips["Stride"], clips["Death"])
+    if issues is None or issues:
+        raise RuntimeError(f"Could not build creature locomotion: {issues}")
+    montage_factory = unreal.AnimMontageFactory()
+    montage_factory.set_editor_property("target_skeleton", skeleton)
+    montage_factory.set_editor_property("source_animation", clips["Strike"])
+    strike = tools.create_asset("AM_CreatureStrike", art, unreal.AnimMontage, montage_factory)
+    anim = unreal.AnimationLibrary
+    anim.add_animation_notify_track(strike, "Combat")
+    notify = anim.add_animation_notify_event(strike, "Combat", clips["Strike"].get_play_length() * .5,
+                                             unreal.AtlasAnimNotify_EquipmentActionEvent)
+    if not notify:
+        raise RuntimeError("Could not place the impact marker on the strike montage.")
+    guard = unreal.AtlasNPCExampleLibrary.create_combat_creature(folder + "/Behavior", plugin_name + "_Guard",
+                choices[preset], mesh, animation, strike)
+    if not guard or guard[1]:
+        raise RuntimeError("Could not create combat creature: " + str(guard))
+    return assets + [material, animation, strike] + list(guard[0])
+
+
+def populate_entity(plugin_name, content_id, kind, preset="Ground Stalker (Biped)"):
     if kind not in ("Enemy", "Familiar", "Boss", "WorldActor"):
         raise RuntimeError("Unknown entity starter: " + kind)
-    folder = "/" + plugin_name + "/EntityExample"
+    folders = {"Enemy": "Characters/Enemies/ExampleEnemy", "Familiar": "Characters/Familiars/ExampleFamiliar",
+               "Boss": "Characters/Bosses/ExampleBoss", "WorldActor": "World/Environment/Props/ExampleActor"}
+    folder = "/" + plugin_name + "/" + folders[kind]
     if unreal.EditorAssetLibrary.does_directory_exist(folder):
         raise RuntimeError("Entity starter refuses an existing destination: " + folder)
     tools = unreal.AssetToolsHelpers.get_asset_tools()
     assets = []
     parent = unreal.Actor
     if kind in ("Enemy", "Boss"):
-        examples = unreal.AtlasNPCExampleLibrary.create_combat_guard(folder + "/NPC", plugin_name + "_Guard")
-        if not examples or examples[1]:
-            raise RuntimeError("Combat guard authoring failed: " + str(examples))
-        assets.extend(examples[0])
-        parent = next(a for a in assets if a.get_name() == "BP_" + plugin_name + "_Guard").generated_class()
+        if kind == "Enemy":
+            assets.extend(create_creature(plugin_name, folder, preset))
+        else:
+            examples = unreal.AtlasNPCExampleLibrary.create_combat_guard(folder + "/Behavior", plugin_name + "_Guard")
+            if not examples or examples[1]:
+                raise RuntimeError("Combat guard authoring failed: " + str(examples))
+            assets.extend(examples[0])
+        parent = next(a for a in assets if a.get_name() == "B_" + plugin_name + "_Guard").generated_class()
     factory = unreal.BlueprintFactory()
     factory.set_editor_property("parent_class", parent)
-    actor = tools.create_asset("BP_Example" + kind, folder, unreal.Blueprint, factory)
+    actor = tools.create_asset("B_Example" + kind, folder, unreal.Blueprint, factory)
     if actor is None:
         raise RuntimeError("Could not create the public actor Blueprint.")
     assets.append(actor)
@@ -261,8 +336,8 @@ def populate_entity(plugin_name, content_id, kind):
         definition = tools.create_asset("DA_ExampleEnemy", folder, unreal.LeEnemyArchetypeDefinition, factory)
         if definition is None:
             raise RuntimeError("Could not create the enemy definition.")
-        definition.set_editor_property("display_name", "Example enemy")
-        definition.set_editor_property("display_description", "Editable ground guard: perception, navigation, GAS attack and health. Tune the included NPC definition, StateTree and ability.")
+        definition.set_editor_property("display_name", preset)
+        definition.set_editor_property("display_description", "A hostile creature with editable movement, perception, animation and a montage-driven melee strike.")
         _, identity = component(actor, unreal.LeEnemyArchetypeComponent, "EnemyIdentity")
         identity.set_editor_property("archetype_definition", definition)
         assets.append(definition)
@@ -315,7 +390,7 @@ def populate_entity(plugin_name, content_id, kind):
     spec.loader.exec_module(floor_recipe)
 
     def create_map(path, unused_anchor_class):
-        anchor = unreal.load_asset("/" + plugin_name + "/FloorExample/BP_FloorLayout")
+        anchor = unreal.load_asset("/" + plugin_name + "/World/Floors/Regular/ExampleFloor/B_FloorLayout")
         _, point = component(anchor, unreal.AtlasActorPlacementComponent, "ExamplePlacement")
         point.set_editor_property("default_actor_class", actor.generated_class())
         point.set_editor_property("allow_replacement", True)
@@ -328,8 +403,12 @@ def populate_entity(plugin_name, content_id, kind):
         cdo.set_editor_property("always_relevant", True)
         return unreal.LeFloorModAuthoringLibrary.create_example_floor_map(path, anchor.generated_class())
 
-    result = floor_recipe.populate_template(plugin_name, content_id, _create_map=create_map)
+    result = {"assets": []} if kind == "Enemy" else floor_recipe.populate_template(plugin_name, content_id, _create_map=create_map)
     feature = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
+    if not feature and kind == "Enemy":
+        factory = unreal.DataAssetFactory()
+        factory.set_editor_property("data_asset_class", unreal.GameFeatureData)
+        feature = tools.create_asset(plugin_name, "/" + plugin_name, unreal.GameFeatureData, factory)
     if inventory_content is not None:
         inventory_action = unreal.new_object(unreal.AtlasGameFeatureAction_AddInventoryContent, outer=feature)
         inventory_action.set_editor_property("content", inventory_content)
@@ -345,5 +424,5 @@ def populate_entity(plugin_name, content_id, kind):
             raise RuntimeError("Could not save " + asset.get_path_name())
     result["entity_kind"] = kind
     result["entity_assets"] = [asset.get_path_name() for asset in assets]
-    result["assets"] = list(dict.fromkeys(result["assets"] + result["entity_assets"]))
+    result["assets"] = list(dict.fromkeys(result["assets"] + result["entity_assets"] + [feature.get_path_name()]))
     return result

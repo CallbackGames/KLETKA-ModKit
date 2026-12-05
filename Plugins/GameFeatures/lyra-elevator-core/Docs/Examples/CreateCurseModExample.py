@@ -8,10 +8,10 @@ def populate_template(plugin_name, content_id):
     recipe = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(recipe)
     result = recipe.populate_template(plugin_name, content_id)
-    folder = "/" + plugin_name + "/ContentExample"
+    folder = "/" + plugin_name + "/World/Pranks/Curses/ExampleCurse"
     if unreal.EditorAssetLibrary.does_directory_exist(folder):
         raise RuntimeError("Starter destination already exists.")
-    floor = unreal.load_asset("/" + plugin_name + "/FloorExample/DA_Floor")
+    floor = unreal.load_asset("/" + plugin_name + "/World/Floors/Regular/ExampleFloor/DA_Floor")
     feature = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
     tools = unreal.AssetToolsHelpers.get_asset_tools()
     assets = []

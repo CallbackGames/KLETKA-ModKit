@@ -14,11 +14,11 @@ def populate_template(plugin_name, content_id):
     def create_map(package_name, unused_layout_class):
         return unreal.LeDungeonArchitectAuthoringLibrary.create_example_map(package_name)
     result = module.populate_template(plugin_name, content_id, _create_map=create_map)
-    floor = unreal.load_asset('/' + plugin_name + '/FloorExample/DA_Floor')
+    floor = unreal.load_asset('/' + plugin_name + '/World/Floors/Regular/ExampleFloor/DA_Floor')
     generation = unreal.new_object(unreal.LeFloorGenerationFragment, outer=floor)
     config = unreal.new_object(unreal.LeDungeonArchitectFloorGenerationConfig, outer=generation)
     config.set_editor_property('dungeon_actor_tag', 'KletkaModDungeon')
-    folder = '/' + plugin_name + '/FloorExample/Rooms'
+    folder = '/' + plugin_name + '/World/Floors/Regular/ExampleFloor/Rooms'
     database, failure = unreal.LeDungeonArchitectAuthoringLibrary.create_example_rooms(folder)
     if not database:
         raise RuntimeError(str(failure))

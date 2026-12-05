@@ -854,6 +854,11 @@
       "Description": "Neutral public-owner playground example using engine shapes; no KLETKA game art."
     },
     {
+      "Source": "Build/ModKit/Templates/Content/AtlasExamples/Playground/DT_PlaygroundVitals.uasset",
+      "Destination": "Content/AtlasExamples/Playground/DT_PlaygroundVitals.uasset",
+      "Description": "Starting health for the playable test pawn in enemy encounters."
+    },
+    {
       "Source": "Build/ModKit/Templates/Content/AtlasExamples/Playground/BP_PlaygroundCharacter.uasset",
       "Destination": "Content/AtlasExamples/Playground/BP_PlaygroundCharacter.uasset",
       "Description": "Neutral public-owner playground example using engine shapes; no KLETKA game art."
@@ -1973,6 +1978,61 @@
       "Source": "Build/ModKit/CookingBase/shipping-20261205-cl6126-38002005-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
       "Destination": "Releases/shipping-20261205-cl6126-38002005-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
       "Description": "Verified Linux Shipping cooking base for KLETKA CL 6126."
+    },
+    {
+      "Source": "Config/DefaultContentCurator.ini",
+      "Destination": "Config/DefaultContentCurator.ini",
+      "Description": "Shared editor content curation policy used by the game and ModKit."
+    },
+    {
+      "Source": "Content/Editor/ContentCurator/CC_Rule_Path_AllowedCharacters.uasset",
+      "Destination": "Content/Editor/ContentCurator/CC_Rule_Path_AllowedCharacters.uasset",
+      "Description": "Shared editor content curation policy used by the game and ModKit."
+    },
+    {
+      "Source": "Content/Editor/ContentCurator/CC_Rule_TexturePowerOfTwo.uasset",
+      "Destination": "Content/Editor/ContentCurator/CC_Rule_TexturePowerOfTwo.uasset",
+      "Description": "Shared editor content curation policy used by the game and ModKit."
+    },
+    {
+      "Source": "Content/Editor/ContentCurator/Naming/CC_Naming_Shared.uasset",
+      "Destination": "Content/Editor/ContentCurator/Naming/CC_Naming_Shared.uasset",
+      "Description": "Shared editor content curation policy used by the game and ModKit."
+    },
+    {
+      "Source": "Content/Editor/ContentCurator/RuleSets/CC_RuleSet_Shared.uasset",
+      "Destination": "Content/Editor/ContentCurator/RuleSets/CC_RuleSet_Shared.uasset",
+      "Description": "Shared editor content curation policy used by the game and ModKit."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261205-cl6200-a93a9583-win64/cooking-base.json",
+      "Destination": "Releases/shipping-20261205-cl6200-a93a9583-win64/cooking-base.json",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 6200."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261205-cl6200-a93a9583-win64/Windows/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261205-cl6200-a93a9583-win64/Windows/AssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 6200."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261205-cl6200-a93a9583-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261205-cl6200-a93a9583-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 6200."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261205-cl6200-d8f3aa6a-linux/cooking-base.json",
+      "Destination": "Releases/shipping-20261205-cl6200-d8f3aa6a-linux/cooking-base.json",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 6200."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261205-cl6200-d8f3aa6a-linux/Linux/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261205-cl6200-d8f3aa6a-linux/Linux/AssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 6200."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261205-cl6200-d8f3aa6a-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261205-cl6200-d8f3aa6a-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 6200."
     }
   ]
 }

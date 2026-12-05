@@ -59,15 +59,15 @@
           "AtlasInventorySystem"
         ],
         "AssetPaths": [
-          "InventoryExample/DA_Ingredient",
-          "InventoryExample/DA_ExampleItem",
-          "InventoryExample/DA_ExampleRecipe",
-          "InventoryExample/DA_InventoryContent",
-          "InventoryExample/BP_ExampleStation",
-          "InventoryExample/BP_IngredientPickup"
+          "Inventory/Crafting/ExampleItem/DA_Ingredient",
+          "Inventory/Crafting/ExampleItem/DA_ExampleItem",
+          "Inventory/Crafting/ExampleItem/DA_ExampleRecipe",
+          "Inventory/Crafting/ExampleItem/DA_InventoryContent",
+          "Inventory/Crafting/ExampleItem/B_ExampleStation",
+          "Inventory/Crafting/ExampleItem/B_IngredientPickup"
         ],
         "NextSteps": [
-          "Place BP_ExampleStation and BP_IngredientPickup in your test host. Interact with the workbench while carrying the ingredient. Edit BP_WorkbenchPolicy to change access and GA_WorkbenchCraft to change the exchange.",
+          "Place B_ExampleStation and B_IngredientPickup in your test host. Interact with the workbench while carrying the ingredient. Edit BP_WorkbenchPolicy to change access and GA_WorkbenchCraft to change the exchange.",
           "Pick up one DA_Ingredient on the PIE host. In Content, Cook & Publish choose PIE gameplay checks > Measure crafting exchange, use the station once, then measure again. The default recipe should show ingredient -1 and product +1. Verify the inventory on a joining client as well.",
           "Edit DA_Ingredient, DA_ExampleItem and DA_ExampleRecipe, then repeat the exchange before cooking. Add Inventory Content already registers both item definitions."
         ]

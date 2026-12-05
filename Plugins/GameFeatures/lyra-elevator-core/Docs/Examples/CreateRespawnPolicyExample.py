@@ -12,7 +12,7 @@ import unreal
 def populate_template(plugin_name, content_id):
     """New Mod recipe: save the authored draft and its explicit feature binding."""
     feature=unreal.load_asset('/'+plugin_name+'/'+plugin_name)
-    created=create_policy(feature,'/'+plugin_name+'/RespawnExample')
+    created=create_policy(feature,'/'+plugin_name+'/Experiences/MatchEnd/Respawn')
     assets=[created['policy'],created['component'],feature]
     for asset in assets:
         if not unreal.EditorAssetLibrary.save_loaded_asset(asset,only_if_is_dirty=False):

@@ -82,7 +82,7 @@
           "AtlasUISystem"
         ],
         "AssetPaths": [
-          "ScreenExample/W_ExampleMainScreen"
+          "UI/FrontEnd/ExampleScreen/W_ExampleMainScreen"
         ],
         "NextSteps": [
           "Open W_ExampleMainScreen in Designer and Graph. Replace the sample text and author your navigation; the starter does not duplicate the game menu.",
@@ -102,8 +102,8 @@
           "AtlasUISystem"
         ],
         "AssetPaths": [
-          "LoadingExample/W_ExampleLoadingScreen",
-          "LoadingExample/DA_ExampleLoadingScreen"
+          "UI/Loading/ExampleScreen/W_ExampleLoadingScreen",
+          "UI/Loading/ExampleScreen/DA_ExampleLoadingScreen"
         ],
         "NextSteps": [
           "Edit W_ExampleLoadingScreen in Designer. Keep the presentation noninteractive and self-contained.",

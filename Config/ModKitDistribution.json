@@ -1,6 +1,6 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.22",
+  "ReleaseVersion": "0.1.0-rc.23",
   "PublicApiVersion": "0.8.0",
   "Engine": {
     "MajorMinor": "5.8",
@@ -55,7 +55,8 @@
     "AtlasProgressionSystem",
     "AtlasSubtitleSystem",
     "AtlasSubtitleUI",
-    "GastronomCore"
+    "GastronomCore",
+    "AtlasContentCuratorSystem"
   ],
   "ForbiddenPlugins": [
     "DungeonArchitect",
@@ -150,8 +151,11 @@
     "DataValidation"
   ],
   "EngineModuleAllowList": [
+    "EditorFramework",
+    "InterchangeEngine",
     "PythonScriptPlugin",
     "AIModule",
+    "AnimGraph",
     "AnimGraphRuntime",
     "AnimationBlueprintLibrary",
     "AnimationModifiers",
@@ -1455,6 +1459,7 @@
         "Docs/Examples/CreateDungeonArchitectFloorExample.py",
         "Docs/Examples/CreatePerkModExample.py",
         "Docs/Examples/EntityModStarter.py",
+        "Docs/Examples/EnemyTrainingRig.py",
         "Docs/Examples/TestEnemyOnClient.py",
         "Docs/Examples/CreateEnemyModExample.py",
         "Docs/Examples/CreateFamiliarModExample.py",
@@ -1780,6 +1785,26 @@
       ],
       "IncludeRoots": [
         "GastronomCore.uplugin"
+      ]
+    },
+    {
+      "Name": "AtlasContentCuratorSystem",
+      "Path": "Plugins/EditorTools/AtlasContentCuratorSystem",
+      "Owner": "Atlas Content Curator System",
+      "Disposition": "EditorTool",
+      "Modules": [
+        "AtlasContentCuratorSystemEditor"
+      ],
+      "NativeSdkModules": [],
+      "NativeSdkHeaders": [],
+      "DescriptorModulesExcluded": [
+        "AtlasContentCuratorSystemTests"
+      ],
+      "IncludeRoots": [
+        "AtlasContentCuratorSystem.uplugin",
+        "Source/AtlasContentCuratorSystemEditor",
+        "Resources/DataAssetIcons",
+        "Config"
       ]
     }
   ],

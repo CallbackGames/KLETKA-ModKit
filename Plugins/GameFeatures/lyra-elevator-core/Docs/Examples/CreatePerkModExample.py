@@ -8,7 +8,7 @@ import unreal
 
 
 def populate_template(plugin_name, content_id):
-    folder = "/" + plugin_name + "/PerkExample"
+    folder = "/" + plugin_name + "/Progression/Perks/Sentence/ExamplePerk"
     names = ("GA_ExamplePerk", "DA_ExamplePerk")
     if any(unreal.EditorAssetLibrary.does_asset_exist(folder + "/" + name) or
            unreal.find_object(None, folder + "/" + name + "." + name) for name in names):

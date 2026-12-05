@@ -8,10 +8,10 @@ def populate_template(plugin_name, content_id):
     recipe = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(recipe)
     result = recipe.populate_template(plugin_name, content_id)
-    folder = "/" + plugin_name + "/ContentExample"
+    folder = "/" + plugin_name + "/Inventory/Collectibles/ExampleResource"
     if unreal.EditorAssetLibrary.does_directory_exist(folder):
         raise RuntimeError("Starter destination already exists.")
-    floor = unreal.load_asset("/" + plugin_name + "/FloorExample/DA_Floor")
+    floor = unreal.load_asset("/" + plugin_name + "/World/Floors/Regular/ExampleFloor/DA_Floor")
     feature = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
     tools = unreal.AssetToolsHelpers.get_asset_tools()
     assets = []
@@ -26,7 +26,7 @@ def populate_template(plugin_name, content_id):
 
     factory = unreal.BlueprintFactory()
     factory.set_editor_property("parent_class", unreal.StaticMeshActor)
-    actor = tools.create_asset("BP_ExampleResource", folder, unreal.Blueprint, factory)
+    actor = tools.create_asset("B_ExampleResource", folder, unreal.Blueprint, factory)
     if actor is None or not unreal.BlueprintEditorLibrary.compile_blueprint(actor):
         raise RuntimeError("Resource actor could not be created or compiled.")
     assets.append(actor)

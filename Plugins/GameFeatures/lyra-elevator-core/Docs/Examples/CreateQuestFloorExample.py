@@ -19,7 +19,7 @@ def create_example(plugin_name="AtlasQuestFloorExample", content_id="atlas.quest
     if completion_phase:
         dependencies.append("AtlasGameplayPhaseFramework")
     created = floor_recipe.create_example(plugin_name, content_id, dependencies)
-    folder = "/" + plugin_name + "/FloorExample"
+    folder = "/" + plugin_name + "/World/Floors/Regular/ExampleFloor"
     E, P = unreal.BlueprintEditorLibrary, unreal.BlueprintGraphPin
     tools = unreal.AssetToolsHelpers.get_asset_tools()
     assets = []

@@ -184,6 +184,31 @@
       "Examples": []
     },
     {
+      "Owner": "AtlasContentCuratorSystem",
+      "Entry": "Rule Set, Naming Convention, Validate Assets",
+      "Modules": [
+        "AtlasContentCuratorSystemEditor"
+      ],
+      "Workflow": [
+        "Create a Rule Set/Naming Convention and choose the relevant asset scope.",
+        "Run Validate Assets and follow each diagnostic to its asset. Naming rules complement, rather than replace, semantic owner validation.",
+        "Test one deliberately invalid asset and a corrected asset, including actionable property/asset location."
+      ],
+      "Types": [
+        {
+          "Class": "UAtlasContentNamingConvention",
+          "Module": "AtlasContentCuratorSystemEditor",
+          "Kind": "DataAsset"
+        },
+        {
+          "Class": "UAtlasContentRuleSet",
+          "Module": "AtlasContentCuratorSystemEditor",
+          "Kind": "DataAsset"
+        }
+      ],
+      "Examples": []
+    },
+    {
       "Owner": "AtlasContextEffectsSystem",
       "Entry": "Context Effects Library, component, anim notify",
       "Modules": [

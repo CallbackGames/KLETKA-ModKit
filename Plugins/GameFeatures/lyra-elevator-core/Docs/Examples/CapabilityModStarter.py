@@ -42,7 +42,7 @@ def finish(result, assets):
 def base(plugin_name, content_id):
     recipe = owner_recipe()
     result = recipe.populate_entity(plugin_name, content_id, 'WorldActor')
-    actor = unreal.load_asset('/' + plugin_name + '/EntityExample/BP_ExampleWorldActor')
+    actor = unreal.load_asset('/' + plugin_name + '/World/Environment/Props/ExampleActor/B_ExampleWorldActor')
     feature = unreal.load_asset('/' + plugin_name + '/' + plugin_name)
     return recipe, result, actor, feature
 
@@ -70,7 +70,7 @@ def populate_progression(plugin_name, content_id):
     tools = unreal.AssetToolsHelpers.get_asset_tools()
     factory = unreal.DataAssetFactory()
     factory.set_editor_property('data_asset_class', unreal.AtlasProgressionSchema)
-    schema = tools.create_asset('DA_ExampleProgression', '/' + plugin_name + '/ProgressionExample',
+    schema = tools.create_asset('DA_ExampleProgression', '/' + plugin_name + '/Progression/ExampleProgression',
                                 unreal.AtlasProgressionSchema, factory)
     if not schema:
         raise RuntimeError('Could not create the progression schema.')
@@ -199,7 +199,7 @@ def populate_subtitles(plugin_name, content_id):
     factory = unreal.WidgetBlueprintFactory()
     factory.set_editor_property('parent_class', unreal.UserWidget)
     widget = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
-        'W_ExampleSubtitles', '/' + plugin_name + '/SubtitleExample', unreal.WidgetBlueprint, factory)
+        'W_ExampleSubtitles', '/' + plugin_name + '/UI/HUD/Subtitles', unreal.WidgetBlueprint, factory)
     if not widget:
         raise RuntimeError('Could not create the subtitle display Blueprint.')
     ui = unreal.AtlasUIAuthoringLibrary
@@ -209,7 +209,7 @@ def populate_subtitles(plugin_name, content_id):
     options_factory = unreal.DataAssetFactory()
     options_factory.set_editor_property('data_asset_class', unreal.SubtitleDisplayOptions)
     options = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
-        'DA_SubtitleStyle', '/' + plugin_name + '/SubtitleExample', unreal.SubtitleDisplayOptions, options_factory)
+        'DA_SubtitleStyle', '/' + plugin_name + '/UI/HUD/Subtitles', unreal.SubtitleDisplayOptions, options_factory)
     if not options:
         raise RuntimeError('Could not create the mod-owned subtitle style.')
     font_asset = unreal.load_asset('/Engine/EngineFonts/Roboto')

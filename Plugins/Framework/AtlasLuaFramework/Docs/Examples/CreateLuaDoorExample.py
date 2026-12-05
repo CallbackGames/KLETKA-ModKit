@@ -19,8 +19,8 @@ end
 def create_actor(folder, script, event_tag, persistence_group, on_created=None):
     E, P = unreal.BlueprintEditorLibrary, unreal.BlueprintGraphPin
     tools = unreal.AssetToolsHelpers.get_asset_tools()
-    if unreal.EditorAssetLibrary.does_asset_exist(folder + "/BP_LuaActor"):
-        raise FileExistsError("BP_LuaActor already exists; choose a new folder.")
+    if unreal.EditorAssetLibrary.does_asset_exist(folder + "/B_LuaActor"):
+        raise FileExistsError("B_LuaActor already exists; choose a new folder.")
     if not persistence_group or str(persistence_group) == "None":
         raise ValueError("Choose a published world save group before creating the Lua door.")
     if not isinstance(script, unreal.AtlasLuaScript):
@@ -29,7 +29,7 @@ def create_actor(folder, script, event_tag, persistence_group, on_created=None):
     script.set_editor_property("source_code", SOURCE)
     factory = unreal.BlueprintFactory()
     factory.set_editor_property("parent_class", unreal.Actor)
-    bp = tools.create_asset("BP_LuaActor", folder, unreal.Blueprint, factory)
+    bp = tools.create_asset("B_LuaActor", folder, unreal.Blueprint, factory)
     if not bp:
         raise RuntimeError("Could not create Lua actor; inspect retained draft.")
     if on_created is not None:

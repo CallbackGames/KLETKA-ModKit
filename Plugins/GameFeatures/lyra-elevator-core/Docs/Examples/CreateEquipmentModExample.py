@@ -8,7 +8,7 @@ import unreal
 def populate_template(plugin_name, content_id):
     item_recipe = runpy.run_path(str(Path(__file__).with_name('CreateItemSurfaceModExample.py')))
     result = item_recipe['populate_template'](plugin_name, content_id, catalog_firearm=True)
-    recipe = unreal.load_asset('/' + plugin_name + '/InventoryExample/DA_ExampleRecipe')
+    recipe = unreal.load_asset('/' + plugin_name + '/Inventory/Crafting/ExampleItem/DA_ExampleRecipe')
     scrap = unreal.PrimaryAssetId()
     if not scrap.import_text('InventoryItem:item_CAD71364492DD50EC41C3FB3B28624FD'):
         raise RuntimeError('Invalid published Scrap ID.')

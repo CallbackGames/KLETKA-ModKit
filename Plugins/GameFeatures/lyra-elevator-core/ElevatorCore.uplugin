@@ -130,8 +130,8 @@
           "AtlasCosmeticsSystem"
         ],
         "AssetPaths": [
-          "CosmeticExample/DA_ExampleCosmetic",
-          "CosmeticExample/BP_ExampleCosmetic"
+          "Characters/Cosmetics/ExampleOutfit/Definitions/DA_ExampleCosmetic",
+          "Characters/Cosmetics/ExampleOutfit/Visuals/B_ExampleCosmetic"
         ],
         "NextSteps": [
           "Import your weighted mesh using /Game/Characters/Player/Mannequin/Visuals/Skeletal/SK_Mannequin. Open DA_ExampleCosmetic and select Outfit Mesh.",
@@ -149,10 +149,10 @@
           "AtlasInventorySystem"
         ],
         "AssetPaths": [
-          "InventoryExample/DA_ExampleItem",
-          "InventoryExample/DA_Ingredient",
-          "InventoryExample/MI_Item",
-          "InventoryExample/DA_ExampleRecipe"
+          "Inventory/Crafting/ExampleItem/DA_ExampleItem",
+          "Inventory/Crafting/ExampleItem/DA_Ingredient",
+          "Inventory/Crafting/ExampleItem/MI_Item",
+          "Inventory/Crafting/ExampleItem/DA_ExampleRecipe"
         ],
         "NextSteps": [
           "Assign your mesh in World Presentation and override base-layer Tex in MI_Item.",
@@ -170,11 +170,11 @@
           "AtlasQuestSystem"
         ],
         "AssetPaths": [
-          "FloorExample/L_ExampleFloor",
-          "FloorExample/BP_FloorLayout",
-          "FloorExample/DA_Floor",
-          "FloorExample/DA_Bundle",
-          "FloorExample/DA_Biome"
+          "World/Floors/Regular/ExampleFloor/L_ExampleFloor",
+          "World/Floors/Regular/ExampleFloor/B_FloorLayout",
+          "World/Floors/Regular/ExampleFloor/DA_Floor",
+          "World/Floors/Regular/ExampleFloor/DA_Bundle",
+          "World/Floors/Regular/ExampleFloor/DA_Biome"
         ],
         "NextSteps": [
           "Open L_ExampleFloor. Keep exactly one Le Floor Layout root and cover walkable geometry with navigation bounds.",
@@ -194,8 +194,8 @@
           "AtlasAbilitiesSystem"
         ],
         "AssetPaths": [
-          "PerkExample/GA_ExamplePerk",
-          "PerkExample/DA_ExamplePerk"
+          "Progression/Perks/Sentence/ExamplePerk/GA_ExamplePerk",
+          "Progression/Perks/Sentence/ExamplePerk/DA_ExamplePerk"
         ],
         "NextSteps": [
           "Edit DA_ExamplePerk presentation. Its Add Perk Content action targets Perk.Pool.Sentence.",
@@ -216,9 +216,9 @@
           "AtlasQuestSystem"
         ],
         "AssetPaths": [
-          "FloorExample/DA_Floor",
-          "FloorExample/DA_Biome",
-          "FloorExample/L_ExampleFloor"
+          "World/Floors/Regular/ExampleFloor/DA_Floor",
+          "World/Floors/Regular/ExampleFloor/DA_Biome",
+          "World/Floors/Regular/ExampleFloor/L_ExampleFloor"
         ],
         "NextSteps": [
           "Open DA_Floor > Generation > Dungeon Architect. Inspect the generated one-player room database and flow. Untouched multiplayer rows inherit it.",
@@ -230,13 +230,19 @@
       {
         "Id": "ElevatorCore.Enemy",
         "Category": "Enemies & bosses",
-        "Label": "Enemy archetype and test floor",
-        "Description": "An editable guard NPC with perception, navigation, GAS attack, health and a cached inventory drop, plus a test floor.",
+        "Label": "Enemy",
+        "OpenWorkflowOnCreate": true,
+        "StarterPresets": [
+          "Ground Stalker (Biped)",
+          "Ground Beast (Quadruped)",
+          "Flying Hunter",
+          "Wall Crawler"
+        ],
+        "Description": "Create a hostile creature, choose its body and movement, then open Enemy Setup to edit or playtest it.",
         "SortOrder": 130,
         "Recipe": "Docs/Examples/CreateEnemyModExample.py",
         "RequiredPlugins": [
           "ElevatorCore",
-          "AtlasQuestSystem",
           "AtlasGameplayActorsFramework",
           "AtlasAISystem",
           "AtlasAbilitiesSystem",
@@ -245,16 +251,16 @@
           "AtlasSaveGameFramework"
         ],
         "AssetPaths": [
-          "EntityExample/BP_ExampleEnemy",
-          "FloorExample/L_ExampleFloor",
-          "FloorExample/DA_Biome",
-          "EntityExample/NPC"
+          "Characters/Enemies/ExampleEnemy/B_ExampleEnemy",
+          "Characters/Enemies/ExampleEnemy/DA_ExampleEnemy",
+          "Characters/Enemies/ExampleEnemy/Visuals/ABP_Creature",
+          "Characters/Enemies/ExampleEnemy/Behavior"
         ],
         "NextSteps": [
-          "Open your generated NPC definition in EntityExample/NPC to tune range and cooldown, and GA_ExampleGuardAttack to tune Apply Combat Damage and knockback. Test Enemy on Client runs the attack against a remote player.",
+          "Open Enemy Setup to edit the creature and try it in the Playground. The editable strike montage contains its hit marker.",
           "Tune DeathLoot and DA_ExampleDrop. DropLoot consumes only confirmed units; never use Ignore Remaining Amount or force a new roll to retry. The example registers its inventory content.",
           "The enemy has an Add Enemy Content identity.",
-          "Test the example floor in game, persistent identity, health/AI restore, loot and pickup state, repeated callbacks, failed placement and late join before publishing."
+          "Test pursuit, impact and death in the Playground. Check health, appearance and loot in multiplayer before publishing."
         ]
       },
       {
@@ -271,9 +277,9 @@
           "RoguelikeCore"
         ],
         "AssetPaths": [
-          "EntityExample/BP_ExampleFamiliar",
-          "FloorExample/L_ExampleFloor",
-          "FloorExample/DA_Biome"
+          "Characters/Familiars/ExampleFamiliar/B_ExampleFamiliar",
+          "World/Floors/Regular/ExampleFloor/L_ExampleFloor",
+          "World/Floors/Regular/ExampleFloor/DA_Biome"
         ],
         "NextSteps": [
           "Enter ClaimRange with a player pawn. Authority assigns Familiar.Set Owning Player once; later overlapping players cannot steal it.",
@@ -300,13 +306,13 @@
           "AtlasSaveGameFramework"
         ],
         "AssetPaths": [
-          "EntityExample/BP_ExampleBoss",
-          "FloorExample/L_ExampleFloor",
-          "FloorExample/DA_Biome",
-          "EntityExample/NPC"
+          "Characters/Bosses/ExampleBoss/B_ExampleBoss",
+          "World/Floors/Regular/ExampleFloor/L_ExampleFloor",
+          "World/Floors/Regular/ExampleFloor/DA_Biome",
+          "Characters/Bosses/ExampleBoss/Behavior"
         ],
         "NextSteps": [
-          "Open your generated NPC definition in EntityExample/NPC to tune range and cooldown, and GA_ExampleGuardAttack to tune Apply Combat Damage and knockback. Test Enemy on Client runs the attack against a remote player.",
+          "Open your generated NPC definition in Characters/Bosses/ExampleBoss/Behavior to tune range and cooldown, and GA_ExampleGuardAttack to tune Apply Combat Damage and knockback. Test Enemy on Client runs the attack against a remote player.",
           "Tune DeathLoot and DA_ExampleDrop. DropLoot consumes only confirmed units; never use Ignore Remaining Amount or force a new roll to retry. The example registers its inventory content.",
           "Encounter starts only from NotStarted, enters phase Two at half health and finishes on server NPC death. A successful live finish requests the cached trophy drop; restored/replicated state cannot grant it.",
           "Test the example floor in game, persistent identity, health/AI restore, loot and pickup state, repeated callbacks, failed placement and late join before publishing."
@@ -325,12 +331,12 @@
           "AtlasGameplayActorsFramework"
         ],
         "AssetPaths": [
-          "EntityExample/BP_ExampleWorldActor",
-          "FloorExample/L_ExampleFloor",
-          "FloorExample/DA_Biome"
+          "World/Environment/Props/ExampleActor/B_ExampleWorldActor",
+          "World/Floors/Regular/ExampleFloor/L_ExampleFloor",
+          "World/Floors/Regular/ExampleFloor/DA_Biome"
         ],
         "NextSteps": [
-          "Replace ExampleBody and add public gameplay components to BP_ExampleWorldActor. The floor owns an Actor Placement component, so the accepted class is preserved in saves.",
+          "Replace ExampleBody and add public gameplay components to B_ExampleWorldActor. The floor owns an Actor Placement component, so the accepted class is preserved in saves.",
           "Use Add World Actor Rules to target a published placement key or semantic tag. Use Replace/Remove/Add explicitly; equal-priority changes to one target are conflicts.",
           "Test an unchanged base, replacement, removal, reactivation and an old saved scene. Existing saved selections must not be silently resolved again."
         ]
@@ -347,9 +353,9 @@
           "AtlasAbilitiesSystem"
         ],
         "AssetPaths": [
-          "ContentExample",
-          "FloorExample/L_ExampleFloor",
-          "FloorExample/DA_Biome"
+          "World/Pranks/Curses/ExampleCurse",
+          "World/Floors/Regular/ExampleFloor/L_ExampleFloor",
+          "World/Floors/Regular/ExampleFloor/DA_Biome"
         ],
         "NextSteps": [
           "Edit GE_ExampleCurseDamage and GA_ExampleCurse. PlayerState iteration skips unpossessed/no-ASC players and ends after the loop. Keep authority and explicit end/cleanup paths.",
@@ -368,12 +374,12 @@
           "AtlasQuestSystem"
         ],
         "AssetPaths": [
-          "ContentExample",
-          "FloorExample/L_ExampleFloor",
-          "FloorExample/DA_Biome"
+          "Inventory/Collectibles/ExampleResource",
+          "World/Floors/Regular/ExampleFloor/L_ExampleFloor",
+          "World/Floors/Regular/ExampleFloor/DA_Biome"
         ],
         "NextSteps": [
-          "Replace BP_ExampleResource with your actor, or select Inventory Item Definition in DA_ExampleResource and choose a public item identity.",
+          "Replace B_ExampleResource with your actor, or select Inventory Item Definition in DA_ExampleResource and choose a public item identity.",
           "DA_ExampleResourcePack guarantees one resource for the demo. Author chance, trial count and stock policy deliberately; Item Units and legacy object counts are different.",
           "The floor Loot fragment selects this pack. Use Add Loot Contributions for addressed changes to an existing pack; test placement failure, quantities and restored delivery without rerolls."
         ]
@@ -390,8 +396,8 @@
           "AtlasLootSystem"
         ],
         "AssetPaths": [
-          "ShopExample/DA_ShopItem",
-          "ShopExample/DA_InventoryContent"
+          "World/Environment/Shops/ExampleShop/DA_ShopItem",
+          "World/Environment/Shops/ExampleShop/DA_InventoryContent"
         ],
         "NextSteps": [
           "Edit DA_ShopItem presentation, fragments and gameplay before distribution.",
@@ -414,9 +420,9 @@
           "AtlasSaveGameFramework"
         ],
         "AssetPaths": [
-          "EntityExample/BP_ExampleWorldActor",
-          "FloorExample/L_ExampleFloor",
-          "FloorExample/DA_Biome"
+          "World/Environment/Props/ExampleActor/B_ExampleWorldActor",
+          "World/Floors/Regular/ExampleFloor/L_ExampleFloor",
+          "World/Floors/Regular/ExampleFloor/DA_Biome"
         ],
         "NextSteps": [
           "Edit the actor and the Add World Actor Rules offset. Keep a movable root, replication and Always Relevant.",
@@ -439,9 +445,9 @@
           "AtlasProgressionSystem"
         ],
         "AssetPaths": [
-          "ProgressionExample/DA_ExampleProgression",
-          "EntityExample/BP_ExampleWorldActor",
-          "FloorExample/L_ExampleFloor"
+          "Progression/ExampleProgression/DA_ExampleProgression",
+          "World/Environment/Props/ExampleActor/B_ExampleWorldActor",
+          "World/Floors/Regular/ExampleFloor/L_ExampleFloor"
         ],
         "NextSteps": [
           "Edit schema nodes and costs. Preserve schema ID/version and the saved subject identity; migrate incompatible records explicitly.",
@@ -460,8 +466,8 @@
           "ElevatorCore"
         ],
         "AssetPaths": [
-          "RespawnExample/DA_RespawnPrice",
-          "RespawnExample/BP_RespawnCostPolicy"
+          "Experiences/MatchEnd/Respawn/DA_RespawnPrice",
+          "Experiences/MatchEnd/Respawn/BP_RespawnCostPolicy"
         ],
         "NextSteps": [
           "Edit the allowed purchase types, multiplier and flat adjustment. Install only one policy binding.",
@@ -481,12 +487,12 @@
           "AtlasInventorySystem"
         ],
         "AssetPaths": [
-          "InventoryExample/DA_ItemEquipment",
-          "InventoryExample/BP_HeldItem",
-          "InventoryExample/DA_ExampleItem"
+          "Inventory/Crafting/ExampleItem/DA_ItemEquipment",
+          "Inventory/Crafting/ExampleItem/B_HeldItem",
+          "Inventory/Crafting/ExampleItem/DA_ExampleItem"
         ],
         "NextSteps": [
-          "Craft the item using one Scrap at a Workbench. Edit the held mesh in BP_HeldItem and the magazine in DA_ExampleItem.",
+          "Craft the item using one Scrap at a Workbench. Edit the held mesh in B_HeldItem and the magazine in DA_ExampleItem.",
           "Equip the item in game. The Rifle presentation style plays the host's grip, fire and reload animations in both views."
         ]
       },
@@ -503,12 +509,12 @@
           "AtlasGameplayActorsFramework"
         ],
         "AssetPaths": [
-          "VehicleExample/BP_PlayerCar",
-          "VehicleExample/DA_RoadCar",
-          "VehicleExample/PA_Chassis"
+          "World/Vehicles/ExampleVehicle/B_PlayerCar",
+          "World/Vehicles/ExampleVehicle/DA_RoadCar",
+          "World/Vehicles/ExampleVehicle/PA_Chassis"
         ],
         "NextSteps": [
-          "Open BP_PlayerCar and adjust its chassis or DA_RoadCar tuning.",
+          "Open B_PlayerCar and adjust its chassis or DA_RoadCar tuning.",
           "Cook the mod and start a session with the Greenhouse vehicle."
         ]
       },
@@ -524,8 +530,8 @@
           "AtlasUISystem"
         ],
         "AssetPaths": [
-          "UIExample/W_Settings",
-          "UIExample/W_ActionButton"
+          "UI/Settings/ExampleSettings/W_Settings",
+          "UI/Settings/ExampleSettings/W_ActionButton"
         ],
         "NextSteps": [
           "Edit the expandable hints, themed text and action bar in the W_Settings Designer.",
@@ -549,9 +555,9 @@
           "AtlasUISystem"
         ],
         "AssetPaths": [
-          "EntityExample/BP_ExampleWorldActor",
-          "SubtitleExample/W_ExampleSubtitles",
-          "FloorExample/L_ExampleFloor"
+          "World/Environment/Props/ExampleActor/B_ExampleWorldActor",
+          "UI/HUD/Subtitles/W_ExampleSubtitles",
+          "World/Floors/Regular/ExampleFloor/L_ExampleFloor"
         ],
         "NextSteps": [
           "Edit the caption, duration and widget style. The actor changes presentation only; gameplay remains authoritative.",

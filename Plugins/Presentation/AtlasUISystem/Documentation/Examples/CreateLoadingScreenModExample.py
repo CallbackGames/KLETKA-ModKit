@@ -4,7 +4,7 @@ import unreal
 
 
 def populate_template(plugin_name, content_id):
-    folder = "/" + plugin_name + "/LoadingExample"
+    folder = "/" + plugin_name + "/UI/Loading/ExampleScreen"
     feature = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
     if feature is None or list(feature.get_editor_property("actions")):
         raise RuntimeError("Loading starter requires a new empty Game Feature Data.")
