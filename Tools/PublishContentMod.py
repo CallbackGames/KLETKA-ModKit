@@ -348,7 +348,7 @@ def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, 
         instructions = f"<p>Deliver <code>{esc(metadata['Archive'])}</code> to your tester. It contains only the verified game package. Manual handoff does not make the mod available in online store catalogs.</p>"
     page = f'''<!doctype html><html lang="en"><meta charset="utf-8"><title>Publish {esc(metadata['Title'])}</title>
 <style>body{{background:#17191d;color:#eee;font:17px/1.6 system-ui;max-width:960px;margin:48px auto;padding:0 24px}}a{{color:#8ac6ff}}code{{background:#292e36;padding:2px 5px;overflow-wrap:anywhere}}li{{margin:12px 0}}.state{{border-left:4px solid #e5b34f;padding:12px 20px;background:#24272d}}</style>
-<h1>{esc(metadata['Title'])} — {esc(provider)}</h1><p class="state"><strong>Prepared locally. Not uploaded.</strong> The build's files and archive were checked. Playing the mod, downloading it from the store and joining a session are separate checks.</p>
+<h1>{esc(metadata['Title'])} ΓÇö {esc(provider)}</h1><p class="state"><strong>Prepared locally. Not uploaded.</strong> The build's files and archive were checked. Playing the mod, downloading it from the store and joining a session are separate checks.</p>
 <p>Content ID: <code>{esc(metadata['ContentId'])}</code><br>Version: <code>{esc(metadata['Version'])}</code><br>Game base: <code>{esc(metadata['BaseRelease'])}</code><br>Update target: <code>{esc(existing) if existing else 'New item'}</code></p>
 <h2>Release summary</h2><dl>{''.join('<dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd>' for k,v in metadata['ReleaseSummary'].items())}</dl>
 <h2>Upload</h2>{instructions}{('<p><a href="' + esc(store, quote=True) + '">Open store</a></p>') if store else ''}

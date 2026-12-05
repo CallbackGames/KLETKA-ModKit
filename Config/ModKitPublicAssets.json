@@ -2005,34 +2005,58 @@
       "Description": "Shared editor content curation policy used by the game and ModKit."
     },
     {
-      "Source": "Build/ModKit/CookingBase/shipping-20261205-cl6200-a93a9583-win64/cooking-base.json",
-      "Destination": "Releases/shipping-20261205-cl6200-a93a9583-win64/cooking-base.json",
-      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 6200."
+      "Source": "Build/ModKit/CookingBase/shipping-20261205-cl6207-4d2e1017-win64/cooking-base.json",
+      "Destination": "Releases/shipping-20261205-cl6207-4d2e1017-win64/cooking-base.json",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 6207."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261205-cl6207-4d2e1017-win64/Windows/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261205-cl6207-4d2e1017-win64/Windows/AssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 6207."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261205-cl6207-4d2e1017-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261205-cl6207-4d2e1017-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 6207."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261205-cl6207-e5b91f97-linux/cooking-base.json",
+      "Destination": "Releases/shipping-20261205-cl6207-e5b91f97-linux/cooking-base.json",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 6207."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261205-cl6207-e5b91f97-linux/Linux/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261205-cl6207-e5b91f97-linux/Linux/AssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 6207."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261205-cl6207-e5b91f97-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261205-cl6207-e5b91f97-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 6207."
     },
     {
       "Source": "Build/ModKit/CookingBase/shipping-20261205-cl6200-a93a9583-win64/Windows/AssetRegistry.bin",
-      "Destination": "Releases/shipping-20261205-cl6200-a93a9583-win64/Windows/AssetRegistry.bin",
-      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 6200."
+      "Destination": "Releases/shipping-20261205-cl6200-a93a9583-win64/Windows/AssetRegistry.bin"
     },
     {
       "Source": "Build/ModKit/CookingBase/shipping-20261205-cl6200-a93a9583-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
-      "Destination": "Releases/shipping-20261205-cl6200-a93a9583-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
-      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 6200."
+      "Destination": "Releases/shipping-20261205-cl6200-a93a9583-win64/Windows/Metadata/DevelopmentAssetRegistry.bin"
     },
     {
-      "Source": "Build/ModKit/CookingBase/shipping-20261205-cl6200-d8f3aa6a-linux/cooking-base.json",
-      "Destination": "Releases/shipping-20261205-cl6200-d8f3aa6a-linux/cooking-base.json",
-      "Description": "Verified Linux Shipping cooking base for KLETKA CL 6200."
+      "Source": "Build/ModKit/CookingBase/shipping-20261205-cl6200-a93a9583-win64/cooking-base.json",
+      "Destination": "Releases/shipping-20261205-cl6200-a93a9583-win64/cooking-base.json"
     },
     {
       "Source": "Build/ModKit/CookingBase/shipping-20261205-cl6200-d8f3aa6a-linux/Linux/AssetRegistry.bin",
-      "Destination": "Releases/shipping-20261205-cl6200-d8f3aa6a-linux/Linux/AssetRegistry.bin",
-      "Description": "Verified Linux Shipping cooking base for KLETKA CL 6200."
+      "Destination": "Releases/shipping-20261205-cl6200-d8f3aa6a-linux/Linux/AssetRegistry.bin"
     },
     {
       "Source": "Build/ModKit/CookingBase/shipping-20261205-cl6200-d8f3aa6a-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
-      "Destination": "Releases/shipping-20261205-cl6200-d8f3aa6a-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
-      "Description": "Verified Linux Shipping cooking base for KLETKA CL 6200."
+      "Destination": "Releases/shipping-20261205-cl6200-d8f3aa6a-linux/Linux/Metadata/DevelopmentAssetRegistry.bin"
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261205-cl6200-d8f3aa6a-linux/cooking-base.json",
+      "Destination": "Releases/shipping-20261205-cl6200-d8f3aa6a-linux/cooking-base.json"
     }
   ]
 }

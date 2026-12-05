@@ -1,23 +1,23 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cosmetic mod · Косметический мод | KLETKA ModKit</title><link rel="stylesheet" href="style.css"></head>
-<body><nav aria-label="ModKit guide"><a href="../../START_HERE.html">Create your first mod</a> <a href="first-mod.html">First mod · Первый мод</a> <a href="recipes.html">Authoring recipes</a> <a href="packaging.html">Package and install</a> <a href="compatibility.html">Compatibility and multiplayer</a> <a href="modules.html">Module reference</a></nav><main><h1>Cosmetic mod · Косметический мод</h1>
-<p><a href="#en">English</a> · <a href="#ru" lang="ru">Русский</a></p>
+<title>Cosmetic mod ┬╖ ╨Ü╨╛╤ü╨╝╨╡╤é╨╕╤ç╨╡╤ü╨║╨╕╨╣ ╨╝╨╛╨┤ | KLETKA ModKit</title><link rel="stylesheet" href="style.css"></head>
+<body><nav aria-label="ModKit guide"><a href="../../START_HERE.html">Create your first mod</a> <a href="first-mod.html">First mod ┬╖ ╨ƒ╨╡╤Ç╨▓╤ï╨╣ ╨╝╨╛╨┤</a> <a href="recipes.html">Authoring recipes</a> <a href="packaging.html">Package and install</a> <a href="compatibility.html">Compatibility and multiplayer</a> <a href="modules.html">Module reference</a></nav><main><h1>Cosmetic mod ┬╖ ╨Ü╨╛╤ü╨╝╨╡╤é╨╕╤ç╨╡╤ü╨║╨╕╨╣ ╨╝╨╛╨┤</h1>
+<p><a href="#en">English</a> ┬╖ <a href="#ru" lang="ru">╨á╤â╤ü╤ü╨║╨╕╨╣</a></p>
 <section id="en" lang="en"><h2>Make a hat or outfit</h2><h3>Rigged outfits and item materials</h3><p>Choose <b>KLETKA body outfit</b> for clothing.
-In the Content Browser, enable <b>Settings → Show Plugin Content</b> and select <b>All</b>.
+In the Content Browser, enable <b>Settings ΓåÆ Show Plugin Content</b> and select <b>All</b>.
 Search for <code>SKMP_Hero_00_Body</code> to inspect the stock outfit. Its mesh uses <code>SK_Mannequin</code>, <code>PA_Manny_Elevator</code> and <code>MI_Hero_00</code>.
 Use <code>SKMP_Hero_00_Head</code> to fit hats and masks. To check a weighted outfit, open its mesh in the Skeletal Mesh Editor and preview <code>MM_Unarmed_Idle_Ready</code>, <code>MM_Unarmed_Walk_Fwd</code> and <code>MM_Rifle_Crouch_Entry</code>. For first-person hands, preview <code>A_Flashlight_FP_Idle</code> on your first-person mesh.
-On your imported skeletal mesh, choose <code>PA_Manny_Elevator</code> in <b>Asset Details → Physics Asset</b> to preview the body shapes.</p><p>
+On your imported skeletal mesh, choose <code>PA_Manny_Elevator</code> in <b>Asset Details ΓåÆ Physics Asset</b> to preview the body shapes.</p><p>
 Use <code>References/Body/SKM_ModBody.fbx</code> and <code>SKM_ModBody_FP.fbx</code> for weighting.
 Import your weighted mesh into your mod using <code>SK_Mannequin</code>. Open <code>Characters/Cosmetics/ExampleOutfit/Definitions/DA_ExampleCosmetic</code>
 and set <b>Outfit Mesh</b>. The wardrobe and other players use this mesh and its materials.
 For a recolor, choose <b>Outfit Texture</b> to use the game's character material on slot zero of both views.
 Clear the texture to restore the mesh material. Under the Outfit category's advanced settings you can choose a separate
-<b>First Person Mesh</b>. To replace a material, choose the named <b>World / … Material</b> slot.
+<b>First Person Mesh</b>. To replace a material, choose the named <b>World / ΓÇª Material</b> slot.
 For a custom surface on the character material, choose <b>Surface Layer</b> in that slot.
 Its optional <b>Layer Mask</b> uses red (white applies the layer). The character effects and fade still apply.
 Use <b>Save All</b>, cook again and install the new test copy.</p><p>
-When converting the cone example, open <b>Content, Cook &amp; Publish → Validate Feature</b>.
+When converting the cone example, open <b>Content, Cook &amp; Publish ΓåÆ Validate Feature</b>.
 If your mod uses public KLETKA assets and lacks their plugin dependency, the wizard shows the plugin name and an affected asset.
 Choose <b>Yes</b> to update your mod and repeat validation. <b>Cook Mod</b> offers the same repair.
 For older editors, add or enable <code>{"Name": "ElevatorCore", "Enabled": true}</code> in the existing <code>Plugins</code>
@@ -27,53 +27,53 @@ For multiple meshes or custom materials per view you can still edit the cosmetic
 <p>For a pickup, choose <b>KLETKA item and material</b>. Assign your mesh under World Presentation on the item
 definition and set layer zero's <b>Tex</b> on <code>MI_Item</code>. The craftable product uses the same material on the two meshes in <code>B_HeldItem</code>.
 Place <code>B_IngredientPickup</code> to test the pickup action. Both public parents carry the game's effect layer stack and world state collection.</p><h3>Static hats and accessories</h3><ol>
-<li>Open <strong>Tools → Atlas: Mod Wizard → Cosmetics &amp; UI → Mod cosmetic</strong>.
-Name your mod and click <strong>Create Mod → Open Generated Assets</strong>.
+<li>Open <strong>Tools ΓåÆ Atlas: Mod Wizard ΓåÆ Cosmetics &amp; UI ΓåÆ Mod cosmetic</strong>.
+Name your mod and click <strong>Create Mod ΓåÆ Open Generated Assets</strong>.
 The wizard creates a cosmetic Blueprint and definition and adds the <strong>Add Mod Cosmetics</strong> action.</li>
 <li>Import your mesh and materials into the mod folder. Open <code>Characters/Cosmetics/ExampleOutfit/Visuals/B_ExampleCosmetic</code> and replace
 the mesh on <strong>ExampleMarker</strong> under <strong>WorldView</strong>. Adjust its transform to fit the character
 and leave collision disabled. Compile and save.</li>
 <li>Open <code>DA_ExampleCosmetic</code> and set the display name. Use
 <code>AccountEconomy.Equipment.Slot.Head</code> for the Head tab or <code>AccountEconomy.Equipment.Slot.Body</code> for Body.</li>
-<li>In <strong>Release → Cook &amp; Publish</strong>, select your installed game under <strong>Packaged Game</strong>,
-then <strong>Cook Mod → Install Test Copy → Launch Game</strong>. Enable the mod and select the cosmetic in the matching wardrobe tab.</li>
+<li>In <strong>Release ΓåÆ Cook &amp; Publish</strong>, select your installed game under <strong>Packaged Game</strong>,
+then <strong>Cook Mod ΓåÆ Install Test Copy ΓåÆ Launch Game</strong>. Enable the mod and select the cosmetic in the matching wardrobe tab.</li>
 </ol><p>Cosmetics use the Cosmetic Definition and the Game Feature action. Item Definitions, crafting recipes and the
 <strong>Items &amp; crafting</strong> template are optional for other kinds of mods. Check <a href="packaging.html">Package and install</a> for release steps.</p></section>
-<section id="ru" lang="ru"><h2>Как сделать головной убор или одежду</h2><h3>Одежда со скелетом и материалы предметов</h3><p>Для одежды выбери <b>KLETKA body outfit</b>.
-В Content Browser включи <b>Settings → Show Plugin Content</b> и выбери <b>All</b>.
-Найди <code>SKMP_Hero_00_Body</code>. Штатный костюм использует скелет <code>SK_Mannequin</code>, физический ассет <code>PA_Manny_Elevator</code> и материал <code>MI_Hero_00</code>.
-Для подгонки головных уборов и масок используй <code>SKMP_Hero_00_Head</code>. Чтобы проверить веса костюма, открой свой меш в Skeletal Mesh Editor и проиграй <code>MM_Unarmed_Idle_Ready</code>, <code>MM_Unarmed_Walk_Fwd</code> и <code>MM_Rifle_Crouch_Entry</code>. На меше для первого лица проверь хват по клипу <code>A_Flashlight_FP_Idle</code>.
-Чтобы проверить физические тела на своей модели, открой её Skeletal Mesh и выбери <code>PA_Manny_Elevator</code> в поле <b>Asset Details → Physics Asset</b>.</p><p>
-Импортируй меш с весами в папку мода и выбери скелет <code>SK_Mannequin</code>. Открой
-<code>Characters/Cosmetics/ExampleOutfit/Definitions/DA_ExampleCosmetic</code> и выбери <b>Outfit Mesh</b>. Этот меш и его материалы
-видны в гардеробе и другим игрокам. Для перекраски выбери <b>Outfit Texture</b>. Редактор назначит материал
-персонажа с твоей текстурой в нулевой слот обоих видов. Очисти поле, чтобы вернуть материал меша.
-В дополнительных настройках категории Outfit можно выбрать отдельный <b>First Person Mesh</b>.
-Для полной замены материала выбери нужный слот <b>World / … Material</b>.
-Чтобы добавить слой к материалу персонажа, выбери <b>Surface Layer</b> в этом слоте.
-Необязательная <b>Layer Mask</b> использует красный канал (белый применяет слой).
-Эффекты персонажа и его плавное исчезновение сохраняются. Нажми <b>Save All</b>, повтори cook и установи новую тестовую копию.</p><p>
-При переходе с конуса на ассеты KLETKA открой <b>Content, Cook &amp; Publish → Validate Feature</b>.
-Если для публичного ассета нужна зависимость, визард покажет имя плагина и путь к ассету.
-Нажми <b>Yes</b>, чтобы записать зависимость в мод и повторить проверку. <b>Cook Mod</b> предлагает ту же починку.
-В старой версии редактора добавь или включи <code>{"Name": "ElevatorCore", "Enabled": true}</code> в массиве
-<code>Plugins</code> своего <code>.uplugin</code>, перезапусти редактор и повтори проверку.
-Для скиннинга используй <code>References/Body/SKM_ModBody.fbx</code> и <code>SKM_ModBody_FP.fbx</code>.
-Штатная текстура героя лежит в <code>/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_ggTextures</code>.
-Для нескольких мешей или отдельных материалов по видам можно редактировать Blueprint костюма.</p>
-<p>Для подбираемого предмета выбери <b>KLETKA item and material</b>. Назначь меш в World Presentation описания
-предмета и задай <b>Tex</b> в нулевом слое <code>MI_Item</code>. Оба меша экипированного предмета в <code>B_HeldItem</code> используют тот же материал. Размести <code>B_IngredientPickup</code> для проверки подбора.
-Оба публичных материала содержат слои эффектов и используют игровую коллекцию параметров мира.</p><h3>Статические головные уборы и аксессуары</h3><ol>
-<li>Выбери <strong>Tools → Atlas: Mod Wizard → Cosmetics &amp; UI → Mod cosmetic</strong>.
-Назови мод и нажми <strong>Create Mod → Open Generated Assets</strong>. Шаблон создаст Blueprint и описание косметики
-и подключит действие <strong>Add Mod Cosmetics</strong>.</li>
-<li>Импортируй меш и материалы в папку мода. В <code>Characters/Cosmetics/ExampleOutfit/Visuals/B_ExampleCosmetic</code> замени меш
-компонента <strong>ExampleMarker</strong> под <strong>WorldView</strong>. Подгони положение и масштаб, оставь коллизию выключенной.
-Нажми Compile и Save.</li>
-<li>В <code>DA_ExampleCosmetic</code> задай название и слот. <code>AccountEconomy.Equipment.Slot.Head</code> — голова,
-<code>AccountEconomy.Equipment.Slot.Body</code> — тело.</li>
-<li>В <strong>Release → Cook &amp; Publish</strong> укажи установленную игру в <strong>Packaged Game</strong>.
-Нажми <strong>Cook Mod → Install Test Copy → Launch Game</strong>. Включи мод и выбери косметику в нужной вкладке гардероба.</li>
-</ol><p>Для косметики достаточно Cosmetic Definition и действия Game Feature. Инвентарный предмет и рецепт крафта создавать не нужно.</p></section></main>
-<footer>KLETKA ModKit · BlueprintBinary · API 0.8.0<br>
+<section id="ru" lang="ru"><h2>╨Ü╨░╨║ ╤ü╨┤╨╡╨╗╨░╤é╤î ╨│╨╛╨╗╨╛╨▓╨╜╨╛╨╣ ╤â╨▒╨╛╤Ç ╨╕╨╗╨╕ ╨╛╨┤╨╡╨╢╨┤╤â</h2><h3>╨₧╨┤╨╡╨╢╨┤╨░ ╤ü╨╛ ╤ü╨║╨╡╨╗╨╡╤é╨╛╨╝ ╨╕ ╨╝╨░╤é╨╡╤Ç╨╕╨░╨╗╤ï ╨┐╤Ç╨╡╨┤╨╝╨╡╤é╨╛╨▓</h3><p>╨ö╨╗╤Å ╨╛╨┤╨╡╨╢╨┤╤ï ╨▓╤ï╨▒╨╡╤Ç╨╕ <b>KLETKA body outfit</b>.
+╨Æ Content Browser ╨▓╨║╨╗╤Ä╤ç╨╕ <b>Settings ΓåÆ Show Plugin Content</b> ╨╕ ╨▓╤ï╨▒╨╡╤Ç╨╕ <b>All</b>.
+╨¥╨░╨╣╨┤╨╕ <code>SKMP_Hero_00_Body</code>. ╨¿╤é╨░╤é╨╜╤ï╨╣ ╨║╨╛╤ü╤é╤Ä╨╝ ╨╕╤ü╨┐╨╛╨╗╤î╨╖╤â╨╡╤é ╤ü╨║╨╡╨╗╨╡╤é <code>SK_Mannequin</code>, ╤ä╨╕╨╖╨╕╤ç╨╡╤ü╨║╨╕╨╣ ╨░╤ü╤ü╨╡╤é <code>PA_Manny_Elevator</code> ╨╕ ╨╝╨░╤é╨╡╤Ç╨╕╨░╨╗ <code>MI_Hero_00</code>.
+╨ö╨╗╤Å ╨┐╨╛╨┤╨│╨╛╨╜╨║╨╕ ╨│╨╛╨╗╨╛╨▓╨╜╤ï╤à ╤â╨▒╨╛╤Ç╨╛╨▓ ╨╕ ╨╝╨░╤ü╨╛╨║ ╨╕╤ü╨┐╨╛╨╗╤î╨╖╤â╨╣ <code>SKMP_Hero_00_Head</code>. ╨º╤é╨╛╨▒╤ï ╨┐╤Ç╨╛╨▓╨╡╤Ç╨╕╤é╤î ╨▓╨╡╤ü╨░ ╨║╨╛╤ü╤é╤Ä╨╝╨░, ╨╛╤é╨║╤Ç╨╛╨╣ ╤ü╨▓╨╛╨╣ ╨╝╨╡╤ê ╨▓ Skeletal Mesh Editor ╨╕ ╨┐╤Ç╨╛╨╕╨│╤Ç╨░╨╣ <code>MM_Unarmed_Idle_Ready</code>, <code>MM_Unarmed_Walk_Fwd</code> ╨╕ <code>MM_Rifle_Crouch_Entry</code>. ╨¥╨░ ╨╝╨╡╤ê╨╡ ╨┤╨╗╤Å ╨┐╨╡╤Ç╨▓╨╛╨│╨╛ ╨╗╨╕╤å╨░ ╨┐╤Ç╨╛╨▓╨╡╤Ç╤î ╤à╨▓╨░╤é ╨┐╨╛ ╨║╨╗╨╕╨┐╤â <code>A_Flashlight_FP_Idle</code>.
+╨º╤é╨╛╨▒╤ï ╨┐╤Ç╨╛╨▓╨╡╤Ç╨╕╤é╤î ╤ä╨╕╨╖╨╕╤ç╨╡╤ü╨║╨╕╨╡ ╤é╨╡╨╗╨░ ╨╜╨░ ╤ü╨▓╨╛╨╡╨╣ ╨╝╨╛╨┤╨╡╨╗╨╕, ╨╛╤é╨║╤Ç╨╛╨╣ ╨╡╤æ Skeletal Mesh ╨╕ ╨▓╤ï╨▒╨╡╤Ç╨╕ <code>PA_Manny_Elevator</code> ╨▓ ╨┐╨╛╨╗╨╡ <b>Asset Details ΓåÆ Physics Asset</b>.</p><p>
+╨ÿ╨╝╨┐╨╛╤Ç╤é╨╕╤Ç╤â╨╣ ╨╝╨╡╤ê ╤ü ╨▓╨╡╤ü╨░╨╝╨╕ ╨▓ ╨┐╨░╨┐╨║╤â ╨╝╨╛╨┤╨░ ╨╕ ╨▓╤ï╨▒╨╡╤Ç╨╕ ╤ü╨║╨╡╨╗╨╡╤é <code>SK_Mannequin</code>. ╨₧╤é╨║╤Ç╨╛╨╣
+<code>Characters/Cosmetics/ExampleOutfit/Definitions/DA_ExampleCosmetic</code> ╨╕ ╨▓╤ï╨▒╨╡╤Ç╨╕ <b>Outfit Mesh</b>. ╨¡╤é╨╛╤é ╨╝╨╡╤ê ╨╕ ╨╡╨│╨╛ ╨╝╨░╤é╨╡╤Ç╨╕╨░╨╗╤ï
+╨▓╨╕╨┤╨╜╤ï ╨▓ ╨│╨░╤Ç╨┤╨╡╤Ç╨╛╨▒╨╡ ╨╕ ╨┤╤Ç╤â╨│╨╕╨╝ ╨╕╨│╤Ç╨╛╨║╨░╨╝. ╨ö╨╗╤Å ╨┐╨╡╤Ç╨╡╨║╤Ç╨░╤ü╨║╨╕ ╨▓╤ï╨▒╨╡╤Ç╨╕ <b>Outfit Texture</b>. ╨á╨╡╨┤╨░╨║╤é╨╛╤Ç ╨╜╨░╨╖╨╜╨░╤ç╨╕╤é ╨╝╨░╤é╨╡╤Ç╨╕╨░╨╗
+╨┐╨╡╤Ç╤ü╨╛╨╜╨░╨╢╨░ ╤ü ╤é╨▓╨╛╨╡╨╣ ╤é╨╡╨║╤ü╤é╤â╤Ç╨╛╨╣ ╨▓ ╨╜╤â╨╗╨╡╨▓╨╛╨╣ ╤ü╨╗╨╛╤é ╨╛╨▒╨╛╨╕╤à ╨▓╨╕╨┤╨╛╨▓. ╨₧╤ç╨╕╤ü╤é╨╕ ╨┐╨╛╨╗╨╡, ╤ç╤é╨╛╨▒╤ï ╨▓╨╡╤Ç╨╜╤â╤é╤î ╨╝╨░╤é╨╡╤Ç╨╕╨░╨╗ ╨╝╨╡╤ê╨░.
+╨Æ ╨┤╨╛╨┐╨╛╨╗╨╜╨╕╤é╨╡╨╗╤î╨╜╤ï╤à ╨╜╨░╤ü╤é╤Ç╨╛╨╣╨║╨░╤à ╨║╨░╤é╨╡╨│╨╛╤Ç╨╕╨╕ Outfit ╨╝╨╛╨╢╨╜╨╛ ╨▓╤ï╨▒╤Ç╨░╤é╤î ╨╛╤é╨┤╨╡╨╗╤î╨╜╤ï╨╣ <b>First Person Mesh</b>.
+╨ö╨╗╤Å ╨┐╨╛╨╗╨╜╨╛╨╣ ╨╖╨░╨╝╨╡╨╜╤ï ╨╝╨░╤é╨╡╤Ç╨╕╨░╨╗╨░ ╨▓╤ï╨▒╨╡╤Ç╨╕ ╨╜╤â╨╢╨╜╤ï╨╣ ╤ü╨╗╨╛╤é <b>World / ΓÇª Material</b>.
+╨º╤é╨╛╨▒╤ï ╨┤╨╛╨▒╨░╨▓╨╕╤é╤î ╤ü╨╗╨╛╨╣ ╨║ ╨╝╨░╤é╨╡╤Ç╨╕╨░╨╗╤â ╨┐╨╡╤Ç╤ü╨╛╨╜╨░╨╢╨░, ╨▓╤ï╨▒╨╡╤Ç╨╕ <b>Surface Layer</b> ╨▓ ╤ì╤é╨╛╨╝ ╤ü╨╗╨╛╤é╨╡.
+╨¥╨╡╨╛╨▒╤Å╨╖╨░╤é╨╡╨╗╤î╨╜╨░╤Å <b>Layer Mask</b> ╨╕╤ü╨┐╨╛╨╗╤î╨╖╤â╨╡╤é ╨║╤Ç╨░╤ü╨╜╤ï╨╣ ╨║╨░╨╜╨░╨╗ (╨▒╨╡╨╗╤ï╨╣ ╨┐╤Ç╨╕╨╝╨╡╨╜╤Å╨╡╤é ╤ü╨╗╨╛╨╣).
+╨¡╤ä╤ä╨╡╨║╤é╤ï ╨┐╨╡╤Ç╤ü╨╛╨╜╨░╨╢╨░ ╨╕ ╨╡╨│╨╛ ╨┐╨╗╨░╨▓╨╜╨╛╨╡ ╨╕╤ü╤ç╨╡╨╖╨╜╨╛╨▓╨╡╨╜╨╕╨╡ ╤ü╨╛╤à╤Ç╨░╨╜╤Å╤Ä╤é╤ü╤Å. ╨¥╨░╨╢╨╝╨╕ <b>Save All</b>, ╨┐╨╛╨▓╤é╨╛╤Ç╨╕ cook ╨╕ ╤â╤ü╤é╨░╨╜╨╛╨▓╨╕ ╨╜╨╛╨▓╤â╤Ä ╤é╨╡╤ü╤é╨╛╨▓╤â╤Ä ╨║╨╛╨┐╨╕╤Ä.</p><p>
+╨ƒ╤Ç╨╕ ╨┐╨╡╤Ç╨╡╤à╨╛╨┤╨╡ ╤ü ╨║╨╛╨╜╤â╤ü╨░ ╨╜╨░ ╨░╤ü╤ü╨╡╤é╤ï KLETKA ╨╛╤é╨║╤Ç╨╛╨╣ <b>Content, Cook &amp; Publish ΓåÆ Validate Feature</b>.
+╨ò╤ü╨╗╨╕ ╨┤╨╗╤Å ╨┐╤â╨▒╨╗╨╕╤ç╨╜╨╛╨│╨╛ ╨░╤ü╤ü╨╡╤é╨░ ╨╜╤â╨╢╨╜╨░ ╨╖╨░╨▓╨╕╤ü╨╕╨╝╨╛╤ü╤é╤î, ╨▓╨╕╨╖╨░╤Ç╨┤ ╨┐╨╛╨║╨░╨╢╨╡╤é ╨╕╨╝╤Å ╨┐╨╗╨░╨│╨╕╨╜╨░ ╨╕ ╨┐╤â╤é╤î ╨║ ╨░╤ü╤ü╨╡╤é╤â.
+╨¥╨░╨╢╨╝╨╕ <b>Yes</b>, ╤ç╤é╨╛╨▒╤ï ╨╖╨░╨┐╨╕╤ü╨░╤é╤î ╨╖╨░╨▓╨╕╤ü╨╕╨╝╨╛╤ü╤é╤î ╨▓ ╨╝╨╛╨┤ ╨╕ ╨┐╨╛╨▓╤é╨╛╤Ç╨╕╤é╤î ╨┐╤Ç╨╛╨▓╨╡╤Ç╨║╤â. <b>Cook Mod</b> ╨┐╤Ç╨╡╨┤╨╗╨░╨│╨░╨╡╤é ╤é╤â ╨╢╨╡ ╨┐╨╛╤ç╨╕╨╜╨║╤â.
+╨Æ ╤ü╤é╨░╤Ç╨╛╨╣ ╨▓╨╡╤Ç╤ü╨╕╨╕ ╤Ç╨╡╨┤╨░╨║╤é╨╛╤Ç╨░ ╨┤╨╛╨▒╨░╨▓╤î ╨╕╨╗╨╕ ╨▓╨║╨╗╤Ä╤ç╨╕ <code>{"Name": "ElevatorCore", "Enabled": true}</code> ╨▓ ╨╝╨░╤ü╤ü╨╕╨▓╨╡
+<code>Plugins</code> ╤ü╨▓╨╛╨╡╨│╨╛ <code>.uplugin</code>, ╨┐╨╡╤Ç╨╡╨╖╨░╨┐╤â╤ü╤é╨╕ ╤Ç╨╡╨┤╨░╨║╤é╨╛╤Ç ╨╕ ╨┐╨╛╨▓╤é╨╛╤Ç╨╕ ╨┐╤Ç╨╛╨▓╨╡╤Ç╨║╤â.
+╨ö╨╗╤Å ╤ü╨║╨╕╨╜╨╜╨╕╨╜╨│╨░ ╨╕╤ü╨┐╨╛╨╗╤î╨╖╤â╨╣ <code>References/Body/SKM_ModBody.fbx</code> ╨╕ <code>SKM_ModBody_FP.fbx</code>.
+╨¿╤é╨░╤é╨╜╨░╤Å ╤é╨╡╨║╤ü╤é╤â╤Ç╨░ ╨│╨╡╤Ç╨╛╤Å ╨╗╨╡╨╢╨╕╤é ╨▓ <code>/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_ggTextures</code>.
+╨ö╨╗╤Å ╨╜╨╡╤ü╨║╨╛╨╗╤î╨║╨╕╤à ╨╝╨╡╤ê╨╡╨╣ ╨╕╨╗╨╕ ╨╛╤é╨┤╨╡╨╗╤î╨╜╤ï╤à ╨╝╨░╤é╨╡╤Ç╨╕╨░╨╗╨╛╨▓ ╨┐╨╛ ╨▓╨╕╨┤╨░╨╝ ╨╝╨╛╨╢╨╜╨╛ ╤Ç╨╡╨┤╨░╨║╤é╨╕╤Ç╨╛╨▓╨░╤é╤î Blueprint ╨║╨╛╤ü╤é╤Ä╨╝╨░.</p>
+<p>╨ö╨╗╤Å ╨┐╨╛╨┤╨▒╨╕╤Ç╨░╨╡╨╝╨╛╨│╨╛ ╨┐╤Ç╨╡╨┤╨╝╨╡╤é╨░ ╨▓╤ï╨▒╨╡╤Ç╨╕ <b>KLETKA item and material</b>. ╨¥╨░╨╖╨╜╨░╤ç╤î ╨╝╨╡╤ê ╨▓ World Presentation ╨╛╨┐╨╕╤ü╨░╨╜╨╕╤Å
+╨┐╤Ç╨╡╨┤╨╝╨╡╤é╨░ ╨╕ ╨╖╨░╨┤╨░╨╣ <b>Tex</b> ╨▓ ╨╜╤â╨╗╨╡╨▓╨╛╨╝ ╤ü╨╗╨╛╨╡ <code>MI_Item</code>. ╨₧╨▒╨░ ╨╝╨╡╤ê╨░ ╤ì╨║╨╕╨┐╨╕╤Ç╨╛╨▓╨░╨╜╨╜╨╛╨│╨╛ ╨┐╤Ç╨╡╨┤╨╝╨╡╤é╨░ ╨▓ <code>B_HeldItem</code> ╨╕╤ü╨┐╨╛╨╗╤î╨╖╤â╤Ä╤é ╤é╨╛╤é ╨╢╨╡ ╨╝╨░╤é╨╡╤Ç╨╕╨░╨╗. ╨á╨░╨╖╨╝╨╡╤ü╤é╨╕ <code>B_IngredientPickup</code> ╨┤╨╗╤Å ╨┐╤Ç╨╛╨▓╨╡╤Ç╨║╨╕ ╨┐╨╛╨┤╨▒╨╛╤Ç╨░.
+╨₧╨▒╨░ ╨┐╤â╨▒╨╗╨╕╤ç╨╜╤ï╤à ╨╝╨░╤é╨╡╤Ç╨╕╨░╨╗╨░ ╤ü╨╛╨┤╨╡╤Ç╨╢╨░╤é ╤ü╨╗╨╛╨╕ ╤ì╤ä╤ä╨╡╨║╤é╨╛╨▓ ╨╕ ╨╕╤ü╨┐╨╛╨╗╤î╨╖╤â╤Ä╤é ╨╕╨│╤Ç╨╛╨▓╤â╤Ä ╨║╨╛╨╗╨╗╨╡╨║╤å╨╕╤Ä ╨┐╨░╤Ç╨░╨╝╨╡╤é╤Ç╨╛╨▓ ╨╝╨╕╤Ç╨░.</p><h3>╨í╤é╨░╤é╨╕╤ç╨╡╤ü╨║╨╕╨╡ ╨│╨╛╨╗╨╛╨▓╨╜╤ï╨╡ ╤â╨▒╨╛╤Ç╤ï ╨╕ ╨░╨║╤ü╨╡╤ü╤ü╤â╨░╤Ç╤ï</h3><ol>
+<li>╨Æ╤ï╨▒╨╡╤Ç╨╕ <strong>Tools ΓåÆ Atlas: Mod Wizard ΓåÆ Cosmetics &amp; UI ΓåÆ Mod cosmetic</strong>.
+╨¥╨░╨╖╨╛╨▓╨╕ ╨╝╨╛╨┤ ╨╕ ╨╜╨░╨╢╨╝╨╕ <strong>Create Mod ΓåÆ Open Generated Assets</strong>. ╨¿╨░╨▒╨╗╨╛╨╜ ╤ü╨╛╨╖╨┤╨░╤ü╤é Blueprint ╨╕ ╨╛╨┐╨╕╤ü╨░╨╜╨╕╨╡ ╨║╨╛╤ü╨╝╨╡╤é╨╕╨║╨╕
+╨╕ ╨┐╨╛╨┤╨║╨╗╤Ä╤ç╨╕╤é ╨┤╨╡╨╣╤ü╤é╨▓╨╕╨╡ <strong>Add Mod Cosmetics</strong>.</li>
+<li>╨ÿ╨╝╨┐╨╛╤Ç╤é╨╕╤Ç╤â╨╣ ╨╝╨╡╤ê ╨╕ ╨╝╨░╤é╨╡╤Ç╨╕╨░╨╗╤ï ╨▓ ╨┐╨░╨┐╨║╤â ╨╝╨╛╨┤╨░. ╨Æ <code>Characters/Cosmetics/ExampleOutfit/Visuals/B_ExampleCosmetic</code> ╨╖╨░╨╝╨╡╨╜╨╕ ╨╝╨╡╤ê
+╨║╨╛╨╝╨┐╨╛╨╜╨╡╨╜╤é╨░ <strong>ExampleMarker</strong> ╨┐╨╛╨┤ <strong>WorldView</strong>. ╨ƒ╨╛╨┤╨│╨╛╨╜╨╕ ╨┐╨╛╨╗╨╛╨╢╨╡╨╜╨╕╨╡ ╨╕ ╨╝╨░╤ü╤ê╤é╨░╨▒, ╨╛╤ü╤é╨░╨▓╤î ╨║╨╛╨╗╨╗╨╕╨╖╨╕╤Ä ╨▓╤ï╨║╨╗╤Ä╤ç╨╡╨╜╨╜╨╛╨╣.
+╨¥╨░╨╢╨╝╨╕ Compile ╨╕ Save.</li>
+<li>╨Æ <code>DA_ExampleCosmetic</code> ╨╖╨░╨┤╨░╨╣ ╨╜╨░╨╖╨▓╨░╨╜╨╕╨╡ ╨╕ ╤ü╨╗╨╛╤é. <code>AccountEconomy.Equipment.Slot.Head</code> ΓÇö ╨│╨╛╨╗╨╛╨▓╨░,
+<code>AccountEconomy.Equipment.Slot.Body</code> ΓÇö ╤é╨╡╨╗╨╛.</li>
+<li>╨Æ <strong>Release ΓåÆ Cook &amp; Publish</strong> ╤â╨║╨░╨╢╨╕ ╤â╤ü╤é╨░╨╜╨╛╨▓╨╗╨╡╨╜╨╜╤â╤Ä ╨╕╨│╤Ç╤â ╨▓ <strong>Packaged Game</strong>.
+╨¥╨░╨╢╨╝╨╕ <strong>Cook Mod ΓåÆ Install Test Copy ΓåÆ Launch Game</strong>. ╨Æ╨║╨╗╤Ä╤ç╨╕ ╨╝╨╛╨┤ ╨╕ ╨▓╤ï╨▒╨╡╤Ç╨╕ ╨║╨╛╤ü╨╝╨╡╤é╨╕╨║╤â ╨▓ ╨╜╤â╨╢╨╜╨╛╨╣ ╨▓╨║╨╗╨░╨┤╨║╨╡ ╨│╨░╤Ç╨┤╨╡╤Ç╨╛╨▒╨░.</li>
+</ol><p>╨ö╨╗╤Å ╨║╨╛╤ü╨╝╨╡╤é╨╕╨║╨╕ ╨┤╨╛╤ü╤é╨░╤é╨╛╤ç╨╜╨╛ Cosmetic Definition ╨╕ ╨┤╨╡╨╣╤ü╤é╨▓╨╕╤Å Game Feature. ╨ÿ╨╜╨▓╨╡╨╜╤é╨░╤Ç╨╜╤ï╨╣ ╨┐╤Ç╨╡╨┤╨╝╨╡╤é ╨╕ ╤Ç╨╡╤å╨╡╨┐╤é ╨║╤Ç╨░╤ä╤é╨░ ╤ü╨╛╨╖╨┤╨░╨▓╨░╤é╤î ╨╜╨╡ ╨╜╤â╨╢╨╜╨╛.</p></section></main>
+<footer>KLETKA ModKit ┬╖ BlueprintBinary ┬╖ API 0.8.0<br>
 Copyright Callback LLP. All Rights Reserved.</footer></body></html>
