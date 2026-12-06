@@ -14,6 +14,7 @@
 !/Tools/
 !/Binaries/Win64/
 !/Build/ModKit/
+!/Config/ModKitBundledContent/
 !/Config/Tags/
 !/Content/AtlasExamples/
 !/Content/Characters/
@@ -603,6 +604,7 @@
 !/Config/DefaultGame.ini
 !/Config/DefaultInput.ini
 !/Config/KletkaSessionGateCatalog.ini
+!/Config/ModKitBundledContent/GastronomCore.json
 !/Config/ModKitDistribution.json
 !/Config/ModKitPublicAssets.json
 !/Config/ModKitPublishing.json
@@ -1673,5 +1675,3 @@
 !/Tools/SteamWorkshopMetadata.py
 !/Tools/WizardStoreUpload.py
 *.[mM][dD]
-!/Update-ModKit.ps1
-!/modkit_update.py

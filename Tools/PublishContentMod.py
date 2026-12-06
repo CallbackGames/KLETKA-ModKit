@@ -7,6 +7,7 @@ import importlib.util
 import json
 from pathlib import Path, PurePosixPath
 import re
+import runpy
 import shutil
 import uuid
 import zipfile
@@ -63,8 +64,9 @@ def validate_package(root):
     content_id, name = manifest["contentId"], package["pluginName"]
     if not re.fullmatch(r"[a-zA-Z0-9_.-]+", content_id) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", name):
         raise ValueError("Invalid canonical ContentId or plugin name.")
-    if package.get("contentClass") != "CreatorContent" or package["runtimeFormat"] != "GameFeaturePlugin" or receipt.get("SchemaVersion") not in (2, 3) or receipt.get("Platform") != "Win64":
-        raise ValueError("Publishing supports verified Windows content-only Game Features.")
+    platform = receipt.get("Platform")
+    if package.get("contentClass") != "CreatorContent" or package["runtimeFormat"] != "GameFeaturePlugin" or receipt.get("SchemaVersion") not in (2, 3) or platform not in ("Win64", "Linux"):
+        raise ValueError("Publishing supports verified Windows or Linux content-only Game Features.")
     if receipt["SchemaVersion"] == 3:
         if not isinstance(receipt.get("CookFormat"), str) or not receipt["CookFormat"]:
             raise ValueError("The cooked mod has no serialization format.")
@@ -99,9 +101,9 @@ def validate_package(root):
         raise ValueError("The cooked receipt belongs to another mod.")
     if not receipt.get("BaseRelease") or not re.fullmatch(r"[a-fA-F0-9]{64}", receipt.get("BaseRegistrySha256", "")):
         raise ValueError("The cooked package has no identifiable receiving game release.")
-    if set(package["artifacts"]) != {"Win64"}:
-        raise ValueError("A Windows package must not advertise unbuilt platform artifacts.")
-    artifact = package["artifacts"]["Win64"]
+    if set(package["artifacts"]) != {platform}:
+        raise ValueError("A package must not advertise unbuilt platform artifacts.")
+    artifact = package["artifacts"][platform]
     if artifact["relativeInstallPath"] != name + ".uplugin" or artifact["hashSha256"] != digest(root / "ams_cooked.json"):
         raise ValueError("The manifest does not match its cooked artifact.")
     files = {"ams_manifest.json", "ams_cooked.json"}
@@ -112,7 +114,7 @@ def validate_package(root):
         if relative in files or relative.casefold() in {v.casefold() for v in payloads}:
             raise ValueError("Duplicate or reserved cooked receipt path: " + relative)
         allowed = relative == name + ".uplugin" or (
-            relative.startswith("Content/Paks/Windows/") and path.suffix.lower() in (".pak", ".utoc", ".ucas", ".sig")) or (
+            relative.startswith("Content/Paks/" + ("Windows" if platform == "Win64" else "Linux") + "/") and path.suffix.lower() in (".pak", ".utoc", ".ucas", ".sig")) or (
             relative.startswith("Config/Tags/") and len(PurePosixPath(relative).parts) == 3 and path.suffix.lower() == ".ini")
         if not allowed or digest(path) != entry["Sha256"]:
             raise ValueError("Unexpected or changed cooked payload: " + relative)
@@ -230,9 +232,12 @@ def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, 
     manifest, receipt, files = validate_package(source)
     author_manifest = read(Path(job["Plugin"]).parent / "ams_manifest.json")
     summary = workflow.release_summary(job["Project"], author_manifest, receipt, job)
-    author_manifest["package"]["artifacts"] = {"Win64": author_manifest["package"]["artifacts"]["Win64"]}
-    author_manifest["package"]["artifacts"]["Win64"]["hashSha256"] = digest(source / "ams_cooked.json")
-    author_manifest["package"]["artifacts"]["Win64"]["relativeInstallPath"] = Path(job["Plugin"]).name
+    platform = receipt["Platform"]
+    platform_name = "Windows" if platform == "Win64" else "Linux"
+    cooker = runpy.run_path(str(Path(__file__).with_name("CookContentMod.py")))
+    author_manifest["package"]["artifacts"] = {platform: cooker["target_artifact"](author_manifest, platform)}
+    author_manifest["package"]["artifacts"][platform]["hashSha256"] = digest(source / "ams_cooked.json")
+    author_manifest["package"]["artifacts"][platform]["relativeInstallPath"] = Path(job["Plugin"]).name
     # CookContentMod derives the network contract from the feature during tag preflight.
     if author_manifest["package"].get("compatibilityHash") != manifest["package"].get("compatibilityHash"):
         cook_report = read(source.parent / "result.json")
@@ -244,13 +249,14 @@ def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, 
     existing = numeric_id(existing_item_id, "Existing item ID", optional=True)
     if update_release and (not existing or not confirm_existing or provider == "Manual"):
         raise ValueError("Updating a release requires a confirmed existing store item.")
-    artifact = manifest["package"]["artifacts"]["Win64"]
+    artifact = manifest["package"]["artifacts"][platform]
     references = manifest["package"].get("providerReferences", []) + artifact.get("providerReferences", []) + [artifact]
     # Match the spellings accepted by the runtime providers, including older manifests.
     aliases = {"ModIo": {"mod.io", "modio", "mod_io", "mod-io"},
                "SteamWorkshop": {"steamworkshop", "steam", "workshop"}}.get(provider, set())
     bound = {numeric_id(ref["providerId"], "Manifest store item ID") for ref in references
-             if str(ref.get("provider", "")).strip().casefold() in aliases and ref.get("providerId")}
+             if str(ref.get("provider", "")).strip().casefold() in aliases and ref.get("providerId")
+             and (provider == "ModIo" or ref.get("platformKey", platform) in ("", platform))}
     if len(bound) > 1 or (existing and bound and existing not in bound):
         raise ValueError("The chosen store item differs from this mod's existing provider reference.")
     if bound and not existing:
@@ -306,12 +312,12 @@ def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, 
                     Title=manifest["profile"]["displayName"], Summary=card["shortDescription"],
                     Description=card.get("description", "") or card["shortDescription"],
                     Changelog=manifest["release"].get("changelog", ""), Preview=preview,
-                    Visibility="Preserve" if update_release else "Private", Platforms=["windows"], BaseRelease=receipt["BaseRelease"],
+                    Visibility="Preserve" if update_release else "Private", Platforms=[platform_name.lower()], BaseRelease=receipt["BaseRelease"],
                     BaseRegistrySha256=receipt["BaseRegistrySha256"], Files=files,
                     SourceJob=str(job_path), GameplayAcceptance="not-certified-by-preparation",
                     ReleaseSummary=summary, **steam)
     if provider in ("ModIo", "Manual"):
-        archive = bundle / (manifest["package"]["pluginName"] + "-Windows.zip")
+        archive = bundle / (manifest["package"]["pluginName"] + "-" + platform_name + ".zip")
         with zipfile.ZipFile(archive, "x", zipfile.ZIP_DEFLATED, allowZip64=True) as output:
             for relative in files:
                 output.write(target / relative, relative)
@@ -339,9 +345,9 @@ def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, 
         if not store.startswith("https://mod.io/"):
             raise ValueError("The ModKit mod.io creator link must use https://mod.io/.")
         instructions = f'''<ol><li>Open the mod.io link below and sign in with the mod owner's account. {'Open existing item ' + esc(existing) + '; do not create another item.' if existing else 'Create a mod page for KLETKA, using the title, summary and preview from publish.json.'}</li>
-<li>{("Keep the current page visibility." if update_release else "Choose Private visibility.")} In the file manager, upload <code>{esc(metadata['Archive'])}</code> as one file, version <code>{esc(metadata['Version'])}</code>, platform <strong>Windows only</strong>. The archive already contains the manifest at its root; do not zip this whole handoff folder.</li>
+<li>{("Keep the current page visibility." if update_release else "Choose Private visibility.")} In the file manager, upload <code>{esc(metadata['Archive'])}</code> as one file, version <code>{esc(metadata['Version'])}</code>, platform <strong>{platform_name} only</strong>. The archive already contains the manifest at its root; do not zip this whole handoff folder.</li>
 <li>In the mod page's <strong>Metadata</strong> tab, paste <code>{esc(metadata['MetadataBlob'])}</code> into <strong>Metadata blob</strong> and save it. This publishes the stable ContentId used by in-game catalog discovery; the numeric mod.io ID and the title cannot replace it.</li>
-<li>Wait for upload and processing to finish. Check the file version, Windows availability and mod visibility on the website. Record the numeric mod ID for future updates. Authentication, processing and moderation can fail independently of this local preparation.</li>
+<li>Wait for upload and processing to finish. Check the file version, {platform_name} availability and mod visibility on the website. Record the numeric mod ID for future updates. Authentication, processing and moderation can fail independently of this local preparation.</li>
 <li>A Steam-only page is not a mod.io mirror. Keep the same canonical ContentId when publishing the same mod on both services; each platform needs its own compatible cooked artifact.</li></ol>'''
     else:
         store = ""
@@ -355,7 +361,7 @@ def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, 
 <h2>Before making it public</h2><ol><li>Install and enable it in the matching game; play its actual content.</li><li>Download it to a clean test installation from the intended store. A local copy does not prove the online upload works.</li><li>Test hosting and joining with the required mods, and save/reload with this mod enabled and missing.</li><li>Check update version and dependency compatibility. Keep previous mod.io files if older saves still need them; Workshop usually supplies the current item, so an old save may not have a downloadable exact version.</li></ol>
 <h2>Publishing the same mod to both stores</h2><p>Prepare both publications from the same successful cook job for this platform. Keep the same ContentId, version and cooked payload; each store assigns its own numeric item ID. Workshop's uploader publishes the searchable <code>atlas_content_id</code> key automatically. For mod.io, save the Metadata blob above. Record both item references in future source manifests.</p>
 <p>After the player approves downloading, the game can try another permitted store by stable ID if the first source is unavailable. It verifies the required version and target-platform checksum before activation. Missing files, private access restrictions, ambiguous IDs and incompatible versions remain explicit failures. A console cannot use a Windows artifact or Steam Workshop. Do not change a release's payload while reusing its version label.</p>
-<p>Only Windows was built. Do not mark this file as a console build. After the checks, change store visibility deliberately. Keep <code>publish.json</code>, the archive and the upload result for this version.</p></html>'''
+<p>Only {platform_name} was built. Do not mark this file as a console build. After the checks, change store visibility deliberately. Keep <code>publish.json</code>, the archive and the upload result for this version.</p></html>'''
     (bundle / "PUBLISH.html").write_text(page, encoding="utf-8")
     # Recheck before marking complete. No new helper files enter the game payload.
     _, _, copied_files = validate_package(target)

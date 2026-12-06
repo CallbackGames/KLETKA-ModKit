@@ -44,7 +44,34 @@ def operation_journal(project, feature_name, name):
     return project / "Saved/AtlasAuthoring/Operations" / (key + ".json")
 
 
-def inspect_workflow(project, feature_path, asset_name, executable):
+def install_test_packages(tools, project, job_path, job):
+    packages = tools["test_packages"](project, job["Package"])
+    dependencies = {str(p): tools["digest"](p / "ams_cooked.json") for p in packages[:-1]}
+    if (job["Status"] != "cooked" and dependencies == job.get("TestDependencyReceipts", {})
+            and (not dependencies or "InstalledDependencyFingerprints" in job)):
+        return
+    installed = job_path.parent / ("TestInstall-" + uuid.uuid4().hex)
+    settings = unreal.get_default_object(unreal.AtlasModdingDeveloperSettings)
+    previous = unreal.DirectoryPath()
+    previous.import_text(prop(settings, "installed_content_root").export_text())
+    members = {}
+    try:
+        settings.set_editor_property("installed_content_root", unreal.DirectoryPath(path=str(installed)))
+        for package in packages:
+            result = unreal.AMSModAuthoringBlueprintLibrary.install_mod_locally_for_testing(str(package), False, False)
+            if isinstance(result, tuple): result = result[-1]
+            if result is None or not prop(result, "success"):
+                raise ValueError(f"Native install failed for {package}: " + (str(prop(result, "messages")) if result else "no result"))
+            member = str(prop(result, "installed_mod_root"))
+            members[member] = tools["installed_fingerprint"](member)
+        job.update(Status="installed", InstalledRoot=str(installed), InstallAttempt=str(prop(result, "install_attempt_root")),
+                   TestDependencyReceipts=dependencies, InstalledModRoot=member, InstalledFingerprint=members.pop(member), InstalledDependencyFingerprints=members)
+        tools["write"](job_path, job)
+    finally:
+        settings.set_editor_property("installed_content_root", previous)
+
+
+def inspect_workflow(project, feature_path, asset_name, executable, linux_receipt=""):
     """Cheap UI hints. Mutating operations still verify the selected assets and package."""
     name = feature_path.split("/")[1]
     journal = operation_journal(project, name, asset_name)
@@ -67,7 +94,7 @@ def inspect_workflow(project, feature_path, asset_name, executable):
         return state
     state["packaged"] = True
     workflow = runpy.run_path(str(tool))
-    path = workflow["current_job"](project, descriptor, required=False)
+    path = workflow["current_job"](project, descriptor, required=False, linux_receipt=linux_receipt, executable=executable)
     if path is None:
         return state
     state["job"] = str(path)
@@ -147,7 +174,7 @@ def refresh_workflow(form):
     project = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()))
     try:
         state = inspect_workflow(project, feature.get_path_name(), prop(form, "name"),
-                                 prop(prop(form, "game_executable"), "file_path")) if feature else {}
+                                 prop(prop(form, "game_executable"), "file_path"), prop(prop(form, "linux_cooking_base"), "file_path")) if feature else {}
         if feature and hasattr(unreal, "LeEnemyArchetypeDefinition"):
             mount = "/" + feature.get_path_name().split("/")[1]
             registry = unreal.AssetRegistryHelpers.get_asset_registry()
@@ -1261,6 +1288,10 @@ class Authoring:
             raise ValueError("Cook & Test only accepts a Game Feature in this ModKit.")
         self.result["feature"] = feature.get_path_name()
         operation = self.request["operation"]
+        linux_receipt = self.request.get("linux_base", "")
+        executable = self.request.get("game_executable", "")
+        if linux_receipt and operation in ("test_in_game", "install_mod", "launch_mod", "playtest_pass", "playtest_fail"):
+            raise ValueError("Test this Linux package in a Linux installation. Clear Linux Cooking Base to run a Windows test here.")
         if operation == "check_modio_target":
             item = self.request.get("published_item_id", "").strip()
             if not re.fullmatch(r"[1-9][0-9]*", item):
@@ -1276,7 +1307,7 @@ class Authoring:
             manifest = tools["read"](plugin.parent / "ams_manifest.json")
             receipt, job = None, None
             try:
-                path = tools["current_job"](self.project, plugin)
+                path = tools["current_job"](self.project, plugin, linux_receipt=linux_receipt, executable=executable)
                 job = tools["check_ready"](path)
                 receipt = tools["read"](Path(job["Package"]) / "ams_cooked.json")
             except (ValueError, OSError) as error:
@@ -1295,16 +1326,24 @@ class Authoring:
                 asset = entry.get_asset()
                 if not asset or self.require("AtlasContentAuthoringOptions").is_asset_dirty(asset):
                     raise ValueError("Save this asset before cooking: " + str(entry.object_path if hasattr(entry, "object_path") else entry.package_name))
+        if operation == "test_in_game":
+            previous = tools["current_job"](self.project, plugin, required=False, executable=executable)
+            if previous:
+                prior = tools["read"](previous)
+                if (prior.get("Status") in ("cooked", "installed", "launched-unverified")
+                        and Path(prior["GameExecutable"]).resolve() == Path(self.request.get("game_executable", "")).resolve()
+                        and tools["sources_match"](prior)):
+                    operation = "launch_mod"
         if operation in ("cook_mod", "test_in_game"):
             engine = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.engine_dir()))
-            job_path = tools["start"](self.project, plugin, engine, self.request.get("game_executable", ""))
+            job_path = tools["start"](self.project, plugin, engine, self.request.get("game_executable", ""), linux_receipt)
             self.message("Cook started in the background. Use Build Status; diagnostics: " + str(job_path.parent))
             self.result.update(success=True, summary="Cook started. Editing can continue, but changing this mod invalidates the result.", job=str(job_path))
             if operation == "test_in_game":
                 self.follow_test_cook(tools, plugin, job_path)
                 self.result["summary"] = "Cooking this mod. Its isolated test copy will open in the game when ready."
             return
-        job_path = tools["current_job"](self.project, plugin)
+        job_path = tools["current_job"](self.project, plugin, linux_receipt=linux_receipt, executable=executable)
         if self.request.get("expected_job") and str(job_path) != self.request["expected_job"]:
             raise ValueError("This playtest was superseded by a newer cook.")
         job = tools["read"](job_path)
@@ -1329,6 +1368,8 @@ class Authoring:
             self.result.update(success=job["Status"] != "failed", summary=f'Build: {job["Status"]}.{admission_note} {next_action}', job=job)
             return
         job = tools["check_ready"](job_path)
+        admission = job.get("ReceivingGameCheck", {})
+        admission_note = f" Selected game ({admission.get('Stage', 'admission')}): {admission['Reason']}" if admission.get("Reason") else ""
         if operation in ("publish_mod", "update_release"):
             provider = self.request.get("publish_provider", "SteamWorkshop")
             if provider not in ("SteamWorkshop", "ModIo"):
@@ -1354,24 +1395,7 @@ class Authoring:
             if not self.request.get("headless", False):
                 unreal.SystemLibrary.launch_url(Path(result["Guide"]).as_uri())
             return
-        installed = job_path.parent / "TestInstall"
-        if job["Status"] == "cooked":
-            settings = unreal.get_default_object(self.require("AtlasModdingDeveloperSettings"))
-            previous = unreal.DirectoryPath()
-            previous.import_text(prop(settings, "installed_content_root").export_text())
-            destination = unreal.DirectoryPath(path=str(installed))
-            try:
-                settings.set_editor_property("installed_content_root", destination)
-                result = unreal.AMSModAuthoringBlueprintLibrary.install_mod_locally_for_testing(job["Package"], False, False)
-                if isinstance(result, tuple): result = result[-1]
-                if result is None or not prop(result, "success"):
-                    raise ValueError("Native install failed: " + (str(prop(result, "messages")) if result else "no result"))
-                job.update(Status="installed", InstalledRoot=str(installed), InstallAttempt=str(prop(result, "install_attempt_root")),
-                           InstalledModRoot=str(prop(result, "installed_mod_root")))
-                job["InstalledFingerprint"] = tools["installed_fingerprint"](job["InstalledModRoot"])
-                tools["write"](job_path, job)
-            finally:
-                settings.set_editor_property("installed_content_root", previous)
+        install_test_packages(tools, self.project, job_path, job)
         if operation == "install_mod":
             self.message("Installed an isolated test copy using the native installer. Journal: " + job["InstallAttempt"])
             self.result.update(success=True, summary="Test copy installed. Choose Launch Game and open Mods → Installed." + admission_note, job=job)

@@ -25,7 +25,7 @@ class StoreError(RuntimeError):
             15024: "Check the game, item ID, and whether the signed-in account has access to this private mod.",
             11019: "Choose Email, or ask the game administrator to enable Steam under Platform authentication.",
             11074: "Review the Terms of Use and Privacy Policy, then select the agreement checkbox to continue.",
-            14037: "Ask the game administrator to enable per-platform files and Windows in Platform approvals. Retry to resume the same private item.",
+            14037: "Ask the game administrator to enable per-platform files and the selected platform in Platform approvals. Retry to resume the same private item.",
         }.get(self.reference, "")
         super().__init__(f"mod.io HTTP {status} ({self.reference}): {message} {hint}".rstrip())
 
@@ -170,6 +170,10 @@ def check_target(client, item, content_id, require_private=False):
 
 
 def publish(client, bundle, data, multipart_state):
+    target_platforms = data.get("Platforms", ["windows"])
+    if target_platforms not in (["windows"], ["linux"]):
+        raise ValueError("Choose one verified desktop platform per mod.io file.")
+    platform = target_platforms[0]
     route = f"/games/{client.game}/mods"
     item = data["ExistingItemId"]
     preserve = data.get("Visibility") == "Preserve"
@@ -206,12 +210,15 @@ def publish(client, bundle, data, multipart_state):
     files = page + "/files"
     matches = client.request("GET", files + "?" + urlencode({"version": data["Version"], "_limit": 100}))["data"]
     matches = [f for f in matches if f.get("version") == data["Version"]]
+    def platforms(record):
+        return {entry["platform"] for entry in record.get("platforms", [])}
+    matches = [f for f in matches if platform in platforms(f) or not platforms(f)]
     if matches and any(f["filehash"]["md5"].lower() != md5 for f in matches):
         raise ValueError("This version already exists with different bytes. Increment the version in the wizard.")
     if matches:
         file_id = matches[0]["id"]
     else:
-        fields = {"version": data["Version"], "active": "true", "filehash": md5, "platforms[]": "windows"}
+        fields = {"version": data["Version"], "active": "true", "filehash": md5, "platforms[]": platform}
         if data["Changelog"]:
             fields["changelog"] = data["Changelog"]
         if archive.stat().st_size > 100 * 1024 * 1024:
@@ -222,6 +229,7 @@ def publish(client, bundle, data, multipart_state):
         file_id = uploaded["id"]
     details = client.request("GET", files + "/" + str(file_id))
     if (details["mod_id"] != int(item) or details["version"] != data["Version"] or
+            (platform not in platforms(details) and (platform != "windows" or platforms(details))) or
             details["filehash"]["md5"].lower() != md5 or details["filesize"] != archive.stat().st_size):
         raise ValueError("mod.io file readback differs from the uploaded archive.")
     client.request("POST", page, profile, ("logo", logo))

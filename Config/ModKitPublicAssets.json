@@ -479,6 +479,11 @@
       "Description": "Existing KLETKA wardrobe slot tags for mod cosmetic definitions."
     },
     {
+      "Source": "Plugins/GameFeatures/GastronomCore/ams_manifest.json",
+      "Destination": "Config/ModKitBundledContent/GastronomCore.json",
+      "Description": "Bundled DLC identity, version and entitlement for dependency resolution in the Wizard."
+    },
+    {
       "Source": "Plugins/GameFeatures/GastronomCore/Config/Tags/GastronomCoreTags.ini",
       "Destination": "Config/Tags/GastronomCoreTags.ini",
       "Description": "Existing Gastronom perk tags for authoring. Mods that use them in gameplay declare a dependency on kletka.dlc.gastronom."

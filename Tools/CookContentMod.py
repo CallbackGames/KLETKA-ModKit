@@ -241,16 +241,78 @@ def save_provider_index(project, plugin, platform, package, cooked_assets, conte
     index = provider_index(project, platform, plugin.stem)
     index.parent.mkdir(parents=True, exist_ok=True)
     data = {"Package": str(package), "ReceiptSha256": sha(package / "ams_cooked.json"),
-            "SourceManifestSha256": manifest_hash, "Assets": files}
+            "SourceManifestSha256": manifest_hash, "PackageManifestSha256": sha(package / "ams_manifest.json"), "Assets": files}
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=index.parent, delete=False) as tmp:
         json.dump(data, tmp, sort_keys=True)
     os.replace(tmp.name, index)
 
 
+def dependency_specs(package):
+    """Match the runtime's content ID and optional exact release version."""
+    result = {}
+    for value in package.get("dependencies", []):
+        parts = value.strip().rsplit("@", 1)
+        identity = parts[0].strip().casefold()
+        version = parts[1].strip() if len(parts) == 2 else ""
+        if not identity or (len(parts) == 2 and not version):
+            raise ValueError("Invalid content dependency: " + value)
+        if version and result.get(identity) and result[identity] != version:
+            raise ValueError(f"Conflicting versions of {identity}: {result[identity]} and {version}.")
+        result[identity] = version or result.get(identity, "")
+    return result
+
+
+def checked_provider(project, provider, mount, platform, base_hash, version):
+    external = {}
+    source_manifest = provider / "ams_manifest.json"
+    identity = read(source_manifest)["contentId"]
+    help_text = f"Cook {mount} ({identity}) for this platform and cooking base first."
+    index = provider_index(project, platform, mount)
+    if not index.is_file():
+        raise ValueError(help_text)
+    info = read(index)
+    package = Path(info["Package"]).resolve()
+    receipt_path = package / "ams_cooked.json"
+    if (not receipt_path.is_file() or sha(receipt_path) != info["ReceiptSha256"]
+            or sha(source_manifest) != info["SourceManifestSha256"]):
+        raise ValueError(help_text)
+    receipt = read(receipt_path)
+    published_path = package / "ams_manifest.json"
+    if info.get("PackageManifestSha256") and sha(published_path) != info["PackageManifestSha256"]:
+        raise ValueError(help_text)
+    published = read(published_path)
+    actual = published["release"]["version"]
+    if (published["contentId"].casefold() != identity.casefold()
+            or published["package"]["pluginName"] != mount
+            or published["package"]["artifacts"].get(platform, {}).get("hashSha256") != sha(receipt_path)
+            or read(source_manifest)["release"]["version"] != actual):
+        raise ValueError(help_text)
+    if version and actual != version:
+        raise ValueError(f"{identity} requires version {version}; the cooked version is {actual}.")
+    if (receipt["ContentId"].casefold() != identity.casefold() or receipt["PluginName"] != mount or receipt["Platform"] != platform
+            or receipt["BaseRegistrySha256"] != base_hash):
+        raise ValueError(help_text)
+    for payload in receipt["Files"]:
+        path = (package / payload["Path"]).resolve()
+        if not path.is_relative_to(package) or not path.is_file() or sha(path) != payload["Sha256"]:
+            raise ValueError(help_text)
+    if sha(provider / (mount + ".uplugin")) != sha(package / (mount + ".uplugin")):
+        raise ValueError(help_text)
+    content = (provider / "Content").resolve()
+    for relative, fingerprint in info["Assets"].items():
+        source = (content / relative).resolve()
+        if (not source.is_relative_to(content) or source.suffix not in (".umap", ".uasset")
+                or not source.is_file() or sha(source) != fingerprint):
+            raise ValueError(help_text)
+        name = "/" + mount + "/" + source.relative_to(content).with_suffix("").as_posix()
+        external[name] = source
+    return package, external
+
+
 def find_cooked_providers(project, plugin, manifest, declared_plugins, platform, base_hash, packages):
     external = {}
     root = project.parent / "Plugins/GameFeatures"
-    required_ids = set(manifest["package"].get("dependencies", []))
+    required_ids = dependency_specs(manifest["package"])
     for mount in sorted({p.split("/")[1] for p in packages if p.startswith("/") and p.count("/") >= 2}):
         if mount == plugin.stem:
             continue
@@ -259,40 +321,23 @@ def find_cooked_providers(project, plugin, manifest, declared_plugins, platform,
         if not source_manifest.is_file():
             continue
         identity = read(source_manifest)["contentId"]
-        if mount not in declared_plugins or identity not in required_ids:
+        if mount not in declared_plugins or identity.casefold() not in required_ids:
             raise ValueError(f"Assets from {mount} require an enabled {mount}.uplugin dependency and AMS content dependency {identity}.")
-        help_text = f"Cook {mount} ({identity}) for this platform and cooking base first."
-        index = provider_index(project, platform, mount)
-        if not index.is_file():
-            raise ValueError(help_text)
-        info = read(index)
-        package = Path(info["Package"])
-        receipt_path = package / "ams_cooked.json"
-        if (not receipt_path.is_file() or sha(receipt_path) != info["ReceiptSha256"]
-                or sha(source_manifest) != info["SourceManifestSha256"]):
-            raise ValueError(help_text)
-        receipt = read(receipt_path)
-        if (receipt["ContentId"] != identity or receipt["PluginName"] != mount or receipt["Platform"] != platform
-                or receipt["BaseRegistrySha256"] != base_hash):
-            raise ValueError(help_text)
-        for payload in receipt["Files"]:
-            path = (package / payload["Path"]).resolve()
-            if not path.is_relative_to(package) or not path.is_file() or sha(path) != payload["Sha256"]:
-                raise ValueError(help_text)
-        if sha(provider / (mount + ".uplugin")) != sha(package / (mount + ".uplugin")):
-            raise ValueError(help_text)
-        content = (provider / "Content").resolve()
-        for relative, fingerprint in info["Assets"].items():
-            source = (content / relative).resolve()
-            if (not source.is_relative_to(content) or source.suffix not in (".umap", ".uasset")
-                    or not source.is_file() or sha(source) != fingerprint):
-                raise ValueError(help_text)
-            name = "/" + mount + "/" + source.relative_to(content).with_suffix("").as_posix()
-            external[name] = source
+        _, exported = checked_provider(project, provider, mount, platform, base_hash, required_ids[identity.casefold()])
+        external.update(exported)
         missing = {p for p in packages if p.startswith("/" + mount + "/")} - external.keys()
         if missing:
-            raise ValueError(f"{mount} did not export {', '.join(sorted(missing))}. " + help_text)
+            raise ValueError(f"{mount} did not export {', '.join(sorted(missing))}. Cook the provider with those assets first.")
     return external
+
+
+def target_artifact(manifest, platform):
+    artifacts = manifest["package"]["artifacts"]
+    if platform in artifacts:
+        return dict(artifacts[platform])
+    if platform == "Linux":
+        return {"format": "GameFeaturePlugin", "provider": "Filesystem", "providerId": "", "providerReferences": []}
+    raise ValueError(f"No artifact declared for {platform}.")
 
 
 def main():
@@ -329,7 +374,7 @@ def main():
     descriptor_hash = sha(plugin)
     manifest = read(source_manifest)
     assert manifest["package"]["pluginName"] == plugin.stem, "Manifest and descriptor names differ"
-    assert args.platform in manifest["package"]["artifacts"], "Author an explicit artifact for the selected target platform first"
+    artifact = target_artifact(manifest, args.platform)
     # Only narrowly validated tag configuration belongs to an external cooked mod.
     tag_files = sorted((plugin.parent / "Config/Tags").glob("*.ini"))
     config_files = [p for p in (plugin.parent / "Config").rglob("*") if p.is_file()]
@@ -516,7 +561,6 @@ def main():
         cooked.update(compatibility)
         receipt.write_text(json.dumps(cooked, indent=2) + "\n", encoding="utf-8")
         manifest["package"]["compatibilityHash"] = report["TagPreflight"]["NetworkContract"]
-        artifact = manifest["package"]["artifacts"][args.platform]
         artifact["relativeInstallPath"] = plugin.name
         artifact["hashSha256"] = sha(receipt)
         # Each archive delivers only the selected platform; keep other targets in the author's source.

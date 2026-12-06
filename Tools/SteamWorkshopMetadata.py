@@ -18,15 +18,18 @@ def bind_manifest(manifest, provider, item):
     """Bind delivery metadata without changing cooked containers or their receipt hash."""
     result = copy.deepcopy(manifest)
     aliases = {'ModIo': {'mod.io','modio','mod_io','mod-io'}, 'SteamWorkshop': {'steamworkshop','steam','workshop'}}[provider]
-    reference = dict(provider=provider, providerId=str(item), platformKey='Win64', bPreferred=True,
+    package = result['package']
+    if len(package['artifacts']) != 1:
+        raise ValueError('Store binding requires one cooked artifact.')
+    platform, artifact = next(iter(package['artifacts'].items()))
+    reference = dict(provider=provider, providerId=str(item), platformKey=platform, bPreferred=True,
                      bApprovedForPublic=False, bSupportsAutoInstall=True)
-    package = result['package']; artifact = package['artifacts']['Win64']
     for owner in (package, artifact):
         references = owner.get('providerReferences', [])
         for old in references:
-            if str(old.get('provider','')).strip().casefold() in aliases and old.get('platformKey','Win64') in ('','Win64') and str(old.get('providerId','')) != str(item):
+            if str(old.get('provider','')).strip().casefold() in aliases and old.get('platformKey','Win64') in ('',platform) and str(old.get('providerId','')) != str(item):
                 raise ValueError('This manifest already points to another item for the same provider.')
-        owner['providerReferences'] = [r for r in references if not (str(r.get('provider','')).strip().casefold() in aliases and r.get('platformKey','Win64') in ('','Win64'))] + [reference]
+        owner['providerReferences'] = [r for r in references if not (str(r.get('provider','')).strip().casefold() in aliases and r.get('platformKey','Win64') in ('',platform))] + [reference]
     artifact.update(provider=provider, providerId=str(item))
     return result
 
@@ -209,13 +212,23 @@ class Steam:
         if result.agreement: raise RuntimeError('Accept the Steam Workshop agreement on the item page, then retry this same bundle.')
 
 
-def finalize(client, item, content_id, version, check_only=False):
+def workshop_platform(data):
+    platforms = data.get('Platforms', ['windows'])
+    if platforms not in (['linux'], ['windows']):
+        raise ValueError('Workshop requires one cooked desktop platform per item.')
+    return platforms[0]
+
+
+def finalize(client, item, content_id, version, check_only=False, platform='windows'):
     current = client.query(item) if item else None
     if current and (not isinstance(current, dict) or current.get('content_id') != content_id):
         raise ValueError('Existing Workshop metadata belongs to another content ID; no update was made.')
+    if current and current.get('ams_platform', 'windows') != platform:
+        raise ValueError('This Workshop item is for another platform. Use a separate Workshop item.')
     if check_only: return {'Status': 'steam-account-and-target-checked'}
     if not item: raise ValueError('A published Workshop item ID is required.')
     expected = dict(content_id=content_id, ams_version=version)
+    if platform != "windows": expected["ams_platform"] = platform
     client.update(item, expected)
     if client.query(item) != expected:
         raise RuntimeError('Workshop metadata readback differs. Publication is unconfirmed; retry the same item.')
@@ -225,6 +238,7 @@ def finalize(client, item, content_id, version, check_only=False):
 
 def upload(client, bundle, data):
     if data.get('Provider') != 'SteamWorkshop': raise ValueError('This is not a Workshop bundle.')
+    platform = workshop_platform(data)
     package=(bundle/'Package').resolve()
     actual={p.relative_to(package).as_posix() for p in package.rglob('*') if p.is_file()}
     if actual != set(data['Files']): raise ValueError('Upload file membership changed. Prepare a new bundle.')
@@ -265,11 +279,14 @@ def upload(client, bundle, data):
             raise ValueError('The existing Workshop item has no Atlas ContentId binding.')
     elif not isinstance(metadata, dict) or metadata.get('content_id') != data['ContentId']:
         raise ValueError('The Workshop item belongs to another content ID.')
+    if metadata and metadata.get('ams_platform', 'windows') != platform:
+        raise ValueError('This Workshop item is for another platform. Use a separate Workshop item.')
     if not preserve and visibility != 2 and not new_now:
         raise ValueError('Use Update Existing Release to update an item that is not private.')
     bind_bundle(bundle,data,item)
     expected=dict(content_id=data['ContentId'],ams_version=data['Version'])
     fingerprint = hashlib.sha256(json.dumps(data['Files'], sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    expected['ams_platform'] = platform
     expected['ams_payload_sha256'] = fingerprint
     if preserve and metadata and metadata.get('ams_version') == data['Version'] and metadata.get('ams_payload_sha256') != fingerprint:
         raise ValueError('Increment the version before replacing the bytes of a Workshop release.')
@@ -312,7 +329,7 @@ def main():
             print(json.dumps(upload(client,args.bundle,data)));return
         if args.require_private and int(args.item_id) and client.inspect_item(int(args.item_id))[1] != 2:
             raise ValueError('Private upload requires a private Workshop item.')
-        result = finalize(client, int(args.item_id), data['ContentId'], data['Version'], args.check)
+        result = finalize(client, int(args.item_id), data['ContentId'], data['Version'], args.check, workshop_platform(data))
         if not args.check:
             (args.bundle/'steam-metadata-result.json').write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8')
         print(json.dumps(result))

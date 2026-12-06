@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "contentId": "kletka.dlc.gastronom",
+  "profile": {
+    "displayName": "GASTRONOM",
+    "card": {
+      "shortDescription": "Gastronom biome for KLETKA.",
+      "author": "Callback Games",
+      "iconPath": "Media/Icon.png"
+    }
+  },
+  "release": {
+    "version": "0.1.0",
+    "visibility": "Hidden",
+    "approvalState": "PrivateTest"
+  },
+  "package": {
+    "contentClass": "OfficialContent",
+    "distribution": "Bundled",
+    "runtimeFormat": "GameFeaturePlugin",
+    "multiplayerScope": "PublicGameplay",
+    "entitlementType": "PlatformDLC",
+    "joinEntitlementPolicy": "HostOwnershipSufficient",
+    "pluginName": "GastronomCore",
+    "activationPhases": [
+      "BeforeMultiplayerSession"
+    ],
+    "bEnabledByDefault": true,
+    "compatibilityHash": "fe3f78db9e1dc73c5892b4c04077f5c5c8a9fc32a58afd6f2d6db95e18fdc747",
+    "network": {
+      "bServerRequired": true,
+      "bClientRequired": true,
+      "bCosmeticOnly": false,
+      "bPublicSafe": true,
+      "bCrossplaySafe": true
+    }
+  }
+}

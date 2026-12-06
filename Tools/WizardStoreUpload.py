@@ -76,7 +76,10 @@ def publish(job_path, provider, existing="", confirmed=False, agreed=False, noti
         raise ValueError("Confirm the existing store item in the wizard before uploading.")
     author = packages.read(Path(job["Plugin"]).parent / "ams_manifest.json")
     content = author["contentId"]
-    key = hashlib.sha256((provider + ":" + config[provider]["GameId"] + ":" + content).encode()).hexdigest()
+    namespace = provider + ":" + config[provider]["GameId"] + ":" + content
+    if provider == "SteamWorkshop" and job.get("TargetPlatform", "Win64") != "Win64":
+        namespace += ":" + job["TargetPlatform"]
+    key = hashlib.sha256(namespace.encode()).hexdigest()
     folder = project / "Saved/AtlasAuthoring/StoreTargets"
     state_path = folder / (key + ".json")
     with locked(folder / (key + ".lock")):
