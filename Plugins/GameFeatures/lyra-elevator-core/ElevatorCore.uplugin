@@ -123,7 +123,7 @@
         "BaseTemplate": "CosmeticPack",
         "Category": "Cosmetics & UI",
         "Label": "KLETKA body outfit",
-        "Description": "Creates a wardrobe outfit. Choose a skeletal mesh and an optional texture in its cosmetic definition.",
+        "Description": "Creates a wardrobe outfit with separate world and first-person meshes.",
         "Recipe": "Docs/Examples/CreateBodyModExample.py",
         "RequiredPlugins": [
           "ElevatorCore",
@@ -134,7 +134,8 @@
           "Characters/Cosmetics/ExampleOutfit/Visuals/B_ExampleCosmetic"
         ],
         "NextSteps": [
-          "Import your weighted mesh using /Game/Characters/Player/Mannequin/Visuals/Skeletal/SK_Mannequin. Open DA_ExampleCosmetic and select Outfit Mesh.",
+          "Import your weighted meshes using /Game/Characters/Player/Mannequin/Visuals/Skeletal/SK_Mannequin. Open DA_ExampleCosmetic and find the Outfit section.",
+          "Choose Outfit Mesh for the wardrobe and other players. Choose First Person Mesh for the wearer, or try the stock SKMP_Hero_00_Body_FP. Selecting a first-person mesh also sets up that view on older outfits.",
           "Keep the materials on your mesh or choose an Outfit Texture. Save All, then cook and equip the outfit."
         ]
       },

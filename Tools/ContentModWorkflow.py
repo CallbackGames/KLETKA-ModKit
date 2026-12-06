@@ -160,9 +160,12 @@ def select_base(project, executable, engine=None):
     return release, registry, game_hash, warning
 
 
+ROOT_README_NAMES = {"readme.txt", "readme.md"}
+
+
 def source_fingerprint(plugin):
     root = Path(plugin).parent
-    paths = [p for p in root.rglob("*") if p.is_file() and p.relative_to(root).as_posix().casefold() != "readme.md"
+    paths = [p for p in root.rglob("*") if p.is_file() and p.relative_to(root).as_posix().casefold() not in ROOT_README_NAMES
              and not {"Intermediate", "Saved", "Binaries", "DerivedDataCache"}.intersection(p.relative_to(root).parts)]
     return {p.relative_to(root).as_posix(): digest(p) for p in sorted(paths)}
 
@@ -229,7 +232,7 @@ def worker(path):
         report = read(result_path) if result_path.is_file() else {}
         if code != 0 or not report.get("Success"):
             raise ValueError(f"{report.get('Stage', 'Cook setup')}: {report.get('Failure') or 'See ' + str(path.parent / 'worker.log')}")
-        if source_fingerprint(job["Plugin"]) != {k: v for k, v in job["SourceFingerprint"].items() if k.casefold() != "readme.md"}:
+        if source_fingerprint(job["Plugin"]) != {k: v for k, v in job["SourceFingerprint"].items() if k.casefold() not in ROOT_README_NAMES}:
             raise ValueError("Source files changed during cook. Save the feature and start a new build.")
         job.update(Status="cooked", Package=str(Path(job["CookRoot"]) / "Package"))
         try:
@@ -393,7 +396,7 @@ def check_ready(path):
     job = read(path)
     if job["Status"] not in ("cooked", "installed", "launched-unverified"):
         raise ValueError(job.get("Error", "Build is " + job["Status"] + "; open " + str(path)))
-    if source_fingerprint(job["Plugin"]) != {k: v for k, v in job["SourceFingerprint"].items() if k.casefold() != "readme.md"}:
+    if source_fingerprint(job["Plugin"]) != {k: v for k, v in job["SourceFingerprint"].items() if k.casefold() not in ROOT_README_NAMES}:
         raise ValueError("Saved mod sources changed since cooking; build them again.")
     if digest(job["GameExecutable"]) != job["GameExecutableSha256"] or digest(job["GameRegistry"]) != job["GameRegistrySha256"]:
         raise ValueError("The selected game changed since cooking; select a matching cooking base and build again.")

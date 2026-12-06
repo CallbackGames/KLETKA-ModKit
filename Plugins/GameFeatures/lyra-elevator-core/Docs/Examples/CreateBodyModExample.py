@@ -15,6 +15,12 @@ def populate_template(plugin_name, content_id):
         raise RuntimeError("Missing KLETKA public body meshes. Check the SDK distribution.")
 
     def add_body(actor, folder):
+        first_person_view = unreal.get_default_object(actor.generated_class()).get_first_person_view()
+        first_person_view.set_editor_property("bFollowOwningCamera", True)
+        # Match the stock outfit's camera-relative origin for SKMP_Hero_00_Body_FP.
+        first_person_view.set_editor_property("relative_location", unreal.Vector(0, 0, -170))
+        first_person_view.set_editor_property("relative_rotation", unreal.Rotator(yaw=-90))
+
         sub = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
         lib = unreal.SubobjectDataBlueprintFunctionLibrary
         handles = sub.k2_gather_subobject_data_for_blueprint(actor)

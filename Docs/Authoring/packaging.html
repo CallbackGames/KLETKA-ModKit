@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Package and install | KLETKA ModKit</title><link rel="stylesheet" href="style.css"></head>
-<body><nav aria-label="ModKit guide"><a href="../../START_HERE.html">Create your first mod</a> <a href="first-mod.html">First mod ┬╖ ╨ƒ╨╡╤Ç╨▓╤ï╨╣ ╨╝╨╛╨┤</a> <a href="cosmetics.html">Cosmetic mod ┬╖ ╨Ü╨╛╤ü╨╝╨╡╤é╨╕╤ç╨╡╤ü╨║╨╕╨╣ ╨╝╨╛╨┤</a> <a href="recipes.html">Authoring recipes</a> <a href="compatibility.html">Compatibility and multiplayer</a> <a href="modules.html">Module reference</a></nav><main><h1>Package and install</h1>
+<body><nav aria-label="ModKit guide"><a href="../../START_HERE.html">Create your first mod</a> <a href="first-mod.html">First mod · Первый мод</a> <a href="cosmetics.html">Cosmetic mod · Косметический мод</a> <a href="recipes.html">Authoring recipes</a> <a href="compatibility.html">Compatibility and multiplayer</a> <a href="modules.html">Module reference</a></nav><main><h1>Package and install</h1>
 <h2>Build and play from the editor</h2>
 <p>When an install, mount or wardrobe selection fails, open the most recent <code>ModDiagnostics-*.log</code>
 in the running game's <code>Saved/Logs</code> (the test game's user directory for isolated launches).
@@ -11,8 +11,8 @@ Provider delivery records the store response. <code>CheckCookCompatibility</code
 and <code>GameFeatureActivation</code> track later steps. <code>WardrobeClick</code> records the slot and cosmetic ID;
 <code>WardrobeReceipt</code> records the server's response. A confirmed selection still needs the actor to render.
 The ModKit's package admission report records the validation stage and reason before a live mount.</p>
-<p>In the Mod Wizard, choose <strong>Release ΓåÆ Cook &amp; Publish...</strong> to open <strong>Content, Cook &amp; Publish</strong>: your current Game Feature
-is selected automatically. The same panel is available from <strong>Tools ΓåÆ Create Atlas Content</strong>.
+<p>In the Mod Wizard, choose <strong>Release → Cook &amp; Publish...</strong> to open <strong>Content, Cook &amp; Publish</strong>: your current Game Feature
+is selected automatically. The same panel is available from <strong>Tools → Create Atlas Content</strong>.
 Choose <strong>Cook &amp; Test</strong> for your Game Feature and select the installed
 KLETKA executable in <strong>Packaged Game</strong>. This path is saved in your editor preferences.</p>
 <ol><li>Save the feature and its assets. Choose <strong>Cook Mod</strong>. The tool checks the
@@ -79,6 +79,8 @@ DLC cooker. Run <code>python Tools/CookContentMod.py --help</code> for its path 
 <li><a href="../../Releases/shipping-20261205-cl6200-d8f3aa6a-linux/cooking-base.json">shipping-20261205-cl6200-d8f3aa6a-linux (Linux)</a></li>
 <li><a href="../../Releases/shipping-20261205-cl6207-4d2e1017-win64/cooking-base.json">shipping-20261205-cl6207-4d2e1017-win64 (Win64)</a></li>
 <li><a href="../../Releases/shipping-20261205-cl6207-e5b91f97-linux/cooking-base.json">shipping-20261205-cl6207-e5b91f97-linux (Linux)</a></li>
+<li><a href="../../Releases/shipping-20261206-cl6238-250832e3-linux/cooking-base.json">shipping-20261206-cl6238-250832e3-linux (Linux)</a></li>
+<li><a href="../../Releases/shipping-20261206-cl6238-575c2868-win64/cooking-base.json">shipping-20261206-cl6238-575c2868-win64 (Win64)</a></li>
 <li><a href="../../Releases/win64-modkit-068bdeacf72c/cooking-base.json">win64-modkit-068bdeacf72c (Win64)</a></li>
 <li><a href="../../Releases/windows-shipping-20261122-ca9c0f8d/cooking-base.json">windows-shipping-20261122-ca9c0f8d (Win64)</a></li></ul>
 <p>The AssetRegistry SHA256 must match the receiving game. A different base is rejected even
@@ -89,19 +91,19 @@ Restart the game before replacing a version whose containers are already mounted
 <p><strong>Export Authoring Files</strong> shares editable source assets. Use the cooked Package
 for installation in the game.</p>
 <h2>Publication</h2><ol>
-<li>In <strong>Content, Cook &amp; Publish</strong>, select the saved Game Feature. Choose <strong>Cook &amp; Test ΓåÆ Cook Mod</strong> for the intended game installation, then switch to <strong>Store &amp; Export</strong> and select the store.</li>
+<li>In <strong>Content, Cook &amp; Publish</strong>, select the saved Game Feature. Choose <strong>Cook &amp; Test → Cook Mod</strong> for the intended game installation, then switch to <strong>Store &amp; Export</strong> and select the store.</li>
 <li>For the first upload, leave the item ID empty. To update an existing item, enter its ID and confirm the target.
 The wizard remembers each store's item ID for this mod on this machine.</li>
 <li>Choose <strong>Publish Privately...</strong>, review the game base, version and destination, then confirm.
 Steam Workshop uses the signed-in Steam client. For mod.io choose Steam or email. The email sign-in prompts for the code inside the upload window.</li>
 <li>When the upload completes, use <strong>Open store item</strong> to inspect the private page.
 Download the mod on a test installation and check activation, hosting, joining and save recovery before changing its visibility.</li>
-<li>For a new version, keep the ContentId, increment Version, save and cook again. Enter the existing ID for this store, confirm the target and choose <strong>Update Existing Release...</strong>. Verify the same ID, version and page visibility. Repeat with the other storeΓÇÖs own ID if you maintain both.</li>
+<li>For a new version, keep the ContentId, increment Version, save and cook again. Enter the existing ID for this store, confirm the target and choose <strong>Update Existing Release...</strong>. Verify the same ID, version and page visibility. Repeat with the other store’s own ID if you maintain both.</li>
 <li>For offline distribution, choose Manual and <strong>Export Bundle</strong> to produce a Windows ZIP.</li></ol>
 <p>Keep the same canonical ContentId on both services. Store IDs differ; publishing to Workshop does
 not make a mod available on mod.io or consoles. Only platforms actually built and tested may be selected.
 Native gameplay DLLs are not supported by this content package route.</p>
 <h2>Interrupted installation</h2><p>Inspect the reported <code>AMSInstallAttempts</code> directory.
 <strong>Restore Previous</strong> restores a missing destination; it keeps an existing installation intact.</p></main>
-<footer>KLETKA ModKit ┬╖ BlueprintBinary ┬╖ API 0.8.0<br>
+<footer>KLETKA ModKit · BlueprintBinary · API 0.8.0<br>
 Copyright Callback LLP. All Rights Reserved.</footer></body></html>

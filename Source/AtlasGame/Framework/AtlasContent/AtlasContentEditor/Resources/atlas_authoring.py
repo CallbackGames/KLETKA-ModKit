@@ -191,7 +191,7 @@ class Authoring:
         self.recipe = r.get("recipe", "ItemRecipe")
         self.name = r.get("name", "")
         if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,63}", self.name):
-            raise ValueError("Name must start with a letter and contain only letters, digits and underscores (1ΓÇô64 characters).")
+            raise ValueError("Name must start with a letter and contain only letters, digits and underscores (1–64 characters).")
         self.descriptor_paths = self.descriptors()
         self.dependencies = set()
         self.feature_name = r.get("new_feature", "")
@@ -1374,7 +1374,7 @@ class Authoring:
                 settings.set_editor_property("installed_content_root", previous)
         if operation == "install_mod":
             self.message("Installed an isolated test copy using the native installer. Journal: " + job["InstallAttempt"])
-            self.result.update(success=True, summary="Test copy installed. Choose Launch Game and open Mods ΓåÆ Installed." + admission_note, job=job)
+            self.result.update(success=True, summary="Test copy installed. Choose Launch Game and open Mods → Installed." + admission_note, job=job)
             return
         # Every launch receives a separate user directory; normal saves and content preferences stay outside it.
         user = job_path.parent / ("Play-" + uuid.uuid4().hex)
@@ -1390,7 +1390,7 @@ class Authoring:
         job.pop("AuthorPlaytest", None)
         tools["write"](job_path, job)
         self.message("Game launched with the isolated mod installation. In Mods, enable the mod if disabled; include it when hosting a local session. Launching alone does not prove activation or gameplay. Log: " + launch["Log"])
-        self.result.update(success=True, summary="Game launched. Open Mods ΓåÆ Installed to inspect the test copy." + admission_note, launch=launch)
+        self.result.update(success=True, summary="Game launched. Open Mods → Installed to inspect the test copy." + admission_note, launch=launch)
 
     def follow_test_cook(self, tools, plugin, job_path):
         next_check = 0.0
