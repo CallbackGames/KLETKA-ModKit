@@ -59,6 +59,25 @@
     "SchemaVersion": 1,
     "Templates": [
       {
+        "Id": "AtlasCosmeticsSystem.MeshVisualPatch",
+        "BaseTemplate": "CosmeticPack",
+        "Category": "Cosmetics & UI",
+        "Label": "Replace existing mesh visuals",
+        "Description": "Change a texture, a material slot or the visible model of existing props and characters. Search by original mesh name, even if its asset is absent from the SDK.",
+        "Recipe": "Documentation/Examples/CreateMeshVisualPatch.py",
+        "RequiredPlugins": [
+          "AtlasCosmeticsSystem"
+        ],
+        "AssetPaths": [
+          "World/Environment/VisualReplacements/Definitions/DA_VisualReplacements"
+        ],
+        "NextSteps": [
+          "Open DA_VisualReplacements. Choose a target mesh and operation. Add a row for each target.",
+          "For a retexture, choose the original texture or type the material parameter, then assign your imported texture. For a character model, match the original bone names and hierarchy.",
+          "Save and cook the mod. Test the replacement in the game that contains the original object."
+        ]
+      },
+      {
         "Id": "AtlasCosmeticsSystem.Cosmetic",
         "BaseTemplate": "CosmeticPack",
         "Category": "Cosmetics & UI",

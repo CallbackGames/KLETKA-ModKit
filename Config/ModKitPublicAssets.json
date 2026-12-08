@@ -3,6 +3,11 @@
   "Description": "Explicit allow-list of curated KLETKA reference, template, and sample assets distributed with the external ModKit.",
   "Assets": [
     {
+      "Source": "Build/ModKit/Catalogs/MeshVisualTargets.txt",
+      "Destination": "Config/MeshVisualTargets.txt",
+      "Description": "Searchable original mesh and texture identifiers from the game registry. Contains names only."
+    },
+    {
       "Source": "Content/Characters/Player/Mannequin/Animations/LinkedLayers/ALI_ItemAnimLayers.uasset",
       "Destination": "Content/Characters/Player/Mannequin/Animations/LinkedLayers/ALI_ItemAnimLayers.uasset",
       "RequireClosedDependencies": true,
@@ -2238,34 +2243,34 @@
       "Description": "Verified Linux Shipping cooking base for KLETKA CL 6339."
     },
     {
-      "Source": "Build/ModKit/CookingBase/shipping-20261208-cl6372-f31f5bd0-win64/cooking-base.json",
-      "Destination": "Releases/shipping-20261208-cl6372-f31f5bd0-win64/cooking-base.json",
-      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 6372."
+      "Source": "Build/ModKit/CookingBase/shipping-20261208-cl6446-73780176-win64/cooking-base.json",
+      "Destination": "Releases/shipping-20261208-cl6446-73780176-win64/cooking-base.json",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 6446."
     },
     {
-      "Source": "Build/ModKit/CookingBase/shipping-20261208-cl6372-f31f5bd0-win64/Windows/AssetRegistry.bin",
-      "Destination": "Releases/shipping-20261208-cl6372-f31f5bd0-win64/Windows/AssetRegistry.bin",
-      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 6372."
+      "Source": "Build/ModKit/CookingBase/shipping-20261208-cl6446-73780176-win64/Windows/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261208-cl6446-73780176-win64/Windows/AssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 6446."
     },
     {
-      "Source": "Build/ModKit/CookingBase/shipping-20261208-cl6372-f31f5bd0-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
-      "Destination": "Releases/shipping-20261208-cl6372-f31f5bd0-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
-      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 6372."
+      "Source": "Build/ModKit/CookingBase/shipping-20261208-cl6446-73780176-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261208-cl6446-73780176-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 6446."
     },
     {
-      "Source": "Build/ModKit/CookingBase/shipping-20261208-cl6372-8c99e45a-linux/cooking-base.json",
-      "Destination": "Releases/shipping-20261208-cl6372-8c99e45a-linux/cooking-base.json",
-      "Description": "Verified Linux Shipping cooking base for KLETKA CL 6372."
+      "Source": "Build/ModKit/CookingBase/shipping-20261208-cl6446-e48fa822-linux/cooking-base.json",
+      "Destination": "Releases/shipping-20261208-cl6446-e48fa822-linux/cooking-base.json",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 6446."
     },
     {
-      "Source": "Build/ModKit/CookingBase/shipping-20261208-cl6372-8c99e45a-linux/Linux/AssetRegistry.bin",
-      "Destination": "Releases/shipping-20261208-cl6372-8c99e45a-linux/Linux/AssetRegistry.bin",
-      "Description": "Verified Linux Shipping cooking base for KLETKA CL 6372."
+      "Source": "Build/ModKit/CookingBase/shipping-20261208-cl6446-e48fa822-linux/Linux/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261208-cl6446-e48fa822-linux/Linux/AssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 6446."
     },
     {
-      "Source": "Build/ModKit/CookingBase/shipping-20261208-cl6372-8c99e45a-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
-      "Destination": "Releases/shipping-20261208-cl6372-8c99e45a-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
-      "Description": "Verified Linux Shipping cooking base for KLETKA CL 6372."
+      "Source": "Build/ModKit/CookingBase/shipping-20261208-cl6446-e48fa822-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261208-cl6446-e48fa822-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 6446."
     }
   ]
 }

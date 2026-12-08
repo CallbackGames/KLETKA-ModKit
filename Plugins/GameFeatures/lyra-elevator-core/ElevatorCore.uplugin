@@ -119,6 +119,26 @@
     "SchemaVersion": 1,
     "Templates": [
       {
+        "Id": "ElevatorCore.NoteVisualPatch",
+        "BaseTemplate": "CosmeticPack",
+        "Category": "Cosmetics & UI",
+        "Label": "Retexture notes and clipboards",
+        "Description": "Replace the printed surfaces of existing KLETKA notes and clipboards without importing either prop.",
+        "Recipe": "Docs/Examples/CreateNoteVisualPatch.py",
+        "RequiredPlugins": [
+          "ElevatorCore",
+          "AtlasCosmeticsSystem"
+        ],
+        "AssetPaths": [
+          "World/Environment/VisualReplacements/Definitions/DA_VisualReplacements"
+        ],
+        "NextSteps": [
+          "Import your artwork into your mod, open DA_VisualReplacements and assign your texture to each row. Each prop has its own UV layout.",
+          "Remove a row to change only one prop. Keep the target and original texture fields to preserve the other inputs on that surface.",
+          "Save, cook and install a test copy. Inspect a note and clipboard in game."
+        ]
+      },
+      {
         "Id": "ElevatorCore.BodyOutfit",
         "BaseTemplate": "CosmeticPack",
         "Category": "Cosmetics & UI",

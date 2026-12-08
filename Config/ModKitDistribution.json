@@ -1,6 +1,6 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.32",
+  "ReleaseVersion": "0.1.0-rc.33",
   "PublicApiVersion": "0.8.0",
   "Engine": {
     "MajorMinor": "5.8",
@@ -1083,6 +1083,7 @@
         "Resources",
         "Documentation/Examples/CreateCosmeticsExample.py",
         "Documentation/Examples/CreateCosmeticModExample.py",
+        "Documentation/Examples/CreateMeshVisualPatch.py",
         "Source/AtlasCosmeticsSystemUI"
       ],
       "NativeSdkHeaders": [
@@ -1107,6 +1108,8 @@
         "Source/AtlasCosmeticsSystemRuntime/Tags/AtlasGameplayTags.h",
         "Source/AtlasCosmeticsSystemRuntime/Contributions/AtlasModCosmeticRegistry.h",
         "Source/AtlasCosmeticsSystemRuntime/GameFeatures/AtlasGameFeatureAction_AddModCosmetics.h",
+        "Source/AtlasCosmeticsSystemRuntime/GameFeatures/AtlasGameFeatureAction_PatchMeshVisuals.h",
+        "Source/AtlasCosmeticsSystemRuntime/Subsystems/AtlasVisualPatchSubsystem.h",
         "Source/AtlasCosmeticsSystemUI/Wardrobe/AtlasModCosmeticMenu.h"
       ]
     },
@@ -1436,6 +1439,7 @@
         "Resources/Icons/FloorFragment_SpawnPolicy.png",
         "Docs/Examples/CreateFloorModExample.py",
         "Docs/Examples/CreateBodyModExample.py",
+        "Docs/Examples/CreateNoteVisualPatch.py",
         "Docs/Examples/CreateItemSurfaceModExample.py",
         "Resources/DataAssetIcons/LeFloorBossPrankDataAsset.svg",
         "Resources/DataAssetIcons/LeFloorBossPrankDataAsset.png",

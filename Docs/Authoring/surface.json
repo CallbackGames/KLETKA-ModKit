@@ -2343,63 +2343,63 @@
     },
     {
       "SchemaVersion": 1,
-      "Release": "shipping-20261208-cl6372-8c99e45a-linux",
-      "Engine": "5.8",
-      "Platform": "Linux",
-      "Files": [
-        {
-          "Path": "Linux/AssetRegistry.bin",
-          "Sha256": "6a9ab53fb8aeeafcae410332e50c8cdf4f0a53ff149465c22d49eef7b86cb7ae"
-        },
-        {
-          "Path": "Linux/Metadata/DevelopmentAssetRegistry.bin",
-          "Sha256": "3de5265b28194cdc4706ba04ffbb6a7481d9ae6df4a7b8ccd97415d2590cd706"
-        },
-        {
-          "Path": "Linux/ModCompatibility.json",
-          "Sha256": "e0a0df8e3f3dc547c3f588b67849ea9378dc8a4ad4175261b6bca852c01a7165"
-        },
-        {
-          "Path": "Linux/NativeContracts.json",
-          "Sha256": "0b0798e5443616f80e888bcf57d8f76c4b1081a042a414ca290bd525e10b16e0"
-        }
-      ],
-      "GameExecutables": [
-        {
-          "Configuration": "Shipping",
-          "Target": "KLETKA",
-          "Sha256": "8c99e45a7e77b5d385a704a0b713ebe4f337edce8705e04668481e6e052cd34d"
-        }
-      ]
-    },
-    {
-      "SchemaVersion": 1,
-      "Release": "shipping-20261208-cl6372-f31f5bd0-win64",
+      "Release": "shipping-20261208-cl6446-73780176-win64",
       "Engine": "5.8",
       "Platform": "Win64",
       "Files": [
         {
           "Path": "Windows/AssetRegistry.bin",
-          "Sha256": "32864a322af093b6bba7c32d071719c5803c238378626c2ea51e3ff80da25f5d"
+          "Sha256": "e9652da9b51849832bf64aed47e32612b2457fe55eac29a52ffc04d4a05fb0e7"
         },
         {
           "Path": "Windows/Metadata/DevelopmentAssetRegistry.bin",
-          "Sha256": "c6334272b33dae475d44705c792d6561bbb6ec0fb603b4631de5f0d1097e7447"
+          "Sha256": "e373fa430da9e3bd58dfeafe75b2971f2518b33e640f1d32731fe6bfe0ff5fbb"
         },
         {
           "Path": "Windows/ModCompatibility.json",
-          "Sha256": "3bebe9a9e83c3a9d609402ed3f5fad0a62c390494572ceef84e424d5db22de02"
+          "Sha256": "bba86578beb3eba23df75ae8ef89698d1efd25255256342c5147d0be448297ee"
         },
         {
           "Path": "Windows/NativeContracts.json",
-          "Sha256": "b772757c98d7751acfcfcc0ed0e6f3ff18f11a1a59bb76199266ed4ae399bf73"
+          "Sha256": "54120e863433c79c9e6a6a6ad2ab8cb5668755a29e5cebf25dc422e76622e64a"
         }
       ],
       "GameExecutables": [
         {
           "Configuration": "Shipping",
           "Target": "KLETKA",
-          "Sha256": "f31f5bd0b3601f12ca7783c317d2432e5bcef54c52496894164a998ef6891fc3"
+          "Sha256": "737801764c22b2a10ee2fe1cd361a601cc190961b7665a35444cec85734df78b"
+        }
+      ]
+    },
+    {
+      "SchemaVersion": 1,
+      "Release": "shipping-20261208-cl6446-e48fa822-linux",
+      "Engine": "5.8",
+      "Platform": "Linux",
+      "Files": [
+        {
+          "Path": "Linux/AssetRegistry.bin",
+          "Sha256": "e87b97f52bd4bb05f0174f730b3022c60f88cab30774ce63504929e7fb5dc9c9"
+        },
+        {
+          "Path": "Linux/Metadata/DevelopmentAssetRegistry.bin",
+          "Sha256": "2981dd8267b690e67ee83324a74bed7130fa6e4395f0fcad9cc5c92b06a497f6"
+        },
+        {
+          "Path": "Linux/ModCompatibility.json",
+          "Sha256": "5f9b118af9ac7b76e4bcf26852e64dd0b3ee06ed52b9807ae0d57e1be14a3d86"
+        },
+        {
+          "Path": "Linux/NativeContracts.json",
+          "Sha256": "5593afb0c55eb6a5f8db94c2b16c4ad1f931834995d40a4475cb73c71b3c7caa"
+        }
+      ],
+      "GameExecutables": [
+        {
+          "Configuration": "Shipping",
+          "Target": "KLETKA",
+          "Sha256": "e48fa822996173012e27d078cd3136fffe33a85631d27405ceeff3979e3deb08"
         }
       ]
     },
@@ -2482,6 +2482,7 @@
     "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateFamiliarModExample.py",
     "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateFloorModExample.py",
     "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateItemSurfaceModExample.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateNoteVisualPatch.py",
     "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreatePerkModExample.py",
     "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreatePlayerVehicleModExample.py",
     "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateProgressionModExample.py",
@@ -2496,6 +2497,7 @@
     "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/FirstModSphere.png",
     "Plugins/GameFeatures/lyra-elevator-core/Docs/PublicApiAuthoring.html",
     "Plugins/Gameplay/AtlasCosmeticsSystem/Documentation/Examples/CreateCosmeticModExample.py",
+    "Plugins/Gameplay/AtlasCosmeticsSystem/Documentation/Examples/CreateMeshVisualPatch.py",
     "Plugins/Gameplay/AtlasInventorySystem/Docs/Examples/CreateInventoryModExample.py",
     "Plugins/Modding/AtlasModdingSystem/Docs/Examples/ams_manifest.example.json",
     "Plugins/Presentation/AtlasUISystem/Documentation/Examples/CreateLoadingScreenModExample.py",
@@ -2563,8 +2565,8 @@
     "Releases/shipping-20261207-cl6316-e73ca370-linux/cooking-base.json",
     "Releases/shipping-20261207-cl6339-3aa645b8-linux/cooking-base.json",
     "Releases/shipping-20261207-cl6339-6f6ccaa8-win64/cooking-base.json",
-    "Releases/shipping-20261208-cl6372-8c99e45a-linux/cooking-base.json",
-    "Releases/shipping-20261208-cl6372-f31f5bd0-win64/cooking-base.json",
+    "Releases/shipping-20261208-cl6446-73780176-win64/cooking-base.json",
+    "Releases/shipping-20261208-cl6446-e48fa822-linux/cooking-base.json",
     "Releases/win64-modkit-068bdeacf72c/cooking-base.json",
     "Releases/windows-shipping-20261122-ca9c0f8d/cooking-base.json",
     "START_HERE.html",

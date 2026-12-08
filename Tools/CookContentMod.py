@@ -388,7 +388,6 @@ def main():
             raise ValueError("Unsupported mod configuration: " + ", ".join(sorted(str(p.relative_to(plugin.parent)) for p in unsupported)))
         # The editor and runtime share the same native validator; do not maintain a
         # second parser in this cooker. Its output is required before starting UAT.
-        declared_contract = manifest["package"].get("compatibilityHash")
         preflight = output / "tag-preflight.json"
         script = output / "tag-preflight.py"
         script.write_text("import json, unreal\nfrom pathlib import Path\n"
@@ -409,9 +408,7 @@ def main():
             + "    messages.extend(str(asset.package_name) + ': ' + str(e) for e in errors)\n"
             + "    valid = valid and state != unreal.DataValidationResult.INVALID and not errors\n"
             + "report = {'Success': bool(valid), 'Messages': messages, 'AssetCount': len(assets), 'Dependencies': sorted(p for p in direct if not p.startswith(" + repr('/'+plugin.stem+'/') + "))}\n"
-            + ("contract = " + repr(declared_contract) + "\n" if declared_contract else
-               "contract = scanned_contract\n")
-            + "report['NetworkContract'] = contract\n"
+            + "report['NetworkContract'] = scanned_contract\n"
             + "Path(" + repr(str(preflight)) + ").write_text(json.dumps(report, indent=2), encoding='utf-8')\n"
             + "assert valid, 'Mod preflight failed: ' + str(report)\n", encoding="utf-8")
         # Unreal reparses the quoted -script value and interprets Windows sequences such as \t as escapes.
