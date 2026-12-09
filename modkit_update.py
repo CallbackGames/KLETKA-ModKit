@@ -330,6 +330,19 @@ def download(url, destination, limit):
             output.write(block)
 
 
+def update_selection(directory, kind, channel, tag=None):
+    root = no_links(directory)
+    state_file = no_links(root / STATE / "state.json")
+    state = read(state_file) if state_file.is_file() else {}
+    if state and state.get("repository") != REPOSITORY:
+        raise ValueError("Unexpected repository in the installed ModKit state")
+    selected_kind = kind or state.get("kind") or "BlueprintBinary"
+    if selected_kind not in ("NativeSdk", "BlueprintBinary") or (state and selected_kind != state.get("kind")):
+        raise ValueError("Use a separate directory for a different distribution kind")
+    previous = re.fullmatch(r"kletka-([A-Za-z0-9._-]+)-[0-9]+", tag or state.get("release", ""))
+    return selected_kind, channel or (previous.group(1) if previous else "public")
+
+
 def remote_release(channel, tag, directory):
     if not re.fullmatch("[A-Za-z0-9._-]{1,120}", channel):
         raise ValueError("Invalid release channel")
@@ -367,8 +380,8 @@ def remote_release(channel, tag, directory):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", required=True)
-    parser.add_argument("--kind", choices=("BlueprintBinary", "NativeSdk"), default="BlueprintBinary")
-    parser.add_argument("--channel", default="public")
+    parser.add_argument("--kind", choices=("BlueprintBinary", "NativeSdk"))
+    parser.add_argument("--channel")
     parser.add_argument("--tag")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--rollback", action="store_true")
@@ -378,10 +391,11 @@ def main():
     if args.rollback or args.recover:
         result = rollback(Path(args.directory), args.recover)
     else:
+        kind, channel = update_selection(args.directory, args.kind, args.channel, args.tag)
         with tempfile.TemporaryDirectory(prefix="kletka-download-") as temporary:
             temp = Path(temporary)
-            release = remote_release(args.channel, args.tag, temp)
-            candidates = [a for a in release["assets"] if a["kind"] == args.kind]
+            release = remote_release(channel, args.tag, temp)
+            candidates = [a for a in release["assets"] if a["kind"] == kind]
             if len(candidates) != 1:
                 raise ValueError("Selected distribution is not available")
             asset = candidates[0]

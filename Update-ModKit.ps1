@@ -2,8 +2,8 @@
 [CmdletBinding()]
 param(
     [string]$Directory = (Join-Path $PSScriptRoot 'KLETKA_ModKit'),
-    [ValidateSet('BlueprintBinary', 'NativeSdk')][string]$Kind = 'BlueprintBinary',
-    [string]$Channel = 'public',
+    [ValidateSet('BlueprintBinary', 'NativeSdk')][string]$Kind,
+    [string]$Channel,
     [string]$Tag,
     [string]$EngineRoot,
     [string]$PythonPath,
@@ -28,7 +28,9 @@ if (-not $PythonPath -or -not (Test-Path -LiteralPath $PythonPath -PathType Leaf
 & $PythonPath -c 'import sys; assert sys.version_info >= (3,11), "Python 3.11+ required"'
 if ($LASTEXITCODE -ne 0) { throw 'Unsupported Python runtime.' }
 $arguments = @('-X', 'utf8', (Join-Path $PSScriptRoot 'modkit_update.py'),
-    '--directory', $Directory, '--kind', $Kind, '--channel', $Channel)
+    '--directory', $Directory)
+if ($Kind) { $arguments += @('--kind', $Kind) }
+if ($Channel) { $arguments += @('--channel', $Channel) }
 if ($Tag) { $arguments += @('--tag', $Tag) }
 if ($Rollback) { $arguments += '--rollback' }
 if ($Recover) { $arguments += '--recover' }
