@@ -1,9 +1,9 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.34",
+  "ReleaseVersion": "0.1.0-rc.35",
   "PublicApiVersion": "0.8.0",
-  "ManifestSha256": "03aa2462e8089bc28113a52a1af02a98e5ed0dac1bbf97e4c68fc3625898f138",
-  "SymbolCount": 17396,
+  "ManifestSha256": "3b7dce03a6173552304001bc2081a6b1937b482de80e35ee4b483d8189bcf583",
+  "SymbolCount": 17398,
   "Symbols": [
     {
       "Plugin": "AtlasAbilitiesSystem",
@@ -290192,6 +290192,22 @@
       "Owner": "KLETKA floor content",
       "Disposition": "PublicProductContent",
       "Kind": "Class",
+      "Name": "ALeLandscapeGrassExclusionVolume",
+      "File": "Plugins/GameFeatures/lyra-elevator-core/Source/ElevatorCoreContent/World/LeLandscapeGrassExclusionVolume.h",
+      "Line": 11,
+      "NativeExport": false,
+      "NativeExportAssessment": "LexicalHeuristicNotCppAccessOrLinkage",
+      "NativeSdkHeaderSelected": false,
+      "BlueprintExposure": [],
+      "Metadata": "NotBlueprintable, meta = (DisplayName = \"Landscape Grass Exclusion\")",
+      "ReviewStatus": "GeneratedDefault"
+    },
+    {
+      "Plugin": "ElevatorCore",
+      "Module": "ElevatorCoreContent",
+      "Owner": "KLETKA floor content",
+      "Disposition": "PublicProductContent",
+      "Kind": "Class",
       "Name": "ULeBiomeDataAsset",
       "File": "Plugins/GameFeatures/lyra-elevator-core/Source/ElevatorCoreContent/Core/TerritorySystem/Definitions/LeFloorBundleDefinition.h",
       "Line": 80,
@@ -295474,6 +295490,22 @@
         "BlueprintReadOnly"
       ],
       "Metadata": "EditAnywhere, BlueprintReadOnly, Category = \"Floor Content\"",
+      "ReviewStatus": "GeneratedDefault"
+    },
+    {
+      "Plugin": "ElevatorCore",
+      "Module": "ElevatorCoreContent",
+      "Owner": "KLETKA floor content",
+      "Disposition": "PublicProductContent",
+      "Kind": "Property",
+      "Name": "ExclusionBounds",
+      "File": "Plugins/GameFeatures/lyra-elevator-core/Source/ElevatorCoreContent/World/LeLandscapeGrassExclusionVolume.h",
+      "Line": 24,
+      "NativeExport": false,
+      "NativeExportAssessment": "LexicalHeuristicNotCppAccessOrLinkage",
+      "NativeSdkHeaderSelected": false,
+      "BlueprintExposure": [],
+      "Metadata": "VisibleAnywhere, Category = \"Landscape Grass\"",
       "ReviewStatus": "GeneratedDefault"
     },
     {

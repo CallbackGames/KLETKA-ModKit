@@ -1,6 +1,6 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.34",
+  "ReleaseVersion": "0.1.0-rc.35",
   "PublicApiVersion": "0.8.0",
   "Engine": {
     "MajorMinor": "5.8",
@@ -198,6 +198,7 @@
     "JsonUtilities",
     "Kismet",
     "KismetCompiler",
+    "Landscape",
     "Localization",
     "LocalizationCommandletExecution",
     "LocalizationService",
