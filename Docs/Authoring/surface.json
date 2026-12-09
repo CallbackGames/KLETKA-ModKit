@@ -2405,6 +2405,68 @@
     },
     {
       "SchemaVersion": 1,
+      "Release": "shipping-20261210-cl6586-2aee6d69-win64",
+      "Engine": "5.8",
+      "Platform": "Win64",
+      "Files": [
+        {
+          "Path": "Windows/AssetRegistry.bin",
+          "Sha256": "39f1a06dbdb458c4d9f7c624cdcacd1d714710f95355300a36ce11db295c13aa"
+        },
+        {
+          "Path": "Windows/Metadata/DevelopmentAssetRegistry.bin",
+          "Sha256": "ce95f212902404e76fb6b78a1505581eb3e77b2872689e56aa6a3c0f0d26c16f"
+        },
+        {
+          "Path": "Windows/ModCompatibility.json",
+          "Sha256": "0be69aaf3b590e7d8756d3a7112d57e348a1fd6894d6c570636798fc2c886c8d"
+        },
+        {
+          "Path": "Windows/NativeContracts.json",
+          "Sha256": "e4ca5ced325c08a3e063440e72ae1e4edafcbfc31ee4d3b8776ee6a9f5a316a1"
+        }
+      ],
+      "GameExecutables": [
+        {
+          "Configuration": "Shipping",
+          "Target": "KLETKA",
+          "Sha256": "2aee6d69e0fddd9c5d199ad47c0810295697960dfde3b42fa7bb3a4b98e9d520"
+        }
+      ]
+    },
+    {
+      "SchemaVersion": 1,
+      "Release": "shipping-20261210-cl6586-6da53cc2-linux",
+      "Engine": "5.8",
+      "Platform": "Linux",
+      "Files": [
+        {
+          "Path": "Linux/AssetRegistry.bin",
+          "Sha256": "39f1a06dbdb458c4d9f7c624cdcacd1d714710f95355300a36ce11db295c13aa"
+        },
+        {
+          "Path": "Linux/Metadata/DevelopmentAssetRegistry.bin",
+          "Sha256": "18b3d84a73cf1eddcc143b6a436692d64945db020740e5d22446c1de34040b49"
+        },
+        {
+          "Path": "Linux/ModCompatibility.json",
+          "Sha256": "31ff378f6c1bb208b79afba07eaccd4b2a60b12730373bb18fbe7873100c4ebd"
+        },
+        {
+          "Path": "Linux/NativeContracts.json",
+          "Sha256": "9777a39c65c9d63ac923a807abaaa87bc0ccf7345f0addce58463787e31199cd"
+        }
+      ],
+      "GameExecutables": [
+        {
+          "Configuration": "Shipping",
+          "Target": "KLETKA",
+          "Sha256": "6da53cc23c1ddee2da455039c7b64492d2a6b8c469419b335209e4d4287dc441"
+        }
+      ]
+    },
+    {
+      "SchemaVersion": 1,
       "Release": "win64-modkit-068bdeacf72c",
       "Engine": "5.8",
       "Platform": "Win64",
@@ -2567,6 +2629,8 @@
     "Releases/shipping-20261207-cl6339-6f6ccaa8-win64/cooking-base.json",
     "Releases/shipping-20261209-cl6536-69fb340b-linux/cooking-base.json",
     "Releases/shipping-20261209-cl6536-dd95c2ea-win64/cooking-base.json",
+    "Releases/shipping-20261210-cl6586-2aee6d69-win64/cooking-base.json",
+    "Releases/shipping-20261210-cl6586-6da53cc2-linux/cooking-base.json",
     "Releases/win64-modkit-068bdeacf72c/cooking-base.json",
     "Releases/windows-shipping-20261122-ca9c0f8d/cooking-base.json",
     "START_HERE.html",
