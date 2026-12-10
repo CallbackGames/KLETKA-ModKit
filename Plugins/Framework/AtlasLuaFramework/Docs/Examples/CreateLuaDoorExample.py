@@ -4,7 +4,6 @@
 The authoring wizard calls create_actor and owns saving/journaling. This module never writes
 assets, opens a map or grants client interaction authority. Use a new destination folder.
 """
-import re
 import unreal
 
 SOURCE = """return function(event, number, text, state, context)
@@ -67,6 +66,9 @@ def create_actor(folder, script, event_tag, persistence_group, on_created=None):
     defaults.set_editor_property("replicates", True)
     defaults.set_editor_property("replicate_movement", False)
     ge = unreal.BlueprintGraphEditor.get_graph_editor(E.find_event_graph(bp))
+    # This is a newly created actor. Remove the empty default events before laying out its three flows.
+    ge.remove_nodes(ge.list_all_nodes())
+    authoring = unreal.get_default_object(unreal.load_class(None, "/Script/AtlasContentEditor.AtlasPlaygroundAuthoringLibrary"))
 
     def pin(node, name):
         pins = [p for p in E.list_all_pins(node) if str(P.get_pin_name(p)) == name]
@@ -97,17 +99,17 @@ def create_actor(folder, script, event_tag, persistence_group, on_created=None):
             raise RuntimeError("Component variable unavailable: " + name)
         return node
 
-    def break_struct(source, source_pin, struct_name, display_name=None):
-        context_pin = pin(source, source_pin)
-        # The action menu uses DisplayName metadata; the input pin keeps the native name.
-        wanted = "break" + re.sub(r"[^a-z0-9]", "", (display_name or struct_name).lower())
-        candidates = [str(name) for name in ge.list_available_nodes([context_pin])
-                      if wanted in re.sub(r"[^a-z0-9]", "", str(name).lower())]
-        if len(candidates) != 1:
-            raise RuntimeError("Expected one public break node for " + struct_name + ": " + str(candidates))
-        node = ge.create_node_from_name(candidates[0], unreal.Vector2D(0, 0), [context_pin])
-        link(source, source_pin, node, struct_name)
+    def break_struct(source, source_pin):
+        node = authoring.call_method("BreakExampleStructOutput", (source, source_pin))
+        if not node:
+            raise RuntimeError("Could not break struct output " + source.get_name() + "." + source_pin)
         return node
+
+    def layout(title, origin_y, width, height, positions):
+        for node, x, y in positions:
+            E.set_node_pos(node, unreal.IntPoint(x, origin_y + y))
+        if not ge.add_comment_node(title, unreal.Vector2D(-60, origin_y - 90), unreal.Vector2D(width, height)):
+            raise RuntimeError("Could not label the door graph: " + title)
 
     tag_text = event_tag.export_text()
     trigger = ge.add_custom_event_node("TriggerScript")
@@ -120,7 +122,7 @@ def create_actor(folder, script, event_tag, persistence_group, on_created=None):
     door_get = getter("DoorState")
     read = call("/Script/AtlasInteraction.AtlasDoorComponent:GetDoorState")
     link(door_get, "DoorState", read, "self")
-    state = break_struct(read, "ReturnValue", "AtlasDoorState", "Door State")
+    state = break_struct(read, "ReturnValue")
     link(context, "InputContext", clear, "Store"); link(context, "InputContext", set_context, "Store")
     link(allowed, "then", clear, "execute"); link(clear, "then", set_context, "execute")
     value(set_context, "Key", tag_text); link(state, "bOpened", set_context, "Value")
@@ -132,36 +134,56 @@ def create_actor(folder, script, event_tag, persistence_group, on_created=None):
     run_ok = ge.add_branch_node(); link(run, "then", run_ok, "execute"); link(run, "ReturnValue", run_ok, "Condition")
     run_error = call("/Script/Engine.KismetSystemLibrary:PrintString")
     value(run_error, "bPrintToScreen", "false"); link(run_ok, "else", run_error, "execute"); link(run, "Error", run_error, "InString")
+    layout("Run the Lua event on the server with the current door state", 0, 2580, 570, [
+        (trigger, 0, 0), (authority, 0, 150), (allowed, 300, 0), (clear, 600, 0),
+        (context, 610, 190), (door_get, 150, 360), (read, 440, 330), (state, 750, 330),
+        (set_context, 1030, 0), (lua_get, 1340, 275), (run, 1430, 0),
+        (run_ok, 1830, 0), (run_error, 2090, 70)])
 
     signal = ge.add_component_bound_event_node(lua, "OnSignal")
-    signal_data = break_struct(signal, "Signal", "AtlasLuaSignal")
+    signal_data = break_struct(signal, "Signal")
     same_tag = call("/Script/GameplayTags.BlueprintGameplayTagLibrary:EqualEqual_GameplayTag")
     link(signal_data, "Channel", same_tag, "A"); value(same_tag, "B", tag_text)
     route = ge.add_branch_node(); link(signal, "then", route, "execute"); link(same_tag, "ReturnValue", route, "Condition")
     opened = call("/Script/Engine.KismetMathLibrary:NotEqual_DoubleDouble")
     link(signal_data, "Number", opened, "A"); value(opened, "B", "0.0")
     command = call("/Script/AtlasInteraction.AtlasDoorComponent:SetDoorOpened")
-    link(route, "then", command, "execute"); link(door_get, "DoorState", command, "self")
+    command_target = getter("DoorState")
+    link(route, "then", command, "execute"); link(command_target, "DoorState", command, "self")
     link(opened, "ReturnValue", command, "bOpened"); value(command, "bImmediately", "true")
     accepted = ge.add_branch_node(); link(command, "then", accepted, "execute"); link(command, "ReturnValue", accepted, "Condition")
     rejected = call("/Script/Engine.KismetSystemLibrary:PrintString")
     value(rejected, "InString", "Door rejected Lua request"); value(rejected, "bPrintToScreen", "false")
     link(accepted, "else", rejected, "execute")
+    layout("Apply the door command emitted by this Lua event", 680, 2370, 610, [
+        (signal, 0, 0), (signal_data, 290, 200), (same_tag, 620, 160), (route, 940, 0),
+        (opened, 800, 360), (command_target, 1070, 235), (command, 1280, 0),
+        (accepted, 1640, 0), (rejected, 1910, 70)])
 
     # The same projection handles live changes, quiet restore and late initial state.
-    project = ge.add_branch_node(); link(state, "bOpened", project, "Condition")
-    for event_name in ["OnDoorStateChanged", "OnDoorStateRestored"]:
+    pose_target = getter("DoorState")
+    pose_read = call("/Script/AtlasInteraction.AtlasDoorComponent:GetDoorState")
+    link(pose_target, "DoorState", pose_read, "self")
+    pose_state = break_struct(pose_read, "ReturnValue")
+    project = ge.add_branch_node(); link(pose_state, "bOpened", project, "Condition")
+    pose_nodes = [(pose_target, 0, 500), (pose_read, 300, 480), (pose_state, 620, 480), (project, 950, 120)]
+    for y, event_name in [(180, "OnDoorStateChanged"), (330, "OnDoorStateRestored")]:
         event = ge.add_component_bound_event_node(door, event_name)
         link(event, "then", project, "execute")
+        pose_nodes.append((event, 0, y))
     begin = E.add_event_override(bp, "ReceiveBeginPlay", unreal.IntPoint(0, 900))
     link(begin, "then", project, "execute")
     panel_get = getter("Panel")
-    for output, rotation in [("then", "0, 90, 0"), ("else", "0, 0, 0")]:
+    pose_nodes.extend([(begin, 0, 0), (panel_get, 1000, 390)])
+    for output, rotation, y in [("then", "0, 90, 0", 0), ("else", "0, 0, 0", 260)]:
         rotate = call("/Script/Engine.SceneComponent:K2_SetRelativeRotation")
         link(project, output, rotate, "execute"); link(panel_get, "Panel", rotate, "self")
         value(rotate, "NewRotation", rotation)
-    for index, node in enumerate(ge.list_all_nodes()):
-        E.set_node_pos(node, unreal.IntPoint((index % 6) * 330, (index // 6) * 230))
+        pose_nodes.append((rotate, 1340, y))
+    layout("Update the panel after spawn, a state change, or a save restore", 1430, 1770, 750, pose_nodes)
+    identities = authoring.call_method("EnsureExampleNodeIds", (bp,))
+    if identities is None or identities[-1]:
+        raise RuntimeError("Invalid door graph node identities: " + str(identities))
     if not E.compile_blueprint(bp):
         raise RuntimeError("Lua door example did not compile; inspect the retained draft.")
     if not unreal.get_default_object(bp.generated_class()).get_editor_property("replicates"):

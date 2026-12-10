@@ -3,9 +3,14 @@
   "Description": "Explicit allow-list of curated KLETKA reference, template, and sample assets distributed with the external ModKit.",
   "Assets": [
     {
+      "Source": "Build/ModKit/Catalogs/RoomSoundtrackTargets.txt",
+      "Destination": "Config/RoomSoundtrackTargets.txt",
+      "Description": "Original room map package names for soundtrack selection."
+    },
+    {
       "Source": "Build/ModKit/Catalogs/MeshVisualTargets.txt",
       "Destination": "Config/MeshVisualTargets.txt",
-      "Description": "Searchable original mesh and texture identifiers from the game registry. Contains names only."
+      "Description": "Visual replacement metadata: original meshes, slots, materials, texture parameters and their effective texture paths. Contains identifiers only."
     },
     {
       "Source": "Content/Characters/Player/Mannequin/Animations/LinkedLayers/ALI_ItemAnimLayers.uasset",
@@ -243,6 +248,60 @@
       "Destination": "Content/Materials/Functions/MF_DistanceFade.uasset",
       "Description": "Public KLETKA presentation asset used by the body and item authoring contract.",
       "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Build/ModKit/Templates/Content/Marketplace/PipeSystem/Textures/T_DirtMask_M.uasset",
+      "Destination": "Content/Marketplace/PipeSystem/Textures/T_DirtMask_M.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Standalone grayscale preview for the frozen surface effect. The installed game supplies its original PipeSystem mask at this package path."
+    },
+    {
+      "Source": "Content/Materials/Functions/Jitter_Func.uasset",
+      "Destination": "Content/Materials/Functions/Jitter_Func.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "World-state jitter function referenced by the triplanar surface master."
+    },
+    {
+      "Source": "Content/Materials/Functions/MF_Frozen.uasset",
+      "Destination": "Content/Materials/Functions/MF_Frozen.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Game frozen surface material function, with its input parameters and package identity."
+    },
+    {
+      "Source": "Build/ModKit/Templates/Content/Materials/PostProcess/CelShader/Textures/flatwhite.uasset",
+      "Destination": "Content/Materials/PostProcess/CelShader/Textures/flatwhite.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Standalone constant CelShader input matching the game's RGBA, dimensions and sampling settings."
+    },
+    {
+      "Source": "Content/Materials/Surfaces/Floor1/Textures/t_floor1_wall_colormask.uasset",
+      "Destination": "Content/Materials/Surfaces/Floor1/Textures/t_floor1_wall_colormask.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Default wall color mask for triplanar surface instances."
+    },
+    {
+      "Source": "Content/Materials/Surfaces/MainMaterial/M_OpaqueMaterial_Base.uasset",
+      "Destination": "Content/Materials/Surfaces/MainMaterial/M_OpaqueMaterial_Base.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "KLETKA opaque surface master at the game package path. Create a Material Instance in the mod."
+    },
+    {
+      "Source": "Content/Materials/Surfaces/MainMaterial/M_OpaqueTriplanarMaterial_Base.uasset",
+      "Destination": "Content/Materials/Surfaces/MainMaterial/M_OpaqueTriplanarMaterial_Base.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "KLETKA triplanar surface master at the game package path. Create a Material Instance in the mod."
+    },
+    {
+      "Source": "Content/Materials/Surfaces/Masonry/Textures/T_StoneBig.uasset",
+      "Destination": "Content/Materials/Surfaces/Masonry/Textures/T_StoneBig.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Default stone color texture for triplanar surface instances."
+    },
+    {
+      "Source": "Content/Materials/Surfaces/Masonry/Textures/T_StoneBig_N.uasset",
+      "Destination": "Content/Materials/Surfaces/Masonry/Textures/T_StoneBig_N.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Default stone normal map for triplanar surface instances."
     },
     {
       "Source": "Content/Materials/Functions/MF_EquipmentRenderFix.uasset",
@@ -506,7 +565,13 @@
     {
       "Source": "Build/ModKit/Templates/Config/ModKitPublishing.json",
       "Destination": "Config/ModKitPublishing.json",
+      "GameWorkshopTags": true,
       "Description": "Public store game IDs and creator links; no account credentials or per-mod item IDs."
+    },
+    {
+      "Source": "Scripts/ModKit/ExportContentModSource.py",
+      "Destination": "Tools/ExportContentModSource.py",
+      "Description": "Export content-only mod sources for a studio platform cook."
     },
     {
       "Source": "Scripts/ModKit/CookContentMod.py",
@@ -2301,6 +2366,36 @@
       "Source": "Build/ModKit/CookingBase/shipping-20261210-cl6586-6da53cc2-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
       "Destination": "Releases/shipping-20261210-cl6586-6da53cc2-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
       "Description": "Verified Linux Shipping cooking base for KLETKA CL 6586."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261210-cl6642-4888973f-win64/cooking-base.json",
+      "Destination": "Releases/shipping-20261210-cl6642-4888973f-win64/cooking-base.json",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 6642."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261210-cl6642-4888973f-win64/Windows/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261210-cl6642-4888973f-win64/Windows/AssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 6642."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261210-cl6642-4888973f-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261210-cl6642-4888973f-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 6642."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261210-cl6642-81adf855-linux/cooking-base.json",
+      "Destination": "Releases/shipping-20261210-cl6642-81adf855-linux/cooking-base.json",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 6642."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261210-cl6642-81adf855-linux/Linux/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261210-cl6642-81adf855-linux/Linux/AssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 6642."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261210-cl6642-81adf855-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261210-cl6642-81adf855-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 6642."
     }
   ]
 }

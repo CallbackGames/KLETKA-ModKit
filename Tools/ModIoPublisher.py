@@ -12,7 +12,10 @@ from urllib.parse import urlencode
 import uuid
 import zipfile
 
-from PublishContentMod import bind_manifest, contained, digest, read, write
+from PublishContentMod import contained, digest, read, write
+from SteamWorkshopMetadata import delivery_manifest, hint_ids, managed_change, release_fingerprint, set_managed, tag_selection
+
+PART_SIZE = 50 * 1024 * 1024
 
 
 class StoreError(RuntimeError):
@@ -57,7 +60,7 @@ class ModIo:
         elif raw is not None:
             parts.append(raw)
         elif fields is not None:
-            parts.append(urlencode(fields).encode())
+            parts.append(urlencode(fields, doseq=True).encode())
             headers["Content-Type"] = "application/x-www-form-urlencoded"
         if parts or method in ("PUT", "POST"):
             headers["Content-Length"] = str(sum(p.stat().st_size if isinstance(p, Path) else len(p) for p in parts))
@@ -106,11 +109,13 @@ class ModIo:
         self.token = result["access_token"]
 
 
-def bound_archive(bundle, data, item):
+def bound_archive(bundle, data, item, *, legacy=False):
     package = bundle / "Package"
-    manifest = bind_manifest(read(package / "ams_manifest.json"), "ModIo", item)
+    manifest = delivery_manifest(read(package / "ams_manifest.json"), data, "ModIo", item, without_hints=legacy)
     prepared = Path(data["Archive"])
     archive = bundle / f"{prepared.stem}-{item}.zip"
+    if legacy:
+        archive = bundle / f".{prepared.stem}-{item}-legacy.zip"
     temporary = archive.with_suffix(".tmp")
     with zipfile.ZipFile(temporary, "w", allowZip64=True) as result:
         for relative, expected in sorted(data["Files"].items()):
@@ -129,30 +134,72 @@ def bound_archive(bundle, data, item):
     return archive
 
 
+def records(client, route, **filters):
+    offset = 0
+    while True:
+        page = client.request("GET", route + "?" + urlencode(dict(filters, _limit=100, _offset=offset)))
+        rows = page["data"]
+        yield from rows
+        offset += len(rows)
+        if offset >= page.get("result_total", offset):
+            return
+        if not rows:
+            raise RuntimeError("mod.io returned incomplete pagination for " + route)
+
+
 def large_upload(client, route, archive, state_path):
     state = read(state_path) if state_path.exists() else {}
     digest_value = digest(archive)
-    if state.get("sha256") != digest_value:
-        state = client.request("POST", route + "/multipart", {"filename": archive.name})
-        state.update(sha256=digest_value, offset=0)
-        write(state_path, state)
-    uid = urlencode({"upload_id": state["upload_id"]})
+    endpoint = route + "/multipart"
+    def save():
+        temporary = state_path.with_suffix(".multipart.tmp")
+        write(temporary, state)
+        temporary.replace(state_path)
+    if state.get("sha256") != digest_value or state.get("route", route) != route:
+        state = dict(sha256=digest_value, route=route, nonce=uuid.uuid4().hex)
+        save()
+    session = state.get("upload_id")
+    if session:
+        try:
+            sessions = records(client, endpoint + "/sessions", **{"status-in": "0,1,2,3,4"})
+            remote = next((entry for entry in sessions if entry["upload_id"] == session), None)
+        except StoreError as error:
+            if error.reference != 29017:
+                raise
+            remote = None
+        if remote and remote["status"] == 3:
+            return session
+        if remote and remote["status"] in (1, 2):
+            raise RuntimeError("mod.io is processing this multipart upload. Retry this item after processing.")
+        if not remote or remote["status"] == 4:
+            state = dict(sha256=digest_value, route=route, nonce=uuid.uuid4().hex)
+            save()
+            session = None
+    if not session:
+        session = client.request("POST", endpoint, {"filename": archive.name, "nonce": state["nonce"]})["upload_id"]
+        state["upload_id"] = session
+        save()
+    uid = urlencode({"upload_id": session})
     size = archive.stat().st_size
+    parts = {}
+    for row in records(client, endpoint, upload_id=session):
+        number, length = row["part_number"], row["part_size"]
+        if (row.get("upload_id", session) != session or number in parts or not 1 <= number <= (size + PART_SIZE - 1) // PART_SIZE
+                or length != min(PART_SIZE, size - (number - 1) * PART_SIZE)):
+            raise RuntimeError("mod.io returned an inconsistent multipart part. Inspect the upload before retrying.")
+        parts[number] = length
     with archive.open("rb") as stream:
-        stream.seek(state["offset"])
-        while block := stream.read(50 * 1024 * 1024):
-            start = stream.tell() - len(block)
-            client.request("PUT", route + "/multipart?" + uid, raw=block, headers={
+        for start in range(0, size, PART_SIZE):
+            if start // PART_SIZE + 1 in parts:
+                continue
+            stream.seek(start)
+            block = stream.read(PART_SIZE)
+            client.request("PUT", endpoint + "?" + uid, raw=block, headers={
                 "Content-Range": f"bytes {start}-{stream.tell()-1}/{size}",
                 "Content-Type": "application/octet-stream",
                 "Digest": "sha-256=" + base64.b64encode(hashlib.sha256(block).digest()).decode()})
-            state["offset"] = stream.tell()
-            write(state_path, state)
-    if not state.get("completed"):
-        client.request("POST", route + "/multipart/complete?" + uid)
-        state["completed"] = True
-        write(state_path, state)
-    return state["upload_id"]
+    client.request("POST", endpoint + "/complete?" + uid)
+    return session
 
 
 def check_target(client, item, content_id, require_private=False):
@@ -161,12 +208,58 @@ def check_target(client, item, content_id, require_private=False):
     page = f"/games/{client.game}/mods/{item}"
     remote = client.request("GET", page)
     metadata = json.loads(remote.get("metadata_blob") or "{}")
-    if int(remote["game_id"]) != client.game or metadata.get("content_id") != content_id:
+    if (str(remote["id"]) != str(item) or int(remote["game_id"]) != client.game or not isinstance(metadata, dict)
+            or str(metadata.get("content_id", "")).casefold() != content_id.casefold()):
         raise ValueError("The mod.io page is not bound to this ContentId and game. No existing item was overwritten.")
     initial_visibility = int(remote["visible"])
     if require_private and initial_visibility != 0:
         raise ValueError("The selected mod.io item is public. Private publishing requires a hidden item.")
     return initial_visibility
+
+
+def sync_catalog(client, page, data, remote, metadata):
+    desired, skipped = set(), []
+    tag_key, dep_key = "ams_managed_tags", "ams_managed_dependencies"
+    if data.get("CreatorTags") or metadata.get(tag_key):
+        groups = list(records(client, f"/games/{client.game}/tags"))
+        allowed = {tag for group in groups if not (group.get("locked") or group.get("hidden")) for tag in group["tags"]}
+        desired, skipped = tag_selection(data.get("CreatorTags", []), allowed)
+        # A category can become admin-only after the initial publication.
+        set_managed(metadata, tag_key, set(metadata.get(tag_key, [])) & allowed)
+        current = {row["name"] for row in remote["tags"]}
+        for group in groups:
+            if group.get("type") == "dropdown":
+                choices = set(group["tags"]) & (desired | (current - set(metadata.get(tag_key, []))))
+                if len(choices) > 1:
+                    raise ValueError(f"mod.io tag group {group['name']} allows one selection; resolve: " + ", ".join(sorted(choices)))
+    else:
+        current = set()
+    targets = set(data.get("StoreDependencies", {}).values())
+    def dependencies():
+        return {str(entry["mod_id"]) for entry in records(client, page + "/dependencies", recursive="false")}
+    existing = dependencies() if targets or metadata.get(dep_key) else set()
+    if data.get("DependencyWarnings"):
+        targets.update(existing & set(metadata.get(dep_key, [])))
+    changes = [(tag_key, "tags", current, desired), (dep_key, "dependencies", existing, targets)]
+    pending = dict(metadata)
+    operations = []
+    for key, field, original, requested in changes:
+        add, remove, owned = managed_change(original, requested, metadata, key)
+        set_managed(pending, key, owned | remove)
+        set_managed(metadata, key, owned)
+        if add or remove:
+            operations.append((field, add, remove, (original - remove) | add))
+    if operations:
+        client.request("POST", page, {"metadata_blob": json.dumps(pending, separators=(",", ":"))})
+        for field, add, remove, wanted in operations:
+            for method, values in (("DELETE", remove), ("POST", add)):
+                ordered = sorted(values)
+                for start in range(0, len(ordered), 5):
+                    client.request(method, page + "/" + field, {field + "[]": ordered[start:start+5]})
+            observed = dependencies() if field == "dependencies" else {row["name"] for row in client.request("GET", page)["tags"]}
+            if wanted != observed:
+                raise RuntimeError("mod.io " + field + " readback differs; retry this item.")
+    return skipped
 
 
 def publish(client, bundle, data, multipart_state):
@@ -189,7 +282,12 @@ def publish(client, bundle, data, multipart_state):
     profile = {"name": data["Title"], "summary": data["Summary"], "description": data["Description"],
                "metadata_blob": data["MetadataBlob"]}
     logo = contained(bundle / "Package", data["Preview"])
-    if not item:
+    for identity, child in data.get("StoreDependencies", {}).items():
+        if identity.casefold() == data["ContentId"].casefold():
+            raise ValueError("A mod.io item cannot depend on itself.")
+        check_target(client, child, identity)
+    created_now = not item
+    if created_now:
         if pending.exists():
             raise RuntimeError("A previous creation has an unknown outcome. Inspect your mod.io creator dashboard and enter the returned ID before retrying.")
         pending.touch(exist_ok=False)
@@ -204,19 +302,40 @@ def publish(client, bundle, data, multipart_state):
         pending.unlink()
     page = route + "/" + item
     initial_visibility = check_target(client, item, data["ContentId"], require_private=not preserve)
+    remote = client.request("GET", page)
+    previous_metadata = json.loads(remote["metadata_blob"])
     archive = bound_archive(bundle, data, item)
     with archive.open("rb") as stream:
         md5 = hashlib.file_digest(stream, "md5").hexdigest()
     files = page + "/files"
-    matches = client.request("GET", files + "?" + urlencode({"version": data["Version"], "_limit": 100}))["data"]
+    matches = records(client, files, version=data["Version"])
     matches = [f for f in matches if f.get("version") == data["Version"]]
     def platforms(record):
         return {entry["platform"] for entry in record.get("platforms", [])}
-    matches = [f for f in matches if platform in platforms(f) or not platforms(f)]
-    if matches and any(f["filehash"]["md5"].lower() != md5 for f in matches):
-        raise ValueError("This version already exists with different bytes. Increment the version in the wizard.")
-    if matches:
-        file_id = matches[0]["id"]
+    matches = sorted((f for f in matches if platform in platforms(f) or (platform == "windows" and not platforms(f))),
+                     key=lambda f: f["id"], reverse=True)
+    exact = [f for f in matches if f["filehash"]["md5"].lower() == md5]
+    key = "ams_file_" + platform
+    invariant = release_fingerprint(bundle, data, "ModIo", item)
+    prior = previous_metadata.get(key, {})
+    hints = hint_ids(data, "ModIo", item)
+    if matches and prior.get("version") == data["Version"] and not set(prior.get("hints", [])) <= set(hints):
+        raise ValueError("Increment the mod.io version before removing or replacing published cross-platform bindings.")
+    if matches and not exact:
+        latest = matches[0]
+        same = (prior.get("content") == invariant and latest["id"] == prior.get("id")
+                and latest["filehash"]["md5"].lower() == prior.get("md5"))
+        if not same and not prior and read(bundle / "Package/ams_manifest.json")["package"].get("releaseArtifactHashes"):
+            original = bound_archive(bundle, data, item, legacy=True)
+            try:
+                with original.open("rb") as stream:
+                    same = hashlib.file_digest(stream, "md5").hexdigest() == latest["filehash"]["md5"].lower()
+            finally:
+                original.unlink()
+        if not same:
+            raise ValueError("This version already exists with different bytes. Increment the version in the wizard.")
+    if exact:
+        file_id = max(f["id"] for f in exact)
     else:
         fields = {"version": data["Version"], "active": "true", "filehash": md5, "platforms[]": platform}
         if data["Changelog"]:
@@ -232,12 +351,35 @@ def publish(client, bundle, data, multipart_state):
             (platform not in platforms(details) and (platform != "windows" or platforms(details))) or
             details["filehash"]["md5"].lower() != md5 or details["filesize"] != archive.stat().st_size):
         raise ValueError("mod.io file readback differs from the uploaded archive.")
-    client.request("POST", page, profile, ("logo", logo))
     remote = client.request("GET", page)
-    if int(remote["visible"]) != initial_visibility or json.loads(remote["metadata_blob"]) != json.loads(data["MetadataBlob"]):
+    metadata = dict(json.loads(remote["metadata_blob"]), **json.loads(data["MetadataBlob"]))
+    metadata[key] = dict(id=file_id, md5=md5, content=invariant, version=data["Version"], hints=hints)
+    skipped = sync_catalog(client, page, data, remote, metadata)
+    profile["metadata_blob"] = json.dumps(metadata, separators=(",", ":"))
+    client.request("POST", page, profile)
+    if not created_now:
+        client.request("POST", page + "/media", file=("logo", logo))
+    remote = client.request("GET", page)
+    if int(remote["visible"]) != initial_visibility or json.loads(remote["metadata_blob"]) != metadata:
         raise ValueError("mod.io visibility or release metadata did not match after upload.")
     receipt = dict(Status="file-verified" if preserve else "private-file-verified", ContentId=data["ContentId"], PublishedFileId=item,
                    ModFileId=file_id, Url=remote["profile_url"], Visibility="Public" if initial_visibility else "Private",
-                   Archive=archive.name, ArchiveSha256=digest(archive), Platforms=details.get("platforms", []))
+                   Archive=archive.name, ArchiveSha256=digest(archive), Platforms=details.get("platforms", []),
+                   SkippedTags=skipped, DependencyWarnings=data.get("DependencyWarnings", []))
+    target = next((entry for entry in receipt["Platforms"] if entry["platform"] == platform), {})
+    approval = {0: "pending approval", 1: "approved", 2: "denied", 3: "targeted"}.get(target.get("status"), "approval status unavailable")
+    live = next((entry.get("modfile_live") for entry in remote.get("platforms", []) if entry["platform"] == platform), None)
+    availability = "live" if live == file_id else ("not live" if live is not None else "live status unavailable")
+    statuses = [f"{platform}: {approval}, {availability}"]
+    if "status" in remote:
+        moderation = {0: "not accepted", 1: "accepted", 3: "deleted"}.get(remote["status"], str(remote["status"]))
+        statuses.append("page " + moderation)
+    if "virus_status" in details:
+        scan = {0: "not scanned", 1: "complete", 2: "in progress", 3: "file too large", 4: "file missing",
+                5: "error"}.get(details["virus_status"], str(details["virus_status"]))
+        statuses.append("file scan " + scan)
+    if details.get("virus_positive"):
+        statuses.append("file flagged by mod.io")
+    receipt["ProviderStatus"] = ", ".join(statuses)
     write(bundle / "upload-result.json", receipt)
     return receipt

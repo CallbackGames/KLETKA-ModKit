@@ -4,9 +4,12 @@ import runpy
 import unreal
 
 
-def populate_template(plugin_name, content_id):
+def cosmetic_recipe():
     root = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_plugins_dir()))
-    create = runpy.run_path(str(root / "Gameplay/AtlasCosmeticsSystem/Documentation/Examples/CreateMeshVisualPatch.py"))["create_patch"]
+    return runpy.run_path(str(root / "Gameplay/AtlasCosmeticsSystem/Documentation/Examples/CreateMeshVisualPatch.py"))
+
+
+def note_patches():
     base = "/ElevatorCore/World/Environment/Notes/Visuals/"
     patches = []
     placeholder = unreal.load_asset("/Engine/EngineResources/DefaultTexture")
@@ -18,4 +21,13 @@ def populate_template(plugin_name, content_id):
         patch.set_editor_property("original_texture", f"{base}Textures/{texture}.{texture}")
         patch.set_editor_property("texture", placeholder)
         patches.append(patch)
-    return create(plugin_name, content_id, patches)
+    return patches
+
+
+def draft_addition(folder, name):
+    make = cosmetic_recipe()["build_definition"]
+    return [make(folder + "/Definitions", "DA_" + name, note_patches())]
+
+
+def populate_template(plugin_name, content_id):
+    return cosmetic_recipe()["create_patch"](plugin_name, content_id, note_patches())

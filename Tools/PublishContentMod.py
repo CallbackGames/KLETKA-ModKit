@@ -16,6 +16,10 @@ _metadata_spec = importlib.util.spec_from_file_location('steam_workshop_metadata
 _metadata = importlib.util.module_from_spec(_metadata_spec); _metadata_spec.loader.exec_module(_metadata)
 bind_manifest = _metadata.bind_manifest
 
+STORE_PLATFORMS = {"Win64": "windows", "Linux": "linux", "PS4": "ps4", "PS5": "ps5", "XB1": "xboxone",
+                   "XSX": "xboxseriesx", "Switch": "switch", "Switch2": "switch2"}
+STORE_ALIASES = {"ModIo": {"mod.io", "modio", "mod_io", "mod-io"}, "SteamWorkshop": {"steamworkshop", "steam", "workshop"}}
+
 
 def read(path):
     return json.loads(Path(path).read_text(encoding="utf-8-sig"))
@@ -54,7 +58,14 @@ def numeric_id(value, label, optional=False):
     return value
 
 
-def validate_package(root):
+def load_workflow():
+    spec = importlib.util.spec_from_file_location("content_mod_workflow", Path(__file__).with_name("ContentModWorkflow.py"))
+    workflow = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(workflow)
+    return workflow
+
+
+def validate_package(root, *, studio_platform=None):
     root = Path(root).resolve(strict=True)
     if any(p.name.startswith(".ams-") and "incomplete" in p.name for p in root.rglob("*")):
         raise ValueError("The package contains an incomplete-operation marker.")
@@ -65,7 +76,13 @@ def validate_package(root):
     if not re.fullmatch(r"[a-zA-Z0-9_.-]+", content_id) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", name):
         raise ValueError("Invalid canonical ContentId or plugin name.")
     platform = receipt.get("Platform")
-    if package.get("contentClass") != "CreatorContent" or package["runtimeFormat"] != "GameFeaturePlugin" or receipt.get("SchemaVersion") not in (2, 3) or platform not in ("Win64", "Linux"):
+    folders = {"Win64": "Windows", "Linux": "Linux"}
+    if studio_platform:
+        cooker = runpy.run_path(str(Path(__file__).with_name("CookContentMod.py")))
+        if studio_platform not in cooker["CONSOLE_PLATFORMS"] or platform != studio_platform:
+            raise ValueError("This studio receipt belongs to a different cook platform.")
+        folders[platform] = cooker["COOK_FOLDERS"][platform]
+    if package.get("contentClass") != "CreatorContent" or package["runtimeFormat"] != "GameFeaturePlugin" or receipt.get("SchemaVersion") not in (2, 3) or platform not in folders:
         raise ValueError("Publishing supports verified Windows or Linux content-only Game Features.")
     if receipt["SchemaVersion"] == 3:
         if not isinstance(receipt.get("CookFormat"), str) or not receipt["CookFormat"]:
@@ -114,7 +131,7 @@ def validate_package(root):
         if relative in files or relative.casefold() in {v.casefold() for v in payloads}:
             raise ValueError("Duplicate or reserved cooked receipt path: " + relative)
         allowed = relative == name + ".uplugin" or (
-            relative.startswith("Content/Paks/" + ("Windows" if platform == "Win64" else "Linux") + "/") and path.suffix.lower() in (".pak", ".utoc", ".ucas", ".sig")) or (
+            relative.startswith("Content/Paks/" + folders[platform] + "/") and path.suffix.lower() in (".pak", ".utoc", ".ucas", ".sig")) or (
             relative.startswith("Config/Tags/") and len(PurePosixPath(relative).parts) == 3 and path.suffix.lower() == ".ini")
         if not allowed or digest(path) != entry["Sha256"]:
             raise ValueError("Unexpected or changed cooked payload: " + relative)
@@ -216,21 +233,201 @@ if ($Binding.Changed) {
 }
 & $Python $MetadataTool --bundle $Bundle --item-id $PublishedId --confirm-update
 if ($LASTEXITCODE -ne 0) { throw "Content upload completed for $PublishedId, but Atlas metadata is unconfirmed. Keep the item Private and this VDF; use the same Steam account in Steam and SteamCMD, then retry this bundle." }
-@{Status='upload-metadata-verified'; ContentId=$Metadata.ContentId; PublishedFileId=$PublishedId; Url="https://steamcommunity.com/sharedfiles/filedetails/?id=$PublishedId"; GameplayAcceptance='requires-fresh-download-and-playtest'} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $Bundle 'upload-result.json') -Encoding UTF8
+$Verified = Get-Content -LiteralPath (Join-Path $Bundle 'steam-metadata-result.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+if ($Verified.ContentId -ne $Metadata.ContentId -or $Verified.PublishedFileId -ne $PublishedId -or $Verified.Status -ne 'upload-metadata-verified') { throw 'Workshop readback does not match the submitted item.' }
+$Verified | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path $Bundle 'upload-result.json') -Encoding UTF8
 Write-Host "Uploaded item $PublishedId and verified Atlas metadata. Open its page, inspect Private visibility and test a fresh download. Keep this VDF for retries; enter this ID when preparing future updates."
 '''
+
+
+def store_dependencies(workflow, cooker, job, manifest, provider, aliases, platform, records):
+    requirements = cooker["dependency_specs"](manifest["package"])
+    dependencies, warnings = {}, []
+    if not requirements:
+        return dependencies, warnings
+    sources = workflow.dependency_sources(job["Project"])
+    binaries = None
+    for identity, version in sorted(requirements.items()):
+        package = {}
+        if identity in sources[0]:
+            _, dependency, bundled = workflow.resolve_dependency(sources, identity, version, identity)
+            if bundled:
+                continue
+            package = dependency["package"]
+        else:
+            if binaries is None:
+                saved = Path(job["Project"]) / "Saved"
+                binaries = workflow.binary_dependency_index([saved / "AtlasAuthoring/Dependencies", saved / "Atlas/Installed"])
+            if identity in binaries:
+                try:
+                    _, dependency = workflow.binary_dependency(binaries[identity], version, identity,
+                        read(Path(job["Package"]) / "ams_cooked.json"), None)
+                    package = dependency["package"]
+                except ValueError as error:
+                    warnings.append(f"{identity}: {error}")
+        artifact = package.get("artifacts", {}).get(platform, {})
+        refs = [*package.get("providerReferences", []), *artifact.get("providerReferences", []), artifact]
+        ids = {numeric_id(r["providerId"], f"{identity} {provider} ID") for r in refs
+               if str(r.get("provider", "")).strip().casefold() in aliases and r.get("providerId")
+               and (provider == "ModIo" or (r.get("platformKey") or "Win64") == platform or r is artifact)}
+        for path in records.glob("*/upload-result.json"):
+            record = read(path)
+            if str(record.get("ContentId", "")).casefold() != identity:
+                continue
+            prepared = read(path.with_name("publish.json"))
+            if prepared.get("Provider") != provider or str(prepared.get("ContentId", "")).casefold() != identity:
+                continue
+            if provider == "SteamWorkshop" and prepared.get("Platforms", ["windows"]) != [{"Win64": "windows", "Linux": "linux"}[platform]]:
+                continue
+            ids.add(numeric_id(record["PublishedFileId"], f"{identity} published ID"))
+        if len(ids) == 1:
+            dependencies[identity] = ids.pop()
+        else:
+            warnings.append(f"{identity}: " + ("conflicting item IDs" if ids else "no published item ID") + f" for {provider}")
+    return dependencies, warnings
+
+
+def add_release_sources(delivery, pins, records, settings, provider, item):
+    """Attach hints for verified sibling receipts; keep the physical artifact's bindings authoritative."""
+    if not pins:
+        return {}
+    package = delivery["package"]
+    package["releaseArtifactHashes"] = pins
+    own = next(iter(package["artifacts"]))
+    accepted = {"SteamWorkshop": {"upload-metadata-verified"}, "ModIo": {"file-verified", "private-file-verified"}}
+    by_wire = {STORE_PLATFORMS[target]: target for target in pins if target in STORE_PLATFORMS}
+    candidates = {}
+    shared = {item} if provider == "ModIo" and item else set()
+    artifact = package["artifacts"][own]
+    for ref in [*package.get("providerReferences", []), *artifact.get("providerReferences", []), artifact]:
+        if (str(ref.get("provider", "")).casefold() in STORE_ALIASES["ModIo"] and ref.get("providerId")
+                and (ref is artifact or (ref.get("platformKey") or "Win64") == own)):
+            shared.add(numeric_id(ref["providerId"], "Release mod.io item"))
+    for path in sorted(records.glob("*/upload-result.json")):
+        result = read(path)
+        if result.get("ContentId") != delivery["contentId"] or not path.with_name("publish.json").is_file():
+            continue
+        prepared = read(path.with_name("publish.json"))
+        store = prepared.get("Provider")
+        platforms = prepared.get("Platforms", [])
+        if (store not in accepted or result.get("Status") not in accepted[store] or prepared.get("GameId") != settings[store]["GameId"]
+                or prepared.get("ContentId") != delivery["contentId"] or prepared.get("Version") != delivery["release"]["version"]
+                or len(platforms) != 1 or platforms[0] not in by_wire):
+            continue
+        target = by_wire[platforms[0]]
+        if prepared.get("Files", {}).get("ams_cooked.json") != pins[target]:
+            continue
+        identity = numeric_id(result["PublishedFileId"], store + " release item")
+        if prepared.get("ExistingItemId") and str(prepared["ExistingItemId"]) != identity:
+            raise ValueError(f"{store} upload receipt disagrees with its prepared target in {path.parent}.")
+        candidates.setdefault((target, store), set()).add(identity)
+        if store == "ModIo":
+            shared.add(identity)
+    if len(shared) > 1:
+        raise ValueError(f"Multiple mod.io pages claim this release: {', '.join(sorted(shared))}. Resolve the conflicting upload receipts.")
+    if shared and provider == "ModIo" and not item:
+        raise ValueError("This release already has mod.io item " + next(iter(shared)) + ". Select the same page for this platform.")
+    authored = package.get("providerReferences", [])
+    hints, pending = [], []
+    for target in sorted(set(pins) - {own}):
+        for store, aliases in STORE_ALIASES.items():
+            choices = shared if store == "ModIo" else candidates.get((target, store), set())
+            existing = {str(ref.get("providerId", "")) for ref in authored
+                        if str(ref.get("provider", "")).casefold() in aliases and (ref.get("platformKey") or "Win64") == target}
+            if len(choices | existing) > 1:
+                raise ValueError(f"Conflicting {store} item IDs for {target}. Existing bindings were preserved.")
+            if existing:
+                continue
+            if choices:
+                hints.append(_metadata.release_reference(store, next(iter(choices)), target))
+            elif store == "ModIo" and provider == "ModIo":
+                pending.append(target)
+    if hints:
+        package.setdefault("providerReferences", []).extend(hints)
+    return dict(AutomaticReleaseReferences=hints, SharedModIoPlatforms=pending)
+
+
+def prepare_studio(job_path, modio_id, output):
+    """Prepare a manual mod.io platform-file handoff from the studio runner's admitted cook."""
+    job_path = Path(job_path).resolve(strict=True)
+    job = read(job_path)
+    item = numeric_id(modio_id, "Existing mod.io item ID")
+    platform = job.get("TargetPlatform")
+    if job.get("StudioCook") is not True or job.get("Status") != "Ready" or platform not in (set(STORE_PLATFORMS) - {"Win64", "Linux"}):
+        raise ValueError("A completed studio console job is required for this platform handoff.")
+    root = Path(job["Package"]).resolve(strict=True)
+    if root != (job_path.parent / "Cook/Package").resolve(strict=True):
+        raise ValueError("Unexpected studio cook directory.")
+    base_path = Path(job["BaseReceipt"]).resolve(strict=True)
+    cooker = runpy.run_path(str(Path(__file__).with_name("CookContentMod.py")))
+    base = cooker["verify_studio_base"](base_path.parent.parent, job["BaseRelease"], platform, job["BaseReceiptSha256"])
+    manifest, receipt, files = validate_package(root, studio_platform=platform)
+    checked = job_path.parent / "receiving-game.json"
+    admission = read(checked)
+    receiving_base = base_path.parent / base["CookFolder"]
+    if (admission != job["ReceivingGameCheck"] or digest(checked) != job["ReceivingGameCheckSha256"]
+            or admission.get("Admitted") is not True or admission.get("Stage") != "PackageValidated"
+            or admission.get("ContentId") != manifest["contentId"] or admission.get("Platform") != platform
+            or Path(admission["Package"]).resolve() != root or Path(admission["ReceivingBase"]).resolve() != receiving_base
+            or job.get("CookReceiptSha256") != files["ams_cooked.json"] or admission.get("CookReceiptSha256") != files["ams_cooked.json"]
+            or admission.get("ReceivingCatalogSha256") != digest(receiving_base / "ModCompatibility.json")
+            or receipt["BaseRelease"] != job["BaseRelease"] or receipt["BaseRegistrySha256"] != digest(receiving_base / "AssetRegistry.bin")):
+        raise ValueError("Studio admission does not match these exact cooked bytes, base and platform.")
+    workflow = load_workflow()
+    if workflow.source_fingerprint(job["Plugin"]) != job["SourceFingerprint"]:
+        raise ValueError("Studio source changed after the cook.")
+    bound = bind_manifest(manifest, "ModIo", item)
+    pins = workflow.release_artifact_hashes(job, manifest, receipt)
+    project = Path(job["Project"])
+    if project.suffix == ".uproject":
+        project = project.parent
+    settings = read(project / "Config/ModKitPublishing.json")
+    release_sources = add_release_sources(bound, pins, project / "Saved/AtlasAuthoring/Publishing", settings, "ModIo", item)
+    game_id = numeric_id(settings["ModIo"]["GameId"], "mod.io game ID")
+    dependencies, warnings = store_dependencies(workflow, cooker, job, manifest, "ModIo",
+        {"mod.io", "modio", "mod_io", "mod-io"}, platform, project / "Saved/AtlasAuthoring/Publishing")
+    output = Path(output).resolve()
+    output.mkdir(parents=True, exist_ok=False)
+    archive = output / f"{receipt['PluginName']}-{platform}.zip"
+    temporary = archive.with_suffix(".tmp")
+    with zipfile.ZipFile(temporary, "x", zipfile.ZIP_DEFLATED, allowZip64=True) as packed:
+        for relative, expected in files.items():
+            path = contained(root, relative)
+            if digest(path) != expected:
+                raise ValueError("Studio package changed: " + relative)
+            info = zipfile.ZipInfo(relative)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            with packed.open(info, "w", force_zip64=True) as destination:
+                if relative == "ams_manifest.json":
+                    destination.write((json.dumps(bound, indent=2) + "\n").encode())
+                else:
+                    with path.open("rb") as source:
+                        shutil.copyfileobj(source, destination)
+    with zipfile.ZipFile(temporary) as packed:
+        if packed.testzip() is not None or set(packed.namelist()) != files.keys():
+            raise ValueError("The studio archive failed verification.")
+    temporary.replace(archive)
+    result = dict(Status="prepared-not-uploaded", Provider="ModIo", GameId=game_id, ExistingItemId=item, ContentId=manifest["contentId"],
+                  Version=manifest["release"]["version"], Platforms=[STORE_PLATFORMS[platform]], Archive=archive.name,
+                  ArchiveSha256=digest(archive), CookReceiptSha256=files["ams_cooked.json"],
+                  ReceivingGameCheckSha256=digest(checked), Visibility="Preserve",
+                  CreatorTags=manifest["profile"]["card"].get("tags", []), StoreDependencies=dependencies,
+                  DependencyWarnings=warnings, MetadataBlob=json.dumps({"content_id": manifest["contentId"], "version": manifest["release"]["version"]}),
+                  GameplayAcceptance="requires-device-playtest", **release_sources)
+    write(output / "publish.json", result)
+    return result
 
 
 def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, create_modio=False, update_release=False):
     if provider not in ("SteamWorkshop", "ModIo", "Manual"):
         raise ValueError("Choose Steam Workshop, mod.io or Manual.")
-    spec = importlib.util.spec_from_file_location("content_mod_workflow", Path(__file__).with_name("ContentModWorkflow.py"))
-    workflow = importlib.util.module_from_spec(spec); spec.loader.exec_module(workflow)
+    workflow = load_workflow()
     job_path = Path(job_path).resolve(strict=True)
     job = workflow.check_ready(job_path)
     source = Path(job["Package"])
     manifest, receipt, files = validate_package(source)
     author_manifest = read(Path(job["Plugin"]).parent / "ams_manifest.json")
+    author_manifest["package"].pop("releaseArtifactHashes", None)
     summary = workflow.release_summary(job["Project"], author_manifest, receipt, job)
     platform = receipt["Platform"]
     platform_name = "Windows" if platform == "Win64" else "Linux"
@@ -252,8 +449,7 @@ def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, 
     artifact = manifest["package"]["artifacts"][platform]
     references = manifest["package"].get("providerReferences", []) + artifact.get("providerReferences", []) + [artifact]
     # Match the spellings accepted by the runtime providers, including older manifests.
-    aliases = {"ModIo": {"mod.io", "modio", "mod_io", "mod-io"},
-               "SteamWorkshop": {"steamworkshop", "steam", "workshop"}}.get(provider, set())
+    aliases = STORE_ALIASES.get(provider, set())
     bound = {numeric_id(ref["providerId"], "Manifest store item ID") for ref in references
              if str(ref.get("provider", "")).strip().casefold() in aliases and ref.get("providerId")
              and (provider == "ModIo" or ref.get("platformKey", platform) in ("", platform))}
@@ -304,8 +500,11 @@ def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, 
         shutil.copy2(contained(source, relative), destination)
         if digest(destination) != expected:
             raise ValueError("Package changed while preparing publication: " + relative)
-    if existing and provider in ('ModIo','SteamWorkshop'):
-        write(target/'ams_manifest.json',bind_manifest(manifest,provider,existing))
+    delivery = bind_manifest(manifest, provider, existing) if existing and aliases else manifest
+    verified = workflow.release_artifact_hashes(job, manifest, receipt)
+    release_sources = add_release_sources(delivery, verified, records, settings, provider, existing)
+    if verified or (existing and aliases):
+        write(target/'ams_manifest.json', delivery)
         files['ams_manifest.json']=digest(target/'ams_manifest.json')
     metadata = dict(SchemaVersion=1, Status="prepared-not-uploaded", Provider=provider, GameId=game_id,
                     ExistingItemId=existing, ContentId=manifest["contentId"], Version=manifest["release"]["version"],
@@ -315,7 +514,16 @@ def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, 
                     Visibility="Preserve" if update_release else "Private", Platforms=[platform_name.lower()], BaseRelease=receipt["BaseRelease"],
                     BaseRegistrySha256=receipt["BaseRegistrySha256"], Files=files,
                     SourceJob=str(job_path), GameplayAcceptance="not-certified-by-preparation",
-                    ReleaseSummary=summary, **steam)
+                    ReleaseSummary=summary, **steam, **release_sources)
+    if provider != "Manual":
+        tags = card.get("tags", [])
+        if not isinstance(tags, list) or not all(isinstance(value, str) for value in tags):
+            raise ValueError("Creator tags must be a list of strings.")
+        metadata["CreatorTags"] = sorted({value.strip() for value in tags if value.strip()})
+        dependencies, warnings = store_dependencies(workflow, cooker, job, manifest, provider, aliases, platform, records)
+        metadata.update(StoreDependencies=dependencies, DependencyWarnings=warnings)
+        if provider == "SteamWorkshop":
+            metadata["CatalogTags"] = settings[provider].get("CatalogTags", [])
     if provider in ("ModIo", "Manual"):
         archive = bundle / (manifest["package"]["pluginName"] + "-" + platform_name + ".zip")
         with zipfile.ZipFile(archive, "x", zipfile.ZIP_DEFLATED, allowZip64=True) as output:
@@ -346,7 +554,7 @@ def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, 
             raise ValueError("The ModKit mod.io creator link must use https://mod.io/.")
         instructions = f'''<ol><li>Open the mod.io link below and sign in with the mod owner's account. {'Open existing item ' + esc(existing) + '; do not create another item.' if existing else 'Create a mod page for KLETKA, using the title, summary and preview from publish.json.'}</li>
 <li>{("Keep the current page visibility." if update_release else "Choose Private visibility.")} In the file manager, upload <code>{esc(metadata['Archive'])}</code> as one file, version <code>{esc(metadata['Version'])}</code>, platform <strong>{platform_name} only</strong>. The archive already contains the manifest at its root; do not zip this whole handoff folder.</li>
-<li>In the mod page's <strong>Metadata</strong> tab, paste <code>{esc(metadata['MetadataBlob'])}</code> into <strong>Metadata blob</strong> and save it. This publishes the stable ContentId used by in-game catalog discovery; the numeric mod.io ID and the title cannot replace it.</li>
+<li>In the mod page's <strong>Metadata</strong> tab, merge the fields from <code>{esc(metadata['MetadataBlob'])}</code> into the existing <strong>Metadata blob</strong> and save it. Keep the existing fields when editing a release. This publishes the stable ContentId used by in-game catalog discovery.</li>
 <li>Wait for upload and processing to finish. Check the file version, {platform_name} availability and mod visibility on the website. Record the numeric mod ID for future updates. Authentication, processing and moderation can fail independently of this local preparation.</li>
 <li>A Steam-only page is not a mod.io mirror. Keep the same canonical ContentId when publishing the same mod on both services; each platform needs its own compatible cooked artifact.</li></ol>'''
     else:
@@ -360,6 +568,7 @@ def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, 
 <h2>Upload</h2>{instructions}{('<p><a href="' + esc(store, quote=True) + '">Open store</a></p>') if store else ''}
 <h2>Before making it public</h2><ol><li>Install and enable it in the matching game; play its actual content.</li><li>Download it to a clean test installation from the intended store. A local copy does not prove the online upload works.</li><li>Test hosting and joining with the required mods, and save/reload with this mod enabled and missing.</li><li>Check update version and dependency compatibility. Keep previous mod.io files if older saves still need them; Workshop usually supplies the current item, so an old save may not have a downloadable exact version.</li></ol>
 <h2>Publishing the same mod to both stores</h2><p>Prepare both publications from the same successful cook job for this platform. Keep the same ContentId, version and cooked payload; each store assigns its own numeric item ID. Workshop's uploader publishes the searchable <code>atlas_content_id</code> key automatically. For mod.io, save the Metadata blob above. Record both item references in future source manifests.</p>
+<p>After adding a verified target, prepare and update each earlier platform file again so every platform advertises its peers. Keep the ContentId, version, original cooked containers and receipt for each target.</p>
 <p>After the player approves downloading, the game can try another permitted store by stable ID if the first source is unavailable. It verifies the required version and target-platform checksum before activation. Missing files, private access restrictions, ambiguous IDs and incompatible versions remain explicit failures. A console cannot use a Windows artifact or Steam Workshop. Do not change a release's payload while reusing its version label.</p>
 <p>Only {platform_name} was built. Do not mark this file as a console build. After the checks, change store visibility deliberately. Keep <code>publish.json</code>, the archive and the upload result for this version.</p></html>'''
     (bundle / "PUBLISH.html").write_text(page, encoding="utf-8")

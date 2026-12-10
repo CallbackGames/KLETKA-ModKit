@@ -7,6 +7,30 @@
 Follow the walkthrough in English or Russian.</p>
 <p>For other types of mods, see the <a href="Docs/Authoring/recipes.html">Authoring recipes</a> catalogue and the assets each template creates.</p>
 <p><a href="Docs/Authoring/cosmetics.html">Cosmetic mod · Косметический мод</a> — make a wearable model and test it in the wardrobe.</p>
+<h2>Add content to an existing mod</h2>
+<ol><li>Open <strong>Tools → Atlas: Mod Wizard → Load Existing Mod...</strong> and select the editable mod.
+For external Game Feature source, review the source and destination paths in <strong>Import existing mod?</strong>
+and confirm to copy the editable files into this project's <code>Plugins/GameFeatures</code>.</li>
+<li>Choose <strong>Add content to this mod...</strong>. For an outfit or a material replacement, choose
+<strong>Add content from a template</strong> under <strong>Recipe</strong>. Under <strong>Content to add</strong>,
+choose <strong>KLETKA body outfit (ElevatorCore)</strong> or <strong>Retexture notes and clipboards (ElevatorCore)</strong>.
+For a craftable item, select <strong>Item and crafting recipe</strong> under <strong>Recipe</strong> and fill in <strong>Ingredient</strong> and <strong>Station Tag</strong>.</li>
+<li>Give the addition a unique <strong>Name</strong>, click <strong>Preview</strong> to review the paths,
+then click <strong>Create Linked Assets</strong>.</li></ol>
+<h2>Choose what you want to make</h2>
+<p>Open <strong>Tools → Atlas: Mod Wizard</strong>. Search for the template name below.
+After creation, <strong>Open Generated Assets</strong> takes you to the files in your own mod.</p>
+<ul><li><b>Floor and biome</b> — pick run modes and tiers, or add your floor to an existing bundle pool. Edit the map and its floor quest.</li>
+<li><b>Playable game mode with procedural level</b> — open the generated entry map and press Play. Fly through the barriers to the beacon. Edit B_ModeLayout for generation and B_ModeRules for the objective.</li>
+<li><b>Boss encounter and test floor</b> — pick the boss tiers, edit the arena map and the boss Blueprint, then test the victory objective.</li>
+<li><b>Weapon with fire, reload and player animations</b> — open the item and its equipment definition to edit the magazine, actions and presentation.</li>
+<li><b>Perk and ability</b> — edit the displayed name and effect in the generated perk and ability. The Wizard registers it in the sentence perk pool.</li>
+<li><b>Readable note</b> — open the note definition and write its title and text. Enable random selection to include it in the floor note pool.</li>
+<li><b>Playable cassette</b> — replace the three-tone sample with your recording, set the title and artist, then try the cassette in the elevator tape deck.</li>
+<li><b>Biome soundtrack</b> or <b>Room soundtrack</b> — select the biome or room and replace the example sound with your playlist.</li></ul>
+<p>For a variant based on an existing Experience, search for <strong>Game mode / challenge...</strong>.</p>
+<p>Choose <strong>Mod Folder Name</strong> when you create a Game Feature. Unreal uses it in asset paths.
+To change the name players see later, edit <strong>Display Name</strong>.</p>
 <p>This is the <strong>BlueprintBinary</strong> distribution, public API
 <strong>0.8.0</strong>.
 See <a href="Docs/Authoring/compatibility.html">Compatibility and multiplayer</a> for supported builds and session rules.</p></main>

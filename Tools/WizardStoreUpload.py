@@ -217,7 +217,11 @@ def dialog(args):
                 button.state(["!disabled"])
             elif kind == "success":
                 running = False
-                status.set("Upload verified. Item ID " + value["PublishedFileId"])
+                lines = [f"Item {value['PublishedFileId']} · {value['Visibility']}", value["ProviderStatus"]]
+                if value.get("SkippedTags"):
+                    lines.append("Tags unavailable in this store: " + ", ".join(value["SkippedTags"]))
+                lines.extend(value.get("DependencyWarnings", []))
+                status.set("\n".join(lines))
                 button.configure(text="Open store item", command=lambda url=value["Url"]: webbrowser.open(url))
                 button.state(["!disabled"])
             elif kind == "error":

@@ -233,10 +233,11 @@ Their reflected class, struct and enum ownership is redirected from <code>Elevat
 gameplay assets are excluded. Staging projects the descriptor as an authoring host without
 activating KLETKA's GameFeatureData or executing its prebuild commands. Each distribution still
 requires its current build, consumer and editor receipts before publication.</p>
-<p><code>ElevatorCorePublicApiTests</code> compiles every reviewed content header separately and together,
-without PCH, unity or private include paths. Its only direct dependencies are Core,
-CoreUObject, Engine and ElevatorCoreContent. Internal pawn/enemy fixtures belong to
-ElevatorCoreTests.</p>
+<p><code>ElevatorCorePublicApiTests</code> compiles each Native SDK header selected by
+<code>Config/ModKitDistribution.json</code> in an isolated translation unit without PCH, unity or manual
+include paths. Its direct dependencies are Core, CoreUObject, Engine and ElevatorCoreContent.
+Internal pawn and enemy fixtures belong to ElevatorCoreTests. Packaged development acceptance
+commands live in the ElevatorCoreAcceptance plugin.</p>
 <p>Test-ElevatorPublicApi.py checks the explicit entry inventory, forwarding targets, narrow local includes, private UMG disposition and consumer coverage. Reusable plugin CI invokes it under ProductLyraBoundary. This static check does not replace UHT, compiling consumers individually, Blueprint loading/resave or multiplayer runtime checks.</p>
 <h2 id="blueprint-contribution-recipe-and-acceptance">Blueprint contribution recipe and acceptance</h2>
 <ol>

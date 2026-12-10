@@ -60,6 +60,24 @@
     "Templates": [
       {
         "Id": "AtlasCosmeticsSystem.MeshVisualPatch",
+        "SearchKeywords": [
+          "retexture",
+          "reskin",
+          "recolor",
+          "replace texture",
+          "swap model"
+        ],
+        "AddToExisting": {
+          "Folder": "World/Environment",
+          "Assets": [
+            "Definitions/DA_{name}"
+          ],
+          "Action": {
+            "Class": "/Script/AtlasCosmeticsSystemRuntime.AtlasGameFeatureAction_PatchMeshVisuals",
+            "Property": "replacements",
+            "Array": false
+          }
+        },
         "BaseTemplate": "CosmeticPack",
         "Category": "Cosmetics & UI",
         "Label": "Replace existing mesh visuals",
@@ -79,6 +97,25 @@
       },
       {
         "Id": "AtlasCosmeticsSystem.Cosmetic",
+        "SearchKeywords": [
+          "skin",
+          "outfit",
+          "clothing",
+          "hat",
+          "headgear"
+        ],
+        "AddToExisting": {
+          "Folder": "Characters/Cosmetics",
+          "Assets": [
+            "Visuals/B_{name}",
+            "Definitions/DA_{name}"
+          ],
+          "Action": {
+            "Class": "/Script/AtlasCosmeticsSystemRuntime.AtlasGameFeatureAction_AddModCosmetics",
+            "Property": "cosmetics",
+            "Array": true
+          }
+        },
         "BaseTemplate": "CosmeticPack",
         "Category": "Cosmetics & UI",
         "Label": "Mod cosmetic",

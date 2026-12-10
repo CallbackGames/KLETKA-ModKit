@@ -1,15 +1,13 @@
 # Copyright Callback LLP. All Rights Reserved.
-"""KLETKA sentence-perk starter using the public Roguelike owner contracts.
-
-The generated ability logs activation and ends immediately. Put the perk's gameplay
-effect before End Ability. No existing asset, active world or base perk is changed.
-"""
+"""Sentence perk granting a reversible maximum-health bonus through GAS."""
+from pathlib import Path
+import runpy
 import unreal
 
 
 def populate_template(plugin_name, content_id):
     folder = "/" + plugin_name + "/Progression/Perks/Sentence/ExamplePerk"
-    names = ("GA_ExamplePerk", "DA_ExamplePerk")
+    names = ("GA_ExamplePerk", "DA_ExamplePerk", "GE_ExamplePerk")
     if any(unreal.EditorAssetLibrary.does_asset_exist(folder + "/" + name) or
            unreal.find_object(None, folder + "/" + name + "." + name) for name in names):
         raise RuntimeError("Perk starter destination already contains assets.")
@@ -26,38 +24,49 @@ def populate_template(plugin_name, content_id):
     if ability is None:
         raise RuntimeError("Could not create the public ability Blueprint.")
     editor = unreal.BlueprintEditorLibrary
-    pins = unreal.BlueprintGraphPin
-
-    def pin(node, name):
-        found = [value for value in editor.list_all_pins(node) if str(pins.get_pin_name(value)) == name]
-        if len(found) != 1:
-            raise RuntimeError("Expected one " + name + " pin on " + node.get_name())
-        return found[0]
-
-    # Use the engine's inherited-event API rather than a custom event with the same name.
-    event = editor.add_event_override(ability, "K2_ActivateAbility", unreal.IntPoint(0, 0))
-    graph = unreal.BlueprintGraphEditor.get_graph_editor_by_name(ability, "EventGraph")
-    if event is None or graph is None:
-        raise RuntimeError("Could not create the ability activation event.")
-    log = graph.add_call_function_node("/Script/Engine.KismetSystemLibrary:PrintString")
-    end = graph.add_call_function_node("/Script/GameplayAbilities.GameplayAbility:K2_EndAbility")
-    if log is None or end is None:
-        raise RuntimeError("The public activation example functions are unavailable.")
-    if not pins.set_pin_value(pin(log, "InString"), "Example perk activated. Add gameplay before End Ability."):
-        raise RuntimeError("Could not set the activation diagnostic.")
-    if not pins.set_pin_value(pin(log, "bPrintToScreen"), "false"):
-        raise RuntimeError("Could not disable the player-facing diagnostic.")
-    if not pins.try_create_connection(pin(event, "then"), pin(log, "execute")) or \
-            not pins.try_create_connection(pin(log, "then"), pin(end, "execute")):
-        raise RuntimeError("Could not connect the ability lifecycle.")
-    graph.add_comment_node("Replace this diagnostic with your perk effect; keep a deliberate End Ability path.",
-                           unreal.Vector2D(-30, -90), unreal.Vector2D(850, 270))
+    factory.set_editor_property("parent_class", unreal.GameplayEffect)
+    effect = tools.create_asset(names[2], folder, unreal.Blueprint, factory)
+    if not effect or not editor.compile_blueprint(effect):
+        raise RuntimeError("Could not create the passive Gameplay Effect.")
+    modifiers = []
+    for field in ("MaxHealthCap", "MaxHealth"):
+        modifier = unreal.GameplayModifierInfo()
+        owner = "/Script/AtlasAbilitiesSystemRuntime.AtlasHealthSet"
+        if not modifier.import_text(f'(Attribute=(AttributeName="{field}",Attribute={owner}:{field},AttributeOwner="{owner}"),'
+                                    'ModifierOp=AddBase,ModifierMagnitude=(MagnitudeCalculationType=ScalableFloat,ScalableFloatMagnitude=(Value=15)))'):
+            raise RuntimeError("Cannot set the public health attribute " + field)
+        modifiers.append(modifier)
+    effect_defaults = unreal.get_default_object(effect.generated_class())
+    effect_defaults.set_editor_property("duration_policy", unreal.GameplayEffectDurationType.INFINITE)
+    effect_defaults.set_editor_property("modifiers", modifiers)
+    handle_type = editor.get_struct_type(unreal.load_object(None, "/Script/GameplayAbilities.ActiveGameplayEffectHandle"))
+    if not editor.add_member_variable(ability, "AppliedBonus", handle_type) or not editor.compile_blueprint(ability):
+        raise RuntimeError("Could not create the passive effect handle.")
+    graph = runpy.run_path(str(Path(__file__).with_name("EntityModStarter.py")))["ExampleGraph"](ability)
+    activate = graph.event("K2_ActivateAbility")
+    apply = graph.call("/Script/GameplayAbilities.GameplayAbility:BP_ApplyGameplayEffectToOwner")
+    remember = graph.graph.add_set_member_variable_node("AppliedBonus")
+    graph.link(activate, "then", apply, "execute")
+    graph.value(apply, "GameplayEffectClass", effect.generated_class().get_path_name())
+    graph.link(apply, "then", remember, "execute")
+    graph.link(apply, "ReturnValue", remember, "AppliedBonus")
+    stop = graph.event("K2_OnEndAbility")
+    remove = graph.call("/Script/GameplayAbilities.GameplayAbility:BP_RemoveGameplayEffectFromOwnerWithHandle")
+    handle = graph.member("AppliedBonus")
+    graph.link(stop, "then", remove, "execute")
+    graph.link(handle, "AppliedBonus", remove, "Handle")
+    for node, x, y in ((activate, 0, 0), (apply, 300, 0), (remember, 690, 0),
+                       (stop, 0, 430), (handle, 40, 590), (remove, 380, 430)):
+        editor.set_node_pos(node, unreal.IntPoint(x, y))
+    graph.graph.add_comment_node("Grant the health bonus and retain its effect handle", unreal.Vector2D(-25, -100), unreal.Vector2D(995, 75))
+    graph.graph.add_comment_node("Remove this perk's bonus when the ability ends", unreal.Vector2D(-25, 315), unreal.Vector2D(830, 75))
     fixed = unreal.get_default_object(unreal.load_class(None, '/Script/AtlasContentEditor.AtlasPlaygroundAuthoringLibrary')).call_method('EnsureExampleNodeIds', (ability,))
     if fixed is None or fixed[-1]:
         raise RuntimeError("Invalid perk graph identities: " + str(fixed))
     if not editor.compile_blueprint(ability):
         raise RuntimeError("Perk ability Blueprint does not compile.")
     defaults = unreal.get_default_object(ability.generated_class())
+    defaults.set_editor_property("instancing_policy", unreal.GameplayAbilityInstancingPolicy.INSTANCED_PER_ACTOR)
     defaults.set_editor_property("activation_policy", unreal.AtlasAbilityActivationPolicy.ON_SPAWN)
     defaults.set_editor_property("net_execution_policy", unreal.GameplayAbilityNetExecutionPolicy.SERVER_ONLY)
 
@@ -67,8 +76,8 @@ def populate_template(plugin_name, content_id):
     if perk is None:
         raise RuntimeError("Could not create the perk definition.")
     presentation = unreal.new_object(unreal.RoguelikePerkPresentationFragment, outer=perk)
-    presentation.set_editor_property("display_name", "Example perk")
-    presentation.set_editor_property("description", "Starter perk: logs activation and ends. Author its gameplay in GA_ExamplePerk.")
+    presentation.set_editor_property("display_name", "Extra vitality")
+    presentation.set_editor_property("description", "Increases maximum health by 15 while active.")
     grant = unreal.new_object(unreal.RoguelikePerkAbilityFragment, outer=perk)
     grant.set_editor_property("gameplay_ability", ability.generated_class())
     perk.set_editor_property("fragments", [presentation, grant])
@@ -79,9 +88,9 @@ def populate_template(plugin_name, content_id):
     action = unreal.new_object(unreal.RoguelikeGameFeatureAction_AddPerkContent, outer=feature)
     action.set_editor_property("entries", [contribution])
     feature.set_editor_property("actions", [action])
-    for asset in (ability, perk, feature):
+    for asset in (effect, ability, perk, feature):
         if not unreal.EditorAssetLibrary.save_loaded_asset(asset, only_if_is_dirty=False):
             raise RuntimeError("Could not save " + asset.get_path_name())
     return {"plugin": plugin_name, "id": content_id,
-            "assets": [asset.get_path_name() for asset in (ability, perk, feature)],
+            "assets": [asset.get_path_name() for asset in (effect, ability, perk, feature)],
             "pool": "Perk.Pool.Sentence"}

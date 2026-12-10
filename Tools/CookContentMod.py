@@ -15,6 +15,46 @@ import shutil
 import subprocess
 
 
+COOK_FOLDERS = {"Win64": "Windows", "Linux": "Linux", "PS4": "PS4", "PS5": "PS5",
+                "XB1": "XB1", "XSX": "XSX", "Switch": "Switch", "Switch2": "Switch2"}
+CONSOLE_PLATFORMS = frozenset(COOK_FOLDERS) - {"Win64", "Linux"}
+UAT_TARGET_ALIASES = {"XboxOneGDK": "XB1", "Scarlett": "XSX"}
+
+
+def verify_studio_base(release_root, release, platform, expected_sha):
+    """Bind the physical target to a base captured from a studio game stage."""
+    root = Path(release_root).resolve(strict=True)
+    if not release or Path(release).name != release or release in (".", ".."):
+        raise ValueError("Invalid studio cooking release name.")
+    folder = (root / release).resolve(strict=True)
+    if folder.parent != root:
+        raise ValueError("The cooking release must be a child of the studio release root.")
+    path = folder / "cooking-base.json"
+    if not expected_sha or sha(path) != expected_sha.lower():
+        raise ValueError("Console cooking requires the SHA-256 of the studio's trusted cooking-base.json.")
+    data = read(path)
+    uat = data.get("UatPlatform")
+    cooked = data.get("CookFolder")
+    if (data.get("SchemaVersion") != 1 or data.get("Platform") != platform or data.get("Release") != release
+            or UAT_TARGET_ALIASES.get(uat, uat) != platform or cooked not in {uat, COOK_FOLDERS[platform]}):
+        raise ValueError("Studio base does not match the selected release and physical target.")
+    required = {f"{cooked}/{name}" for name in ("AssetRegistry.bin", "Metadata/DevelopmentAssetRegistry.bin",
+                                                 "ModCompatibility.json", "NativeContracts.json")}
+    files = {f["Path"]: f["Sha256"] for f in data["Files"]}
+    if not required <= files.keys():
+        raise ValueError("Incomplete studio base: " + ", ".join(sorted(required - files.keys())))
+    for relative in required:
+        target = (folder / relative).resolve(strict=True)
+        if not target.is_relative_to(folder) or sha(target) != files[relative]:
+            raise ValueError("The studio release file has changed: " + relative)
+    catalog = read(folder / cooked / "ModCompatibility.json")
+    companion = read(folder / cooked / "NativeContracts.json")
+    if (catalog.get("Platform") != platform or catalog.get("BaseRegistrySha256") != files[cooked + "/AssetRegistry.bin"]
+            or companion.get("CatalogSha256") != files[cooked + "/ModCompatibility.json"] or not companion.get("NativeContracts")):
+        raise ValueError("Studio game catalog and native contracts do not match the target release.")
+    return data
+
+
 def sha(path):
     h = hashlib.sha256()
     with path.open("rb") as stream:
@@ -24,7 +64,10 @@ def sha(path):
 
 
 def read(path):
-    return json.loads(path.read_text(encoding="utf-8-sig"))
+    try:
+        return json.loads(path.read_text(encoding="utf-8-sig"))
+    except (UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"{path}: {exc}") from exc
 
 
 def missing_public_plugin_dependencies(descriptor, sdk, public_manifest, messages, *, for_repair=False):
@@ -250,7 +293,12 @@ def save_provider_index(project, plugin, platform, package, cooked_assets, conte
 def dependency_specs(package):
     """Match the runtime's content ID and optional exact release version."""
     result = {}
-    for value in package.get("dependencies", []):
+    dependencies = package.get("dependencies", [])
+    if not isinstance(dependencies, list):
+        raise ValueError("Content dependencies must be a list of IDs or ID@version strings.")
+    for value in dependencies:
+        if not isinstance(value, str):
+            raise ValueError(f"Invalid content dependency: {value!r}. Expected an ID or ID@version.")
         parts = value.strip().rsplit("@", 1)
         identity = parts[0].strip().casefold()
         version = parts[1].strip() if len(parts) == 2 else ""
@@ -335,7 +383,7 @@ def target_artifact(manifest, platform):
     artifacts = manifest["package"]["artifacts"]
     if platform in artifacts:
         return dict(artifacts[platform])
-    if platform == "Linux":
+    if platform == "Linux" or platform in CONSOLE_PLATFORMS:
         return {"format": "GameFeaturePlugin", "provider": "Filesystem", "providerId": "", "providerReferences": []}
     raise ValueError(f"No artifact declared for {platform}.")
 
@@ -348,8 +396,8 @@ def main():
     parser.add_argument("--base-release-root", type=Path, required=True)
     parser.add_argument("--base-release", required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--platform", choices=("Win64", "Linux"), default="Win64",
-                        help="Target platform; requires that platform's matching base release and manifest artifact")
+    parser.add_argument("--platform", choices=tuple(COOK_FOLDERS), default="Win64")
+    parser.add_argument("--studio-base-sha256", help="For console targets, pin the cooking-base.json from the receiving studio game build.")
     args = parser.parse_args()
     project = args.sdk_project.resolve(strict=True)
     plugin = args.plugin.resolve(strict=True)
@@ -363,7 +411,10 @@ def main():
     assert descriptor.get("ExplicitlyLoaded") and descriptor.get("CanContainContent"), "Expected a content Game Feature"
     release = project.parent / "Config/ModKitReleaseManifest.json"
     sdk = read(release)
-    cook_platform = {"Win64": "Windows", "Linux": "Linux"}[args.platform]
+    target_folder = COOK_FOLDERS[args.platform]
+    studio = verify_studio_base(releases, args.base_release, args.platform, args.studio_base_sha256) if args.platform in CONSOLE_PLATFORMS else None
+    cook_platform = studio["CookFolder"] if studio else target_folder
+    uat_platform = studio["UatPlatform"] if studio else args.platform
     declared_plugins = {p["Name"] for p in descriptor.get("Plugins", []) if p.get("Enabled")}
     verify_sdk_inputs(project, sdk, args.base_release, cook_platform, set(), declared_plugins)
     base = (releases / args.base_release / cook_platform / "AssetRegistry.bin").resolve(strict=True)
@@ -426,7 +477,7 @@ def main():
         source_hashes = source_asset_fingerprints(plugin.parent / "Content")
         tag_hashes = {str(path): sha(path) for path in tag_files}
         cmd = [str(engine / "Engine/Build/BatchFiles/RunUAT.bat"), "BuildCookRun", "-WaitForUATMutex",
-               "-project=" + str(project), "-platform=" + args.platform,
+               "-project=" + str(project), "-platform=" + uat_platform,
                "-clientconfig=Development", "-cook", "-stage", "-pak", "-iostore",
                "-unrealexe=" + str(engine / "Engine/Binaries/Win64/UnrealEditor-Cmd.exe"),
                "-skipbuildeditor", "-unattended", "-nop4", "-utf8output", "-nodebuginfo",
@@ -443,6 +494,7 @@ def main():
                + str(output / "CookerUser") + '" -NoSplash']
         providers = find_cooked_providers(project, plugin, manifest, declared_plugins, args.platform,
                                           report["BaseRegistrySha256"], report["TagPreflight"]["Dependencies"])
+        provider_hashes = {name: sha(path) for name, path in providers.items()}
         if providers:
             assets_file = output / "dependency-assets.txt"
             assets_file.write_text("\n".join(sorted(path.as_posix() for path in providers.values())) + "\n", encoding="utf-8")
@@ -515,6 +567,13 @@ def main():
             contracts = imports.get("NativeContracts", {})
         compatibility = {"BaseRegistrySha256": sha(base)}
         report["Stage"] = "CheckCookDependencies"
+        used_providers = {}
+        for name in sorted(dependencies.intersection(providers)):
+            path = providers[name]
+            if sha(path) != provider_hashes[name]:
+                raise ValueError(f"Dependency asset changed during cook: {name}. Cook its provider and retry.")
+            used_providers[path.relative_to(project.parent).as_posix()] = provider_hashes[name]
+        report["UsedProviderAssets"] = used_providers
         report["CookCompatibility"] = record_dependencies(base, args.platform, dependencies - providers.keys(), cooked_imports,
                                                             author_native, compatibility, contracts)
         inputs = dependencies.union(compatibility.get("RequiredPackages", {}))
@@ -534,7 +593,7 @@ def main():
         shutil.copy2(plugin, package / plugin.name)
         if (plugin.parent / "Media").is_dir():
             shutil.copytree(plugin.parent / "Media", package / "Media")
-        target_paks = package / "Content/Paks" / cook_platform
+        target_paks = package / "Content/Paks" / target_folder
         target_paks.mkdir(parents=True)
         payloads = [package / plugin.name]
         for source in sorted(pak.parent.iterdir()):
@@ -562,6 +621,7 @@ def main():
         artifact["hashSha256"] = sha(receipt)
         # Each archive delivers only the selected platform; keep other targets in the author's source.
         manifest["package"]["artifacts"] = {args.platform: artifact}
+        manifest["package"].pop("releaseArtifactHashes", None)
         (package / "ams_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
         save_provider_index(project, plugin, args.platform, package, cooked_assets, content_prefix, source_hashes, manifest_hash)
         report.update(Success=True, Stage="PackageCreated", Package=str(package), CookedReceiptSha256=sha(receipt), Files=cooked["Files"])

@@ -6,7 +6,7 @@ import runpy
 import unreal
 
 
-def populate_template(plugin_name, content_id):
+def body_recipe():
     plugins = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_plugins_dir()))
     owner = runpy.run_path(str(plugins / "Gameplay/AtlasCosmeticsSystem/Documentation/Examples/CreateCosmeticModExample.py"))
     body = "/ElevatorCore/Characters/Cosmetics/Hero_00/Visuals/Skeletal/SKMP_Hero_00_Body"
@@ -39,6 +39,17 @@ def populate_template(plugin_name, content_id):
             component.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
         return []
 
+    return owner, add_body
+
+
+def draft_addition(folder, name):
+    owner, geometry = body_recipe()
+    return owner["build_cosmetic"](folder, ("B_" + name, "DA_" + name), ("AccountEconomy.Equipment.Slot.Body",),
+                                   geometry, name, "Body outfit with world and first-person meshes.")
+
+
+def populate_template(plugin_name, content_id):
+    owner, add_body = body_recipe()
     return owner["create_cosmetic_assets"](
         plugin_name, content_id, ("AccountEconomy.Equipment.Slot.Body",), add_body,
         "Example outfit", "Body outfit with world and first-person meshes.")

@@ -25,6 +25,10 @@ For older editors, add or enable <code>{"Name": "ElevatorCore", "Enabled": true}
 array of your mod's own <code>.uplugin</code>, restart the editor and validate again.
 The stock hero atlas is <code>/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_ggTextures</code>.
 For multiple meshes or custom materials per view you can still edit the cosmetic actor Blueprint.</p>
+<p>For opaque surfaces, create a <b>Material Instance</b> in your mod's Content folder.
+Set its <b>Parent</b> to <code>M_OpaqueMaterial_Base</code> or <code>M_OpaqueTriplanarMaterial_Base</code>
+from <code>Content/Materials/Surfaces/MainMaterial</code>. The frozen effect uses a generated mask for its editor preview.
+The installed game supplies its original mask.</p>
 <p>For a pickup, choose <b>KLETKA item and material</b>. Assign your mesh under World Presentation on the item
 definition and set layer zero's <b>Tex</b> on <code>MI_Item</code>. The craftable product uses the same material on the two meshes in <code>B_HeldItem</code>.
 Place <code>B_IngredientPickup</code> to test the pickup action. Both public parents carry the game's effect layer stack and world state collection.</p><h3>Static hats and accessories</h3><ol>
@@ -64,6 +68,10 @@ then <strong>Cook Mod → Install Test Copy → Launch Game</strong>. Enable the
 Для скиннинга используй <code>References/Body/SKM_ModBody.fbx</code> и <code>SKM_ModBody_FP.fbx</code>.
 Штатная текстура героя лежит в <code>/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_ggTextures</code>.
 Для нескольких мешей или отдельных материалов по видам можно редактировать Blueprint костюма.</p>
+<p>Для непрозрачных поверхностей создай <b>Material Instance</b> в папке Content своего мода.
+В поле <b>Parent</b> выбери <code>M_OpaqueMaterial_Base</code> или <code>M_OpaqueTriplanarMaterial_Base</code>
+из <code>Content/Materials/Surfaces/MainMaterial</code>. Для предпросмотра заморозки редактор использует сгенерированную маску.
+В установленной игре применяется оригинальная маска.</p>
 <p>Для подбираемого предмета выбери <b>KLETKA item and material</b>. Назначь меш в World Presentation описания
 предмета и задай <b>Tex</b> в нулевом слое <code>MI_Item</code>. Оба меша экипированного предмета в <code>B_HeldItem</code> используют тот же материал. Размести <code>B_IngredientPickup</code> для проверки подбора.
 Оба публичных материала содержат слои эффектов и используют игровую коллекцию параметров мира.</p><h3>Статические головные уборы и аксессуары</h3><ol>

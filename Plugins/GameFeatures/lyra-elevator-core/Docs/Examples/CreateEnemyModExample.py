@@ -2,7 +2,7 @@
 import importlib.util
 from pathlib import Path
 
-def populate_template(plugin_name, content_id, preset="Ground Stalker (Biped)"):
+def populate_template(plugin_name, content_id, preset="ground_biped"):
     spec = importlib.util.spec_from_file_location("_owner_entity_starter", Path(__file__).with_name("EntityModStarter.py"))
     recipe = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(recipe)

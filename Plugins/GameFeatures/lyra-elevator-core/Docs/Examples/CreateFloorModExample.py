@@ -56,8 +56,61 @@ def quest_asset_name(plugin_name):
     return "BP_" + plugin_name + "_FloorQuest"
 
 
-def populate_template(plugin_name, content_id, _create_map=None):
+def placement_slots(preset):
+    """Campaign and Turbo deliberately share generation slots. Endless has no dedicated boss slot."""
+    prefix = "Floor.Flow.Slot."
+    regular = [prefix + "Campaign.Tier" + tier for tier in ("One", "Two", "Three")]
+    bosses = [prefix + "Campaign.Boss.Tier" + tier for tier in ("One", "Two", "Three")]
+    endless = [prefix + "Endless"]
+    routes = {"all_regular": regular + endless, "campaign_tiers": regular, "endless": endless,
+              "campaign_only": regular, "turbo_only": regular, "existing_pool": [],
+              "all_boss_tiers": bosses, "campaign_boss_only": bosses, "turbo_boss_only": bosses,
+              "endless_encounter": endless}
+    for index, name in enumerate(("one", "two", "three")):
+        routes["tier_" + name] = [regular[index]]
+        routes["boss_tier_" + name] = [bosses[index]]
+    if preset not in routes:
+        raise ValueError("Unknown floor placement preset: " + str(preset))
+    return routes[preset]
+
+
+def published_profiles():
+    filename = "KletkaLeFloorGenerationProfiles.json"
+    paths = (Path(__file__).resolve().parents[2] / "Config/ModContent" / filename,
+             Path(unreal.Paths.project_dir()) / "Build/ModKit/Catalogs" / filename)
+    catalog = next((path for path in paths if path.is_file()), None)
+    if not catalog:
+        raise RuntimeError("The published floor profile catalog is missing: " + filename)
+    return json.loads(catalog.read_text(encoding="utf-8-sig"))["entries"]
+
+
+def existing_floor_pool():
+    """Use a real base-game tier-one pool from the same public catalog as the ModKit picker."""
+    for profile in published_profiles():
+        for entry in profile.get("candidates", []):
+            if (entry["slot"] == "Floor.Flow.Slot.Campaign.TierOne"
+                    and entry["bundle"].startswith("/ElevatorCore/") and entry["weight"] > 0):
+                target = unreal.PrimaryAssetId()
+                if target.import_text(entry["id"]) and target.export_text() == entry["id"]:
+                    return target
+    raise RuntimeError("The published floor profile catalog contains no base-game tier-one pool.")
+
+
+def populate_template(plugin_name, content_id, preset="endless", _create_map=None):
     """Populate a new mounted Game Feature; preserve every existing editor world."""
+    if callable(preset) and _create_map is None:
+        _create_map, preset = preset, "endless"
+    slots = placement_slots(preset)
+    pool_id = existing_floor_pool() if preset == "existing_pool" else None
+    profile_id = None
+    if preset in ("campaign_only", "turbo_only", "campaign_boss_only", "turbo_boss_only"):
+        target = ("LeFloorGenerationProfile:DA_CE_FloorGenerationProfile" if preset.startswith("campaign")
+                  else "LeFloorGenerationProfile:DA_TE_FloorGenerationProfile")
+        row = next((profile for profile in published_profiles() if profile["ownerMount"] == "ElevatorCore"
+                    and profile["id"] == target), None)
+        profile_id = unreal.PrimaryAssetId()
+        if not row or not profile_id.import_text(row["id"]):
+            raise RuntimeError("The ModKit floor profile catalog is missing " + target)
     folder = "/" + plugin_name + "/World/Floors/Regular/ExampleFloor"
     names = ("B_FloorLayout", quest_asset_name(plugin_name), "DA_Floor", "DA_Bundle", "DA_Biome", "L_ExampleFloor")
     if any(unreal.EditorAssetLibrary.does_asset_exist(folder + "/" + name) or
@@ -105,6 +158,8 @@ def populate_template(plugin_name, content_id, _create_map=None):
     if not unreal.BlueprintEditorLibrary.compile_blueprint(quest):
         raise RuntimeError("Owner-created quest does not compile.")
     floor = create("DA_Floor", unreal.LeFloorDataAsset)
+    if slots and all(slot.startswith("Floor.Flow.Slot.Campaign.Boss.") for slot in slots):
+        floor.set_editor_property("floor_type", unreal.LeFloorType.BOSS)
     quests = unreal.new_object(unreal.LeFloorQuestFragment, outer=floor)
     candidate = unreal.LeQuestFloorCandidate()
     candidate.set_editor_property("quest_class", quest.generated_class())
@@ -127,15 +182,21 @@ def populate_template(plugin_name, content_id, _create_map=None):
     if feature is None or action_class is None:
         raise RuntimeError("Floor owner action or generated Game Feature Data is unavailable.")
     action = unreal.new_object(action_class, outer=feature)
-    slot_tag = unreal.GameplayTag()
-    if not slot_tag.import_text('(TagName="Floor.Flow.Slot.Endless")'):
-        raise RuntimeError("Public Endless insertion slot is not registered.")
-    slot = unreal.LeFloorContentPlacement()
-    slot.set_editor_property("entry_id", "ExampleEndlessFloor")
-    slot.set_editor_property("modding_slot_tag", slot_tag)
+    placements = []
+    for slot_name in slots:
+        tag = unreal.GameplayTag()
+        if not tag.import_text('(TagName="' + slot_name + '")') or not unreal.GameplayTagLibrary.is_gameplay_tag_valid(tag):
+            raise RuntimeError("Unregistered floor insertion slot: " + slot_name)
+        slot = unreal.LeFloorContentPlacement()
+        if slot_name == "Floor.Flow.Slot.Endless":
+            slot.set_editor_property("entry_id", "ExampleEndlessFloor")
+        slot.set_editor_property("modding_slot_tag", tag)
+        if profile_id:
+            slot.set_editor_property("target_profile_id", profile_id)
+        placements.append(slot)
     bundle_entry = unreal.LeBundleContentEntry()
     bundle_entry.set_editor_property("bundle", bundle)
-    bundle_entry.set_editor_property("placements", [slot])
+    bundle_entry.set_editor_property("placements", placements)
     bundles = unreal.new_object(unreal.LeFloorContentBlock_Bundles, outer=action)
     bundles.set_editor_property("entries", [bundle_entry])
     biome_entry = unreal.LeBiomeContentEntry()
@@ -143,7 +204,15 @@ def populate_template(plugin_name, content_id, _create_map=None):
     biomes = unreal.new_object(unreal.LeFloorContentBlock_Biomes, outer=action)
     biomes.set_editor_property("entries", [biome_entry])
     # The bundle registers its contained floor; no duplicate floor contribution.
-    action.set_editor_property("content_blocks", [bundles, biomes])
+    blocks = [bundles, biomes]
+    if pool_id:
+        pool = unreal.LeFloorPoolContentEntry()
+        pool.set_editor_property("target_bundle_id", pool_id)
+        pool.set_editor_property("floors", [floor])
+        pools = unreal.new_object(unreal.LeFloorContentBlock_Pools, outer=action)
+        pools.set_editor_property("pools", [pool])
+        blocks.append(pools)
+    action.set_editor_property("content_blocks", blocks)
     feature.set_editor_property("actions", [action])
     assets.append(feature)
 
@@ -157,7 +226,9 @@ def populate_template(plugin_name, content_id, _create_map=None):
             raise RuntimeError("Could not save " + asset.get_path_name())
     return {"plugin": plugin_name, "id": content_id,
             "assets": [asset.get_path_name() for asset in assets], "map": map_path,
-            "layoutParent": "/Script/Engine.Actor", "slot": "Floor.Flow.Slot.Endless"}
+            "layoutParent": "/Script/Engine.Actor", "slot": slots[0] if slots else "",
+            "slots": slots, "existingPool": pool_id.export_text() if pool_id else "",
+            "profile": profile_id.export_text() if profile_id else ""}
 
 
 def inspect_open_floor():
@@ -184,7 +255,7 @@ def inspect_open_floor():
     return report
 
 
-def verify_example(plugin_name, expected_quest_asset_name=None):
+def verify_example(plugin_name, expected_quest_asset_name=None, expected_preset=None):
     """Read back authored values and the public map; never saves or activates gameplay."""
     folder = "/" + plugin_name + "/World/Floors/Regular/ExampleFloor"
     if not unreal.EditorAssetLibrary.does_asset_exist(folder + "/DA_Floor"):
@@ -214,12 +285,20 @@ def verify_example(plugin_name, expected_quest_asset_name=None):
         slots = list(bundle_entries[0].get_editor_property("placements"))
     else:
         raise RuntimeError("Floor example must use the current content-block authoring schema.")
-    if len(slots) != 1 or str(slots[0].get_editor_property("entry_id")) != "ExampleEndlessFloor":
-        raise RuntimeError("Floor insertion entry was not persisted.")
-    expected_slot = unreal.GameplayTag()
-    if not expected_slot.import_text('(TagName="Floor.Flow.Slot.Endless")') or \
-            slots[0].get_editor_property("modding_slot_tag").export_text() != expected_slot.export_text():
-        raise RuntimeError("Floor insertion slot must use the registered public Floor.Flow.Slot.Endless tag.")
+    slot_names = [str(unreal.GameplayTagLibrary.get_tag_name(slot.get_editor_property("modding_slot_tag"))) for slot in slots]
+    # The published sample and standalone generator use Endless. New Wizard projects default to all regular tiers.
+    accepted = [placement_slots(preset) for preset in ([expected_preset] if expected_preset else ["endless", "all_regular"])]
+    if slot_names not in accepted:
+        raise RuntimeError(f"Floor insertion slots differ from the selected preset. Expected {accepted}, found {slot_names}.")
+    for slot, name in zip(slots, slot_names):
+        if name == "Floor.Flow.Slot.Endless" and str(slot.get_editor_property("entry_id")) != "ExampleEndlessFloor":
+            raise RuntimeError("The stable Endless insertion entry ID was not persisted.")
+    if expected_preset == "existing_pool":
+        pools = [entry for block in blocks if isinstance(block, unreal.LeFloorContentBlock_Pools)
+                 for entry in block.get_editor_property("pools")]
+        if len(pools) != 1 or pools[0].get_editor_property("target_bundle_id") != existing_floor_pool() or \
+                list(pools[0].get_editor_property("floors")) != [floor]:
+            raise RuntimeError("The floor was not added to the selected base-game pool.")
     if list(biome.get_editor_property("floors_from_other_bundles")) != [bundle]:
         raise RuntimeError("Biome no longer owns the example bundle.")
     entries = list(bundle.get_editor_property("floors"))

@@ -1,7 +1,21 @@
 {
   "SchemaVersion": 1,
   "SteamWorkshop": {
-    "GameId": "1699480"
+    "GameId": "1699480",
+    "CatalogTags": [
+      "Lua",
+      "Items",
+      "Skins",
+      "Rooms",
+      "Floors",
+      "Enemies",
+      "Curses",
+      "Tweaks",
+      "Graphics",
+      "Shaders",
+      "Sound Effects",
+      "Music"
+    ]
   },
   "ModIo": {
     "GameId": "8245",

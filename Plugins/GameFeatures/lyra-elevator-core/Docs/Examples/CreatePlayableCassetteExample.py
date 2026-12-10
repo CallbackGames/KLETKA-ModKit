@@ -1,0 +1,88 @@
+# Copyright Callback LLP. All Rights Reserved.
+"""Create a selectable cassette, its recording, a placeable pickup and a shop offer."""
+from pathlib import Path
+import runpy
+
+import unreal
+
+
+def populate_template(plugin_name, content_id):
+    root = "/" + plugin_name
+    feature = unreal.load_asset(root + "/" + plugin_name)
+    folder = root + "/Inventory/Upgrades/ExampleCassette"
+    if not feature or unreal.EditorAssetLibrary.does_directory_exist(folder):
+        raise RuntimeError("Choose a new Game Feature for the cassette.")
+    tools = unreal.AssetToolsHelpers.get_asset_tools()
+    assets = []
+
+    def create(name, destination, cls):
+        factory = unreal.DataAssetFactory()
+        factory.set_editor_property("data_asset_class", cls)
+        obj = tools.create_asset(name, destination, cls, factory)
+        if obj is None:
+            raise RuntimeError("Could not create " + destination + "/" + name)
+        assets.append(obj)
+        return obj
+
+    create_recording = runpy.run_path(str(Path(__file__).with_name("ModKitSampleAudio.py")))["create_recording"]
+    recording = create_recording(root + "/Audio/Music/Cassettes", plugin_name, tools)
+    if recording is None:
+        raise RuntimeError("The example recording could not be imported as a Sound Wave.")
+    assets.append(recording)
+    track = create("DA_" + plugin_name + "_Track", root + "/Audio/Music/Radio", unreal.RoRadioTrackDataAsset)
+    track.set_editor_property("author_display_name", plugin_name)
+    track.set_editor_property("track_display_name", "Three tones")
+    track.set_editor_property("sound", recording)
+    shared = runpy.run_path(str(Path(__file__).with_name("CreateReadableNoteExample.py")))
+    shared["register_collectible"](feature, track, unreal.RoRadioTrackDataAsset, "RoRadioTrackDataAsset")
+
+    item = create("ID_ExampleCassette", folder, unreal.AtlasInventoryItemDefinition)
+    item.set_editor_property("display_name", "Three tones cassette")
+    item.set_editor_property("description", "Insert this cassette into the elevator's tape deck.")
+    tags = unreal.GameplayTagContainer()
+    if (not tags.import_text('(GameplayTags=((TagName="Inventory.Item.Gameplay.Family.Cassette")))')
+            or unreal.GameplayTagLibrary.get_num_gameplay_tags_in_container(tags) != 1):
+        raise RuntimeError("The tape deck's cassette family tag is unavailable.")
+    item.set_editor_property("gameplay_tags", tags)
+    exact = unreal.new_object(unreal.InventoryFragment_TapeDeckCassette, outer=item)
+    exact.set_editor_property("exact_track_asset", track)
+    presentation = unreal.new_object(unreal.InventoryFragment_WorldActor, outer=item)
+    presentation.set_editor_property("static_mesh", unreal.load_asset("/Engine/BasicShapes/Cube"))
+    presentation.set_editor_property("pickup_display_name", "Three tones cassette")
+    item.set_editor_property("fragments", [exact, presentation])
+
+    bp_factory = unreal.BlueprintFactory()
+    bp_factory.set_editor_property("parent_class", unreal.AtlasInteractiveWorldCollectable)
+    pickup = tools.create_asset("B_CassettePickup", folder, unreal.Blueprint, bp_factory)
+    if pickup is None:
+        raise RuntimeError("Could not create the cassette pickup.")
+    plugins = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_plugins_dir()))
+    inventory_recipe = runpy.run_path(str(plugins / "Gameplay/AtlasInventorySystem/Docs/Examples/CreateInventoryModExample.py"))
+    pickup_assets = inventory_recipe["configure_pickup"](pickup, plugin_name, folder, item)
+    for asset in pickup_assets:
+        if isinstance(asset, unreal.AtlasInteractionOption):
+            asset.set_editor_property("default_display_text", "Pick up cassette")
+    assets.extend([pickup, *pickup_assets])
+
+    content = create("DA_CassetteInventory", folder, unreal.AtlasInventoryContentSet)
+    content.set_editor_property("content_id", content_id + ".inventory")
+    content.set_editor_property("items", [item])
+    inventory = unreal.new_object(unreal.AtlasGameFeatureAction_AddInventoryContent, outer=feature)
+    inventory.set_editor_property("content", content)
+    shop = unreal.new_object(unreal.LeGameFeatureAction_AddShopContent, outer=feature)
+    assortment = unreal.PrimaryAssetId()
+    if not assortment.import_text("ShopAssortment:kletka.shop.default"):
+        raise RuntimeError("The default shop assortment is unavailable.")
+    shop.set_editor_property("target_assortment", assortment)
+    offer = unreal.LeShopOffer()
+    offer.set_editor_property("offer_id", content_id + ".cassette")
+    offer.set_editor_property("item", item)
+    offer.set_editor_property("weight", 1.0)
+    change = unreal.LeShopOfferChange()
+    change.set_editor_property("offer", offer)
+    shop.set_editor_property("changes", [change])
+    feature.set_editor_property("actions", [*feature.get_editor_property("actions"), inventory, shop])
+    for asset in [*assets, feature]:
+        if not unreal.EditorAssetLibrary.save_loaded_asset(asset, only_if_is_dirty=False):
+            raise RuntimeError("Could not save " + asset.get_path_name())
+    return {"plugin": plugin_name, "id": content_id, "assets": [a.get_path_name() for a in [*assets, feature]]}

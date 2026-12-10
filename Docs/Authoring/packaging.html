@@ -15,10 +15,12 @@ The ModKit's package admission report records the validation stage and reason be
 is selected automatically. The same panel is available from <strong>Tools → Create Atlas Content</strong>.
 Choose <strong>Cook &amp; Test</strong> for your Game Feature and select the installed
 KLETKA executable in <strong>Packaged Game</strong>. This path is saved in your editor preferences.</p>
-<ol><li>Save the feature and its assets. Choose <strong>Cook Mod</strong>. The tool checks the
-installed game's registry and selects its matching delivered cooking base automatically.</li>
-<li>Choose <strong>Build Status</strong> for the job result and diagnostic paths. A failed cook,
-changed source asset or changed game version prevents installation.</li>
+<ol><li>Choose <strong>Test in Game</strong> to save the feature, use its current verified cook or start a cook,
+then install and launch an isolated test copy. To run a fresh cook explicitly, choose
+<strong>Cook Mod</strong> (<strong>Rebuild Mod</strong> after the first build).
+The tool prefers a delivered base matching the installed game and reports when it must use another.</li>
+<li>Choose <strong>Build Status</strong> for the job result and diagnostic paths.
+Changes to cooked inputs require a new cook. Updating the game triggers a new compatibility check.</li>
 <li>Choose <strong>Install Test Copy</strong>. The native installer creates an isolated copy and
 records its rollback journal; your normal mod installation is unchanged.</li>
 <li>Choose <strong>Launch Game</strong>. Each launch has a separate user/save directory. Enable the
@@ -26,8 +28,17 @@ mod in the game's Mods menu and include it when hosting. Process launch alone do
 activation, gameplay or network compatibility.</li></ol>
 <p>For automation, <a href="../../Tools/CookContentMod.py">CookContentMod.py</a> exposes the same
 DLC cooker. Run <code>python Tools/CookContentMod.py --help</code> for its path arguments.</p>
-<p>To target Linux, declare a Linux artifact in your mod manifest and use <code>--platform Linux
---base-release-root Releases --base-release RELEASE_NAME</code> with the Linux base for your game.</p>
+<p>To cook a separate Linux package, select the delivered Linux <code>cooking-base.json</code> in
+<strong>Linux Cooking Base</strong> and choose <strong>Cook Mod</strong> or <strong>Rebuild Mod</strong>.
+The command-line equivalents are <code>--platform Linux --base-release-root Releases --base-release RELEASE_NAME</code>.
+Test this package in a Linux installation. Clear Linux Cooking Base to resume Windows playtests.</p>
+<p>For a cross-platform release, cook each target from the same saved source and version before preparing the store files.
+Each file carries its own payload and the verified receipt hashes of the other targets. If you add a target later, prepare
+and update the earlier store files so their hosts can offer the new build to joining players.</p>
+<p>Testing an add-on that depends on a released mod by ContentId? Under <strong>Packaged Game → Advanced</strong>,
+set <strong>Test Dependency Folder</strong> to its installed or extracted package, or put the packages in
+<code>Saved/AtlasAuthoring/Dependencies</code>. Test in Game checks the version, files and game compatibility before installing.
+Editing assets that reference another mod's assets still requires its authoring files.</p>
 <p>Delivered cooking bases:</p><ul><li><a href="../../Releases/dev1-20261111-cl4775/cooking-base.json">dev1-20261111-cl4775 (Win64)</a></li>
 <li><a href="../../Releases/dev1-20261118-cl5051/cooking-base.json">dev1-20261118-cl5051 (Linux)</a></li>
 <li><a href="../../Releases/dev1-20261119-cl5105/cooking-base.json">dev1-20261119-cl5105 (Win64)</a></li>
@@ -95,10 +106,14 @@ DLC cooker. Run <code>python Tools/CookContentMod.py --help</code> for its path 
 <li><a href="../../Releases/shipping-20261209-cl6536-dd95c2ea-win64/cooking-base.json">shipping-20261209-cl6536-dd95c2ea-win64 (Win64)</a></li>
 <li><a href="../../Releases/shipping-20261210-cl6586-2aee6d69-win64/cooking-base.json">shipping-20261210-cl6586-2aee6d69-win64 (Win64)</a></li>
 <li><a href="../../Releases/shipping-20261210-cl6586-6da53cc2-linux/cooking-base.json">shipping-20261210-cl6586-6da53cc2-linux (Linux)</a></li>
+<li><a href="../../Releases/shipping-20261210-cl6642-4888973f-win64/cooking-base.json">shipping-20261210-cl6642-4888973f-win64 (Win64)</a></li>
+<li><a href="../../Releases/shipping-20261210-cl6642-81adf855-linux/cooking-base.json">shipping-20261210-cl6642-81adf855-linux (Linux)</a></li>
 <li><a href="../../Releases/win64-modkit-068bdeacf72c/cooking-base.json">win64-modkit-068bdeacf72c (Win64)</a></li>
 <li><a href="../../Releases/windows-shipping-20261122-ca9c0f8d/cooking-base.json">windows-shipping-20261122-ca9c0f8d (Win64)</a></li></ul>
-<p>The AssetRegistry SHA256 must match the receiving game. A different base is rejected even
-when the editor versions match. Never copy a registry between releases to bypass this check.</p>
+<p>For a dependency-based receipt, the game checks the cook format and the released assets and native
+contracts that the mod uses. A different game build can accept the package when these checks pass.
+An exact-base receipt requires its recorded base. Check <strong>Release Summary</strong> for the receipt
+mode and the selected game's admission result.</p>
 <h2>Install</h2><p>Deliver the generated <code>Package</code> directory in full: plugin descriptor,
 manifest, receipt, Pak/IoStore containers and tag files. Loose project configuration is unsupported.
 Restart the game before replacing a version whose containers are already mounted.</p>
@@ -113,7 +128,7 @@ Steam Workshop uses the signed-in Steam client. For mod.io choose Steam or email
 <li>When the upload completes, use <strong>Open store item</strong> to inspect the private page.
 Download the mod on a test installation and check activation, hosting, joining and save recovery before changing its visibility.</li>
 <li>For a new version, keep the ContentId, increment Version, save and cook again. Enter the existing ID for this store, confirm the target and choose <strong>Update Existing Release...</strong>. Verify the same ID, version and page visibility. Repeat with the other store’s own ID if you maintain both.</li>
-<li>For offline distribution, choose Manual and <strong>Export Bundle</strong> to produce a Windows ZIP.</li></ol>
+<li>For offline distribution, choose Manual and <strong>Export Bundle</strong> to produce a ZIP for the selected cook target.</li></ol>
 <p>Keep the same canonical ContentId on both services. Store IDs differ; publishing to Workshop does
 not make a mod available on mod.io or consoles. Only platforms actually built and tested may be selected.
 Native gameplay DLLs are not supported by this content package route.</p>

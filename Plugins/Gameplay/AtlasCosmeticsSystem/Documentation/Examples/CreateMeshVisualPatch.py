@@ -2,6 +2,17 @@
 import unreal
 
 
+def build_definition(folder, name, patches):
+    factory = unreal.DataAssetFactory()
+    factory.set_editor_property("data_asset_class", unreal.AtlasMeshVisualPatchSet)
+    definition = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
+        name, folder, unreal.AtlasMeshVisualPatchSet, factory)
+    if not definition:
+        raise RuntimeError("Could not create the mesh visual replacement definition.")
+    definition.set_editor_property("patches", patches)
+    return definition
+
+
 def create_patch(plugin_name, content_id, patches):
     feature = unreal.load_asset(f"/{plugin_name}/{plugin_name}")
     if not feature or feature.get_editor_property("actions"):
@@ -10,13 +21,7 @@ def create_patch(plugin_name, content_id, patches):
     name = "DA_VisualReplacements"
     if unreal.EditorAssetLibrary.does_asset_exist(folder + "/" + name):
         raise RuntimeError("Replacement definition already exists.")
-    factory = unreal.DataAssetFactory()
-    factory.set_editor_property("data_asset_class", unreal.AtlasMeshVisualPatchSet)
-    definition = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
-        name, folder, unreal.AtlasMeshVisualPatchSet, factory)
-    if not definition:
-        raise RuntimeError("Could not create the mesh visual replacement definition.")
-    definition.set_editor_property("patches", patches)
+    definition = build_definition(folder, name, patches)
     action = unreal.new_object(unreal.AtlasGameFeatureAction_PatchMeshVisuals, outer=feature)
     action.set_editor_property("replacements", definition)
     feature.set_editor_property("actions", [action])
@@ -26,9 +31,17 @@ def create_patch(plugin_name, content_id, patches):
     return {"plugin": plugin_name, "id": content_id, "assets": [definition.get_path_name(), feature.get_path_name()]}
 
 
-def populate_template(plugin_name, content_id):
+def sample_patches():
     patch = unreal.AtlasMeshVisualPatch()
     patch.set_editor_property("target_mesh", "/Engine/BasicShapes/Cube.Cube")
     patch.set_editor_property("operation", unreal.AtlasMeshVisualOperation.MATERIAL)
     patch.set_editor_property("material", unreal.load_asset("/Engine/EngineMaterials/WorldGridMaterial"))
-    return create_patch(plugin_name, content_id, [patch])
+    return [patch]
+
+
+def draft_addition(folder, name):
+    return [build_definition(folder + "/Definitions", "DA_" + name, sample_patches())]
+
+
+def populate_template(plugin_name, content_id):
+    return create_patch(plugin_name, content_id, sample_patches())

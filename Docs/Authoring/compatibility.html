@@ -2,7 +2,8 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compatibility and multiplayer | KLETKA ModKit</title><link rel="stylesheet" href="style.css"></head>
 <body><nav aria-label="ModKit guide"><a href="../../START_HERE.html">Create your first mod</a> <a href="first-mod.html">First mod · Первый мод</a> <a href="cosmetics.html">Cosmetic mod · Косметический мод</a> <a href="recipes.html">Authoring recipes</a> <a href="packaging.html">Package and install</a> <a href="modules.html">Module reference</a></nav><main><h1>Compatibility and multiplayer</h1>
-<h2>Supported distribution</h2><p>The cooking workflow supports Windows content-only Game Features.
+<h2>Supported distribution</h2><p>The Windows ModKit cooks content-only Game Features for Windows
+or Linux using the corresponding delivered base. Each exported package contains one platform.
 NativeSdk also provides headers and libraries for editor consumers. Runtime gameplay DLL mods
 are not part of this distribution.</p>
 <p>Console and dedicated-server builds require separate platform validation. Provider authentication
@@ -17,6 +18,13 @@ and DLC ownership also need testing with the intended accounts.</p>
 </tbody></table>
 <p>Lua API 1 keeps its four-argument handler. API 2 adds a fifth context argument with bounded plain values.
 Changing that context does not mutate the owner's data. See the saved-door example for the complete binding.</p>
+<p>Open the Lua Script asset and expand <strong>Test Event</strong>. Select the event tag your Blueprint sends,
+enter a number or text if your handler uses them, and start with <code>{{}}</code> in <strong>Starting State</strong>.
+For the API 2 door, add the same tag to <strong>Context</strong> with a Bool value of false.
+Click <strong>Run Test Event</strong>. The door returns one activation and emits 1 on that tag.
+Click <strong>Use Result as Input</strong>, change the Bool to true and run again. Expect two activations and a signal of 0.
+The preview displays interpreter errors and leaves the input available to correct and retry.
+Play in Editor to exercise the Blueprint that moves and saves the door.</p>
 <h2>Configured gameplay phases</h2><p>Install a Gameplay Phase Bindings component on GameState through
 Game Feature Add Components before starting the session. Ability classes provide their phase tags.
 Larger priorities override lower ones; different classes at equal highest priority reject the request.

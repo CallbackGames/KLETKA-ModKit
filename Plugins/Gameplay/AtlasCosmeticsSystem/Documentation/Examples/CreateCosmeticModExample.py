@@ -3,16 +3,11 @@
 import unreal
 
 
-def create_cosmetic_assets(plugin_name, content_id, slot_names, add_geometry, title, description):
-    folder = "/" + plugin_name + "/Characters/Cosmetics/ExampleOutfit"
-    names = ("B_ExampleCosmetic", "DA_ExampleCosmetic")
+def build_cosmetic(folder, names, slot_names, add_geometry, title, description):
     for name, role in zip(names, ("Visuals", "Definitions")):
         path = folder + "/" + role + "/" + name
         if unreal.EditorAssetLibrary.does_asset_exist(path) or unreal.find_object(None, path + "." + name):
             raise RuntimeError("Cosmetic starter destination already contains " + path)
-    feature = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
-    if feature is None or list(feature.get_editor_property("actions")):
-        raise RuntimeError("Cosmetic starter requires a new empty Game Feature Data.")
     # Use the public wardrobe slot when this SDK provides one.
     for slot_name in slot_names:
         slot = unreal.GameplayTag()
@@ -42,10 +37,20 @@ def create_cosmetic_assets(plugin_name, content_id, slot_names, add_geometry, ti
     presentation = unreal.AtlasPresentationEntry()
     presentation.set_editor_property("actor_part_class", actor.generated_class())
     definition.set_editor_property("presentations", [presentation])
+    return [*extra_assets, actor, definition]
+
+
+def create_cosmetic_assets(plugin_name, content_id, slot_names, add_geometry, title, description):
+    feature = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
+    if feature is None or list(feature.get_editor_property("actions")):
+        raise RuntimeError("Cosmetic starter requires a new empty Game Feature Data.")
+    assets = build_cosmetic("/" + plugin_name + "/Characters/Cosmetics/ExampleOutfit",
+                           ("B_ExampleCosmetic", "DA_ExampleCosmetic"), slot_names, add_geometry, title, description)
+    definition = assets[-1]
     action = unreal.new_object(unreal.AtlasGameFeatureAction_AddModCosmetics, outer=feature)
     action.set_editor_property("cosmetics", [definition])
     feature.set_editor_property("actions", [action])
-    assets = [*extra_assets, actor, definition, feature]
+    assets.append(feature)
     for asset in assets:
         if not unreal.EditorAssetLibrary.save_loaded_asset(asset, only_if_is_dirty=False):
             raise RuntimeError("Could not save " + asset.get_path_name())
@@ -78,6 +83,12 @@ def add_marker(actor, folder):
     marker.set_editor_property("relative_location", unreal.Vector(0, 0, 175))
     marker.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
     return []
+
+
+def draft_addition(folder, name):
+    return build_cosmetic(folder, ("B_" + name, "DA_" + name),
+                          ("AccountEconomy.Equipment.Slot.Head", "Cosmetic.Slot.Default"), add_marker, name,
+                          "Replace the marker and fit its attachment to your character.")
 
 
 def populate_template(plugin_name, content_id):

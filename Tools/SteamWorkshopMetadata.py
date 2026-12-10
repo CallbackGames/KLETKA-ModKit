@@ -11,7 +11,32 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import time
+
+
+def tag_selection(requested, catalog):
+    allowed = {value.casefold(): value for value in catalog}
+    tags = {allowed[value.casefold()] for value in requested if value.casefold() in allowed}
+    return tags, sorted({value for value in requested if value.casefold() not in allowed})
+
+
+def managed_change(current, requested, metadata, key):
+    previous = metadata.get(key, [])
+    if not isinstance(previous, list) or not all(isinstance(value, str) for value in previous):
+        raise ValueError('Invalid Workshop/mod.io ownership metadata: ' + key)
+    previous = set(previous)
+    add = requested - current
+    remove = (previous - requested) & current
+    owned = add | (previous & requested)
+    return add, remove, owned
+
+
+def set_managed(metadata, key, values):
+    if values:
+        metadata[key] = sorted(values)
+    else:
+        metadata.pop(key, None)
 
 
 def bind_manifest(manifest, provider, item):
@@ -34,6 +59,41 @@ def bind_manifest(manifest, provider, item):
     return result
 
 
+def release_reference(provider, item, platform):
+    return dict(provider=provider, providerId=str(item), platformKey=platform,
+                bPreferred=provider == 'ModIo', bApprovedForPublic=False, bSupportsAutoInstall=True)
+
+
+def release_hints(data, provider, item):
+    hints = list(data.get('AutomaticReleaseReferences', []))
+    if provider == 'ModIo':
+        hints += [release_reference(provider, item, target) for target in data.get('SharedModIoPlatforms', [])]
+    return hints
+
+
+def hint_ids(data, provider, item):
+    return sorted(f"{hint['platformKey']}:{hint['provider']}:{hint['providerId']}" for hint in release_hints(data, provider, item))
+
+
+def delivery_manifest(manifest, data, provider, item, *, without_hints=False):
+    result = bind_manifest(manifest, provider, item)
+    package = result['package']
+    targets = set(package.get('releaseArtifactHashes', {})) - set(package['artifacts'])
+    refs = package['providerReferences']
+    for hint in release_hints(data, provider, item):
+        target, store, identity = hint['platformKey'], hint['provider'], str(hint['providerId'])
+        if (target not in targets or store not in ('ModIo', 'SteamWorkshop') or not identity.isascii()
+                or not identity.isdecimal() or not 0 < int(identity) < 2**64 or hint != release_reference(store, identity, target)):
+            raise ValueError('Invalid generated cross-platform store reference.')
+        if hint in refs:
+            refs.remove(hint)
+        if not without_hints:
+            refs.append(hint)
+    if without_hints:
+        package.pop('releaseArtifactHashes', None)
+    return result
+
+
 def bind_bundle(bundle, data, item):
     if data['Provider'] != 'SteamWorkshop' or not item: raise ValueError('A Steam Workshop item is required.')
     path = bundle/'Package/ams_manifest.json'
@@ -41,7 +101,7 @@ def bind_bundle(bundle, data, item):
         raise ValueError('Prepared manifest changed before binding the returned item ID.')
     manifest = json.loads(path.read_text(encoding='utf-8-sig'))
     if manifest['contentId'] != data['ContentId']: raise ValueError('Prepared mod identity changed.')
-    bound = bind_manifest(manifest,'SteamWorkshop',item)
+    bound = delivery_manifest(manifest, data, 'SteamWorkshop', item)
     changed = bound != manifest
     if changed:
         temporary = bundle/'bound-manifest.json'
@@ -54,12 +114,46 @@ def bind_bundle(bundle, data, item):
     (bundle/'binding-result.json').write_text(json.dumps(dict(Changed=changed,PublishedFileId=str(item)))+'\n',encoding='utf-8')
 
 
+def release_fingerprint(bundle, data, provider, item):
+    manifest = json.loads((bundle / 'Package/ams_manifest.json').read_text(encoding='utf-8-sig'))
+    manifest = delivery_manifest(manifest, data, provider, item, without_hints=True)
+    files = dict(data['Files'])
+    files['ams_manifest.json'] = hashlib.sha256(json.dumps(manifest, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    return hashlib.sha256(json.dumps(files, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+def matches_legacy_workshop_digest(bundle, data, recorded):
+    """Prove the old byte-level record before enriching the first multi-platform release."""
+    manifest = json.loads((bundle / 'Package/ams_manifest.json').read_text(encoding='utf-8-sig'))
+    if not manifest['package'].get('releaseArtifactHashes'):
+        return False
+    own = next(iter(manifest['package']['artifacts'].values()))
+    manifest = delivery_manifest(manifest, data, 'SteamWorkshop', own['providerId'], without_hints=True)
+    files = dict(data['Files'])
+    for ascii_only in (True, False):
+        text = json.dumps(manifest, indent=2, ensure_ascii=ascii_only) + '\n'
+        for newline in ('\n', '\r\n'):
+            files['ams_manifest.json'] = hashlib.sha256(text.replace('\n', newline).encode()).hexdigest()
+            candidate = hashlib.sha256(json.dumps(files, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+            if recorded == candidate:
+                return True
+    return False
+
+
 class UpdateResult(c.Structure):
     _fields_ = [('result', c.c_int), ('agreement', c.c_bool), ('item', c.c_uint64)]
 
 
 class CreateResult(c.Structure):
     _fields_ = [('result', c.c_int), ('item', c.c_uint64), ('agreement', c.c_bool)]
+
+
+class DependencyResult(c.Structure):
+    _fields_ = [('result', c.c_int), ('parent', c.c_uint64), ('child', c.c_uint64)]
+
+
+class StringArray(c.Structure):
+    _fields_ = [('strings', c.POINTER(c.c_char_p)), ('count', c.c_int32)]
 
 
 class QueryResult(c.Structure):
@@ -113,6 +207,14 @@ class Steam:
         bind('SteamAPI_ISteamUGC_SubmitItemUpdate', u64, ptr, u64, c.c_char_p)
         bind('SteamAPI_ISteamUGC_CreateQueryUGCDetailsRequest', u64, ptr, c.POINTER(u64), u32)
         bind('SteamAPI_ISteamUGC_SetReturnMetadata', flag, ptr, u64, flag)
+        bind('SteamAPI_ISteamUGC_SetReturnChildren', flag, ptr, u64, flag)
+        bind('SteamAPI_ISteamUGC_GetQueryUGCChildren', flag, ptr, u64, u32, c.POINTER(u64), u32)
+        bind('SteamAPI_ISteamUGC_GetQueryUGCNumTags', u32, ptr, u64, u32)
+        bind('SteamAPI_ISteamUGC_GetQueryUGCTag', flag, ptr, u64, u32, u32, ptr, u32)
+        bind('SteamAPI_ISteamUGC_SetItemTags', flag, ptr, u64, c.POINTER(StringArray), flag)
+        for operation in ('AddDependency', 'RemoveDependency'):
+            bind('SteamAPI_ISteamUGC_' + operation, u64, ptr, u64, u64)
+        bind('SteamAPI_ISteamUGC_GetItemUpdateProgress', c.c_int, ptr, u64, c.POINTER(u64), c.POINTER(u64))
         bind('SteamAPI_ISteamUGC_SetAllowCachedResponse', flag, ptr, u64, u32)
         bind('SteamAPI_ISteamUGC_SendQueryUGCRequest', u64, ptr, u64)
         bind('SteamAPI_ISteamUGC_GetQueryUGCMetadata', flag, ptr, u64, u32, ptr, u32)
@@ -146,9 +248,10 @@ class Steam:
             if value is None: os.environ.pop(key, None)
             else: os.environ[key] = value
 
-    def wait(self, call, cls, callback, timeout=120):
+    def wait(self, call, cls, callback, timeout=120, progress=None):
         if not call: raise RuntimeError('Steam rejected the asynchronous request.')
         deadline = time.monotonic() + timeout; failed = c.c_bool()
+        last_progress = (0, 0)
         while time.monotonic() < deadline:
             self.call('RunCallbacks')
             if self.call('ISteamUtils_IsAPICallCompleted', self.utils, call, c.byref(failed)):
@@ -157,38 +260,69 @@ class Steam:
                     raise RuntimeError('Steam could not complete the metadata request.')
                 if value.result != 1: raise RuntimeError('Steam metadata operation failed: EResult=' + str(value.result))
                 return value
+            if progress is not None:
+                position = progress()
+                if position > last_progress:
+                    last_progress = position
+                    deadline = time.monotonic() + timeout
             time.sleep(.05)
+        if progress is not None:
+            raise TimeoutError(f'Workshop upload stalled for {timeout}s at stage {last_progress[0]}, {last_progress[1]} bytes. Retry the same item.')
         raise TimeoutError('Steam metadata operation timed out; keep this bundle and retry the same item.')
 
     def query(self, item):
         return self.inspect_item(item)[0]
 
     def inspect_item(self, item):
+        record = self.item_record(item)
+        return record['metadata'], record['visibility']
+
+    def item_record(self, item, *, owner=True, catalog=False):
         identity = c.c_uint64(item)
         handle = self.call('ISteamUGC_CreateQueryUGCDetailsRequest', self.ugc, c.byref(identity), 1)
         if handle == 2**64-1: raise RuntimeError('Steam could not create the item query.')
         try:
             if not self.call('ISteamUGC_SetReturnMetadata', self.ugc, handle, True) or not self.call('ISteamUGC_SetAllowCachedResponse', self.ugc, handle, 0):
                 raise RuntimeError('Steam cannot query fresh item metadata.')
+            if catalog and not self.call('ISteamUGC_SetReturnChildren', self.ugc, handle, True):
+                raise RuntimeError('Steam cannot query Workshop dependencies.')
             result = self.wait(self.call('ISteamUGC_SendQueryUGCRequest', self.ugc, handle), QueryResult, 3401)
             if result.handle != handle or result.returned != 1: raise RuntimeError('Workshop item is unavailable to this Steam account.')
             details = ItemDetails()
             if not self.call('ISteamUGC_GetQueryUGCResult', self.ugc, handle, 0, c.byref(details)):
                 raise RuntimeError('Steam could not read item visibility and ownership.')
             if (details.result != 1 or details.item != item or details.consumer_app != self.app_id
-                    or details.owner != self.user_id):
+                    or (owner and details.owner != self.user_id)):
                 raise ValueError('The selected Workshop item must belong to this game and the signed-in owner.')
             buffer = c.create_string_buffer(5000)
+            record = dict(metadata=None, visibility=details.visibility, banned=bool(details.banned))
+            if catalog:
+                tags = set()
+                for index in range(self.call('ISteamUGC_GetQueryUGCNumTags', self.ugc, handle, 0)):
+                    if not self.call('ISteamUGC_GetQueryUGCTag', self.ugc, handle, 0, index, buffer, len(buffer)):
+                        raise RuntimeError('Steam could not read all existing tags.')
+                    tags.add(buffer.value.decode('utf-8'))
+                children = (c.c_uint64 * details.children)()
+                if children and not self.call('ISteamUGC_GetQueryUGCChildren', self.ugc, handle, 0, children, len(children)):
+                    raise RuntimeError('Steam could not read all existing dependencies.')
+                record.update(tags=tags, dependencies={str(value) for value in children})
             if not self.call('ISteamUGC_GetQueryUGCMetadata', self.ugc, handle, 0, buffer, len(buffer)) or not buffer.value:
-                return None, details.visibility
+                return record
             try:
-                return json.loads(buffer.value.decode('utf-8')), details.visibility
+                record['metadata'] = json.loads(buffer.value.decode('utf-8'))
+                return record
             except (ValueError, UnicodeError) as error:
                 raise ValueError('This Workshop item has non-Atlas metadata. Select your own matching mod item or create a new private item; no update was made.') from error
         finally: self.call('ISteamUGC_ReleaseQueryUGCRequest', self.ugc, handle)
 
     def create(self):
         return self.wait(self.call('ISteamUGC_CreateItem',self.ugc,self.app_id,0),CreateResult,3403)
+
+    def change_dependency(self, parent, child, add):
+        name, callback = ('AddDependency', 3412) if add else ('RemoveDependency', 3413)
+        result = self.wait(self.call('ISteamUGC_' + name, self.ugc, parent, child), DependencyResult, callback)
+        if (result.parent, result.child) != (parent, child):
+            raise RuntimeError('Steam returned a different dependency.')
 
     def update(self, item, metadata, payload=None):
         handle = self.call('ISteamUGC_StartItemUpdate', self.ugc, self.app_id, item)
@@ -199,7 +333,14 @@ class Steam:
                 'ISteamUGC_AddItemKeyValueTag', self.ugc, handle, b'atlas_content_id', content_id.encode('utf-8')):
             raise RuntimeError('Steam rejected the searchable cross-store content identity. Nothing was submitted.')
         if payload:
-            fields={'Title':payload['Title'],'Description':payload['Description'],'Content':payload['Package']}
+            if 'StoreTags' in payload:
+                encoded = [tag.encode('utf-8') for tag in payload['StoreTags']]
+                values = (c.c_char_p * len(encoded))(*encoded)
+                tags = StringArray(values, len(values))
+                if not self.call('ISteamUGC_SetItemTags', self.ugc, handle, c.byref(tags), False):
+                    raise RuntimeError('Steam rejected the Workshop tags.')
+            fields = {key: payload[source] for key, source in
+                      [('Title', 'Title'), ('Description', 'Description'), ('Content', 'Package')] if source in payload}
             if payload.get('PreviewPath'): fields['Preview']=payload['PreviewPath']
             for field,value in fields.items():
                 if not self.call('ISteamUGC_SetItem'+field,self.ugc,handle,str(value).encode('utf-8')):
@@ -207,7 +348,11 @@ class Steam:
             if payload.get('SetPrivate') and not self.call('ISteamUGC_SetItemVisibility',self.ugc,handle,2):
                 raise RuntimeError('Steam could not set Private visibility. Nothing was submitted.')
         notes = (payload.get('Changelog') if payload else None) or 'Atlas release metadata'
-        result = self.wait(self.call('ISteamUGC_SubmitItemUpdate', self.ugc, handle, notes.encode('utf-8')), UpdateResult, 3404)
+        def progress():
+            processed, total = c.c_uint64(), c.c_uint64()
+            stage = self.call('ISteamUGC_GetItemUpdateProgress', self.ugc, handle, c.byref(processed), c.byref(total))
+            return stage, processed.value
+        result = self.wait(self.call('ISteamUGC_SubmitItemUpdate', self.ugc, handle, notes.encode('utf-8')), UpdateResult, 3404, progress=progress)
         if result.item != item: raise RuntimeError('Steam returned a different Workshop item.')
         if result.agreement: raise RuntimeError('Accept the Steam Workshop agreement on the item page, then retry this same bundle.')
 
@@ -219,26 +364,97 @@ def workshop_platform(data):
     return platforms[0]
 
 
-def finalize(client, item, content_id, version, check_only=False, platform='windows'):
+def verified_dependencies(client, data, platform):
+    dependencies = set()
+    for identity, child in data.get('StoreDependencies', {}).items():
+        record = client.item_record(int(child), owner=False)
+        metadata = record['metadata'] or {}
+        if (identity.casefold() == data['ContentId'].casefold() or
+                str(metadata.get('content_id', '')).casefold() != identity.casefold() or
+                metadata.get('ams_platform', 'windows') != platform or record['banned']):
+            raise ValueError(f'Workshop dependency {identity} does not match item {child} for {platform}.')
+        dependencies.add(str(child))
+    return dependencies
+
+
+def publish_metadata(client, item, expected, data, payload, dependencies):
+    desired, skipped = tag_selection(data.get('CreatorTags', []), data.get('CatalogTags', []))
+    if not (desired or dependencies or 'ams_managed_tags' in expected or 'ams_managed_dependencies' in expected):
+        if payload:
+            client.update(item, expected, payload)
+        else:
+            client.update(item, expected)
+        return skipped
+    before = client.item_record(item, catalog=True)
+    if (before['metadata'] or {}).get('content_id', data['ContentId']) != data['ContentId']:
+        raise ValueError('Workshop item binding changed before upload.')
+    added, removed, owned = managed_change(before['tags'], desired, expected, 'ams_managed_tags')
+    wanted_tags = (before['tags'] - removed) | added
+    payload = dict(payload or {})
+    if added or removed:
+        payload['StoreTags'] = sorted(wanted_tags)
+    set_managed(expected, 'ams_managed_tags', owned)
+    if data.get('DependencyWarnings'):
+        dependencies.update(before['dependencies'] & set(expected.get('ams_managed_dependencies', [])))
+    add, remove, owned = managed_change(before['dependencies'], dependencies, expected, 'ams_managed_dependencies')
+    pending = dict(expected)
+    set_managed(pending, 'ams_managed_dependencies', owned | remove)
+    client.update(item, pending, payload)
+    for child in sorted(add):
+        client.change_dependency(item, int(child), True)
+    for child in sorted(remove):
+        client.change_dependency(item, int(child), False)
+    current = client.item_record(item, catalog=True)
+    if (current['tags'] != wanted_tags or current['dependencies'] != ((before['dependencies'] - remove) | add)):
+        raise RuntimeError('Workshop tag or dependency readback differs. Retry the same item.')
+    set_managed(expected, 'ams_managed_dependencies', owned)
+    if pending != expected:
+        client.update(item, expected)
+    return skipped
+
+
+def check_release_bytes(bundle, data, item, previous, expected):
+    fingerprint = hashlib.sha256(json.dumps(data['Files'], sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    content = release_fingerprint(bundle, data, 'SteamWorkshop', item)
+    hints = hint_ids(data, 'SteamWorkshop', item)
+    if previous and previous.get('ams_version') == data['Version']:
+        if not set(previous.get('ams_release_hints', [])) <= set(hints):
+            raise ValueError('Increment the Workshop version before removing or replacing published cross-platform bindings.')
+        recorded = previous.get('ams_payload_sha256')
+        same = (recorded == fingerprint or
+                (re.fullmatch('[a-f0-9]{64}', str(recorded)) and previous.get('ams_release_content_sha256') == content) or
+                matches_legacy_workshop_digest(bundle, data, recorded))
+        if not same and (data.get('Visibility') == 'Preserve' or recorded):
+            raise ValueError('Increment the version before replacing the bytes of a Workshop release.')
+    expected.update(ams_payload_sha256=fingerprint, ams_release_content_sha256=content)
+    set_managed(expected, 'ams_release_hints', hints)
+
+
+def finalize(client, item, content_id, version, check_only=False, platform='windows', data=None, bundle=None):
     current = client.query(item) if item else None
     if current and (not isinstance(current, dict) or current.get('content_id') != content_id):
         raise ValueError('Existing Workshop metadata belongs to another content ID; no update was made.')
     if current and current.get('ams_platform', 'windows') != platform:
         raise ValueError('This Workshop item is for another platform. Use a separate Workshop item.')
+    data = data or dict(ContentId=content_id)
+    dependencies = verified_dependencies(client, data, platform)
+    expected = dict(current or {}, content_id=content_id, ams_version=version)
+    if platform != "windows": expected["ams_platform"] = platform
+    if item and bundle is not None:
+        check_release_bytes(bundle, data, item, current, expected)
     if check_only: return {'Status': 'steam-account-and-target-checked'}
     if not item: raise ValueError('A published Workshop item ID is required.')
-    expected = dict(content_id=content_id, ams_version=version)
-    if platform != "windows": expected["ams_platform"] = platform
-    client.update(item, expected)
+    skipped = publish_metadata(client, item, expected, data, None, dependencies)
     if client.query(item) != expected:
         raise RuntimeError('Workshop metadata readback differs. Publication is unconfirmed; retry the same item.')
-    return dict(Status='upload-metadata-verified', PublishedFileId=str(item), Metadata=expected,
+    return dict(Status='upload-metadata-verified', PublishedFileId=str(item), Metadata=expected, SkippedTags=skipped,
                 GameplayAcceptance='requires-fresh-download-and-playtest')
 
 
 def upload(client, bundle, data):
     if data.get('Provider') != 'SteamWorkshop': raise ValueError('This is not a Workshop bundle.')
     platform = workshop_platform(data)
+    dependencies = verified_dependencies(client, data, platform)
     package=(bundle/'Package').resolve()
     actual={p.relative_to(package).as_posix() for p in package.rglob('*') if p.is_file()}
     if actual != set(data['Files']): raise ValueError('Upload file membership changed. Prepare a new bundle.')
@@ -284,19 +500,20 @@ def upload(client, bundle, data):
     if not preserve and visibility != 2 and not new_now:
         raise ValueError('Use Update Existing Release to update an item that is not private.')
     bind_bundle(bundle,data,item)
-    expected=dict(content_id=data['ContentId'],ams_version=data['Version'])
-    fingerprint = hashlib.sha256(json.dumps(data['Files'], sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    expected=dict(metadata or {}, content_id=data['ContentId'],ams_version=data['Version'])
     expected['ams_platform'] = platform
-    expected['ams_payload_sha256'] = fingerprint
-    if preserve and metadata and metadata.get('ams_version') == data['Version'] and metadata.get('ams_payload_sha256') != fingerprint:
-        raise ValueError('Increment the version before replacing the bytes of a Workshop release.')
+    check_release_bytes(bundle, data, item, metadata, expected)
     payload=dict(data,SetPrivate=new_now,Package=str(package),PreviewPath=str(package/data['Preview']) if data.get('Preview') else '')
-    client.update(item,expected,payload)
-    actual, final_visibility = client.inspect_item(item)
+    skipped = publish_metadata(client, item, expected, data, payload, dependencies)
+    record = client.item_record(item)
+    actual, final_visibility = record['metadata'], record['visibility']
     if actual != expected or final_visibility != (visibility if preserve else 2):
         raise RuntimeError('Workshop release metadata or visibility differs after upload. Inspect the existing item before retrying.')
     result=dict(Status='upload-metadata-verified',ContentId=data['ContentId'],PublishedFileId=str(item),
                 Url='https://steamcommunity.com/sharedfiles/filedetails/?id='+str(item),Visibility={0:'Public',1:'FriendsOnly',2:'Private',3:'Unlisted'}.get(final_visibility,str(final_visibility)),
+                SkippedTags=skipped, DependencyWarnings=data.get('DependencyWarnings', []),
+                ProviderStatus=('Workshop reports this item is banned' if record['banned']
+                                else 'Workshop metadata and file submission confirmed'),
                 GameplayAcceptance='requires-fresh-download-and-playtest')
     (bundle/'upload-result.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
     return result
@@ -327,10 +544,19 @@ def main():
     try:
         if args.upload:
             print(json.dumps(upload(client,args.bundle,data)));return
-        if args.require_private and int(args.item_id) and client.inspect_item(int(args.item_id))[1] != 2:
-            raise ValueError('Private upload requires a private Workshop item.')
-        result = finalize(client, int(args.item_id), data['ContentId'], data['Version'], args.check, workshop_platform(data))
+        if args.require_private and int(args.item_id):
+            metadata, visibility = client.inspect_item(int(args.item_id))
+            if visibility != 2:
+                raise ValueError('Private upload requires a private Workshop item.')
+            if metadata is None and data.get('ExistingItemId'):
+                raise ValueError('The selected Workshop item has no Atlas ContentId binding.')
+        result = finalize(client, int(args.item_id), data['ContentId'], data['Version'], args.check, workshop_platform(data), data, args.bundle)
         if not args.check:
+            record = client.item_record(int(args.item_id))
+            result.update(ContentId=data['ContentId'], Url='https://steamcommunity.com/sharedfiles/filedetails/?id='+args.item_id,
+                          Visibility={0: 'Public', 1: 'FriendsOnly', 2: 'Private', 3: 'Unlisted'}.get(record['visibility'], str(record['visibility'])),
+                          DependencyWarnings=data.get('DependencyWarnings', []),
+                          ProviderStatus='Workshop reports this item is banned' if record['banned'] else 'Workshop metadata confirmed after SteamCMD submission')
             (args.bundle/'steam-metadata-result.json').write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8')
         print(json.dumps(result))
     finally: client.close()

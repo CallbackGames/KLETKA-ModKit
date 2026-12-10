@@ -7,9 +7,9 @@ from pathlib import Path
 
 def write_rig(path: Path, preset: str):
     """glTF units are metres, Y up. Each rigid segment is weighted to one articulated joint."""
-    biped = preset == "Ground Stalker (Biped)"
-    flying = preset == "Flying Hunter"
-    crawler = preset == "Wall Crawler"
+    biped = preset == "ground_biped"
+    flying = preset == "flying"
+    crawler = preset == "wall_crawler"
     height = 1.05 if biped else 0.6 if flying else 0.32 if crawler else 0.57
     nodes = [{"name": "Root"}]
     positions = [(0., 0., 0.)]

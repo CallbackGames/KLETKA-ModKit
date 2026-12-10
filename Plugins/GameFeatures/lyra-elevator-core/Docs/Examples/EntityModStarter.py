@@ -1,6 +1,7 @@
 # Copyright Callback LLP. All Rights Reserved.
 """Entity + public component + isolated playable floor. No private actor parents or base assets are edited."""
 import importlib.util
+import json
 from pathlib import Path
 import unreal
 
@@ -115,7 +116,7 @@ def author_familiar(blueprint):
     g.compile()
 
 
-def author_boss(blueprint):
+def author_boss(blueprint, quest_id, victory_event):
     """Two health-driven phases; death closes the encounter once on authority."""
     g = ExampleGraph(blueprint)
     encounter = g.member("Encounter")
@@ -161,7 +162,19 @@ def author_boss(blueprint):
     g.link(death_gate, "then", finish, "execute")
     g.link(encounter, "Encounter", finish, "self")
     g.value(finish, "Result", "Completed")
-    connect_loot_drop(g, g.branch(finish, finish))
+    drop = connect_loot_drop(g, g.branch(finish, finish))
+    game_state = g.call("/Script/Engine.GameplayStatics:GetGameState")
+    manager = g.call("/Script/AtlasQuestSystemRuntime.AtlasQuestBlueprintLibrary:FindQuestManagerOnActor")
+    g.link(game_state, "ReturnValue", manager, "QuestOwner")
+    ready = g.valid(drop, manager)
+    progress = g.action("MakeAtlasProgressEvent")
+    g.value(progress, "EventTag", victory_event.export_text())
+    g.value(progress, "TargetAssetId", quest_id.export_text())
+    g.value(progress, "Magnitude", "1.0")
+    submit = g.call("/Script/AtlasQuestSystemRuntime.AtlasQuestManagerComponent:SubmitProgressEvent")
+    g.link(ready, "then", submit, "execute")
+    g.link(manager, "ReturnValue", submit, "self")
+    g.link(progress, "AtlasProgressEvent", submit, "ProgressEvent")
     g.graph.add_comment_node("DA_ExampleBossEncounter owns the health threshold and destination phase. This graph supplies health samples and applies the boss's movement behavior, including after restore. Actual server NPC death closes the encounter once, then requests the loot owner's cached remainder. Restore/replication never requests a drop. Persist encounter, loot ledger and pickup state together.", unreal.Vector2D(-40, -110), unreal.Vector2D(1800, 100))
     g.compile()
 
@@ -172,6 +185,7 @@ def connect_loot_drop(g, previous):
     g.link(previous, "then", drop, "execute")
     g.link(loot, "DeathLoot", drop, "self")
     g.value(drop, "bIgnoreRemainingAmount", "false")
+    return drop
 
 
 def author_enemy_drop(blueprint):
@@ -183,10 +197,10 @@ def author_enemy_drop(blueprint):
 
 
 def create_creature(plugin_name, folder, preset):
-    choices = {"Ground Stalker (Biped)": unreal.AtlasNPCMovementPreset.GROUND,
-               "Ground Beast (Quadruped)": unreal.AtlasNPCMovementPreset.GROUND,
-               "Flying Hunter": unreal.AtlasNPCMovementPreset.FLYING,
-               "Wall Crawler": unreal.AtlasNPCMovementPreset.WALL_CRAWLER}
+    choices = {"ground_biped": unreal.AtlasNPCMovementPreset.GROUND,
+               "ground_quadruped": unreal.AtlasNPCMovementPreset.GROUND,
+               "flying": unreal.AtlasNPCMovementPreset.FLYING,
+               "wall_crawler": unreal.AtlasNPCMovementPreset.WALL_CRAWLER}
     if preset not in choices:
         raise ValueError(f"Unknown enemy preset {preset}")
     tool = importlib.util.spec_from_file_location("_training_rig", Path(__file__).with_name("EnemyTrainingRig.py"))
@@ -252,9 +266,22 @@ def create_creature(plugin_name, folder, preset):
     return assets + [material, animation, strike] + list(guard[0])
 
 
-def populate_entity(plugin_name, content_id, kind, preset="Ground Stalker (Biped)"):
+def populate_entity(plugin_name, content_id, kind, preset=None):
     if kind not in ("Enemy", "Familiar", "Boss", "WorldActor"):
         raise RuntimeError("Unknown entity starter: " + kind)
+    if preset is None:
+        preset = "all_boss_tiers" if kind == "Boss" else "ground_biped"
+    if kind == "Enemy":
+        descriptor = Path(__file__).resolve().parents[2] / "ElevatorCore.uplugin"
+        recipes = json.loads(descriptor.read_text(encoding="utf-8-sig"))["AtlasModTemplates"]["Templates"]
+        choices = next(recipe["StarterPresets"] for recipe in recipes if recipe["Id"] == "ElevatorCore.Enemy")
+        labels = {choice["Id"]: choice["Label"] for choice in choices}
+        # These labels were also the public keys in earlier SDKs.
+        legacy = {"Ground Stalker (Biped)": "ground_biped", "Ground Beast (Quadruped)": "ground_quadruped",
+                  "Flying Hunter": "flying", "Wall Crawler": "wall_crawler"}
+        preset = legacy.get(preset, preset)
+        if preset not in labels:
+            raise ValueError(f"Unknown enemy preset {preset}")
     folders = {"Enemy": "Characters/Enemies/ExampleEnemy", "Familiar": "Characters/Familiars/ExampleFamiliar",
                "Boss": "Characters/Bosses/ExampleBoss", "WorldActor": "World/Environment/Props/ExampleActor"}
     folder = "/" + plugin_name + "/" + folders[kind]
@@ -336,7 +363,7 @@ def populate_entity(plugin_name, content_id, kind, preset="Ground Stalker (Biped
         definition = tools.create_asset("DA_ExampleEnemy", folder, unreal.LeEnemyArchetypeDefinition, factory)
         if definition is None:
             raise RuntimeError("Could not create the enemy definition.")
-        definition.set_editor_property("display_name", preset)
+        definition.set_editor_property("display_name", labels[preset])
         definition.set_editor_property("display_description", "A hostile creature with editable movement, perception, animation and a montage-driven melee strike.")
         _, identity = component(actor, unreal.LeEnemyArchetypeComponent, "EnemyIdentity")
         identity.set_editor_property("archetype_definition", definition)
@@ -373,8 +400,6 @@ def populate_entity(plugin_name, content_id, kind, preset="Ground Stalker (Biped
         raise RuntimeError("Entity Blueprint does not compile.")
     if kind == "Familiar":
         author_familiar(actor)
-    elif kind == "Boss":
-        author_boss(actor)
     elif kind == "Enemy":
         author_enemy_drop(actor)
     defaults = unreal.get_default_object(actor.generated_class())
@@ -393,8 +418,10 @@ def populate_entity(plugin_name, content_id, kind, preset="Ground Stalker (Biped
         anchor = unreal.load_asset("/" + plugin_name + "/World/Floors/Regular/ExampleFloor/B_FloorLayout")
         _, point = component(anchor, unreal.AtlasActorPlacementComponent, "ExamplePlacement")
         point.set_editor_property("default_actor_class", actor.generated_class())
-        point.set_editor_property("allow_replacement", True)
-        point.set_editor_property("allow_removal", True)
+        # This specific actor reports the arena's victory. Independent additions remain available.
+        point.set_editor_property("required_for_progress", kind == "Boss")
+        point.set_editor_property("allow_replacement", kind != "Boss")
+        point.set_editor_property("allow_removal", kind != "Boss")
         point.set_editor_property("allow_additions", True)
         if not unreal.BlueprintEditorLibrary.compile_blueprint(anchor):
             raise RuntimeError("Floor placement Blueprint does not compile.")
@@ -403,7 +430,32 @@ def populate_entity(plugin_name, content_id, kind, preset="Ground Stalker (Biped
         cdo.set_editor_property("always_relevant", True)
         return unreal.LeFloorModAuthoringLibrary.create_example_floor_map(path, anchor.generated_class())
 
-    result = {"assets": []} if kind == "Enemy" else floor_recipe.populate_template(plugin_name, content_id, _create_map=create_map)
+    floor_preset = preset if kind == "Boss" else "endless"
+    result = {"assets": []} if kind == "Enemy" else floor_recipe.populate_template(plugin_name, content_id, floor_preset, _create_map=create_map)
+    if kind == "Boss":
+        quest_name = floor_recipe.quest_asset_name(plugin_name)
+        floor_folder = "/" + plugin_name + "/World/Floors/Regular/ExampleFloor/"
+        quest = unreal.load_asset(floor_folder + quest_name)
+        victory_event = unreal.GameplayTag()
+        if not victory_event.import_text('(TagName="Quest.Event.Example.BossDefeated")') or not unreal.GameplayTagLibrary.is_gameplay_tag_valid(victory_event):
+            raise RuntimeError("The boss arena's progress event is not registered.")
+        authoring = unreal.get_default_object(unreal.load_class(None, "/Script/AtlasContentEditor.AtlasPlaygroundAuthoringLibrary"))
+        configured = authoring.call_method("AddPlaygroundQuestObjective", (quest, victory_event,
+            "Defeat the arena boss: {Current}/{Target}", "DefeatArenaBoss", True))
+        failure = configured[-1] if isinstance(configured, tuple) else configured
+        if str(failure):
+            raise RuntimeError("Could not configure the arena objective: " + str(failure))
+        quest_defaults = unreal.get_default_object(quest.generated_class())
+        quest_defaults.set_editor_property("display_name", "Defeat the arena boss")
+        quest_defaults.set_editor_property("description", "Defeat the boss on this floor.")
+        quest_defaults.set_editor_property("contributor_scope", unreal.AtlasContributorScope.SESSION)
+        if not unreal.BlueprintEditorLibrary.compile_blueprint(quest):
+            raise RuntimeError("The boss arena quest does not compile.")
+        quest_id = unreal.PrimaryAssetId()
+        if not quest_id.import_text("AtlasQuestDefinition:" + quest.get_name()):
+            raise RuntimeError("Invalid boss arena quest identity.")
+        author_boss(actor, quest_id, victory_event)
+        assets.append(quest)
     feature = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
     if not feature and kind == "Enemy":
         factory = unreal.DataAssetFactory()

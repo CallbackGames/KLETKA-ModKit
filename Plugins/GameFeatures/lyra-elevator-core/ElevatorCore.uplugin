@@ -115,11 +115,209 @@
       ]
     }
   ],
+  "AtlasMeshVisualTargetRoots": [
+    "/"
+  ],
+  "AtlasEnemyAuthoring": {
+    "ArchetypeClass": "/Script/ElevatorCoreContent.LeEnemyArchetypeDefinition",
+    "ClientTest": "Docs/Examples/TestEnemyOnClient.py"
+  },
+  "AtlasPreviewWardrobe": {
+    "Body": "/ElevatorCore/Characters/Cosmetics/Hero_00/Visuals/Skeletal/SKMP_Hero_00_Body",
+    "Idle": "/Game/Characters/Player/Mannequin/Animations/Locomotion/Unarmed/MM_Unarmed_Idle_Ready",
+    "Walk": "/Game/Characters/Player/Mannequin/Animations/Locomotion/Unarmed/Walk/MM_Unarmed_Walk_Fwd"
+  },
   "AtlasModTemplates": {
     "SchemaVersion": 1,
+    "StarterPresetGroups": {
+      "RegularFloorPlacement": [
+        {
+          "Id": "all_regular",
+          "Label": "All regular tiers and Endless"
+        },
+        {
+          "Id": "campaign_tiers",
+          "Label": "Campaign and Turbo (tiers 1–3)"
+        },
+        {
+          "Id": "campaign_only",
+          "Label": "Campaign only (tiers 1–3)"
+        },
+        {
+          "Id": "turbo_only",
+          "Label": "Turbo only (tiers 1–3)"
+        },
+        {
+          "Id": "tier_one",
+          "Label": "Tier 1 (Campaign and Turbo)"
+        },
+        {
+          "Id": "tier_two",
+          "Label": "Tier 2 (Campaign and Turbo)"
+        },
+        {
+          "Id": "tier_three",
+          "Label": "Tier 3 (Campaign and Turbo)"
+        },
+        {
+          "Id": "endless",
+          "Label": "Endless only"
+        },
+        {
+          "Id": "existing_pool",
+          "Label": "Add to an existing bundle pool"
+        }
+      ]
+    },
     "Templates": [
       {
+        "Id": "ElevatorCore.ReadableNote",
+        "Category": "Quests & progression",
+        "Label": "Readable note",
+        "Description": "Write a new collectible note for the game's readable paper actors and journal.",
+        "Recipe": "Docs/Examples/CreateReadableNoteExample.py",
+        "SearchKeywords": [
+          "text",
+          "paper",
+          "journal",
+          "lore"
+        ],
+        "RequiredPlugins": [
+          "ElevatorCore",
+          "RoguelikeCore"
+        ],
+        "AssetPaths": [
+          "Progression/Journal/Gameplay/Notes"
+        ],
+        "NextSteps": [
+          "Open NDA_<plugin>_Note. Edit Name and Description. May Be Random opts this definition into the existing note picker's pool; Pickuppable enables collection.",
+          "Cook and activate the mod in a host game. Read a note on a floor. A random pickup can select other eligible notes."
+        ]
+      },
+      {
+        "Id": "ElevatorCore.PlayableCassette",
+        "Category": "Items & crafting",
+        "Label": "Playable cassette",
+        "Description": "Record a new tape for the elevator tape deck, with a collectible item and a shop offer.",
+        "Recipe": "Docs/Examples/CreatePlayableCassetteExample.py",
+        "SearchKeywords": [
+          "cassette",
+          "audio",
+          "music",
+          "radio",
+          "tape deck"
+        ],
+        "RequiredPlugins": [
+          "ElevatorCore",
+          "RoguelikeCore",
+          "AtlasInventorySystem",
+          "AtlasLootSystem"
+        ],
+        "AssetPaths": [
+          "Audio/Music/Radio",
+          "Audio/Music/Cassettes/S_ExampleRecording",
+          "Inventory/Upgrades/ExampleCassette/ID_ExampleCassette",
+          "Inventory/Upgrades/ExampleCassette/B_CassettePickup"
+        ],
+        "NextSteps": [
+          "Open DA_<plugin>_Track under Audio/Music/Radio. Set the title and artist, then assign your Sound Wave or Sound Cue. A three-tone recording is already linked.",
+          "Place B_CassettePickup on a floor or get the item from the default shop. Select the cassette in the quick bar, insert it into the elevator tape deck, select the track and turn on playback.",
+          "Adjust the cassette's shop offer in Game Feature Data > Add Shop Content."
+        ]
+      },
+      {
+        "Id": "ElevatorCore.BiomeSoundtrack",
+        "BaseTemplate": "CosmeticPack",
+        "NextSteps": [
+          "Choose the destination Biome ID in DA_BiomeSoundtrack and replace the example sound with your tracks.",
+          "Cook and activate the mod, then enter and leave the selected location to hear the music change."
+        ],
+        "Category": "Audio & music",
+        "Label": "Biome soundtrack",
+        "Description": "Choose a biome and assign its music tracks.",
+        "Recipe": "Docs/Examples/CreateBiomeSoundtrack.py",
+        "SearchKeywords": [
+          "music",
+          "audio",
+          "playlist",
+          "biome"
+        ],
+        "RequiredPlugins": [
+          "ElevatorCore"
+        ],
+        "AssetPaths": [
+          "Audio/Music/Biome/DA_BiomeSoundtrack",
+          "Audio/Music/Biome/S_BiomeSoundtrack"
+        ],
+        "AddToExisting": {
+          "Folder": "Audio/Music",
+          "Assets": [
+            "S_{name}",
+            "DA_{name}"
+          ],
+          "Action": {
+            "Class": "/Script/ElevatorCoreContent.LeGameFeatureAction_AddSoundtracks",
+            "Property": "soundtracks",
+            "Array": true
+          }
+        }
+      },
+      {
+        "Id": "ElevatorCore.RoomSoundtrack",
+        "BaseTemplate": "CosmeticPack",
+        "NextSteps": [
+          "Choose the room map in DA_RoomSoundtrack and replace the example sound with your tracks.",
+          "Cook and activate the mod, then enter and leave the selected location to hear the music change."
+        ],
+        "Category": "Audio & music",
+        "Label": "Room soundtrack",
+        "Description": "Choose a room and assign its music tracks.",
+        "Recipe": "Docs/Examples/CreateRoomSoundtrack.py",
+        "SearchKeywords": [
+          "music",
+          "audio",
+          "playlist",
+          "room"
+        ],
+        "RequiredPlugins": [
+          "ElevatorCore"
+        ],
+        "AssetPaths": [
+          "Audio/Music/Room/DA_RoomSoundtrack",
+          "Audio/Music/Room/S_RoomSoundtrack"
+        ],
+        "AddToExisting": {
+          "Folder": "Audio/Music",
+          "Assets": [
+            "S_{name}",
+            "DA_{name}"
+          ],
+          "Action": {
+            "Class": "/Script/ElevatorCoreContent.LeGameFeatureAction_AddSoundtracks",
+            "Property": "soundtracks",
+            "Array": true
+          }
+        }
+      },
+      {
         "Id": "ElevatorCore.NoteVisualPatch",
+        "SearchKeywords": [
+          "job application",
+          "paper",
+          "retexture",
+          "replace texture"
+        ],
+        "AddToExisting": {
+          "Folder": "World/Environment",
+          "Assets": [
+            "Definitions/DA_{name}"
+          ],
+          "Action": {
+            "Class": "/Script/AtlasCosmeticsSystemRuntime.AtlasGameFeatureAction_PatchMeshVisuals",
+            "Property": "replacements",
+            "Array": false
+          }
+        },
         "BaseTemplate": "CosmeticPack",
         "Category": "Cosmetics & UI",
         "Label": "Retexture notes and clipboards",
@@ -140,6 +338,26 @@
       },
       {
         "Id": "ElevatorCore.BodyOutfit",
+        "SearchKeywords": [
+          "skin",
+          "costume",
+          "suit",
+          "clothes",
+          "clothing",
+          "first person arms"
+        ],
+        "AddToExisting": {
+          "Folder": "Characters/Cosmetics",
+          "Assets": [
+            "Visuals/B_{name}",
+            "Definitions/DA_{name}"
+          ],
+          "Action": {
+            "Class": "/Script/AtlasCosmeticsSystemRuntime.AtlasGameFeatureAction_AddModCosmetics",
+            "Property": "cosmetics",
+            "Array": true
+          }
+        },
         "BaseTemplate": "CosmeticPack",
         "Category": "Cosmetics & UI",
         "Label": "KLETKA body outfit",
@@ -182,9 +400,15 @@
       },
       {
         "Id": "ElevatorCore.FloorBiome",
+        "StarterPresetGroup": "RegularFloorPlacement",
+        "SearchKeywords": [
+          "map",
+          "level",
+          "environment"
+        ],
         "Category": "Floors & biomes",
         "Label": "Floor and biome",
-        "Description": "Creates a public Le floor layout, starter map with navigation bounds, quest, floor bundle and biome. Registers Add Floor Content and the Endless slot without switching the current map.",
+        "Description": "Creates a public Le floor layout, starter map with navigation bounds, quest, floor bundle and biome. Choose which run modes, slot tiers or existing bundle pool can select the floor.",
         "Recipe": "Docs/Examples/CreateFloorModExample.py",
         "RequiredPlugins": [
           "ElevatorCore",
@@ -200,14 +424,49 @@
         "NextSteps": [
           "Open L_ExampleFloor. Keep exactly one Le Floor Layout root and cover walkable geometry with navigation bounds.",
           "Extend the mod-namespaced FloorQuest Blueprint in Quest Flow; the starter completes immediately. Preserve its published class name after release because it supplies the quest identity.",
-          "Add Floor Content registers the biome and Floor.Flow.Slot.Endless. Test selecting the biome, quest completion and a joining client before Cook & Publish."
+          "Open Add Floor Content to edit the generated placements. Set Target Profile ID on a slot to limit it to one run profile. Test selecting the biome, quest completion and a joining client before Cook & Publish."
+        ]
+      },
+      {
+        "Id": "ElevatorCore.ArenaMode",
+        "Category": "Game modes",
+        "Label": "Playable game mode with procedural level",
+        "SearchKeywords": [
+          "mode",
+          "challenge",
+          "custom rules",
+          "seed",
+          "generator",
+          "arena"
+        ],
+        "Description": "Create a standalone flight course with a launch card, entry map, seeded obstacles and an editable goal. Choose another pawn in the generated Experience to change how players move.",
+        "Recipe": "Docs/Examples/CreateArenaMode.py",
+        "RequiredPlugins": [
+          "AtlasGameplayExperienceFramework"
+        ],
+        "AssetPaths": [
+          "Experiences/Modes/Arena/B_ModeRules",
+          "Experiences/Modes/Arena/B_ModeLayout"
+        ],
+        "NextSteps": [
+          "Open your generated L_ entry map and press Play. Fly through the barriers to reach the finish beacon.",
+          "Edit B_ModeRules to change what happens when a player reaches the goal. Edit B_ModeLayout or the placed actor’s Layout Seed to change generation.",
+          "Edit the Launch_ asset to name the mode, then cook and select its launch card in the game's session setup."
         ]
       },
       {
         "Id": "ElevatorCore.SentencePerk",
+        "SearchKeywords": [
+          "perk",
+          "passive",
+          "ability",
+          "sentence",
+          "upgrade",
+          "buff"
+        ],
         "Category": "Perks & curses",
         "Label": "Perk and ability",
-        "Description": "Creates a sentence perk, its server ability and Add Perk Content registration. The starter logs activation and ends; add your gameplay before End Ability.",
+        "Description": "Create a sentence perk that grants 15 extra maximum health while active. Its ability applies and removes the bonus automatically.",
         "Recipe": "Docs/Examples/CreatePerkModExample.py",
         "RequiredPlugins": [
           "ElevatorCore",
@@ -216,16 +475,23 @@
         ],
         "AssetPaths": [
           "Progression/Perks/Sentence/ExamplePerk/GA_ExamplePerk",
+          "Progression/Perks/Sentence/ExamplePerk/GE_ExamplePerk",
           "Progression/Perks/Sentence/ExamplePerk/DA_ExamplePerk"
         ],
         "NextSteps": [
           "Edit DA_ExamplePerk presentation. Its Add Perk Content action targets Perk.Pool.Sentence.",
-          "Replace the diagnostic in GA_ExamplePerk with your perk gameplay. Preserve an explicit completion or cancellation path.",
+          "Edit the bonus in GE_ExamplePerk. Open GA_ExamplePerk to change when the effect starts and ends.",
           "Test selection, duplicate/upgrade behavior, a joining client and save/restore, then use Cook & Publish."
         ]
       },
       {
         "Id": "ElevatorCore.DungeonArchitectFloor",
+        "StarterPresetGroup": "RegularFloorPlacement",
+        "SearchKeywords": [
+          "procedural map",
+          "dungeon",
+          "level"
+        ],
         "Category": "Floors & biomes",
         "Label": "Dungeon Architect floor",
         "SortOrder": 110,
@@ -250,14 +516,32 @@
       },
       {
         "Id": "ElevatorCore.Enemy",
+        "SearchKeywords": [
+          "monster",
+          "creature",
+          "mob",
+          "opponent"
+        ],
         "Category": "Enemies & bosses",
         "Label": "Enemy",
         "OpenWorkflowOnCreate": true,
         "StarterPresets": [
-          "Ground Stalker (Biped)",
-          "Ground Beast (Quadruped)",
-          "Flying Hunter",
-          "Wall Crawler"
+          {
+            "Id": "ground_biped",
+            "Label": "Ground Stalker (Biped)"
+          },
+          {
+            "Id": "ground_quadruped",
+            "Label": "Ground Beast (Quadruped)"
+          },
+          {
+            "Id": "flying",
+            "Label": "Flying Hunter"
+          },
+          {
+            "Id": "wall_crawler",
+            "Label": "Wall Crawler"
+          }
         ],
         "Description": "Create a hostile creature, choose its body and movement, then open Enemy Setup to edit or playtest it.",
         "SortOrder": 130,
@@ -286,6 +570,11 @@
       },
       {
         "Id": "ElevatorCore.Familiar",
+        "SearchKeywords": [
+          "pet",
+          "companion",
+          "ally"
+        ],
         "Category": "Companions",
         "Label": "Familiar capability and test floor",
         "Description": "A replicated familiar claims the first overlapping player on the server and follows that PlayerState's current pawn.",
@@ -310,9 +599,39 @@
       },
       {
         "Id": "ElevatorCore.Boss",
+        "StarterPresets": [
+          {
+            "Id": "all_boss_tiers",
+            "Label": "All boss tiers (Campaign and Turbo)"
+          },
+          {
+            "Id": "campaign_boss_only",
+            "Label": "Campaign boss arenas only (tiers 1–3)"
+          },
+          {
+            "Id": "turbo_boss_only",
+            "Label": "Turbo boss arenas only (tiers 1–3)"
+          },
+          {
+            "Id": "boss_tier_one",
+            "Label": "Boss tier 1"
+          },
+          {
+            "Id": "boss_tier_two",
+            "Label": "Boss tier 2"
+          },
+          {
+            "Id": "boss_tier_three",
+            "Label": "Boss tier 3"
+          },
+          {
+            "Id": "endless_encounter",
+            "Label": "Endless (regular encounter)"
+          }
+        ],
         "Category": "Enemies & bosses",
         "Label": "Boss encounter and test floor",
-        "Description": "An editable combat NPC with two health-driven encounter phases, an authoritative trophy drop and a test floor.",
+        "Description": "Create a boss, arena, two health-driven phases and a victory objective. Choose the run modes and boss tiers that can select it.",
         "SortOrder": 132,
         "Recipe": "Docs/Examples/CreateBossModExample.py",
         "RequiredPlugins": [
@@ -498,8 +817,18 @@
       },
       {
         "Id": "ElevatorCore.Equipment",
+        "SearchKeywords": [
+          "new weapon",
+          "gun",
+          "rifle",
+          "firearm",
+          "shoot",
+          "magazine",
+          "ammo",
+          "equipment"
+        ],
         "Category": "Items & crafting",
-        "Label": "Equipment with player animations",
+        "Label": "Weapon with fire, reload and player animations",
         "SortOrder": 174,
         "Description": "Creates an equippable mod item with first- and third-person visuals, fire and reload actions, and a magazine using the published Boltspitter ammunition ID.",
         "Recipe": "Docs/Examples/CreateEquipmentModExample.py",

@@ -4,7 +4,7 @@ import importlib.util
 from pathlib import Path
 import unreal
 
-def populate_template(plugin_name, content_id):
+def populate_template(plugin_name, content_id, preset="endless"):
     if not all(hasattr(unreal, name) for name in ('LeDungeonArchitectAuthoringLibrary', 'LeDungeonArchitectFloorGenerationConfig', 'SnapMapAssetFactory')):
         raise RuntimeError('Install compatible Dungeon Architect, enable KLETKA Dungeon Architect Adapter, and restart the editor.')
     path = Path(__file__).with_name('CreateFloorModExample.py')
@@ -13,7 +13,7 @@ def populate_template(plugin_name, content_id):
     spec.loader.exec_module(module)
     def create_map(package_name, unused_layout_class):
         return unreal.LeDungeonArchitectAuthoringLibrary.create_example_map(package_name)
-    result = module.populate_template(plugin_name, content_id, _create_map=create_map)
+    result = module.populate_template(plugin_name, content_id, preset, _create_map=create_map)
     floor = unreal.load_asset('/' + plugin_name + '/World/Floors/Regular/ExampleFloor/DA_Floor')
     generation = unreal.new_object(unreal.LeFloorGenerationFragment, outer=floor)
     config = unreal.new_object(unreal.LeDungeonArchitectFloorGenerationConfig, outer=generation)
