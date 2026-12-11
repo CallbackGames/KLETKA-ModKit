@@ -3914,8 +3914,6 @@ Mesh	/Game/World/BuildingKits/ConstructionTools/PanelPieces/SM_PanelImport_Panel
 Mesh	/Game/World/BuildingKits/ConstructionTools/PanelPieces/SM_PanelImport_Panel_1x1_C_TwoSidedBevel.SM_PanelImport_Panel_1x1_C_TwoSidedBevel
 Mesh	/Game/World/BuildingKits/ConstructionTools/Visuals/StaticMeshes/SM_StairStep.SM_StairStep
 Mesh	/Game/World/BuildingKits/ConstructionTools/Visuals/StaticMeshes/SM_StairStep100.SM_StairStep100
-Mesh	/GastronomCore/Art/Environment/Skybox/SM_GS_YRoof_SkyShell_01_02.SM_GS_YRoof_SkyShell_01_02
-Mesh	/GastronomCore/Art/Environment/Skybox/SM_LunaparkShell.SM_LunaparkShell
 Mesh	/GastronomCore/Characters/Bosses/Abracadabius/Visuals/Skeletal/SKM_Abracadabius.SKM_Abracadabius
 Mesh	/GastronomCore/Characters/Enemies/Butcher/Visuals/Skeletal/SKM_Butcher.SKM_Butcher
 Mesh	/GastronomCore/Characters/Enemies/Butcher/Visuals/StaticMeshes/SM_ButcherHook.SM_ButcherHook
@@ -3939,6 +3937,8 @@ Mesh	/GastronomCore/Inventory/Weapons/Skalka/Visuals/StaticMeshes/SM_Skalka.SM_S
 Mesh	/GastronomCore/Marketplace/HorrorHospital/Cube_002.Cube_002
 Mesh	/GastronomCore/World/Environment/Architecture/BrokenFence/Visuals/StaticMeshes/SM_BrokenFence1.SM_BrokenFence1
 Mesh	/GastronomCore/World/Environment/Architecture/BrokenFence/Visuals/StaticMeshes/SM_BrokenFence2.SM_BrokenFence2
+Mesh	/GastronomCore/World/Environment/Architecture/SM_GS_YRoof_SkyShell_01_02.SM_GS_YRoof_SkyShell_01_02
+Mesh	/GastronomCore/World/Environment/Architecture/SM_LunaparkShell.SM_LunaparkShell
 Mesh	/GastronomCore/World/Environment/Electronics/Visuals/SM_Speaker.SM_Speaker
 Mesh	/GastronomCore/World/Environment/Furnishings/CinemaChair/Visuals/StaticMeshes/SM_CinemaChair.SM_CinemaChair
 Mesh	/GastronomCore/World/Environment/Furnishings/CinemaScreen/ProjectionBeam/StaticMeshes/SM_GS_CinemaLightCone.SM_GS_CinemaLightCone
@@ -8148,8 +8148,6 @@ Slot	/Game/World/BuildingKits/ConstructionTools/PanelPieces/SM_PanelImport_Panel
 Slot	/Game/World/BuildingKits/ConstructionTools/PanelPieces/SM_PanelImport_Panel_1x1_C_TwoSidedBevel.SM_PanelImport_Panel_1x1_C_TwoSidedBevel	WorldGridMaterial	/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial
 Slot	/Game/World/BuildingKits/ConstructionTools/Visuals/StaticMeshes/SM_StairStep.SM_StairStep	WorldGridMaterial	/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial
 Slot	/Game/World/BuildingKits/ConstructionTools/Visuals/StaticMeshes/SM_StairStep100.SM_StairStep100	WorldGridMaterial	/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial
-Slot	/GastronomCore/Art/Environment/Skybox/SM_GS_YRoof_SkyShell_01_02.SM_GS_YRoof_SkyShell_01_02	Material_0	/Game/Materials/Surfaces/Planets/M_Space_TwoSided_Inst3.M_Space_TwoSided_Inst3
-Slot	/GastronomCore/Art/Environment/Skybox/SM_LunaparkShell.SM_LunaparkShell	CubeMaterial	/Game/Materials/Surfaces/Planets/M_Space_TwoSided_Inst3.M_Space_TwoSided_Inst3
 Slot	/GastronomCore/Characters/Bosses/Abracadabius/Visuals/Skeletal/SKM_Abracadabius.SKM_Abracadabius	Material_021	/GastronomCore/Characters/Bosses/Abracadabius/Visuals/Materials/MI_Abracadabius.MI_Abracadabius
 Slot	/GastronomCore/Characters/Enemies/Butcher/Visuals/Skeletal/SKM_Butcher.SKM_Butcher	butcher	/GastronomCore/Characters/Enemies/Butcher/Visuals/Materials/MI_Butcher.MI_Butcher
 Slot	/GastronomCore/Characters/Enemies/Butcher/Visuals/StaticMeshes/SM_ButcherHook.SM_ButcherHook	butcher	/GastronomCore/Characters/Enemies/Butcher/Visuals/Materials/MI_Butcher.MI_Butcher
@@ -8176,6 +8174,8 @@ Slot	/GastronomCore/World/Environment/Architecture/BrokenFence/Visuals/StaticMes
 Slot	/GastronomCore/World/Environment/Architecture/BrokenFence/Visuals/StaticMeshes/SM_BrokenFence1.SM_BrokenFence1	MID_MI_Pipe_01_210	/Game/Materials/Surfaces/M_metalextra.M_metalextra
 Slot	/GastronomCore/World/Environment/Architecture/BrokenFence/Visuals/StaticMeshes/SM_BrokenFence2.SM_BrokenFence2	MID_MI_Pipe_01_209	/Game/Materials/Surfaces/M_metalextra.M_metalextra
 Slot	/GastronomCore/World/Environment/Architecture/BrokenFence/Visuals/StaticMeshes/SM_BrokenFence2.SM_BrokenFence2	MID_MI_Pipe_01_210	/Game/Materials/Surfaces/M_metalextra.M_metalextra
+Slot	/GastronomCore/World/Environment/Architecture/SM_GS_YRoof_SkyShell_01_02.SM_GS_YRoof_SkyShell_01_02	Material_0	/Game/Materials/Surfaces/Planets/M_Space_TwoSided_Inst3.M_Space_TwoSided_Inst3
+Slot	/GastronomCore/World/Environment/Architecture/SM_LunaparkShell.SM_LunaparkShell	CubeMaterial	/Game/Materials/Surfaces/Planets/M_Space_TwoSided_Inst3.M_Space_TwoSided_Inst3
 Slot	/GastronomCore/World/Environment/Electronics/Visuals/SM_Speaker.SM_Speaker	Speaker	/GastronomCore/World/Environment/Electronics/Visuals/MI_Speaker.MI_Speaker
 Slot	/GastronomCore/World/Environment/Furnishings/CinemaChair/Visuals/StaticMeshes/SM_CinemaChair.SM_CinemaChair	Material_0	/GastronomCore/World/Environment/Furnishings/CinemaChair/Visuals/Materials/MI_CinemaChair.MI_CinemaChair
 Slot	/GastronomCore/World/Environment/Furnishings/CinemaScreen/ProjectionBeam/StaticMeshes/SM_GS_CinemaLightCone.SM_GS_CinemaLightCone	WorldGridMaterial	/GastronomCore/World/Environment/Furnishings/CinemaScreen/ProjectionBeam/Materials/M_GS_CinemaLightCone.M_GS_CinemaLightCone
@@ -10711,8 +10711,6 @@ TargetKind	/Game/World/BuildingKits/ConstructionTools/PanelPieces/SM_PanelImport
 TargetKind	/Game/World/BuildingKits/ConstructionTools/PanelPieces/SM_PanelImport_Panel_1x1_C_TwoSidedBevel.SM_PanelImport_Panel_1x1_C_TwoSidedBevel	StaticMesh
 TargetKind	/Game/World/BuildingKits/ConstructionTools/Visuals/StaticMeshes/SM_StairStep.SM_StairStep	StaticMesh
 TargetKind	/Game/World/BuildingKits/ConstructionTools/Visuals/StaticMeshes/SM_StairStep100.SM_StairStep100	StaticMesh
-TargetKind	/GastronomCore/Art/Environment/Skybox/SM_GS_YRoof_SkyShell_01_02.SM_GS_YRoof_SkyShell_01_02	StaticMesh
-TargetKind	/GastronomCore/Art/Environment/Skybox/SM_LunaparkShell.SM_LunaparkShell	StaticMesh
 TargetKind	/GastronomCore/Characters/Bosses/Abracadabius/Visuals/Skeletal/SKM_Abracadabius.SKM_Abracadabius	SkeletalMesh
 TargetKind	/GastronomCore/Characters/Enemies/Butcher/Visuals/Skeletal/SKM_Butcher.SKM_Butcher	SkeletalMesh
 TargetKind	/GastronomCore/Characters/Enemies/Butcher/Visuals/StaticMeshes/SM_ButcherHook.SM_ButcherHook	StaticMesh
@@ -10736,6 +10734,8 @@ TargetKind	/GastronomCore/Inventory/Weapons/Skalka/Visuals/StaticMeshes/SM_Skalk
 TargetKind	/GastronomCore/Marketplace/HorrorHospital/Cube_002.Cube_002	StaticMesh
 TargetKind	/GastronomCore/World/Environment/Architecture/BrokenFence/Visuals/StaticMeshes/SM_BrokenFence1.SM_BrokenFence1	StaticMesh
 TargetKind	/GastronomCore/World/Environment/Architecture/BrokenFence/Visuals/StaticMeshes/SM_BrokenFence2.SM_BrokenFence2	StaticMesh
+TargetKind	/GastronomCore/World/Environment/Architecture/SM_GS_YRoof_SkyShell_01_02.SM_GS_YRoof_SkyShell_01_02	StaticMesh
+TargetKind	/GastronomCore/World/Environment/Architecture/SM_LunaparkShell.SM_LunaparkShell	StaticMesh
 TargetKind	/GastronomCore/World/Environment/Electronics/Visuals/SM_Speaker.SM_Speaker	StaticMesh
 TargetKind	/GastronomCore/World/Environment/Furnishings/CinemaChair/Visuals/StaticMeshes/SM_CinemaChair.SM_CinemaChair	StaticMesh
 TargetKind	/GastronomCore/World/Environment/Furnishings/CinemaScreen/ProjectionBeam/StaticMeshes/SM_GS_CinemaLightCone.SM_GS_CinemaLightCone	StaticMesh
