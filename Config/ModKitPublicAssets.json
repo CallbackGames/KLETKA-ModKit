@@ -2426,6 +2426,36 @@
       "Source": "Build/ModKit/CookingBase/shipping-20261211-cl6685-b2343c21-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
       "Destination": "Releases/shipping-20261211-cl6685-b2343c21-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
       "Description": "Verified Linux Shipping cooking base for KLETKA CL 6685."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261211-cl6712-71c8cc89-win64/cooking-base.json",
+      "Destination": "Releases/shipping-20261211-cl6712-71c8cc89-win64/cooking-base.json",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 6712."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261211-cl6712-71c8cc89-win64/Windows/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261211-cl6712-71c8cc89-win64/Windows/AssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 6712."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261211-cl6712-71c8cc89-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261211-cl6712-71c8cc89-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 6712."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261211-cl6712-88474388-linux/cooking-base.json",
+      "Destination": "Releases/shipping-20261211-cl6712-88474388-linux/cooking-base.json",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 6712."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261211-cl6712-88474388-linux/Linux/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261211-cl6712-88474388-linux/Linux/AssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 6712."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261211-cl6712-88474388-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261211-cl6712-88474388-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 6712."
     }
   ]
 }

@@ -1,13 +1,13 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.38",
+  "ReleaseVersion": "0.1.0-rc.39",
   "PublicApiVersion": "0.8.0",
   "DistributionKind": "BlueprintBinary",
   "Engine": {
     "MajorMinor": "5.8",
     "Root": "K:/Programs/UE_5.8"
   },
-  "SourceManifestSha256": "c1a40ff5aabee2a7ab980fc16a30eb536f79802d2a5cd3e5ec40794cbf06b417",
+  "SourceManifestSha256": "0e90153ae3859ec037bbcce75a61bb30ad4674e3c86485049e1b8a79f46fc682",
   "ProjectDescriptorPolicy": {
     "Default": {
       "FileVersion": 3,
@@ -440,9 +440,9 @@
       "ElevatorCoreDungeonArchitect"
     ]
   },
-  "LatestSubmittedKletkaChange": 6686,
+  "LatestSubmittedKletkaChange": 6712,
   "RequireCleanSource": false,
-  "FileCount": 1190,
+  "FileCount": 1200,
   "Files": [
     {
       "Path": "Binaries/Win64/KLETKA_ModKitEditor.target",
@@ -541,8 +541,8 @@
     },
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasVehicles.dll",
-      "Size": 404992,
-      "Sha256": "c28a22c9638d363a7690b83f4f1791c76755a94e6a8e724c6d93d15202722a45"
+      "Size": 405504,
+      "Sha256": "000e5b637088ad022ef25828ca63303516506369480f1e206a312d77f652e71d"
     },
     {
       "Path": "Binaries/Win64/UnrealEditor.modules",
@@ -551,13 +551,13 @@
     },
     {
       "Path": "Build/ModKit/Generated/KletkaModKitPublicApiInventory.json",
-      "Size": 12684759,
-      "Sha256": "fab709ae6fd248dcc68234c180b99e448145eba36f2f72203c2802073933bb97"
+      "Size": 12686141,
+      "Sha256": "e8f6d1c511b183219a0b51ace1225080090d3af1b320b5b2dbdbaef8afb1cb07"
     },
     {
       "Path": "Build/ModKit/Generated/ModKitSourceInputs.json",
-      "Size": 741766,
-      "Sha256": "011a9ed249726e851fb0854d76b79e25eb0cec00c2857ad6a50b20bf7ff3c6b4"
+      "Size": 743466,
+      "Sha256": "8c362f394f0d0e8b41dd270a76116fc8f07f1e4cc4ee3c20124b0cfce9932e41"
     },
     {
       "Path": "Config/AtlasSaveHostCatalog.ini",
@@ -607,12 +607,12 @@
     {
       "Path": "Config/ModKitDistribution.json",
       "Size": 104136,
-      "Sha256": "c1a40ff5aabee2a7ab980fc16a30eb536f79802d2a5cd3e5ec40794cbf06b417"
+      "Sha256": "0e90153ae3859ec037bbcce75a61bb30ad4674e3c86485049e1b8a79f46fc682"
     },
     {
       "Path": "Config/ModKitPublicAssets.json",
-      "Size": 148046,
-      "Sha256": "68ad8b4ef7bb4011dad04c62d5a8fd49ee326412d5b32305b61eb4ce5befae12"
+      "Size": 149928,
+      "Sha256": "cfb4fee92032f9a6f41a12e399f3535a06b126a51f1a78f63103aedcaf4fc90b"
     },
     {
       "Path": "Config/ModKitPublishing.json",
@@ -1151,8 +1151,8 @@
     },
     {
       "Path": "Docs/Authoring/packaging.html",
-      "Size": 17661,
-      "Sha256": "3c43df2fd17b8ca391872ac8dc9ee10515d012996f74fbba9dc3a276027be3c7"
+      "Size": 17951,
+      "Sha256": "2e0cb8b09077f5984c4f486139a781ed58a7c1d78086129aa9bcb57bf90585fc"
     },
     {
       "Path": "Docs/Authoring/recipes.html",
@@ -1166,8 +1166,8 @@
     },
     {
       "Path": "Docs/Authoring/surface.json",
-      "Size": 93317,
-      "Sha256": "0d037160ea05609dc4eefce772ec72755a1520d2338fc0135be6572b9287856a"
+      "Size": 95585,
+      "Sha256": "35054a961c402981fea49470d1959d4d35c49ea4c2cbf778aaa6e82b2b9a814d"
     },
     {
       "Path": "Docs/Authoring/tasks.json",
@@ -1872,7 +1872,7 @@
     {
       "Path": "Plugins/GameFeatures/lyra-elevator-core/Binaries/Win64/UnrealEditor-ElevatorCoreContent.dll",
       "Size": 1649664,
-      "Sha256": "b42101f432f416521ca75988ba90b964f3fc5ecac92a86f65d6f35954738212f"
+      "Sha256": "3fcc536dab8e6ee5cfe3010c9624c7c4feeacbba09db2234fc525f8d815aaf18"
     },
     {
       "Path": "Plugins/GameFeatures/lyra-elevator-core/Binaries/Win64/UnrealEditor-ElevatorCoreContentEditor.dll",
@@ -5773,6 +5773,56 @@
       "Path": "Releases/shipping-20261211-cl6685-b2343c21-linux/Linux/NativeContracts.json",
       "Size": 7577676,
       "Sha256": "2c8ae3ed44e5016cd267b411d42fa87c46c0630e40552d018513b52fcbc1b957"
+    },
+    {
+      "Path": "Releases/shipping-20261211-cl6712-71c8cc89-win64/cooking-base.json",
+      "Size": 938,
+      "Sha256": "43e999d57fac9d78a36b02908d3277243a19cdd328ea2303509819774ef8f4af"
+    },
+    {
+      "Path": "Releases/shipping-20261211-cl6712-71c8cc89-win64/Windows/AssetRegistry.bin",
+      "Size": 5419080,
+      "Sha256": "c1d2d3b2044b7a240eceac19290445806bee16ae828acdc60dcb52e3b80adbae"
+    },
+    {
+      "Path": "Releases/shipping-20261211-cl6712-71c8cc89-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Size": 18989241,
+      "Sha256": "156f968757b2ed8e815a919bb459acba32f473a32c064b3663043a728d73640f"
+    },
+    {
+      "Path": "Releases/shipping-20261211-cl6712-71c8cc89-win64/Windows/ModCompatibility.json",
+      "Size": 8360562,
+      "Sha256": "6bb70a4941253c005bf46f5434b3bab01efe4c32b5885df2b260b8b0b9180d7a"
+    },
+    {
+      "Path": "Releases/shipping-20261211-cl6712-71c8cc89-win64/Windows/NativeContracts.json",
+      "Size": 7577956,
+      "Sha256": "497491175b5492e571cae1b8476cd6adc027ad9900f505287bd9ec4d07ed3c3b"
+    },
+    {
+      "Path": "Releases/shipping-20261211-cl6712-88474388-linux/cooking-base.json",
+      "Size": 930,
+      "Sha256": "7ecbdae7b77d9291d72de85c4e3629a8ef92dc0d52c5b9f7722557b313b4408a"
+    },
+    {
+      "Path": "Releases/shipping-20261211-cl6712-88474388-linux/Linux/AssetRegistry.bin",
+      "Size": 5419080,
+      "Sha256": "2ecf2f98fcf94f8bfb7220a54c4493b51707bd651aa5957773237652fd4e3b53"
+    },
+    {
+      "Path": "Releases/shipping-20261211-cl6712-88474388-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Size": 18989225,
+      "Sha256": "75e18851ccc9cef744ce03a59ead826e5c744d6defced4bb5e63d81078e7e6cd"
+    },
+    {
+      "Path": "Releases/shipping-20261211-cl6712-88474388-linux/Linux/ModCompatibility.json",
+      "Size": 8360562,
+      "Sha256": "5266e0ff2192f878ef0871ca85a7dff04a5ef9a63e5402186ccf5c4c246ce28f"
+    },
+    {
+      "Path": "Releases/shipping-20261211-cl6712-88474388-linux/Linux/NativeContracts.json",
+      "Size": 7577956,
+      "Sha256": "3b5ea6a73bb04112de61db0b417d5b4d66e402fd313dfbc45c660dd572d57842"
     },
     {
       "Path": "Releases/win64-modkit-068bdeacf72c/cooking-base.json",
