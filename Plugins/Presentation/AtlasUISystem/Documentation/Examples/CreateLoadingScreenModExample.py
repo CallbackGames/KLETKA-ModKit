@@ -3,11 +3,13 @@
 import unreal
 
 
-def populate_template(plugin_name, content_id):
-    folder = "/" + plugin_name + "/UI/Loading/ExampleScreen"
-    feature = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
-    if feature is None or list(feature.get_editor_property("actions")):
-        raise RuntimeError("Loading starter requires a new empty Game Feature Data.")
+def plan_addition(plugin_name, name):
+    folder = 'UI/Loading/' + name + '/'
+    return dict(assets=[folder + value for value in ['W_ExampleLoadingScreen', 'DA_ExampleLoadingScreen']])
+
+
+def draft_addition(plugin_name, name, content_id):
+    folder = '/' + plugin_name + '/UI/Loading/' + name
     for name in ("W_ExampleLoadingScreen", "DA_ExampleLoadingScreen"):
         if unreal.EditorAssetLibrary.does_asset_exist(folder + "/" + name):
             raise RuntimeError("Loading starter already exists: " + folder + "/" + name)
@@ -41,11 +43,25 @@ def populate_template(plugin_name, content_id):
     definition.set_editor_property("screen_id", content_id + ".loading.main")
     definition.set_editor_property("widget_class", blueprint.generated_class())
     definition.set_editor_property("weight", 1)
+    return [blueprint, definition]
+
+
+def addition_actions(feature, assets, content_id):
+    definition = assets[-1]
     action = unreal.new_object(unreal.AtlasGameFeatureAction_AddLoadingScreens, outer=feature)
     action.set_editor_property("screens", [definition])
-    feature.set_editor_property("actions", [action])
-    for asset in (blueprint, definition, feature):
+    return [action]
+
+
+def populate_template(plugin_name, content_id):
+    feature = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
+    if feature is None or list(feature.get_editor_property("actions")):
+        raise RuntimeError("Loading starter requires a new empty Game Feature Data.")
+    assets = draft_addition(plugin_name, 'ExampleScreen', content_id)
+    feature.set_editor_property("actions", addition_actions(feature, assets, content_id))
+    assets.append(feature)
+    for asset in assets:
         if not unreal.EditorAssetLibrary.save_loaded_asset(asset, only_if_is_dirty=False):
             raise RuntimeError("Could not save " + asset.get_path_name())
     return {"plugin": plugin_name, "id": content_id,
-            "assets": [blueprint.get_path_name(), definition.get_path_name(), feature.get_path_name()]}
+            "assets": [a.get_path_name() for a in assets]}

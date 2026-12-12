@@ -1,0 +1,60 @@
+KLETKA ModKit visual references
+
+Find a target for a visual patch
+
+1. In Unreal Editor choose Tools > Execute Python Script and open
+   Tools/VisualReference.py. You can also run the script with Python 3.
+   It creates a local viewer at Saved/AtlasAuthoring/VisualReference/index.html.
+2. Search Paper_00 for the paper on Job Application or SM_Clipboard for the
+   board. Select the target and use Copy ID. The full path distinguishes meshes
+   that have the same short name. Check the material slot and texture parameter
+   before making a visual patch. Search SKM_Fungus_00 for a skeletal example.
+3. Download the transparent UV 0 PNG where available. Place it above your art
+   as a guide. Hide the guide before export. The viewer reports the UV origin
+   and width for tiled layouts that extend beyond the usual 0 to 1 range.
+   The 1024 px guide resolution does not set your texture resolution.
+4. Save your replacement in your own mod. Use the visual patch template and
+   the target ID. Cook and test in the installed game. Select Gastronom DLC
+   in the viewer for expansion targets and play with that DLC active to verify.
+
+The wireframe is a flat projection. The bounds include authored extensions.
+Socket positions are local to the parent bone or the static mesh. Some entries
+provide only metadata. Dense models can have a sampled projection without a
+UV download. No source textures or mesh packages are embedded in the viewer.
+
+Check proportions and grips
+
+1. Save your current level. Optionally select one Static Mesh in the Content
+   Browser. Choose Tools > Execute Python Script > Tools/CreateReferenceStand.py.
+2. Confirm opening a fresh unsaved map and press F in the viewport. The room
+   contains a shelf, a low step, a doorway and a player start. Its dimensions
+   illustrate a blockout. Your own floor can use different dimensions.
+3. Compare the Hero_00 world idle and the first-person flashlight pose. In the
+   Outliner open Grip examples and select each prop. Adjust its location and
+   rotation relative to hand_r. Without a selected mesh the script uses a
+   24 cm cylinder. This is a fit check. Transfer the desired offsets into your
+   own equipment setup and test from both viewpoints in the game.
+4. Close without saving to discard the room. To reuse it, save a copy into your
+   own working folder. For a playable test with an NPC and pickup, open the SDK
+   Playground instead.
+
+Body/SKM_ModBody.fbx, Body/SKM_ModBody_FP.fbx and Body/SKM_ModHead.fbx are
+modelling references. Keep the matching bone names and reference proportions.
+Use the separate first-person mesh for the arms. Verify any custom animation
+against the skeleton selected on your actual mesh.
+
+Try an animated four-legged enemy
+
+1. In a new folder under your own mod import Enemy/SKM_DemoCrawler.fbx as a
+   Skeletal Mesh. Create a new skeleton. Disable material and texture import if
+   you plan to use your own materials for the Shell and Accent slots.
+2. Import Enemy/A_DemoCrawler_Idle.fbx and Enemy/A_DemoCrawler_Walk.fbx as
+   animations. Choose the skeleton created in step 1 for both. Open each clip
+   and preview it looping. Idle lasts two seconds and Walk lasts one second.
+3. Choose a ground-based enemy in the Wizard. Assign your skeletal mesh and
+   build an Animation Blueprint for its skeleton. Switch from Idle to Walk
+   when movement speed increases. Walk is in place. The movement component
+   drives travel. Set collision to fit the 65.5 cm example and test in the game.
+
+The sample rig has its own hierarchy. To patch an existing enemy, inspect the
+skeleton and socket information for that target before choosing a replacement.

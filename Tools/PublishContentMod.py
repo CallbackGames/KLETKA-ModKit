@@ -15,6 +15,7 @@ import zipfile
 _metadata_spec = importlib.util.spec_from_file_location('steam_workshop_metadata', Path(__file__).with_name('SteamWorkshopMetadata.py'))
 _metadata = importlib.util.module_from_spec(_metadata_spec); _metadata_spec.loader.exec_module(_metadata)
 bind_manifest = _metadata.bind_manifest
+MEDIA_SUFFIXES = runpy.run_path(str(Path(__file__).with_name("ExportContentModSource.py")))["MEDIA_SUFFIXES"]
 
 STORE_PLATFORMS = {"Win64": "windows", "Linux": "linux", "PS4": "ps4", "PS5": "ps5", "XB1": "xboxone",
                    "XSX": "xboxseriesx", "Switch": "switch", "Switch2": "switch2"}
@@ -149,7 +150,7 @@ def validate_package(root, *, studio_platform=None):
     media = [card.get("iconPath", ""), card.get("bannerPath", ""), *card.get("previewImagePaths", [])]
     for relative in filter(None, media):
         path = contained(root, relative)
-        if not relative.startswith("Media/") or path.suffix.lower() not in (".png", ".jpg", ".jpeg", ".webp", ".gif"):
+        if not relative.startswith("Media/") or path.suffix.lower() not in MEDIA_SUFFIXES:
             raise ValueError("Upload media must be local images under Media/: " + relative)
         files.add(relative)
     # Unknown editor files, credentials, source assets and symlinks are never silently shipped.
@@ -161,7 +162,7 @@ def validate_package(root, *, studio_platform=None):
             relative = path.relative_to(root).as_posix()
             if relative in ('Media/README.txt', 'Media/README.md'):
                 continue  # The Wizard's media-authoring note is not game content.
-            if not relative.startswith("Media/") or path.suffix.lower() not in (".png", ".jpg", ".jpeg", ".webp", ".gif"):
+            if not relative.startswith("Media/") or path.suffix.lower() not in MEDIA_SUFFIXES:
                 raise ValueError("Unexpected file in the cooked package: " + relative)
     return manifest, receipt, {relative: digest(contained(root, relative)) for relative in sorted(files)}
 
@@ -240,31 +241,24 @@ Write-Host "Uploaded item $PublishedId and verified Atlas metadata. Open its pag
 '''
 
 
-def store_dependencies(workflow, cooker, job, manifest, provider, aliases, platform, records):
+def store_dependencies(workflow, cooker, job, manifest, provider, aliases, platform, records, *, dependency_roots=()):
     requirements = cooker["dependency_specs"](manifest["package"])
     dependencies, warnings = {}, []
     if not requirements:
         return dependencies, warnings
-    sources = workflow.dependency_sources(job["Project"])
-    binaries = None
+    resolver = workflow.DependencyResolver(job["Project"], read(Path(job["Package"]) / "ams_cooked.json"), job, dependency_roots)
     for identity, version in sorted(requirements.items()):
         package = {}
-        if identity in sources[0]:
-            _, dependency, bundled = workflow.resolve_dependency(sources, identity, version, identity)
-            if bundled:
+        try:
+            _, dependency, kind = resolver.find(identity, version, identity)
+            if kind == "bundled":
                 continue
             package = dependency["package"]
-        else:
-            if binaries is None:
-                saved = Path(job["Project"]) / "Saved"
-                binaries = workflow.binary_dependency_index([saved / "AtlasAuthoring/Dependencies", saved / "Atlas/Installed"])
-            if identity in binaries:
-                try:
-                    _, dependency = workflow.binary_dependency(binaries[identity], version, identity,
-                        read(Path(job["Package"]) / "ams_cooked.json"), None)
-                    package = dependency["package"]
-                except ValueError as error:
-                    warnings.append(f"{identity}: {error}")
+        except ValueError as error:
+            if identity in resolver.index[0] or identity in resolver.explicit:
+                raise
+            if resolver.cached and identity in resolver.cached:
+                warnings.append(f"{identity}: {error}")
         artifact = package.get("artifacts", {}).get(platform, {})
         refs = [*package.get("providerReferences", []), *artifact.get("providerReferences", []), artifact]
         ids = {numeric_id(r["providerId"], f"{identity} {provider} ID") for r in refs
@@ -418,18 +412,57 @@ def prepare_studio(job_path, modio_id, output):
     return result
 
 
-def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, create_modio=False, update_release=False):
+def check_published_pins(project, manifest, pins, *, enforce=True):
+    """Only completed store uploads of this version are evidence for immutable release pins."""
+    records = Path(project) / "Saved/AtlasAuthoring/Publishing"
+    settings = read(Path(project) / "Config/ModKitPublishing.json")
+    accepted = {"SteamWorkshop": {"upload-metadata-verified"}, "ModIo": {"file-verified", "private-file-verified"}}
+    published = {}
+    wire = {v: k for k, v in STORE_PLATFORMS.items()}
+    for path in records.glob("*/upload-result.json"):
+        result = read(path)
+        if result.get("ContentId") != manifest["contentId"] or not path.with_name("publish.json").is_file():
+            continue
+        meta = read(path.with_name("publish.json"))
+        store = meta.get("Provider")
+        platforms = meta.get("Platforms", [])
+        if (result.get("Status") not in accepted.get(store, ()) or not result.get("PublishedFileId")
+                or meta.get("GameId") != settings[store]["GameId"] or len(platforms) != 1
+                or meta.get("Version") != manifest["release"]["version"] or meta.get("ContentId") != manifest["contentId"]):
+            continue
+        target = wire.get(platforms[0])
+        value = meta.get("Files", {}).get("ams_cooked.json")
+        if target and value:
+            published.setdefault(target, set()).add(value)
+    for target, pin in pins.items():
+        if enforce and target in published and pin not in published[target]:
+            raise ValueError(f"{target} already published with a different package. Increase the mod version before replacing it.")
+    return {target: pins[target] if pins.get(target) in values else sorted(values)[0] for target, values in published.items()}
+
+
+def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, create_modio=False,
+            update_release=False, dependency_roots=(), archived=False, game_executable=""):
     if provider not in ("SteamWorkshop", "ModIo", "Manual"):
         raise ValueError("Choose Steam Workshop, mod.io or Manual.")
     workflow = load_workflow()
     job_path = Path(job_path).resolve(strict=True)
-    job = workflow.check_ready(job_path)
+    if archived and provider != "Manual":
+        raise ValueError("Saved builds can only be exported offline.")
+    job = workflow.check_ready(job_path, archived=archived)
     source = Path(job["Package"])
     manifest, receipt, files = validate_package(source)
     author_manifest = read(Path(job["Plugin"]).parent / "ams_manifest.json")
     author_manifest["package"].pop("releaseArtifactHashes", None)
-    summary = workflow.release_summary(job["Project"], author_manifest, receipt, job)
     platform = receipt["Platform"]
+    if platform == "Linux" and game_executable:
+        job["GameExecutable"] = str(Path(game_executable).resolve(strict=True))
+    verified = {} if archived else workflow.release_artifact_hashes(job, manifest, receipt)
+    pins = verified or {platform: files["ams_cooked.json"]}
+    published = check_published_pins(job["Project"], manifest, pins, enforce=not archived)
+    summary = workflow.release_summary(job["Project"], author_manifest, receipt, job,
+                                       dependency_roots=dependency_roots, verified=pins, published=published)
+    if archived:
+        summary["Offline archive"] = "Saved package only. The current SDK and provider inputs were not certified."
     platform_name = "Windows" if platform == "Win64" else "Linux"
     cooker = runpy.run_path(str(Path(__file__).with_name("CookContentMod.py")))
     author_manifest["package"]["artifacts"] = {platform: cooker["target_artifact"](author_manifest, platform)}
@@ -501,7 +534,6 @@ def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, 
         if digest(destination) != expected:
             raise ValueError("Package changed while preparing publication: " + relative)
     delivery = bind_manifest(manifest, provider, existing) if existing and aliases else manifest
-    verified = workflow.release_artifact_hashes(job, manifest, receipt)
     release_sources = add_release_sources(delivery, verified, records, settings, provider, existing)
     if verified or (existing and aliases):
         write(target/'ams_manifest.json', delivery)
@@ -514,13 +546,13 @@ def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, 
                     Visibility="Preserve" if update_release else "Private", Platforms=[platform_name.lower()], BaseRelease=receipt["BaseRelease"],
                     BaseRegistrySha256=receipt["BaseRegistrySha256"], Files=files,
                     SourceJob=str(job_path), GameplayAcceptance="not-certified-by-preparation",
-                    ReleaseSummary=summary, **steam, **release_sources)
+                    ReleaseSummary=summary, OfflineArchive=archived, **steam, **release_sources)
     if provider != "Manual":
         tags = card.get("tags", [])
         if not isinstance(tags, list) or not all(isinstance(value, str) for value in tags):
             raise ValueError("Creator tags must be a list of strings.")
         metadata["CreatorTags"] = sorted({value.strip() for value in tags if value.strip()})
-        dependencies, warnings = store_dependencies(workflow, cooker, job, manifest, provider, aliases, platform, records)
+        dependencies, warnings = store_dependencies(workflow, cooker, job, manifest, provider, aliases, platform, records, dependency_roots=dependency_roots)
         metadata.update(StoreDependencies=dependencies, DependencyWarnings=warnings)
         if provider == "SteamWorkshop":
             metadata["CatalogTags"] = settings[provider].get("CatalogTags", [])
@@ -571,6 +603,8 @@ def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, 
 <p>After adding a verified target, prepare and update each earlier platform file again so every platform advertises its peers. Keep the ContentId, version, original cooked containers and receipt for each target.</p>
 <p>After the player approves downloading, the game can try another permitted store by stable ID if the first source is unavailable. It verifies the required version and target-platform checksum before activation. Missing files, private access restrictions, ambiguous IDs and incompatible versions remain explicit failures. A console cannot use a Windows artifact or Steam Workshop. Do not change a release's payload while reusing its version label.</p>
 <p>Only {platform_name} was built. Do not mark this file as a console build. After the checks, change store visibility deliberately. Keep <code>publish.json</code>, the archive and the upload result for this version.</p></html>'''
+    page = page.removesuffix("</html>") + "<h2>Release checks</h2><dl>" + "".join(
+        f"<dt>{html.escape(label)}</dt><dd>{html.escape(value)}</dd>" for label, value in summary.items()) + "</dl></html>"
     (bundle / "PUBLISH.html").write_text(page, encoding="utf-8")
     # Recheck before marking complete. No new helper files enter the game payload.
     _, _, copied_files = validate_package(target)
@@ -586,5 +620,14 @@ if __name__ == "__main__":
     parser.add_argument("--provider", required=True, choices=("SteamWorkshop", "ModIo", "Manual"))
     parser.add_argument("--existing-item-id", default="")
     parser.add_argument("--confirm-existing", action="store_true")
+    parser.add_argument("--dependency-folder", type=Path)
+    parser.add_argument("--archived", action="store_true")
+    parser.add_argument("--game", default="")
+    parser.add_argument("--result", type=Path)
     args = parser.parse_args()
-    print(json.dumps(prepare(args.job, args.provider, args.existing_item_id, args.confirm_existing), indent=2))
+    result = prepare(args.job, args.provider, args.existing_item_id, args.confirm_existing,
+                     dependency_roots=[args.dependency_folder] if args.dependency_folder else (),
+                     archived=args.archived, game_executable=args.game)
+    if args.result:
+        write(args.result, result)
+    print(json.dumps(result, indent=2))

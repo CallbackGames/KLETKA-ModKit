@@ -140,10 +140,37 @@ def matches_authoring_project(descriptor, policy):
     return [entry["Name"] for entry in entries if entry["Name"] in expected] == list(expected)
 
 
+def add_cooking_base(root, inventory, release, platform_folder):
+    """Include optional downloaded files in the exact same verification as shipped files."""
+    catalog_name = "Config/ModKitCookingBases.json"
+    if catalog_name not in inventory or platform_folder not in ("Windows", "Linux"):
+        return
+    path = (root / catalog_name).resolve(strict=True)
+    if not path.is_relative_to(root) or sha(path) != inventory[catalog_name]:
+        raise ValueError("SDK delivery changed: " + catalog_name)
+    catalog = read(path)
+    matches = [base for base in catalog["Bases"] if base["Release"] == release
+               and COOK_FOLDERS.get(base["Platform"]) == platform_folder]
+    if catalog.get("SchemaVersion") != 1 or len(matches) != 1:
+        raise ValueError("Unknown cooking base for this SDK and platform. Run Update-ModKit.ps1 -ListCookingBases.")
+    prefix = "Releases/" + release + "/"
+    for row in matches[0]["Files"]:
+        name = row["Path"]
+        if not name.startswith(prefix) or inventory.setdefault(name, row["Sha256"]) != row["Sha256"]:
+            raise ValueError("Conflicting SDK cooking base inventory: " + name)
+        if not (root / name).is_file():
+            raise ValueError("Missing cooking base file. Run Update-ModKit.ps1 -CookingBase " + release)
+    for name in ("ModCompatibility.json", "NativeContracts.json"):
+        relative = prefix + platform_folder + "/" + name
+        if (root / relative).exists() and relative not in inventory:
+            raise ValueError("Unexpected cooking base companion: " + relative)
+
+
 def verify_sdk_inputs(project, sdk, release, platform_folder, packages, declared_plugins):
     """Verify the released files used to author this plugin. Product-wide drift is checked at release."""
     root = project.parent
     inventory = {entry["Path"]: entry["Sha256"] for entry in sdk["Files"]}
+    add_cooking_base(root, inventory, release, platform_folder)
     mounts = {"Game": "Content"}
     descriptors = {}
     for relative in inventory:
@@ -411,6 +438,8 @@ def main():
     assert descriptor.get("ExplicitlyLoaded") and descriptor.get("CanContainContent"), "Expected a content Game Feature"
     release = project.parent / "Config/ModKitReleaseManifest.json"
     sdk = read(release)
+    if args.platform not in CONSOLE_PLATFORMS and releases != project.parent / "Releases":
+        raise ValueError("Select the Releases directory in the same ModKit as the SDK project.")
     target_folder = COOK_FOLDERS[args.platform]
     studio = verify_studio_base(releases, args.base_release, args.platform, args.studio_base_sha256) if args.platform in CONSOLE_PLATFORMS else None
     cook_platform = studio["CookFolder"] if studio else target_folder

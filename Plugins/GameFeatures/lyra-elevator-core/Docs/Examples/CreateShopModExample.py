@@ -3,15 +3,17 @@
 import unreal
 
 
-def populate_template(plugin_name, content_id):
-    folder = '/' + plugin_name + '/World/Environment/Shops/ExampleShop'
+def plan_addition(plugin_name, name):
+    folder = 'World/Environment/Shops/' + name + '/'
+    return dict(assets=[folder + 'DA_ShopItem', folder + 'DA_InventoryContent'], inventory=[1])
+
+
+def draft_addition(plugin_name, name, content_id):
+    folder = '/' + plugin_name + '/World/Environment/Shops/' + name
     names = ('DA_ShopItem', 'DA_InventoryContent')
     if any(unreal.EditorAssetLibrary.does_asset_exist(folder + '/' + name) or
            unreal.find_object(None, folder + '/' + name + '.' + name) for name in names):
         raise RuntimeError('Shop starter destination already contains assets.')
-    feature = unreal.load_asset('/' + plugin_name + '/' + plugin_name)
-    if feature is None or list(feature.get_editor_property('actions')):
-        raise RuntimeError('Shop starter requires a new empty Game Feature Data.')
     tools = unreal.AssetToolsHelpers.get_asset_tools()
     factory = unreal.DataAssetFactory()
     factory.set_editor_property('data_asset_class', unreal.AtlasInventoryItemDefinition)
@@ -37,9 +39,10 @@ def populate_template(plugin_name, content_id):
         raise RuntimeError('Could not create inventory registration.')
     content.set_editor_property('content_id', content_id + '.shop')
     content.set_editor_property('items', [item])
-    inventory_class = unreal.load_class(None, '/Script/AtlasInventorySystemRuntime.AtlasGameFeatureAction_AddInventoryContent')
-    inventory = unreal.new_object(inventory_class, outer=feature)
-    inventory.set_editor_property('content', content)
+    return [item, content]
+
+
+def addition_actions(feature, assets, content_id):
     shop = unreal.new_object(unreal.LeGameFeatureAction_AddShopContent, outer=feature)
     target = unreal.PrimaryAssetId()
     if not target.import_text('ShopAssortment:kletka.shop.default'):
@@ -47,13 +50,23 @@ def populate_template(plugin_name, content_id):
     shop.set_editor_property('target_assortment', target)
     offer = unreal.LeShopOffer()
     offer.set_editor_property('offer_id', content_id + '.example')
-    offer.set_editor_property('item', item)
+    offer.set_editor_property('item', assets[0])
     offer.set_editor_property('base_cost', 12)
     offer.set_editor_property('weight', 100.0)
     change = unreal.LeShopOfferChange()
     change.set_editor_property('offer', offer)
     shop.set_editor_property('changes', [change])
-    feature.set_editor_property('actions', [inventory, shop])
+    return [shop]
+
+
+def populate_template(plugin_name, content_id):
+    feature = unreal.load_asset('/' + plugin_name + '/' + plugin_name)
+    if feature is None or list(feature.get_editor_property('actions')):
+        raise RuntimeError('Shop starter requires a new empty Game Feature Data.')
+    item, content = draft_addition(plugin_name, 'ExampleShop', content_id)
+    inventory = unreal.new_object(unreal.AtlasGameFeatureAction_AddInventoryContent, outer=feature)
+    inventory.set_editor_property('content', content)
+    feature.set_editor_property('actions', [inventory, *addition_actions(feature, [item, content], content_id)])
     assets = [item, content, feature]
     for asset in assets:
         if not unreal.EditorAssetLibrary.save_loaded_asset(asset, only_if_is_dirty=False):

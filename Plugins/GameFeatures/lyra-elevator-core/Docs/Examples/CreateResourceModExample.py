@@ -3,16 +3,34 @@ import importlib.util
 from pathlib import Path
 import unreal
 
-def populate_template(plugin_name, content_id):
+def floor_template():
     spec = importlib.util.spec_from_file_location("_content_floor_recipe", Path(__file__).with_name("CreateFloorModExample.py"))
     recipe = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(recipe)
-    result = recipe.populate_template(plugin_name, content_id)
-    folder = "/" + plugin_name + "/Inventory/Collectibles/ExampleResource"
-    if unreal.EditorAssetLibrary.does_directory_exist(folder):
-        raise RuntimeError("Starter destination already exists.")
-    floor = unreal.load_asset("/" + plugin_name + "/World/Floors/Regular/ExampleFloor/DA_Floor")
-    feature = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
+    return recipe
+
+
+def plan_addition(plugin_name, name):
+    folder = "Inventory/Collectibles/" + name + "/"
+    paths = [folder + asset for asset in ['B_ExampleResource', 'DA_ExampleResource', 'DA_ExampleResourcePack']]
+    return dict(assets=paths + floor_template().plan_addition(plugin_name, name)["assets"],
+                scans=[(1, 'Resource', 'AtlasResourceDefinition'), (2, 'ResourcePack', 'AtlasResourcePack')])
+
+
+def draft_addition(plugin_name, name, content_id):
+    recipe = floor_template()
+    drafts = recipe.draft_addition(plugin_name, name, content_id, preset="endless")
+    folder = "/" + plugin_name + "/Inventory/Collectibles/" + name
+    return [*create_content(recipe, folder, drafts[2]), *drafts]
+
+
+def addition_actions(feature, assets, content_id):
+    recipe = floor_template()
+    action = recipe.floor_action(feature, assets[-6:], recipe.placement("endless"), content_id + ".floor")
+    return [action]
+
+
+def create_content(recipe, folder, floor):
     tools = unreal.AssetToolsHelpers.get_asset_tools()
     assets = []
     def data(name, cls):
@@ -59,6 +77,19 @@ def populate_template(plugin_name, content_id):
     pack_id = recipe.authored_primary_asset_id(pack, "ResourcePack")
     fragment.set_editor_property("resource_pack_ids", [pack_id])
     floor.set_editor_property("fragments", list(floor.get_editor_property("fragments")) + [fragment])
+    return assets
+
+
+def populate_template(plugin_name, content_id):
+    recipe = floor_template()
+    result = recipe.populate_template(plugin_name, content_id)
+    folder = "/" + plugin_name + "/Inventory/Collectibles/ExampleResource"
+    if unreal.EditorAssetLibrary.does_directory_exist(folder):
+        raise RuntimeError("Starter destination already exists.")
+    floor = unreal.load_asset("/" + plugin_name + "/World/Floors/Regular/ExampleFloor/DA_Floor")
+    feature = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
+    assets = create_content(recipe, folder, floor)
+    resource, pack = assets[1:]
     scans = list(feature.get_editor_property("primary_asset_types_to_scan"))
     for asset_type, cls, asset in (("Resource", unreal.AtlasResourceDefinition, resource),
                                    ("ResourcePack", unreal.AtlasResourcePack, pack)):

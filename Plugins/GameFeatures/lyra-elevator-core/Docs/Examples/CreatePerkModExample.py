@@ -5,18 +5,17 @@ import runpy
 import unreal
 
 
-def populate_template(plugin_name, content_id):
-    folder = "/" + plugin_name + "/Progression/Perks/Sentence/ExamplePerk"
-    names = ("GA_ExamplePerk", "DA_ExamplePerk", "GE_ExamplePerk")
+def plan_addition(plugin_name, name):
+    folder = "Progression/Perks/Sentence/" + name + "/"
+    return dict(assets=[folder + prefix + name for prefix in ("GE_", "GA_", "DA_")])
+
+
+def draft_addition(plugin_name, name, content_id):
+    folder = "/" + plugin_name + "/Progression/Perks/Sentence/" + name
+    names = ("GA_" + name, "DA_" + name, "GE_" + name)
     if any(unreal.EditorAssetLibrary.does_asset_exist(folder + "/" + name) or
            unreal.find_object(None, folder + "/" + name + "." + name) for name in names):
         raise RuntimeError("Perk starter destination already contains assets.")
-    feature = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
-    if feature is None or list(feature.get_editor_property("actions")):
-        raise RuntimeError("Perk starter requires a new empty Game Feature Data.")
-    pool = unreal.GameplayTag()
-    if not pool.import_text('(TagName="Perk.Pool.Sentence")'):
-        raise RuntimeError("The published KLETKA sentence-perk pool is unavailable.")
     tools = unreal.AssetToolsHelpers.get_asset_tools()
     factory = unreal.BlueprintFactory()
     factory.set_editor_property("parent_class", unreal.AtlasGameplayAbility)
@@ -81,16 +80,31 @@ def populate_template(plugin_name, content_id):
     grant = unreal.new_object(unreal.RoguelikePerkAbilityFragment, outer=perk)
     grant.set_editor_property("gameplay_ability", ability.generated_class())
     perk.set_editor_property("fragments", [presentation, grant])
+    return [effect, ability, perk]
+
+
+def addition_actions(feature, assets, content_id):
+    pool = unreal.GameplayTag()
+    if not pool.import_text('(TagName="Perk.Pool.Sentence")'):
+        raise RuntimeError("The published KLETKA sentence-perk pool is unavailable.")
     contribution = unreal.RoguelikePerkContribution()
     contribution.set_editor_property("pool", pool)
-    contribution.set_editor_property("definition", perk)
+    contribution.set_editor_property("definition", assets[-1])
     # The owner generates the rule ID and perk ID. Do not copy IDs from another mod.
     action = unreal.new_object(unreal.RoguelikeGameFeatureAction_AddPerkContent, outer=feature)
     action.set_editor_property("entries", [contribution])
-    feature.set_editor_property("actions", [action])
-    for asset in (effect, ability, perk, feature):
+    return [action]
+
+
+def populate_template(plugin_name, content_id):
+    feature = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
+    if feature is None or list(feature.get_editor_property("actions")):
+        raise RuntimeError("Perk starter requires a new empty Game Feature Data.")
+    assets = draft_addition(plugin_name, "ExamplePerk", content_id)
+    feature.set_editor_property("actions", addition_actions(feature, assets, content_id))
+    for asset in [*assets, feature]:
         if not unreal.EditorAssetLibrary.save_loaded_asset(asset, only_if_is_dirty=False):
             raise RuntimeError("Could not save " + asset.get_path_name())
     return {"plugin": plugin_name, "id": content_id,
-            "assets": [asset.get_path_name() for asset in (effect, ability, perk, feature)],
+            "assets": [asset.get_path_name() for asset in [*assets, feature]],
             "pool": "Perk.Pool.Sentence"}

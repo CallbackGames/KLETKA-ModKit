@@ -47,10 +47,7 @@ def base(plugin_name, content_id):
     return recipe, result, actor, feature
 
 
-def populate_cage(plugin_name, content_id):
-    _, result, actor, feature = base(plugin_name, content_id)
-    defaults = unreal.get_default_object(actor.generated_class())
-    defaults.set_editor_property('always_relevant', True)
+def cage_action(feature, actor):
     target = unreal.LeCageDeviceContentLibrary.get_device_addon_target(unreal.LeCageDeviceSite.SCANNER)
     if not target:
         raise RuntimeError('The public scanner addon target is unavailable.')
@@ -60,17 +57,24 @@ def populate_cage(plugin_name, content_id):
     rule.set_editor_property('actor_class', actor.generated_class())
     action = unreal.new_object(unreal.AtlasGameFeatureAction_AddActorPlacements, outer=feature)
     action.set_editor_property('rules', [rule])
+    return action, target[0]
+
+
+def populate_cage(plugin_name, content_id):
+    _, result, actor, feature = base(plugin_name, content_id)
+    defaults = unreal.get_default_object(actor.generated_class())
+    defaults.set_editor_property('always_relevant', True)
+    action, target = cage_action(feature, actor)
     feature.set_editor_property('actions', list(feature.get_editor_property('actions')) + [action])
-    result['device_target'] = str(target[0])
+    result['device_target'] = str(target)
     return finish(result, [actor, feature])
 
 
-def populate_progression(plugin_name, content_id):
-    recipe, result, actor, feature = base(plugin_name, content_id)
+def configure_progression(recipe, actor, folder, content_id):
     tools = unreal.AssetToolsHelpers.get_asset_tools()
     factory = unreal.DataAssetFactory()
     factory.set_editor_property('data_asset_class', unreal.AtlasProgressionSchema)
-    schema = tools.create_asset('DA_ExampleProgression', '/' + plugin_name + '/Progression/ExampleProgression',
+    schema = tools.create_asset('DA_ExampleProgression', folder,
                                 unreal.AtlasProgressionSchema, factory)
     if not schema:
         raise RuntimeError('Could not create the progression schema.')
@@ -157,6 +161,12 @@ def populate_progression(plugin_name, content_id):
     g.link(request, 'AtlasTransactionRequest', submit, 'Request')
     g.graph.add_comment_node('A fresh saved subject receives 10 points once. Each player overlap buys one Training rank for 3 points, capped at rank 3. World save restores the record before BeginPlay, so reload never refills points or repeats a purchase. Every purchase uses the observed revision.', unreal.Vector2D(-40, -110), unreal.Vector2D(1800, 100))
     g.compile()
+    return schema
+
+
+def populate_progression(plugin_name, content_id):
+    recipe, result, actor, feature = base(plugin_name, content_id)
+    schema = configure_progression(recipe, actor, '/' + plugin_name + '/Progression/ExampleProgression', content_id)
     scan = unreal.PrimaryAssetTypeInfo()
     scan.set_editor_property('primary_asset_type', 'AtlasProgressionSchema')
     scan.set_editor_property('asset_base_class', unreal.AtlasProgressionSchema)
@@ -165,8 +175,7 @@ def populate_progression(plugin_name, content_id):
     return finish(result, [schema, actor, feature])
 
 
-def populate_subtitles(plugin_name, content_id):
-    recipe, result, actor, feature = base(plugin_name, content_id)
+def configure_subtitles(recipe, actor, folder, content_id):
     component(actor, unreal.SubtitleEmitterComponent, 'Subtitles')
     trigger = component(actor, unreal.SphereComponent, 'SubtitleRange')
     trigger.set_sphere_radius(240.0)
@@ -199,7 +208,7 @@ def populate_subtitles(plugin_name, content_id):
     factory = unreal.WidgetBlueprintFactory()
     factory.set_editor_property('parent_class', unreal.UserWidget)
     widget = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
-        'W_ExampleSubtitles', '/' + plugin_name + '/UI/HUD/Subtitles', unreal.WidgetBlueprint, factory)
+        'W_ExampleSubtitles', folder, unreal.WidgetBlueprint, factory)
     if not widget:
         raise RuntimeError('Could not create the subtitle display Blueprint.')
     ui = unreal.AtlasUIAuthoringLibrary
@@ -209,7 +218,7 @@ def populate_subtitles(plugin_name, content_id):
     options_factory = unreal.DataAssetFactory()
     options_factory.set_editor_property('data_asset_class', unreal.SubtitleDisplayOptions)
     options = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
-        'DA_SubtitleStyle', '/' + plugin_name + '/UI/HUD/Subtitles', unreal.SubtitleDisplayOptions, options_factory)
+        'DA_SubtitleStyle', folder, unreal.SubtitleDisplayOptions, options_factory)
     if not options:
         raise RuntimeError('Could not create the mod-owned subtitle style.')
     font_asset = unreal.load_asset('/Engine/EngineFonts/Roboto')
@@ -229,6 +238,10 @@ def populate_subtitles(plugin_name, content_id):
     display.set_editor_property('wrap_text_at', 640.0)
     if not ui.set_designer_root(widget, display) or not unreal.BlueprintEditorLibrary.compile_blueprint(widget):
         raise RuntimeError('Scoped subtitle display did not compile.')
+    return options, widget
+
+
+def subtitle_action(feature, widget):
     entry = unreal.AtlasHUDElementEntry()
     entry.set_editor_property('widget_class', widget.generated_class())
     # This point is present in W_ElevatorHUDLayout. It adds a local-player widget;
@@ -236,5 +249,45 @@ def populate_subtitles(plugin_name, content_id):
     entry.set_editor_property('slot_id', tag('HUD.Slot.ModeStatus'))
     action = unreal.new_object(unreal.AtlasGameFeatureAction_AddWidgets, outer=feature)
     action.set_editor_property('widgets', [entry])
+    return action
+
+
+def populate_subtitles(plugin_name, content_id):
+    recipe, result, actor, feature = base(plugin_name, content_id)
+    options, widget = configure_subtitles(recipe, actor, '/' + plugin_name + '/UI/HUD/Subtitles', content_id)
+    action = subtitle_action(feature, widget)
     feature.set_editor_property('actions', list(feature.get_editor_property('actions')) + [action])
     return finish(result, [actor, options, widget, feature])
+
+
+
+def capability_plan(plugin_name, name, kind):
+    plan = owner_recipe().entity_plan(plugin_name, name, "WorldActor")
+    if kind == "progression":
+        plan["scans"] = [(len(plan["assets"]), "AtlasProgressionSchema")]
+        plan["assets"].append(f"Progression/{name}/DA_ExampleProgression")
+    elif kind == "subtitles":
+        plan["assets"].extend(f"UI/HUD/Subtitles/{name}/" + asset for asset in ("DA_SubtitleStyle", "W_ExampleSubtitles"))
+    return plan
+
+
+def draft_capability(plugin_name, name, content_id, kind):
+    recipe = owner_recipe()
+    assets = recipe.draft_entity(plugin_name, content_id, "WorldActor", name=name)
+    actor = assets[0]
+    if kind == "cage":
+        unreal.get_default_object(actor.generated_class()).set_editor_property("always_relevant", True)
+    elif kind == "progression":
+        assets.append(configure_progression(recipe, actor, f"/{plugin_name}/Progression/{name}", content_id))
+    elif kind == "subtitles":
+        assets.extend(configure_subtitles(recipe, actor, f"/{plugin_name}/UI/HUD/Subtitles/{name}", content_id))
+    return assets
+
+
+def capability_actions(feature, assets, content_id, kind):
+    actions = owner_recipe().entity_actions(feature, assets[:7], content_id, "WorldActor")
+    if kind == "cage":
+        actions.append(cage_action(feature, assets[0])[0])
+    elif kind == "subtitles":
+        actions.append(subtitle_action(feature, assets[-1]))
+    return actions

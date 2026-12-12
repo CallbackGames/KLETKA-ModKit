@@ -131,14 +131,6 @@
 			"rarity": "Resource.Rarity.Rare"
 		},
 		{
-			"id": "Resource:DAR_Cleaver",
-			"displayName": "DAR_Cleaver",
-			"description": "",
-			"ownerMount": "GastronomCore",
-			"resourceType": "Resource.Type.Loot.Tool.Weapon",
-			"rarity": "None"
-		},
-		{
 			"id": "Resource:DAR_Cog",
 			"displayName": "DAR_Cog",
 			"description": "",
@@ -176,6 +168,14 @@
 			"description": "",
 			"ownerMount": "ElevatorCore",
 			"resourceType": "Resource.Type.Loot.Tool.Weapon",
+			"rarity": "None"
+		},
+		{
+			"id": "Resource:DAR_Familiar_Arbuz",
+			"displayName": "DAR_Familiar_Arbuz",
+			"description": "",
+			"ownerMount": "ElevatorCore",
+			"resourceType": "Resource.Type.Loot.Upgrade",
 			"rarity": "None"
 		},
 		{
@@ -297,6 +297,14 @@
 			"ownerMount": "ElevatorCore",
 			"resourceType": "Resource.Type.Loot.Fuel",
 			"rarity": "Resource.Rarity.Common"
+		},
+		{
+			"id": "Resource:DAR_Hook",
+			"displayName": "DAR_Hook",
+			"description": "",
+			"ownerMount": "GastronomCore",
+			"resourceType": "Resource.Type.Loot.Tool.Weapon",
+			"rarity": "None"
 		},
 		{
 			"id": "Resource:DAR_HumanFlesh",

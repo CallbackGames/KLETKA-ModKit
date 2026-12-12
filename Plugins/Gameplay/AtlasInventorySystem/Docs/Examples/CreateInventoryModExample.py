@@ -270,17 +270,21 @@ def configure_pickup(pickup, plugin_name, folder, ingredient):
     return assets
 
 
-def populate_template(plugin_name, content_id):
-    """Populate a new mounted Game Feature; never overwrite an asset or alter a map."""
-    folder = "/" + plugin_name + "/Inventory/Crafting/ExampleItem"
+def plan_addition(plugin_name, name):
+    folder = "Inventory/Crafting/" + (name or "ExampleItem") + "/"
+    key = f"{plugin_name}_{name}" if name else plugin_name
     names = ("DA_Ingredient", "DA_ExampleItem", "DA_ExampleRecipe", "DA_InventoryContent",
-             "B_ExampleStation", "B_IngredientPickup")
+             "BP_WorkbenchPolicy", "GA_WorkbenchCraft", f"IO_{key}_Workbench", f"IP_{key}_Workbench",
+             f"IO_{key}_PickupItem", f"IP_{key}_ItemPickup", "B_ExampleStation", "B_IngredientPickup")
+    return dict(assets=[folder + value for value in names], inventory=[3])
+
+
+def draft_addition(plugin_name, name, content_id):
+    folder = "/" + plugin_name + "/Inventory/Crafting/" + (name or "ExampleItem")
+    names = [path.rsplit("/", 1)[1] for path in plan_addition(plugin_name, name)["assets"]]
     if any(unreal.EditorAssetLibrary.does_asset_exist(folder + "/" + name) or
            unreal.find_object(None, folder + "/" + name + "." + name) for name in names):
         raise RuntimeError("Inventory starter destination already contains assets.")
-    data = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
-    if data is None or list(data.get_editor_property("actions")):
-        raise RuntimeError("Inventory starter requires a new empty Game Feature Data.")
     factory = unreal.DataAssetFactory()
     factory.set_editor_property("data_asset_class", unreal.AtlasInventoryItemDefinition)
     ingredient = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
@@ -306,22 +310,29 @@ def populate_template(plugin_name, content_id):
         raise RuntimeError("; ".join(str(error) for error in errors))
     item = content.get_editor_property("items")[0]
     recipe = content.get_editor_property("recipes")[0]
-    data = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
-    action_class = unreal.load_class(None, "/Script/AtlasInventorySystemRuntime.AtlasGameFeatureAction_AddInventoryContent")
-    if data is None or action_class is None:
-        raise RuntimeError("Game Feature Data or Inventory action is unavailable.")
-    action = unreal.new_object(action_class, outer=data)
-    action.set_editor_property("content", content)
-    data.set_editor_property("actions", [action])
     actor_result = library.create_inventory_example_actors(folder, ingredient, tag)
     if actor_result is None:
         raise RuntimeError("Could not create the station and pickup example.")
     station, pickup, failure = actor_result
     if station is None or pickup is None or str(failure):
         raise RuntimeError(str(failure))
-    workbench = create_workbench(folder, plugin_name, station, recipe)
-    pickup_assets = configure_pickup(pickup, plugin_name, folder, ingredient)
-    assets = [ingredient, item, recipe, content, data, *workbench, *pickup_assets, station, pickup]
+    key = f"{plugin_name}_{name}" if name else plugin_name
+    workbench = create_workbench(folder, key, station, recipe)
+    pickup_assets = configure_pickup(pickup, key, folder, ingredient)
+    return [ingredient, item, recipe, content, *workbench, *pickup_assets, station, pickup]
+
+
+def populate_template(plugin_name, content_id):
+    """Populate a new mounted Game Feature; never overwrite an asset or alter a map."""
+    data = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
+    if data is None or list(data.get_editor_property("actions")):
+        raise RuntimeError("Inventory starter requires a new empty Game Feature Data.")
+    assets = draft_addition(plugin_name, "", content_id)
+    recipe, content = assets[2:4]
+    action = unreal.new_object(unreal.AtlasGameFeatureAction_AddInventoryContent, outer=data)
+    action.set_editor_property("content", content)
+    data.set_editor_property("actions", [action])
+    assets.insert(4, data)
     for asset in assets:
         if not unreal.EditorAssetLibrary.save_loaded_asset(asset, only_if_is_dirty=False):
             raise RuntimeError("Could not save " + asset.get_path_name())

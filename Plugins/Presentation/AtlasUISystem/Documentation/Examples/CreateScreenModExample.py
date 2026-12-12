@@ -3,19 +3,25 @@
 import unreal
 
 
-def populate_template(plugin_name, content_id):
-    folder = "/" + plugin_name + "/UI/FrontEnd/ExampleScreen"
+def plan_addition(plugin_name, name):
+    folder = 'UI/FrontEnd/' + name + '/'
+    return dict(assets=[folder + value for value in ['W_ExampleMainScreen']])
+
+
+def check_addition(feature):
+    for action in feature.get_editor_property("actions"):
+        if isinstance(action, unreal.AtlasGameFeatureAction_ReplaceScreens):
+            for screen in action.get_editor_property("screens"):
+                if 'UI.Frontend.Screen.Main' in screen.get_editor_property("role").export_text():
+                    raise ValueError("This mod already replaces the main menu. Edit that screen instead.")
+
+
+def draft_addition(plugin_name, name, content_id):
+    folder = '/' + plugin_name + '/UI/FrontEnd/' + name
     name = "W_ExampleMainScreen"
     destination = folder + "/" + name
     if unreal.EditorAssetLibrary.does_asset_exist(destination):
         raise RuntimeError("Screen starter already exists: " + destination)
-    feature = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
-    if feature is None or list(feature.get_editor_property("actions")):
-        raise RuntimeError("Screen starter requires a new empty Game Feature Data.")
-    role = unreal.GameplayTag()
-    if (not role.import_text('(TagName="UI.Frontend.Screen.Main")')
-            or 'UI.Frontend.Screen.Main' not in role.export_text()):
-        raise RuntimeError("This game does not publish the main-menu screen role.")
     factory = unreal.WidgetBlueprintFactory()
     factory.set_editor_property("parent_class", unreal.AtlasUIActivatableWidget)
     blueprint = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
@@ -49,14 +55,32 @@ def populate_template(plugin_name, content_id):
     cdo.set_editor_property("default_input_mode", unreal.AtlasUIInputMode.MENU)
     cdo.set_editor_property("is_focusable", True)
     cdo.set_editor_property("auto_activate", False)
+    return [blueprint]
+
+
+def addition_actions(feature, assets, content_id):
+    blueprint = assets[-1]
+    role = unreal.GameplayTag()
+    if (not role.import_text('(TagName="UI.Frontend.Screen.Main")')
+            or 'UI.Frontend.Screen.Main' not in role.export_text()):
+        raise RuntimeError("This game does not publish the main-menu screen role.")
     replacement = unreal.AtlasUIScreenReplacement()
     replacement.set_editor_property("role", role)
     replacement.set_editor_property("screen_class", blueprint.generated_class())
     action = unreal.new_object(unreal.AtlasGameFeatureAction_ReplaceScreens, outer=feature)
     action.set_editor_property("screens", [replacement])
-    feature.set_editor_property("actions", [action])
-    for asset in (blueprint, feature):
+    return [action]
+
+
+def populate_template(plugin_name, content_id):
+    feature = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
+    if feature is None or list(feature.get_editor_property("actions")):
+        raise RuntimeError("Screen starter requires a new empty Game Feature Data.")
+    assets = draft_addition(plugin_name, 'ExampleScreen', content_id)
+    feature.set_editor_property("actions", addition_actions(feature, assets, content_id))
+    assets.append(feature)
+    for asset in assets:
         if not unreal.EditorAssetLibrary.save_loaded_asset(asset, only_if_is_dirty=False):
             raise RuntimeError("Could not save " + asset.get_path_name())
     return {"plugin": plugin_name, "id": content_id,
-            "assets": [blueprint.get_path_name(), feature.get_path_name()]}
+            "assets": [a.get_path_name() for a in assets]}

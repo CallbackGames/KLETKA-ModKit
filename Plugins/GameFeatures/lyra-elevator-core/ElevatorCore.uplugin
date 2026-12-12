@@ -184,6 +184,9 @@
         "Label": "Readable note",
         "Description": "Write a new collectible note for the game's readable paper actors and journal.",
         "Recipe": "Docs/Examples/CreateReadableNoteExample.py",
+        "AddToExisting": {
+          "Registers": "a readable note in the journal and random paper pool"
+        },
         "SearchKeywords": [
           "text",
           "paper",
@@ -208,6 +211,9 @@
         "Label": "Playable cassette",
         "Description": "Record a new tape for the elevator tape deck, with a collectible item and a shop offer.",
         "Recipe": "Docs/Examples/CreatePlayableCassetteExample.py",
+        "AddToExisting": {
+          "Registers": "a radio track, cassette item and shop offer"
+        },
         "SearchKeywords": [
           "cassette",
           "audio",
@@ -391,6 +397,9 @@
         "Label": "KLETKA item and material",
         "Description": "Creates registered ingredient and product definitions, a recipe, and an editable item material for world presentation.",
         "Recipe": "Docs/Examples/CreateItemSurfaceModExample.py",
+        "AddToExisting": {
+          "Registers": "a craftable item, its held model and material"
+        },
         "RequiredPlugins": [
           "ElevatorCore",
           "AtlasInventorySystem"
@@ -418,6 +427,9 @@
         "Label": "Floor and biome",
         "Description": "Creates a public Le floor layout, starter map with navigation bounds, quest, floor bundle and biome. Choose which run modes, slot tiers or existing bundle pool can select the floor.",
         "Recipe": "Docs/Examples/CreateFloorModExample.py",
+        "AddToExisting": {
+          "Registers": "a biome and floor in regular tiers and Endless"
+        },
         "RequiredPlugins": [
           "ElevatorCore",
           "AtlasQuestSystem"
@@ -449,6 +461,9 @@
         ],
         "Description": "Create a standalone flight course with a launch card, entry map, seeded obstacles and an editable goal. Choose another pawn in the generated Experience to change how players move.",
         "Recipe": "Docs/Examples/CreateArenaMode.py",
+        "AddToExisting": {
+          "Registers": "a playable mode with a pawn, rules, generated arena and launch card"
+        },
         "RequiredPlugins": [
           "AtlasGameplayExperienceFramework"
         ],
@@ -476,6 +491,9 @@
         "Label": "Perk and ability",
         "Description": "Create a sentence perk that grants 15 extra maximum health while active. Its ability applies and removes the bonus automatically.",
         "Recipe": "Docs/Examples/CreatePerkModExample.py",
+        "AddToExisting": {
+          "Registers": "a perk in the Sentence pool"
+        },
         "RequiredPlugins": [
           "ElevatorCore",
           "RoguelikeCore",
@@ -505,6 +523,9 @@
         "SortOrder": 110,
         "Description": "Generates two room variants, a Snap Map database and a flow locally using your installed Dungeon Architect editor.",
         "Recipe": "Docs/Examples/CreateDungeonArchitectFloorExample.py",
+        "AddToExisting": {
+          "Registers": "a Dungeon Architect floor with a room database and flow"
+        },
         "RequiredPlugins": [
           "ElevatorCoreDungeonArchitect",
           "DungeonArchitect",
@@ -518,7 +539,7 @@
         "NextSteps": [
           "Open DA_Floor > Generation > Dungeon Architect. Inspect the generated one-player room database and flow. Untouched multiplayer rows inherit it.",
           "Build your own Snap Map rooms and connections; tag exactly one dungeon actor KletkaModDungeon.",
-          "Use Dungeon Architect 3.6.0 for Unreal 5.8, matching the target game build.",
+          "Install the Dungeon Architect version listed for this ModKit in the ElevatorCoreDungeonArchitect adapter guide before using this template.",
           "Compile, validate, cook and test a generated floor, cancellation, save/restore and late joining. Do not include the DA plugin in your upload."
         ]
       },
@@ -554,6 +575,9 @@
         "Description": "Create a hostile creature, choose its body and movement, then open Enemy Setup to edit or playtest it.",
         "SortOrder": 130,
         "Recipe": "Docs/Examples/CreateEnemyModExample.py",
+        "AddToExisting": {
+          "Registers": "a ground enemy, rig and loot. Edit movement in Enemy Setup"
+        },
         "RequiredPlugins": [
           "ElevatorCore",
           "AtlasGameplayActorsFramework",
@@ -588,6 +612,9 @@
         "Description": "A replicated familiar claims the first overlapping player on the server and follows that PlayerState's current pawn.",
         "SortOrder": 131,
         "Recipe": "Docs/Examples/CreateFamiliarModExample.py",
+        "AddToExisting": {
+          "Registers": "a familiar on a new Endless floor"
+        },
         "RequiredPlugins": [
           "ElevatorCore",
           "AtlasQuestSystem",
@@ -642,6 +669,9 @@
         "Description": "Create a boss, arena, two health-driven phases and a victory objective. Choose the run modes and boss tiers that can select it.",
         "SortOrder": 132,
         "Recipe": "Docs/Examples/CreateBossModExample.py",
+        "AddToExisting": {
+          "Registers": "a boss encounter, loot and arena in all boss tiers"
+        },
         "RequiredPlugins": [
           "ElevatorCore",
           "AtlasQuestSystem",
@@ -673,6 +703,9 @@
         "Description": "A visible replicated actor and an authored, saved placement on a playable test floor.",
         "SortOrder": 133,
         "Recipe": "Docs/Examples/CreateWorldActorModExample.py",
+        "AddToExisting": {
+          "Registers": "an actor on a new Endless floor"
+        },
         "RequiredPlugins": [
           "ElevatorCore",
           "AtlasQuestSystem",
@@ -695,6 +728,9 @@
         "Label": "Curse and test floor",
         "Description": "A registered server-only curse deals 10 GAS damage once to each current player pawn, then ends; the example floor selects it.",
         "Recipe": "Docs/Examples/CreateCurseModExample.py",
+        "AddToExisting": {
+          "Registers": "a curse and an Endless test floor"
+        },
         "RequiredPlugins": [
           "ElevatorCore",
           "AtlasQuestSystem",
@@ -717,6 +753,9 @@
         "Label": "Resource pack and test floor",
         "Description": "One visible actor resource, a bounded generation processor and a resource pack connected to a test floor.",
         "Recipe": "Docs/Examples/CreateResourceModExample.py",
+        "AddToExisting": {
+          "Registers": "a resource and an Endless test floor"
+        },
         "RequiredPlugins": [
           "ElevatorCore",
           "AtlasQuestSystem"
@@ -738,6 +777,9 @@
         "Label": "Item in existing shops",
         "Description": "Creates an inventory item and adds its offer to the existing KLETKA shops through Add Shop Content. No shop Blueprint is copied.",
         "Recipe": "Docs/Examples/CreateShopModExample.py",
+        "AddToExisting": {
+          "Registers": "an inventory item and shop offer"
+        },
         "RequiredPlugins": [
           "ElevatorCore",
           "AtlasInventorySystem",
@@ -761,6 +803,9 @@
         "SortOrder": 134,
         "Description": "Adds a replicated actor to the existing scanner through an Add-only published target, with world persistence and an isolated test floor.",
         "Recipe": "Docs/Examples/CreateCageAddonModExample.py",
+        "AddToExisting": {
+          "Registers": "a scanner device and an Endless test floor"
+        },
         "RequiredPlugins": [
           "ElevatorCore",
           "AtlasQuestSystem",
@@ -785,6 +830,9 @@
         "SortOrder": 155,
         "Description": "A persistent subject starts with 10 points once. Overlap buys a Training rank for 3 points, up to rank 3, using an authoritative revision-checked transaction.",
         "Recipe": "Docs/Examples/CreateProgressionModExample.py",
+        "AddToExisting": {
+          "Registers": "a progression station, schema and an Endless test floor"
+        },
         "RequiredPlugins": [
           "ElevatorCore",
           "AtlasQuestSystem",
@@ -810,6 +858,9 @@
         "SortOrder": 156,
         "Description": "An explicit GameState policy binding discounts respawn prices. The public asset also controls purchase eligibility and validated recipient subsets.",
         "Recipe": "Docs/Examples/CreateRespawnPolicyExample.py",
+        "AddToExisting": {
+          "Registers": "a respawn price policy and component"
+        },
         "RequiredPlugins": [
           "ElevatorCore"
         ],
@@ -840,6 +891,9 @@
         "SortOrder": 174,
         "Description": "Creates an equippable mod item with first- and third-person visuals, fire and reload actions, and a magazine using the published Boltspitter ammunition ID.",
         "Recipe": "Docs/Examples/CreateEquipmentModExample.py",
+        "AddToExisting": {
+          "Registers": "an equipment item and crafting recipe"
+        },
         "RequiredPlugins": [
           "ElevatorCore",
           "AtlasInventorySystem"
@@ -861,6 +915,9 @@
         "SortOrder": 176,
         "Description": "A replicated gameplay vehicle with a mod-owned chassis and road-car tuning for the Greenhouse target.",
         "Recipe": "Docs/Examples/CreatePlayerVehicleModExample.py",
+        "AddToExisting": {
+          "Registers": "a vehicle replacing the Greenhouse car"
+        },
         "RequiredPlugins": [
           "ElevatorCore",
           "AtlasVehicleSystem",
@@ -883,6 +940,9 @@
         "SortOrder": 177,
         "Description": "A local, editable settings screen on the game menu layer with a CommonUI Back button and themed text.",
         "Recipe": "Docs/Examples/CreateSettingsScreenModExample.py",
+        "AddToExisting": {
+          "Registers": "a settings screen with the menu action bar"
+        },
         "RequiredPlugins": [
           "ElevatorCore",
           "AtlasUISystem"
@@ -903,6 +963,9 @@
         "SortOrder": 175,
         "Description": "A local overlap emits a four-second spatial caption; an owning-player display contributes to the game HUD mode-status slot.",
         "Recipe": "Docs/Examples/CreateSubtitleModExample.py",
+        "AddToExisting": {
+          "Registers": "a subtitle emitter, widget and an Endless test floor"
+        },
         "RequiredPlugins": [
           "ElevatorCore",
           "AtlasQuestSystem",

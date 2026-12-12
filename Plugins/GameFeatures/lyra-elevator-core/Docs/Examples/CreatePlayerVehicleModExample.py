@@ -3,11 +3,25 @@
 import unreal
 
 
-def populate_template(plugin_name, content_id):
-    folder = '/' + plugin_name + '/World/Vehicles/ExampleVehicle'
-    feature = unreal.load_asset('/' + plugin_name + '/' + plugin_name)
-    if not feature or feature.get_editor_property('actions') or unreal.EditorAssetLibrary.does_directory_have_assets(folder):
-        raise RuntimeError('Choose a new vehicle mod.')
+def plan_addition(plugin_name, name):
+    folder = 'World/Vehicles/' + name + '/'
+    return dict(assets=[folder + value for value in ['SK_Chassis', 'SKM_Chassis', 'DA_RoadCar', 'PA_Chassis', 'IO_VehicleSeat', 'IP_Vehicle', 'B_PlayerCar']])
+
+
+def check_addition(feature):
+    target = unreal.LeVehicleContentLibrary.get_player_vehicle_target(unreal.LePlayerVehicleSpawnSite.GREENHOUSE)
+    for action in feature.get_editor_property('actions'):
+        if isinstance(action, unreal.AtlasGameFeatureAction_AddActorPlacements):
+            for rule in action.get_editor_property('rules'):
+                if (target and rule.get_editor_property('target_placement_id').export_text() == target[0].export_text()
+                        and rule.get_editor_property('operation') == unreal.AtlasActorPlacementOperation.REPLACE):
+                    raise ValueError('This mod already replaces the Greenhouse car. Edit its existing placement rule.')
+
+
+def draft_addition(plugin_name, name, content_id):
+    folder = '/' + plugin_name + '/World/Vehicles/' + name
+    if unreal.EditorAssetLibrary.does_directory_have_assets(folder):
+        raise ValueError('Choose an empty destination folder.')
     prototype = unreal.load_asset('/Engine/EngineMeshes/SkeletalCube')
     target = unreal.LeVehicleContentLibrary.get_player_vehicle_target(unreal.LePlayerVehicleSpawnSite.GREENHOUSE)
     if not prototype or not target:
@@ -72,14 +86,28 @@ def populate_template(plugin_name, content_id):
     movement.set_editor_property('definition', tuning)
     defaults.set_editor_property('replicates', True)
     defaults.set_editor_property('replicate_movement', True)
+    return [skeleton, mesh, tuning, physics, option, profile, car]
+
+
+def addition_actions(feature, assets, content_id):
+    car = assets[-1]
+    target = unreal.LeVehicleContentLibrary.get_player_vehicle_target(unreal.LePlayerVehicleSpawnSite.GREENHOUSE)
     rule = unreal.AtlasActorPlacementRule()
     rule.set_editor_property('target_placement_id', target[0])
     rule.set_editor_property('operation', unreal.AtlasActorPlacementOperation.REPLACE)
     rule.set_editor_property('actor_class', car.generated_class())
     action = unreal.new_object(unreal.AtlasGameFeatureAction_AddActorPlacements, outer=feature)
     action.set_editor_property('rules', [rule])
-    feature.set_editor_property('actions', [action])
-    assets = [skeleton, mesh, tuning, physics, option, profile, car, feature]
+    return [action]
+
+
+def populate_template(plugin_name, content_id):
+    feature = unreal.load_asset('/' + plugin_name + '/' + plugin_name)
+    if not feature or feature.get_editor_property('actions'):
+        raise RuntimeError('Choose a new vehicle mod.')
+    assets = draft_addition(plugin_name, 'ExampleVehicle', content_id)
+    feature.set_editor_property("actions", addition_actions(feature, assets, content_id))
+    assets.append(feature)
     for asset in assets:
         if not unreal.EditorAssetLibrary.save_loaded_asset(asset, False):
             raise RuntimeError('Could not save ' + asset.get_path_name())

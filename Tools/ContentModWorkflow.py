@@ -15,14 +15,14 @@ import runpy
 import shutil
 import subprocess
 import sys
+import time
 import uuid
 
 
 @contextmanager
-def cook_lock(project):
+def file_lock(path):
     # Windows releases the byte-range lock even if the cook process is terminated.
     import msvcrt
-    path = Path(project) / "Saved/AtlasAuthoring/cook.lock"
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("a+b") as lock:
         if lock.tell() == 0: lock.write(b"0"); lock.flush()
@@ -32,6 +32,31 @@ def cook_lock(project):
         try: yield
         finally:
             lock.seek(0); msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
+
+
+def cook_lock(project):
+    return file_lock(Path(project) / "Saved/AtlasAuthoring/cook.lock")
+
+
+def read_job(path):
+    """Report lost workers without rewriting the state of a racing worker."""
+    path = Path(path)
+    data = read(path)
+    if data.get("Status") not in ("starting", "cooking"):
+        return data
+    lock = path.with_name("worker.lock")
+    if not lock.exists() and time.time() - path.stat().st_mtime < 30:
+        return data
+    # Jobs started before per-attempt locks use the SDK-wide cook lock.
+    try:
+        with file_lock(lock) if lock.exists() else cook_lock(data.get("Project", path.parent)):
+            data = read(path)
+            if data.get("Status") in ("starting", "cooking"):
+                data.update(Status="failed", Error=f"Build interrupted during {data.get('Stage', data['Status'])}. "
+                            f"Choose Rebuild Mod. Log: {path.with_name('worker.log')}")
+    except ValueError:
+        pass  # The worker owns the lock.
+    return data
 
 
 def read(path):
@@ -185,33 +210,46 @@ def select_base(project, executable, engine=None):
         f"The installed game differs from the delivered cooking base {release}. "
         "The mod will be cooked against that base. The game checks the resulting dependencies when installing the mod."
     )
+    index = Path(project) / "Config/ModKitCookingBases.json"
+    if not exact and index.is_file():
+        for base in read(index)["Bases"]:
+            if (base["Platform"] == "Win64" and any(build.get("Sha256") == binary_hash for build in base["GameExecutables"])
+                    and not (releases / base["Release"] / "cooking-base.json").is_file()):
+                warning += f" To install the matching older base run .\\Update-ModKit.ps1 -CookingBase {base['Release']}."
+                break
     return release, registry, game_hash, warning
 
 
 NON_COOK_DIRECTORIES = {"intermediate", "saved", "binaries", "deriveddatacache", "docs", "sourceart"}
+VCS_METADATA = {".git", ".svn", ".hg", ".gitignore", ".gitattributes", ".gitmodules", ".hgignore", ".p4ignore"}
 AUTHOR_DOCUMENTS = {"readme", "notes", "changelog", "license"}
 
 
 def cook_input(relative):
     path = Path(relative)
-    if path.parts[0].casefold() in NON_COOK_DIRECTORIES:
+    if path.parts[0].casefold() in NON_COOK_DIRECTORIES or any(p.casefold() in VCS_METADATA for p in path.parts):
         return False
     return not (len(path.parts) == 1 and path.stem.casefold() in AUTHOR_DOCUMENTS
                 and path.suffix.casefold() in (".md", ".txt"))
 
 
-def source_fingerprint(plugin):
+def source_fingerprint(plugin, *, skipped=None):
     root = Path(plugin).parent
     files = {}
     for directory, children, names in os.walk(root):
         parent = Path(directory)
-        if parent == root:
-            children[:] = [name for name in children if name.casefold() not in NON_COOK_DIRECTORIES]
+        for name in list(children):
+            if name.casefold() in VCS_METADATA or (parent == root and name.casefold() in NON_COOK_DIRECTORIES):
+                children.remove(name)
+                if skipped is not None:
+                    skipped.append((parent / name).relative_to(root).as_posix() + "/")
         for name in names:
             path = parent / name
             relative = path.relative_to(root)
             if cook_input(relative):
                 files[relative.as_posix()] = digest(path)
+            elif skipped is not None:
+                skipped.append(relative.as_posix())
     return files
 
 
@@ -220,23 +258,33 @@ def sources_match(job):
     return source_fingerprint(job["Plugin"]) == recorded
 
 
+def verify_cook_inputs(job, project, receipt):
+    root = Path(project).resolve()
+    expected = receipt.get("SdkReleaseManifestSha256")
+    if not expected and receipt.get("SchemaVersion", 0) < 3:
+        return  # Legacy package without a recorded SDK.
+    sdk = root / "Config/ModKitReleaseManifest.json"
+    if not sdk.is_file() or digest(sdk) != expected:
+        raise ValueError("The ModKit release changed. Rebuild Mod or export the saved build offline.")
+    report = read(Path(job["CookRoot"]) / "result.json")
+    if not report.get("Success") or (report.get("CookedProviderPackages") and "UsedProviderAssets" not in report):
+        raise ValueError("Missing provider evidence. Rebuild Mod.")
+    for relative, expected in report.get("UsedProviderAssets", {}).items():
+        path = (root / relative).resolve()
+        if not path.is_relative_to(root / "Plugins/GameFeatures") or not path.is_file() or digest(path) != expected:
+            raise ValueError(f"Imported provider asset changed or missing: {relative}. Rebuild Mod.")
+
+
 def can_reuse_cook(job, project, engine):
     if job.get("Status") not in ("cooked", "installed", "launched-unverified"):
         return False
-    root = Path(project).resolve()
     try:
         if Path(job["Engine"]).resolve() != Path(engine).resolve().parent or not sources_match(job):
             return False
         receipt = read(Path(job["Package"]) / "ams_cooked.json")
-        if receipt.get("SdkReleaseManifestSha256") != digest(root / "Config/ModKitReleaseManifest.json"):
+        if not receipt.get("SdkReleaseManifestSha256"):
             return False
-        report = read(Path(job["CookRoot"]) / "result.json")
-        if not report.get("Success") or (report.get("CookedProviderPackages") and "UsedProviderAssets" not in report):
-            return False
-        for relative, expected in report.get("UsedProviderAssets", {}).items():
-            path = (root / relative).resolve()
-            if not path.is_relative_to(root / "Plugins/GameFeatures") or digest(path) != expected:
-                return False
+        verify_cook_inputs(job, project, receipt)
     except (OSError, ValueError, KeyError):
         return False
     return True
@@ -277,23 +325,14 @@ def start(project, plugin, engine, executable, linux_receipt=""):
     if not plugin.is_relative_to(project / "Plugins/GameFeatures") or plugin.suffix != ".uplugin":
         raise ValueError("Choose a Game Feature belonging to this ModKit.")
     with cook_lock(project): pass
-    release, registry, registry_hash, warning = (linux_base(project, linux_receipt) if linux_receipt else select_base(project, executable, engine))
-    if warning:
-        print("Warning: " + warning)
-    binary = game_binary(executable) if executable else None
     python = engine / "Binaries/ThirdParty/Python3/Win64/python.exe"
     if not python.is_file(): raise ValueError("The selected editor's bundled Python runtime is unavailable.")
     output = project / "Saved/AtlasAuthoring/Builds" / (plugin.stem + "-" + uuid.uuid4().hex)
     output.mkdir(parents=True)
-    containers = game_content_files(executable) if executable and not linux_receipt else []
-    game_hashes = game_file_hashes([*containers, executable, binary]) if executable else {}
     job = dict(SchemaVersion=1, Status="starting", Project=str(project), Plugin=str(plugin),
-               TargetPlatform="Linux" if linux_receipt else "Win64", Engine=str(engine.parent), GameExecutable=str(executable or ""), GameExecutableSha256=game_hashes[str(executable)]["Sha256"] if executable else "",
-               GameBinary=str(binary or ""), GameBinarySha256=game_hashes[str(binary)]["Sha256"] if binary else "",
-               GameRegistry=str(registry), GameRegistrySha256=registry_hash, BaseRelease=release, BaseWarning=warning,
-               GameContentFingerprint={str(p): game_hashes[str(p)]["Sha256"] for p in containers}, GameFileHashCache=game_hashes,
-               GameCatalogFingerprint=game_catalog_fingerprint(binary) if binary else {},
-               SourceFingerprint=source_fingerprint(plugin), CookRoot=str(output / "Cook"))
+               TargetPlatform="Linux" if linux_receipt else "Win64", Engine=str(engine.parent),
+               GameExecutable=str(executable or ""), LinuxReceipt=str(linux_receipt or ""),
+               BaseRelease=Path(linux_receipt).parent.name if linux_receipt else "", CookRoot=str(output / "Cook"))
     path = output / "job.json"
     write(path, job)
     command = [str(python), "-X", "utf8", str(project / "Tools/ContentModWorkflow.py"), "--job", str(path)]
@@ -308,11 +347,37 @@ def start(project, plugin, engine, executable, linux_receipt=""):
 
 def worker(path):
     path = Path(path).resolve(strict=True)
+    with file_lock(path.with_name("worker.lock")):
+        return run_worker(path)
+
+
+def inspect_inputs(job):
+    project, plugin = Path(job["Project"]), Path(job["Plugin"])
+    engine = Path(job["Engine"]) / "Engine"
+    executable = Path(job["GameExecutable"]) if job["GameExecutable"] else None
+    linux_receipt = job.get("LinuxReceipt")
+    release, registry, registry_hash, warning = (linux_base(project, linux_receipt) if linux_receipt else select_base(project, executable, engine))
+    binary = game_binary(executable) if executable else None
+    containers = game_content_files(executable) if executable and not linux_receipt else []
+    game_hashes = game_file_hashes([*containers, executable, binary]) if executable else {}
+    job.update(GameExecutableSha256=game_hashes[str(executable)]["Sha256"] if executable else "",
+               GameBinary=str(binary or ""), GameBinarySha256=game_hashes[str(binary)]["Sha256"] if binary else "",
+               GameRegistry=str(registry), GameRegistrySha256=registry_hash, BaseRelease=release, BaseWarning=warning,
+               GameContentFingerprint={str(p): game_hashes[str(p)]["Sha256"] for p in containers}, GameFileHashCache=game_hashes,
+               GameCatalogFingerprint=game_catalog_fingerprint(binary) if binary else {},
+               SourceFingerprint=source_fingerprint(plugin))
+
+
+def run_worker(path):
     job = read(path)
     if job["Status"] != "starting": raise ValueError("This job has already started; retain it and create a new attempt.")
     project = Path(job["Project"])
     try:
-        job.update(Status="cooking", WorkerPid=os.getpid()); write(path, job)
+        job.update(Status="cooking", Stage="checking base and source", WorkerPid=os.getpid())
+        write(path, job)
+        inspect_inputs(job)
+        job["Stage"] = "cooking"
+        write(path, job)
         descriptors = list(project.glob("*.uproject"))
         if len(descriptors) != 1: raise ValueError("Expected one ModKit project descriptor.")
         command = [sys.executable, "-X", "utf8", str(project / "Tools/CookContentMod.py"),
@@ -327,6 +392,8 @@ def worker(path):
             raise ValueError(f"{report.get('Stage', 'Cook setup')}: {report.get('Failure') or 'See ' + str(path.parent / 'worker.log')}")
         if not sources_match(job):
             raise ValueError("Source files changed during cook. Save the feature and start a new build.")
+        job["Stage"] = "validating package"
+        write(path, job)
         job.update(Status="cooked", Package=str(Path(job["CookRoot"]) / "Package"))
         try:
             job["ReceivingGameCheck"] = check_receiving_game(job, descriptors[0], path.parent / "ReceivingGame")
@@ -334,6 +401,13 @@ def worker(path):
             job["ReceivingGameCheck"] = {"Admitted": None, "Stage": "RunAdmissionCheck", "Reason": str(exc)}
     except Exception as exc:
         job.update(Status="failed", Error=str(exc))
+    job.pop("Stage", None)
+    if job["Status"] == "cooked" and job["ReceivingGameCheck"].get("Admitted") is True:
+        try:
+            select_release(path, first=True, completed_job=job)
+        except (ValueError, KeyError, OSError) as exc:
+            job["SelectionWarning"] = str(exc)
+            print("Release selection: " + str(exc))
     write(path, job)
     return job["Status"] == "cooked"
 
@@ -476,6 +550,44 @@ def binary_dependency(candidates, version, route, target_receipt, job):
     return next(iter(matches.values()))
 
 
+class DependencyResolver:
+    """Source imports and bundled content are authoritative. Explicit packages beat caches."""
+    def __init__(self, project, receipt, job=None, dependency_roots=()):
+        self.project = Path(project)
+        self.index = dependency_sources(project)
+        self.receipt = receipt
+        self.job = job
+        self.explicit = binary_dependency_index(dependency_roots)
+        self.cached = None
+        self.used = set()
+        if job and job.get("CookRoot"):
+            path = Path(job["CookRoot"]) / "result.json"
+            if path.is_file():
+                self.used = {(self.project / key).resolve() for key in read(path).get("UsedProviderAssets", {})}
+
+    def find(self, identity, version, route, *, preview=False, admission=False):
+        sources = self.index[0].get(identity, [])
+        direct = any(bundled or any(asset.is_relative_to(path.parent.resolve()) for asset in self.used)
+                     for path, _, bundled in sources)
+        choices = self.explicit.get(identity)
+        if sources and (direct or not choices):
+            path, data, bundled = dependency_candidate(self.index, identity, route)
+            if not preview or "release" in data:
+                path, data, bundled = resolve_dependency(self.index, identity, version, route)
+            return path, data, "bundled" if bundled else "source"
+        if not choices:
+            if self.cached is None:
+                saved = self.project / "Saved"
+                self.cached = binary_dependency_index([saved / "AtlasAuthoring/Dependencies", saved / "Atlas/Installed"])
+            choices = self.cached.get(identity)
+        if not choices:
+            dependency_candidate(self.index, identity, route)  # Detailed missing/unreadable manifest error.
+        if not self.receipt:
+            raise ValueError(f"{route}: cook this mod to check the selected binary's platform and base.")
+        directory, data = binary_dependency(choices, version, route, self.receipt, self.job if admission else None)
+        return directory / "ams_manifest.json", data, "selected package" if identity in self.explicit else "installed package"
+
+
 def test_packages(project, root, *, dependency_roots=(), job=None):
     """Resolve and verify all local providers before starting the native installation."""
     project, root = Path(project), Path(root)
@@ -483,13 +595,11 @@ def test_packages(project, root, *, dependency_roots=(), job=None):
     if not manifest["package"].get("dependencies"):
         return [root]
     cooker = runpy.run_path(str(Path(__file__).with_name("CookContentMod.py")))
-    index = dependency_sources(project)
     receipt = read(root / "ams_cooked.json")
-    binaries = None
+    resolver = DependencyResolver(project, receipt, job, dependency_roots)
     result, visited = [], set()
     selected_binaries = {}
     def visit(package, data, chain, manifest_path):
-        nonlocal binaries
         key = data["contentId"].casefold()
         try:
             requirements = cooker["dependency_specs"](data["package"])
@@ -499,24 +609,19 @@ def test_packages(project, root, *, dependency_roots=(), job=None):
             route = " -> ".join((*chain, key, identity))
             if identity in (*chain, key):
                 raise ValueError("Content dependency cycle: " + route)
-            if identity not in index[0]:
-                if identity in selected_binaries:
-                    actual = selected_binaries[identity]
-                    if version and version != actual:
-                        raise ValueError(f"{route} requires version {version}; another dependency selected {actual}.")
-                    continue
-                if binaries is None:
-                    binaries = binary_dependency_index([project / "Saved/AtlasAuthoring/Dependencies",
-                                                        project / "Saved/Atlas/Installed", *dependency_roots])
-                if identity in binaries:
-                    cooked, external = binary_dependency(binaries[identity], version, route, receipt, job)
-                    visit(cooked, external, (*chain, key), cooked / "ams_manifest.json")
-                    selected_binaries[identity] = external["release"]["version"]
-                    continue
-            path, provider, bundled = resolve_dependency(index, identity, version, route)
+            if identity in selected_binaries:
+                actual = selected_binaries[identity]
+                if version and version != actual:
+                    raise ValueError(f"{route} requires version {version}; another dependency selected {actual}.")
+                continue
+            path, provider, kind = resolver.find(identity, version, route, admission=True)
+            if kind not in ("source", "bundled"):
+                visit(path.parent, provider, (*chain, key), path)
+                selected_binaries[identity] = provider["release"]["version"]
+                continue
             if identity in visited:
                 continue
-            if bundled:
+            if kind == "bundled":
                 visit(None, provider, (*chain, key), path)
                 continue
             try:
@@ -532,6 +637,71 @@ def test_packages(project, root, *, dependency_roots=(), job=None):
     return result
 
 
+def selection_root(project, manifest, job):
+    identity = [manifest["contentId"], manifest["release"]["version"], job["SourceFingerprint"]]
+    key = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
+    return Path(project) / "Saved/AtlasAuthoring/ReleaseSelections" / key
+
+
+def select_release(path, *, first=False, exclude=False, completed_job=None):
+    """Pin one desktop artifact per source revision. Never promote a recook implicitly."""
+    path = Path(path).resolve(strict=True)
+    job = (completed_job or read_job(path)) if first or exclude else check_ready(path)
+    project = Path(job["Project"]).resolve()
+    platform = job["TargetPlatform"]
+    if platform not in ("Win64", "Linux") or path.parent.parent != project / "Saved/AtlasAuthoring/Builds":
+        raise ValueError("Select a local desktop cook.")
+    package = path.parent / "Cook/Package"
+    manifest = read(package / "ams_manifest.json")
+    folder = selection_root(project, manifest, job)
+    folder.mkdir(parents=True, exist_ok=True)
+    target = folder / (platform + ".json")
+    with file_lock(folder / "selection.lock"):
+        if first and target.exists():
+            return "Existing selection retained."
+        if exclude:
+            write(target, {"Excluded": True})
+            return f"{platform} removed from this release. The cook is still in Saved/AtlasAuthoring/Builds."
+        if job.get("ReceivingGameCheck", {}).get("Admitted") is not True:
+            raise ValueError("A successful package admission check is required to select this build.")
+        pin = digest(package / "ams_cooked.json")
+        report = read(package.parent / "result.json")
+        if not report.get("Success") or report.get("CookedReceiptSha256") != pin:
+            raise ValueError("Stale cook report. Rebuild Mod.")
+        if not first:
+            publish = runpy.run_path(str(Path(__file__).with_name("PublishContentMod.py")))
+            _, receipt, _ = publish["validate_package"](package)
+            if receipt["Platform"] != platform:
+                raise ValueError("The package does not match the selected platform.")
+            publish["check_published_pins"](project, manifest, {platform: pin})
+        write(target, {"Build": path.parent.name, "Receipt": pin})
+    return f"Selected {platform} build {path.parent.name} ({pin[:12]})."
+
+
+def release_jobs(project, manifest, job, platform, own_pin):
+    attempts = project / "Saved/AtlasAuthoring"
+    for path in sorted((attempts / "ReleaseTargets").glob("*/job.json")):
+        yield path, None
+    builds = attempts / "Builds"
+    for target in ("Win64", "Linux"):
+        file = selection_root(project, manifest, job) / (target + ".json")
+        if not file.exists():
+            continue
+        selected = read(file)
+        if selected.get("Excluded") is True:
+            if target == platform:
+                raise ValueError(f"{target} is excluded. Choose Use Current Build before exporting.")
+            continue
+        path = (builds / selected["Build"] / "job.json").resolve()
+        if path.parent.parent != builds.resolve() or not path.is_file():
+            raise ValueError(f"Selected {target} build is missing. Rebuild and choose Use Current Build.")
+        if target == platform:
+            if selected["Receipt"] != own_pin:
+                raise ValueError(f"A different {target} build is selected. Choose Use Current Build or increase the mod version.")
+            continue
+        yield path, (target, selected["Receipt"])
+
+
 def release_artifact_hashes(job, manifest, receipt):
     """Advertise other verified builds without declaring their payloads installed."""
     project = Path(job["Project"])
@@ -543,54 +713,62 @@ def release_artifact_hashes(job, manifest, receipt):
         return {}
     platform = receipt["Platform"]
     pins = {platform: digest(Path(job["Package"]) / "ams_cooked.json")}
-    attempts = project / "Saved/AtlasAuthoring"
     validate = None
-    for folder in ("Builds", "ReleaseTargets"):
-        for path in sorted((attempts / folder).glob("*/job.json")):
-            try:
-                other = read(path)
-            except (OSError, ValueError):
-                continue
-            if (not isinstance(other, dict) or other.get("SourceFingerprint") != source_files
-                    or other.get("TargetPlatform") in (platform, None)
-                    or other.get("Status") not in ("cooked", "installed", "launched-unverified", "Ready")
-                    or other.get("ReceivingGameCheck", {}).get("Admitted") is False):
-                continue
-            target = other["TargetPlatform"]
-            if target == "Linux" and other.get("ReceivingGameCheck", {}).get("Admitted") is not True:
-                continue
-            package = (path.parent / "Cook/Package").resolve(strict=True)
-            if not package.is_relative_to(path.parent.resolve()):
-                raise ValueError(f"Release target package escapes the build directory: {path}")
-            report = read(package.parent / "result.json")
-            pin = digest(package / "ams_cooked.json")
-            if not report.get("Success") or report.get("CookedReceiptSha256") != pin:
-                raise ValueError(f"Stale {target} cook report in {path.parent}.")
-            if other.get("StudioCook"):
-                admission = path.parent / "receiving-game.json"
-                checked = read(admission)
-                if (other.get("ReceivingGameCheckSha256") != digest(admission)
-                        or other.get("ReceivingGameCheck") != checked or other.get("CookReceiptSha256") != pin
-                        or checked.get("Admitted") is not True or checked.get("Stage") != "PackageValidated"
-                        or checked.get("CookReceiptSha256") != pin or checked.get("Platform") != target
-                        or checked.get("ContentId") != manifest["contentId"]):
-                    raise ValueError(f"Missing studio admission evidence for {target} in {path.parent}.")
-            if validate is None:
-                validate = runpy.run_path(str(Path(__file__).with_name("PublishContentMod.py")))["validate_package"]
-            if other.get("StudioCook"):
-                candidate, cooked, files = validate(package, studio_platform=target)
-            else:
-                candidate, cooked, files = validate(package)
-            if (candidate["contentId"] != manifest["contentId"] or candidate["release"]["version"] != manifest["release"]["version"]
-                    or candidate["package"].get("compatibilityHash") != contract or cooked["Platform"] != target):
-                raise ValueError(f"Different release identity or network contract in {path}.")
-            if target in pins and pins[target] != files["ams_cooked.json"]:
-                raise ValueError(f"Different {target} packages for the same source and version. Keep one release target or increment the mod version.")
-            pins[target] = files["ams_cooked.json"]
+    for path, selection in release_jobs(project, manifest, job, platform, pins[platform]):
+        try:
+            other = read(path)
+        except (OSError, ValueError):
+            if selection:
+                raise
+            continue
+        if selection and (other.get("SourceFingerprint") != source_files or other.get("TargetPlatform") != selection[0]
+                          or other.get("ReceivingGameCheck", {}).get("Admitted") is not True
+                          or other.get("Status") not in ("cooked", "installed", "launched-unverified")):
+            raise ValueError(f"Selected {selection[0]} build no longer valid: {path}")
+        if (not isinstance(other, dict) or other.get("SourceFingerprint") != source_files
+                or other.get("TargetPlatform") in (platform, None)
+                or other.get("Status") not in ("cooked", "installed", "launched-unverified", "Ready")
+                or other.get("ReceivingGameCheck", {}).get("Admitted") is False):
+            continue
+        target = other["TargetPlatform"]
+        if target == "Linux" and other.get("ReceivingGameCheck", {}).get("Admitted") is not True:
+            continue
+        package = (path.parent / "Cook/Package").resolve(strict=True)
+        if not package.is_relative_to(path.parent.resolve()):
+            raise ValueError(f"Release target package escapes the build directory: {path}")
+        report = read(package.parent / "result.json")
+        pin = digest(package / "ams_cooked.json")
+        if selection and pin != selection[1]:
+            raise ValueError(f"Selected {target} receipt changed: {path}")
+        if not report.get("Success") or report.get("CookedReceiptSha256") != pin:
+            raise ValueError(f"Stale {target} cook report in {path.parent}.")
+        if other.get("StudioCook"):
+            admission = path.parent / "receiving-game.json"
+            checked = read(admission)
+            if (other.get("ReceivingGameCheckSha256") != digest(admission)
+                    or other.get("ReceivingGameCheck") != checked or other.get("CookReceiptSha256") != pin
+                    or checked.get("Admitted") is not True or checked.get("Stage") != "PackageValidated"
+                    or checked.get("CookReceiptSha256") != pin or checked.get("Platform") != target
+                    or checked.get("ContentId") != manifest["contentId"]):
+                raise ValueError(f"Missing studio admission evidence for {target} in {path.parent}.")
+        if validate is None:
+            validate = runpy.run_path(str(Path(__file__).with_name("PublishContentMod.py")))["validate_package"]
+        if other.get("StudioCook"):
+            candidate, cooked, files = validate(package, studio_platform=target)
+        else:
+            candidate, cooked, files = validate(package)
+        if selection:
+            verify_cook_inputs(dict(other, CookRoot=str(package.parent)), project, cooked)
+        if (candidate["contentId"] != manifest["contentId"] or candidate["release"]["version"] != manifest["release"]["version"]
+                or candidate["package"].get("compatibilityHash") != contract or cooked["Platform"] != target):
+            raise ValueError(f"Different release identity or network contract in {path}.")
+        if target in pins and pins[target] != files["ams_cooked.json"]:
+            raise ValueError(f"Different {target} packages for the same source and version. Keep one release target or increment the mod version.")
+        pins[target] = files["ams_cooked.json"]
     return pins if len(pins) > 1 else {}
 
 
-def release_summary(project, manifest, receipt=None, job=None):
+def release_summary(project, manifest, receipt=None, job=None, *, dependency_roots=(), verified=None, published=None):
     """Player-facing consequences and evidence for this artifact only."""
     package = manifest["package"]
     network = package.get("network", {})
@@ -598,19 +776,19 @@ def release_summary(project, manifest, receipt=None, job=None):
     dependencies = package.get("dependencies", [])
     required = {content_id: "type unknown" for content_id in dependencies}
     if required:
-        index = dependency_sources(project)
+        resolver = DependencyResolver(project, receipt, job, dependency_roots)
         for spec in required:
-            identity = spec.partition("@")[0].strip().casefold()
+            identity, _, version = spec.partition("@")
             try:
-                path, data, _ = dependency_candidate(index, identity, spec)
-                policy = data.get("package")
-                if not isinstance(policy, dict):
-                    raise ValueError(f"Invalid package in {path}")
-            except ValueError as error:
+                path, data, kind = resolver.find(identity.strip().casefold(), version.strip(), spec, preview=True)
+                policy = data["package"]
+                detail = f"{kind}, version {data.get('release', {}).get('version', 'unknown')}, {path.parent}"
+                if kind.endswith("package"):
+                    detail += f", {receipt['Platform']}, SHA256 {digest(path.with_name('ams_cooked.json'))}"
+                required[spec] = "{} ({}) — {}".format(policy.get("entitlementType", "type unknown"),
+                    policy.get("joinEntitlementPolicy", "ownership unknown"), detail)
+            except (OSError, KeyError, TypeError, ValueError) as error:
                 required[spec] = f"type unknown ({error})"
-                continue
-            required[spec] = "{} ({})".format(policy.get("entitlementType", "type unknown"),
-                                              policy.get("joinEntitlementPolicy", "ownership unknown"))
     receipt = receipt or {}
     target = receipt.get("Platform")
     base_warning = (job or {}).get("BaseWarning", "")
@@ -623,9 +801,29 @@ def release_summary(project, manifest, receipt=None, job=None):
     receiving = ("Package checks passed. Runtime mounting and equipping require a playtest."
                  if admission.get("Admitted") is True else
                  f"{admission.get('Stage', 'Validation')}: {admission.get('Reason')}" if admission else "Not checked.")
+    scope = package.get("multiplayerScope", "unspecified")
+    cosmetic = (package.get("contentClass") == "CreatorContent" and scope == "PublicCosmetic"
+                and network.get("bCosmeticOnly") and not network.get("bServerRequired") and not network.get("bClientRequired"))
+    public = ("blocked by " + scope if scope in ("OfflineOnly", "PrivateOnly") else
+              "allowed by public-safe flag" if network.get("bPublicSafe") else
+              "allowed as optional cosmetics" if cosmetic else "blocked: bPublicSafe=false")
+    settings = Path(project) / "Config/ModKitPublishing.json"
+    workshop_tags = "Workshop catalog unavailable"
+    if settings.is_file():
+        catalog = read(settings).get("SteamWorkshop", {}).get("CatalogTags", [])
+        select = runpy.run_path(str(Path(__file__).with_name("SteamWorkshopMetadata.py")))["tag_selection"]
+        chosen, skipped = select([t.strip() for t in manifest.get("profile", {}).get("card", {}).get("tags", [])], catalog)
+        workshop_tags = (listed(sorted(chosen)) if chosen else "WARNING: no matching catalog tags") + "; ignored: " + listed(skipped)
+    verified, published = verified or {}, published or {}
     return {
-        "Platforms": listed(f"{p} ({'cooked' if p == target else 'declared only' if p in artifacts else 'no artifact'})"
+        "Platforms": listed(f"{p} ({'cooked' if p == target else 'verified sibling' if p in verified else 'declared only' if p in artifacts else 'no artifact'})"
                             for p in platforms),
+        "Verified release targets": listed(f"{key} ({pin[:12]})" for key, pin in sorted(verified.items())),
+        "Published (local store receipts)": listed(f"{key} ({pin[:12]})" for key, pin in sorted(published.items())),
+        "Local use": "check package and dependencies in game",
+        "Public host (manifest)": public,
+        "Crossplay (manifest)": "declared safe; platform rules still apply" if network.get("bCrossplaySafe") else "not marked crossplay-safe",
+        "Workshop tags": workshop_tags,
         "Cook compatibility": (f"{receipt.get('BaseRelease')} / {mode}" + (f" | {base_warning}" if base_warning else "")) if receipt else "pending cook",
         "Selected game admission": receiving,
         "Game build limits": "{} to {}; branches: {}".format(limits.get("minGameBuild") or "unbounded",
@@ -671,7 +869,7 @@ def current_job(project, plugin, *, required=True, linux_receipt="", executable=
             if path.parent.name.rpartition("-")[0] == plugin.stem:
                 candidates.append(path)
             continue
-        if executable and isinstance(data, dict) and Path(data.get("GameExecutable", "")).resolve() != Path(executable).resolve():
+        if executable and not linux_receipt and isinstance(data, dict) and Path(data.get("GameExecutable", "")).resolve() != Path(executable).resolve():
             continue
         if isinstance(data, dict) and isinstance(data.get("Plugin"), str) and Path(data["Plugin"]).resolve() == plugin:
             if data.get("TargetPlatform", "Win64") == ("Linux" if linux_receipt else "Win64"):
@@ -711,8 +909,8 @@ def installed_fingerprint(root):
     return result
 
 
-def check_ready(path, *, local_test=False):
-    job = read(path)
+def check_ready(path, *, local_test=False, archived=False):
+    job = read_job(path)
     if job["Status"] not in ("cooked", "installed", "launched-unverified"):
         raise ValueError(job.get("Error", "Build is " + job["Status"] + "; open " + str(path)))
     if not sources_match(job):
@@ -723,6 +921,8 @@ def check_ready(path, *, local_test=False):
     manifest = read(package / "ams_manifest.json")
     receipt = package / "ams_cooked.json"
     record = read(receipt)
+    if not archived:
+        verify_cook_inputs(job, job["Project"], record)
     platform = record["Platform"]
     if platform != job.get("TargetPlatform", "Win64") or digest(receipt) != manifest["package"]["artifacts"][platform]["hashSha256"]:
         raise ValueError("Cooked receipt differs from the manifest.")

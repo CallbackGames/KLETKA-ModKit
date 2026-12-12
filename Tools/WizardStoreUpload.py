@@ -63,7 +63,7 @@ def modio_session(config, game, agreed, notify, email_login):
 
 
 def publish(job_path, provider, existing="", confirmed=False, agreed=False, notify=lambda text: None,
-            email_login=None, *, update_release=False):
+            email_login=None, *, update_release=False, dependency_folder=None, game_executable=""):
     job_path = Path(job_path).resolve(strict=True)
     job = packages.read(job_path)
     project = Path(job["Project"])
@@ -96,7 +96,9 @@ def publish(job_path, provider, existing="", confirmed=False, agreed=False, noti
         if previous and not item and not existing and any(previous.glob(".*-create-pending")):
             raise RuntimeError("The result of the previous creation is unknown. Find the item in your store account and confirm its ID in the wizard.")
         notify("Checking the saved sources, game build and cooked files...")
-        record = packages.prepare(job_path, provider, existing or item, confirmed or bool(item), create_modio=True, update_release=update_release)
+        record = packages.prepare(job_path, provider, existing or item, confirmed or bool(item), create_modio=True,
+                                  update_release=update_release, dependency_roots=[dependency_folder] if dependency_folder else (),
+                                  game_executable=game_executable)
         bundle = Path(record["Bundle"])
         # Keep the creation receipt across preparing a fresh bundle if the first transfer was interrupted.
         if provider == "SteamWorkshop" and previous and (previous / "workshop-target.json").is_file():
@@ -199,7 +201,7 @@ def dialog(args):
                     return
                 result = publish(args.job, args.provider, args.item, args.confirm_existing, agreed,
                                  lambda update: messages.put(("status", update)), email_login if use_email else None,
-                                 update_release=args.update_release)
+                                 update_release=args.update_release, dependency_folder=args.dependency_folder, game_executable=args.game)
                 messages.put(("success", result))
             except Exception as error:
                 messages.put(("error", str(error)))
@@ -253,4 +255,5 @@ if __name__ == "__main__":
     parser.add_argument("--update-release", action="store_true")
     parser.add_argument("--check-target", action="store_true", help="Read an existing mod.io item before cooking; pass a mod plugin descriptor instead of a job.")
     parser.add_argument("--game", default="")
+    parser.add_argument("--dependency-folder", type=Path)
     dialog(parser.parse_args())

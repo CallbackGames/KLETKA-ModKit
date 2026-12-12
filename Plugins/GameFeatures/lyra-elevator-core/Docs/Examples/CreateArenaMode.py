@@ -116,42 +116,74 @@ def build_rules(folder, graph_writer):
     return bp
 
 
+def plan_addition(plugin_name, name):
+    key = f"{plugin_name}_{name}"
+    folder = f"Experiences/Modes/{name}/"
+    names = ["B_ModePilot", "DA_" + key, "PACK_" + key, "L_" + key, "Launch_" + key,
+             "B_ArenaGameMode", "B_ModeLayout", "B_ModeRules"]
+    return dict(assets=[folder + value for value in names], preload=[0],
+                scans=[(1, "AtlasGameplayExperience", "AtlasGameplayExperienceDefinition"),
+                       (2, "AtlasGameplayExperiencePack"),
+                       (4, "AtlasGameplayExperienceLaunch", "AtlasGameplayExperienceLaunchDefinition")])
+
+
+def draft_addition(plugin_name, name, content_id):
+    return build_mode(plugin_name, content_id, name)
+
+
 def populate_template(plugin_name, content_id):
+    return build_mode(plugin_name, content_id, "")
+
+
+def build_mode(plugin_name, content_id, addition):
+    name = addition or "Arena"
     project = Path(u.Paths.convert_relative_path_to_full(u.Paths.project_dir()))
-    folder = f"/{plugin_name}/Experiences/Modes/Arena"
+    folder = f"/{plugin_name}/Experiences/Modes/{name}"
     pilot = new_blueprint(folder, "B_ModePilot", u.DefaultPawn)
-    if not u.BlueprintEditorLibrary.compile_blueprint(pilot) or not u.EditorAssetLibrary.save_loaded_asset(pilot, False):
+    if not u.BlueprintEditorLibrary.compile_blueprint(pilot) or (not addition and not u.EditorAssetLibrary.save_loaded_asset(pilot, False)):
         raise RuntimeError("Could not save the mode's flying pawn")
     authoring = runpy.run_path(str(project / "Source/AtlasGame/Framework/AtlasContent/AtlasContentEditor/Resources/atlas_authoring.py"))["Authoring"]
-    result = authoring(dict(operation="create", recipe="ExperienceVariant", name="Arena",
-                            feature=f"/{plugin_name}/{plugin_name}",
-                            pawn_class=pilot.generated_class().get_path_name(),
-                            base_experience="/Game/AtlasExamples/Playground/DA_PlaygroundExperience")).run()
-    if not result["success"]:
-        raise RuntimeError("Could not create the mode: " + str(result["messages"]))
-    result["assets"].append(pilot.get_path_name())
-    world = next((u.load_asset(path) for path in result["assets"] if path.rsplit("/", 1)[-1].startswith("L_")), None)
-    if not isinstance(world, u.World):
-        raise RuntimeError("Could not find the mode entry map")
-    launch = next(u.load_asset(path) for path in result["assets"] if path.rsplit("/", 1)[-1].startswith("Launch_"))
+    mode = authoring(dict(operation="create", recipe="ExperienceVariant", name=name,
+                          feature=f"/{plugin_name}/{plugin_name}",
+                          pawn_class=pilot.generated_class().get_path_name(),
+                          base_experience="/Game/AtlasExamples/Playground/DA_PlaygroundExperience"))
+    if addition:
+        # Keep the outer operation responsible for journalling and merging scan entries.
+        mode.preflight()
+        mode.draft_experience()
+        assets = [pilot, *mode.assets]
+        world, launch = assets[3:5]
+    else:
+        result = mode.run()
+        if not result["success"]:
+            raise RuntimeError("Could not create the mode: " + str(result["messages"]))
+        result["assets"].append(pilot.get_path_name())
+        world = next((u.load_asset(path) for path in result["assets"] if path.rsplit("/", 1)[-1].startswith("L_")), None)
+        if not isinstance(world, u.World):
+            raise RuntimeError("Could not find the mode entry map")
+        launch = next(u.load_asset(path) for path in result["assets"] if path.rsplit("/", 1)[-1].startswith("Launch_"))
+    mode_assets = []
     game_mode = new_blueprint(folder, "B_ArenaGameMode", u.AtlasGameplayGameModeBase)
     if not u.BlueprintEditorLibrary.compile_blueprint(game_mode):
         raise RuntimeError("Could not compile the mode's GameMode")
     u.get_default_object(game_mode.generated_class()).set_editor_property("default_pawn_class", pilot.generated_class())
-    if not u.EditorAssetLibrary.save_loaded_asset(game_mode, False):
+    if not addition and not u.EditorAssetLibrary.save_loaded_asset(game_mode, False):
         raise RuntimeError("Could not save the mode's GameMode")
-    result["assets"].append(game_mode.get_path_name())
+    mode_assets.append(game_mode)
     settings = world.get_world_settings()
     settings.set_editor_property("default_game_mode", game_mode.generated_class())
     settings.set_editor_property("default_experience_id", launch.get_editor_property("gameplay_experience_id"))
     graph_writer = runpy.run_path(str(Path(__file__).with_name("EntityModStarter.py")))["ExampleGraph"]
     for bp, location in ((build_layout(folder, graph_writer), u.Vector(0, 0, 0)),
                          (build_rules(folder, graph_writer), u.Vector(1320, 0, 75))):
-        if not u.EditorAssetLibrary.save_loaded_asset(bp, False):
+        if not addition and not u.EditorAssetLibrary.save_loaded_asset(bp, False):
             raise RuntimeError("Could not save " + bp.get_path_name())
         if not u.AtlasContentAuthoringOptions.place_mode_actor(world, bp.generated_class(), location):
             raise RuntimeError("Could not place " + bp.get_path_name() + " into " + world.get_path_name())
-        result["assets"].append(bp.get_path_name())
+        mode_assets.append(bp)
+    if addition:
+        return [*assets, *mode_assets]
+    result["assets"].extend(asset.get_path_name() for asset in mode_assets)
     if not u.AtlasContentAuthoringOptions.save_mode_entry_map(world):
         raise RuntimeError("Could not save the mode entry map")
     return {"plugin": plugin_name, "id": content_id, "assets": result["assets"]}

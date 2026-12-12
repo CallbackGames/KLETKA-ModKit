@@ -1,16 +1,27 @@
 # Copyright Callback LLP. All Rights Reserved.
 [CmdletBinding()]
 param(
-    [string]$Directory = (Join-Path $PSScriptRoot 'KLETKA_ModKit'),
+    [string]$Directory,
     [ValidateSet('BlueprintBinary', 'NativeSdk')][string]$Kind,
     [string]$Channel,
     [string]$Tag,
+    [string]$InstalledTag,
+    [string]$CookingBase,
+    [switch]$AllCookingBases,
+    [string]$CookingBaseArchive,
+    [switch]$ListCookingBases,
     [string]$EngineRoot,
     [string]$PythonPath,
     [switch]$Rollback,
     [switch]$Recover
 )
 $ErrorActionPreference = 'Stop'
+if (-not $Directory) {
+    $Directory = if ((Test-Path -LiteralPath (Join-Path $PSScriptRoot 'Config/ModKitReleaseManifest.json')) -or
+                     (Test-Path -LiteralPath (Join-Path $PSScriptRoot '.modkit-update/state.json'))) {
+        $PSScriptRoot
+    } else { Join-Path $PSScriptRoot 'KLETKA_ModKit' }
+}
 if (-not $PythonPath -and -not $EngineRoot) {
     $key = Get-ItemProperty -LiteralPath 'HKLM:\SOFTWARE\EpicGames\Unreal Engine\5.8' -ErrorAction SilentlyContinue
     if ($key) { $EngineRoot = $key.InstalledDirectory }
@@ -32,6 +43,11 @@ $arguments = @('-X', 'utf8', (Join-Path $PSScriptRoot 'modkit_update.py'),
 if ($Kind) { $arguments += @('--kind', $Kind) }
 if ($Channel) { $arguments += @('--channel', $Channel) }
 if ($Tag) { $arguments += @('--tag', $Tag) }
+if ($InstalledTag) { $arguments += @('--installed-tag', $InstalledTag) }
+if ($CookingBase) { $arguments += @('--cooking-base', $CookingBase) }
+if ($AllCookingBases) { $arguments += '--all-cooking-bases' }
+if ($ListCookingBases) { $arguments += '--list-cooking-bases' }
+if ($CookingBaseArchive) { $arguments += @('--cooking-base-archive', $CookingBaseArchive) }
 if ($Rollback) { $arguments += '--rollback' }
 if ($Recover) { $arguments += '--recover' }
 & $PythonPath @arguments

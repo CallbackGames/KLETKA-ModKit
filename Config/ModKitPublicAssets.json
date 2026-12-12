@@ -3,6 +3,56 @@
   "Description": "Explicit allow-list of curated KLETKA reference, template, and sample assets distributed with the external ModKit.",
   "Assets": [
     {
+      "Source": "Scripts/Distribution/Update-ModKit.ps1",
+      "Destination": "Update-ModKit.ps1",
+      "Description": "Launch the safe in-place SDK update from PowerShell."
+    },
+    {
+      "Source": "Scripts/Distribution/modkit_update.py",
+      "Destination": "modkit_update.py",
+      "Description": "Update implementation shared by the SDK update tools."
+    },
+    {
+      "Source": "Scripts/ModKit/VisualReference.py",
+      "Destination": "Tools/VisualReference.py",
+      "Description": "Offline visual target inspector with slot, texture, dimensions, UV and socket information."
+    },
+    {
+      "Source": "Build/ModKit/Catalogs/MeshVisualPreviews.bin",
+      "Destination": "References/MeshVisualPreviews.bin",
+      "Description": "Mesh dimensions, sockets and curated two-dimensional wireframes. No source geometry or textures."
+    },
+    {
+      "Source": "Scripts/ModKit/CreateReferenceStand.py",
+      "Destination": "Tools/CreateReferenceStand.py",
+      "Description": "Build an unsaved example blockout with player poses and editable item attachments."
+    },
+    {
+      "Source": "Build/ModKit/Templates/References/ReferenceGuide.txt",
+      "Destination": "References/ReferenceGuide.txt",
+      "Description": "Inspect an original target, import the sample enemy and try a held prop in the example room."
+    },
+    {
+      "Source": "Build/ModKit/Templates/References/Body/SKM_ModHead.fbx",
+      "Destination": "References/Body/SKM_ModHead.fbx",
+      "Description": "Authoring reference for the public Hero_00 head and matching skeleton."
+    },
+    {
+      "Source": "Build/ModKit/Templates/References/Enemy/SKM_DemoCrawler.fbx",
+      "Destination": "References/Enemy/SKM_DemoCrawler.fbx",
+      "Description": "Original articulated quadruped sample for enemy authoring."
+    },
+    {
+      "Source": "Build/ModKit/Templates/References/Enemy/A_DemoCrawler_Idle.fbx",
+      "Destination": "References/Enemy/A_DemoCrawler_Idle.fbx",
+      "Description": "Looping rest animation for the included quadruped skeleton."
+    },
+    {
+      "Source": "Build/ModKit/Templates/References/Enemy/A_DemoCrawler_Walk.fbx",
+      "Destination": "References/Enemy/A_DemoCrawler_Walk.fbx",
+      "Description": "Looping in-place gait for the included quadruped skeleton."
+    },
+    {
       "Source": "Build/ModKit/Catalogs/RoomSoundtrackTargets.txt",
       "Destination": "Config/RoomSoundtrackTargets.txt",
       "Description": "Original room map package names for soundtrack selection."

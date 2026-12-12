@@ -10,8 +10,7 @@
 			"description": "Starter Gameplay GameFeature created by Advanced Modding System.",
 			"author": "Callback floor authoring example",
 			"tags": [
-				"Gameplay",
-				"GameFeature"
+				"Floors"
 			],
 			"iconPath": "Media/Icon.png",
 			"bannerPath": "Media/Banner.png",

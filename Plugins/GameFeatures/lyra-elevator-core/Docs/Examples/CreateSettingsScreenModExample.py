@@ -3,11 +3,15 @@
 import unreal
 
 
-def populate_template(plugin_name, content_id):
-    folder = '/' + plugin_name + '/UI/Settings/ExampleSettings'
-    feature = unreal.load_asset('/' + plugin_name + '/' + plugin_name)
-    if not feature or feature.get_editor_property('actions') or unreal.EditorAssetLibrary.does_directory_have_assets(folder):
-        raise RuntimeError('Choose a new screen mod.')
+def plan_addition(plugin_name, name):
+    folder = 'UI/Settings/' + name + '/'
+    return dict(assets=[folder + value for value in ['W_ActionButton', 'W_Settings']])
+
+
+def draft_addition(plugin_name, name, content_id):
+    folder = '/' + plugin_name + '/UI/Settings/' + name
+    if unreal.EditorAssetLibrary.does_directory_have_assets(folder):
+        raise ValueError('Choose an empty destination folder.')
     ui = unreal.AtlasUIAuthoringLibrary
     tools = unreal.AssetToolsHelpers.get_asset_tools()
 
@@ -18,12 +22,6 @@ def populate_template(plugin_name, content_id):
         if not result:
             raise RuntimeError('Could not create ' + name)
         return result
-
-    def tag(name):
-        value = unreal.GameplayTag()
-        if not value.import_text('(TagName="' + name + '")'):
-            raise RuntimeError('Missing gameplay tag ' + name)
-        return value
 
     def compile_tree(bp, root):
         if not ui.set_designer_root(bp, root) or not unreal.BlueprintEditorLibrary.compile_blueprint(bp):
@@ -64,13 +62,33 @@ def populate_template(plugin_name, content_id):
     defaults.set_editor_property('is_back_handler', True)
     defaults.set_editor_property('is_back_action_displayed_in_action_bar', True)
     defaults.set_editor_property('default_input_mode', unreal.AtlasUIInputMode.MENU)
+    return [button, screen]
+
+
+def tag(name):
+    value = unreal.GameplayTag()
+    if not value.import_text('(TagName="' + name + '")'):
+        raise RuntimeError('Missing gameplay tag ' + name)
+    return value
+
+
+def addition_actions(feature, assets, content_id):
+    screen = assets[-1]
     layout = unreal.AtlasHUDLayoutRequest()
     layout.set_editor_property('layout_class', screen.generated_class())
     layout.set_editor_property('layer_id', tag('UI.Layer.GameMenu'))
     action = unreal.new_object(unreal.AtlasGameFeatureAction_AddWidgets, outer=feature)
     action.set_editor_property('layout', [layout])
-    feature.set_editor_property('actions', [action])
-    assets = [button, screen, feature]
+    return [action]
+
+
+def populate_template(plugin_name, content_id):
+    feature = unreal.load_asset('/' + plugin_name + '/' + plugin_name)
+    if not feature or feature.get_editor_property('actions'):
+        raise RuntimeError('Choose a new screen mod.')
+    assets = draft_addition(plugin_name, 'ExampleSettings', content_id)
+    feature.set_editor_property("actions", addition_actions(feature, assets, content_id))
+    assets.append(feature)
     for asset in assets:
         if not unreal.EditorAssetLibrary.save_loaded_asset(asset, False):
             raise RuntimeError('Could not save ' + asset.get_path_name())

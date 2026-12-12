@@ -96,29 +96,22 @@ def existing_floor_pool():
     raise RuntimeError("The published floor profile catalog contains no base-game tier-one pool.")
 
 
-def populate_template(plugin_name, content_id, preset="endless", _create_map=None):
-    """Populate a new mounted Game Feature; preserve every existing editor world."""
-    if callable(preset) and _create_map is None:
-        _create_map, preset = preset, "endless"
+def plan_addition(plugin_name, name):
+    key = f"{plugin_name}_{name}" if name else plugin_name
+    folder = "World/Floors/Regular/" + (name or "ExampleFloor") + "/"
+    names = ("B_FloorLayout", quest_asset_name(key), "DA_Floor", "DA_Bundle", "DA_Biome",
+             "L_" + (name or "ExampleFloor"))
+    return dict(assets=[folder + asset for asset in names])
+
+
+def draft_addition(plugin_name, name, content_id, _create_map=None, preset="all_regular"):
     slots = placement_slots(preset)
-    pool_id = existing_floor_pool() if preset == "existing_pool" else None
-    profile_id = None
-    if preset in ("campaign_only", "turbo_only", "campaign_boss_only", "turbo_boss_only"):
-        target = ("LeFloorGenerationProfile:DA_CE_FloorGenerationProfile" if preset.startswith("campaign")
-                  else "LeFloorGenerationProfile:DA_TE_FloorGenerationProfile")
-        row = next((profile for profile in published_profiles() if profile["ownerMount"] == "ElevatorCore"
-                    and profile["id"] == target), None)
-        profile_id = unreal.PrimaryAssetId()
-        if not row or not profile_id.import_text(row["id"]):
-            raise RuntimeError("The ModKit floor profile catalog is missing " + target)
-    folder = "/" + plugin_name + "/World/Floors/Regular/ExampleFloor"
-    names = ("B_FloorLayout", quest_asset_name(plugin_name), "DA_Floor", "DA_Bundle", "DA_Biome", "L_ExampleFloor")
+    paths = plan_addition(plugin_name, name)["assets"]
+    folder = "/" + plugin_name + "/" + paths[0].rsplit("/", 1)[0]
+    names = [path.rsplit("/", 1)[1] for path in paths]
     if any(unreal.EditorAssetLibrary.does_asset_exist(folder + "/" + name) or
            unreal.find_object(None, folder + "/" + name + "." + name) for name in names):
         raise RuntimeError("Floor starter destination already contains assets.")
-    feature = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
-    if feature is None or list(feature.get_editor_property("actions")):
-        raise RuntimeError("Floor starter requires a new empty Game Feature Data.")
     tools = unreal.AssetToolsHelpers.get_asset_tools()
     assets = []
 
@@ -150,7 +143,7 @@ def populate_template(plugin_name, content_id, preset="endless", _create_map=Non
     if not unreal.BlueprintEditorLibrary.compile_blueprint(anchor_bp):
         raise RuntimeError("Public layout Blueprint does not compile.")
 
-    quest = create(quest_asset_name(plugin_name), unreal.AtlasQuestBlueprint, unreal.AtlasQuestDefinitionFactory())
+    quest = create(names[1], unreal.AtlasQuestBlueprint, unreal.AtlasQuestDefinitionFactory())
     quest_defaults = unreal.get_default_object(quest.generated_class())
     quest_defaults.set_editor_property("display_name", "Visit the example floor")
     quest_defaults.set_editor_property("description", "Starter flow: completes on activation. Add objectives in Quest Flow.")
@@ -177,7 +170,32 @@ def populate_template(plugin_name, content_id, preset="endless", _create_map=Non
     biome_title.set_editor_property("display_name", "ModKit example biome")
     biome.set_editor_property("fragments", [biome_title])
 
-    feature = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
+    map_path = folder + "/" + names[-1]
+    world, failure = (_create_map or unreal.LeFloorModAuthoringLibrary.create_example_floor_map)(map_path, anchor_bp.generated_class())
+    if world is None or str(failure):
+        raise RuntimeError(str(failure) or "Could not create isolated example map.")
+    floor.set_editor_property("level", world)
+    return [*assets, world]
+
+
+def placement(preset):
+    slots = placement_slots(preset)
+    pool_id = existing_floor_pool() if preset == "existing_pool" else None
+    profile_id = None
+    if preset in ("campaign_only", "turbo_only", "campaign_boss_only", "turbo_boss_only"):
+        target = ("LeFloorGenerationProfile:DA_CE_FloorGenerationProfile" if preset.startswith("campaign")
+                  else "LeFloorGenerationProfile:DA_TE_FloorGenerationProfile")
+        row = next((profile for profile in published_profiles() if profile["ownerMount"] == "ElevatorCore"
+                    and profile["id"] == target), None)
+        profile_id = unreal.PrimaryAssetId()
+        if not row or not profile_id.import_text(row["id"]):
+            raise RuntimeError("The ModKit floor profile catalog is missing " + target)
+    return slots, profile_id, pool_id
+
+
+def floor_action(feature, assets, targets, entry_id):
+    _, _, floor, bundle, biome, _ = assets
+    slots, profile_id, pool_id = targets
     action_class = unreal.load_class(None, "/Script/ElevatorCoreContent.LeGameFeatureAction_AddFloorContent")
     if feature is None or action_class is None:
         raise RuntimeError("Floor owner action or generated Game Feature Data is unavailable.")
@@ -189,7 +207,7 @@ def populate_template(plugin_name, content_id, preset="endless", _create_map=Non
             raise RuntimeError("Unregistered floor insertion slot: " + slot_name)
         slot = unreal.LeFloorContentPlacement()
         if slot_name == "Floor.Flow.Slot.Endless":
-            slot.set_editor_property("entry_id", "ExampleEndlessFloor")
+            slot.set_editor_property("entry_id", entry_id)
         slot.set_editor_property("modding_slot_tag", tag)
         if profile_id:
             slot.set_editor_property("target_profile_id", profile_id)
@@ -213,14 +231,27 @@ def populate_template(plugin_name, content_id, preset="endless", _create_map=Non
         pools.set_editor_property("pools", [pool])
         blocks.append(pools)
     action.set_editor_property("content_blocks", blocks)
-    feature.set_editor_property("actions", [action])
-    assets.append(feature)
+    return action
 
-    map_path = folder + "/L_ExampleFloor"
-    world, failure = (_create_map or unreal.LeFloorModAuthoringLibrary.create_example_floor_map)(map_path, anchor_bp.generated_class())
-    if world is None or str(failure):
-        raise RuntimeError(str(failure) or "Could not create isolated example map.")
-    floor.set_editor_property("level", world)
+
+def addition_actions(feature, assets, content_id):
+    return [floor_action(feature, assets, placement("all_regular"), content_id + ".floor")]
+
+
+def populate_template(plugin_name, content_id, preset="endless", _create_map=None):
+    """Populate a new mounted Game Feature; preserve every existing editor world."""
+    if callable(preset) and _create_map is None:
+        _create_map, preset = preset, "endless"
+    targets = placement(preset)
+    slots, profile_id, pool_id = targets
+    feature = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
+    if feature is None or list(feature.get_editor_property("actions")):
+        raise RuntimeError("Floor starter requires a new empty Game Feature Data.")
+    drafts = draft_addition(plugin_name, "", content_id, _create_map, preset)
+    action = floor_action(feature, drafts, targets, "ExampleEndlessFloor")
+    feature.set_editor_property("actions", [action])
+    assets = [*drafts[:-1], feature]
+    map_path = drafts[-1].get_path_name().split(".")[0]
     for asset in assets:
         if not unreal.EditorAssetLibrary.save_loaded_asset(asset, only_if_is_dirty=False):
             raise RuntimeError("Could not save " + asset.get_path_name())

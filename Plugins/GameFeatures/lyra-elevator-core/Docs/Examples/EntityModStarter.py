@@ -196,7 +196,7 @@ def author_enemy_drop(blueprint):
     g.compile()
 
 
-def create_creature(plugin_name, folder, preset):
+def create_creature(plugin_name, folder, preset, name=""):
     choices = {"ground_biped": unreal.AtlasNPCMovementPreset.GROUND,
                "ground_quadruped": unreal.AtlasNPCMovementPreset.GROUND,
                "flying": unreal.AtlasNPCMovementPreset.FLYING,
@@ -207,7 +207,9 @@ def create_creature(plugin_name, folder, preset):
     rig = importlib.util.module_from_spec(tool)
     tool.loader.exec_module(rig)
     root = Path(unreal.Paths.convert_relative_path_to_full(unreal.PluginBlueprintLibrary.get_plugin_base_dir(plugin_name)))
-    source = root / "SourceArt" / "SKM_TrainingCreature.glb"
+    source = root / "SourceArt" / name / "SKM_TrainingCreature.glb"
+    if name and source.exists():
+        raise ValueError(f"Existing creature source will not be overwritten: {source}")
     source.parent.mkdir(parents=True, exist_ok=True)
     rig.write_rig(source, preset)
     task = unreal.AssetImportTask()
@@ -259,14 +261,68 @@ def create_creature(plugin_name, folder, preset):
                                              unreal.AtlasAnimNotify_EquipmentActionEvent)
     if not notify:
         raise RuntimeError("Could not place the impact marker on the strike montage.")
-    guard = unreal.AtlasNPCExampleLibrary.create_combat_creature(folder + "/Behavior", plugin_name + "_Guard",
+    key = f"{plugin_name}_{name}" if name else plugin_name
+    guard = unreal.AtlasNPCExampleLibrary.create_combat_creature(folder + "/Behavior", key + "_Guard",
                 choices[preset], mesh, animation, strike)
     if not guard or guard[1]:
         raise RuntimeError("Could not create combat creature: " + str(guard))
     return assets + [material, animation, strike] + list(guard[0])
 
 
-def populate_entity(plugin_name, content_id, kind, preset=None):
+def floor_template():
+    spec = importlib.util.spec_from_file_location("_entity_floor_recipe", Path(__file__).with_name("CreateFloorModExample.py"))
+    floor_recipe = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(floor_recipe)
+
+    return floor_recipe
+
+
+def entity_folder(kind, name):
+    folders = {"Enemy": "Characters/Enemies/ExampleEnemy", "Familiar": "Characters/Familiars/ExampleFamiliar",
+               "Boss": "Characters/Bosses/ExampleBoss", "WorldActor": "World/Environment/Props/ExampleActor"}
+    folder = folders[kind]
+    return folder.rsplit("/", 1)[0] + "/" + name if name else folder
+
+
+def entity_plan(plugin_name, name, kind):
+    folder = entity_folder(kind, name) + "/"
+    paths = []
+    if kind == "Enemy":
+        rig = folder + "Visuals/SKM_TrainingCreature/"
+        paths.append(rig + "Materials/MI_TrainingShell")
+        paths.extend(rig + "SkeletalMeshes/" + asset for asset in
+                     ("SK_TrainingCreature_Skeleton", "SKM_TrainingCreature", "PA_TrainingCreature_PhysicsAsset",
+                      "A_TrainingCreatureIdle", "A_TrainingCreatureStride", "A_TrainingCreatureStrike", "A_TrainingCreatureDeath"))
+        paths.extend(folder + "Visuals/" + asset for asset in ("M_TrainingColors", "ABP_Creature", "AM_CreatureStrike"))
+    if kind in ("Enemy", "Boss"):
+        guard = f"{plugin_name}_{name}_Guard"
+        paths.extend(folder + "Behavior/" + asset for asset in
+                     ("GA_ExampleGuardAttack", "B_" + guard, "NPC_" + guard, "ST_" + guard))
+    paths.append(folder + "B_Example" + kind)
+    if kind in ("Enemy", "Boss"):
+        paths.extend(folder + asset for asset in ("DA_ExampleDrop", "DA_EntityInventoryContent"))
+        if kind == "Enemy":
+            paths.append(folder + "DA_ExampleEnemy")
+            return dict(assets=paths, inventory=[len(paths) - 2],
+                        source_files=[f"SourceArt/{name}/SKM_TrainingCreature.glb"])
+        paths.append(folder + "DA_ExampleBossEncounter")
+    paths.extend(floor_template().plan_addition(plugin_name, name)["assets"])
+    return dict(assets=paths, inventory=[6] if kind == "Boss" else [])
+
+
+def entity_actions(feature, assets, content_id, kind):
+    if kind == "Enemy":
+        action = unreal.new_object(unreal.LeGameFeatureAction_AddEnemyContent, outer=feature)
+        entry = unreal.LeEnemyArchetypeContribution()
+        entry.set_editor_property("definition", assets[-1])
+        action.set_editor_property("entries", [entry])
+        return [action]
+    floor = floor_template()
+    placement = floor.placement("all_boss_tiers" if kind == "Boss" else "endless")
+    return [floor.floor_action(feature, assets[-6:], placement, content_id + ".floor")]
+
+
+def draft_entity(plugin_name, content_id, kind, preset=None, name=""):
     if kind not in ("Enemy", "Familiar", "Boss", "WorldActor"):
         raise RuntimeError("Unknown entity starter: " + kind)
     if preset is None:
@@ -282,9 +338,8 @@ def populate_entity(plugin_name, content_id, kind, preset=None):
         preset = legacy.get(preset, preset)
         if preset not in labels:
             raise ValueError(f"Unknown enemy preset {preset}")
-    folders = {"Enemy": "Characters/Enemies/ExampleEnemy", "Familiar": "Characters/Familiars/ExampleFamiliar",
-               "Boss": "Characters/Bosses/ExampleBoss", "WorldActor": "World/Environment/Props/ExampleActor"}
-    folder = "/" + plugin_name + "/" + folders[kind]
+    key = f"{plugin_name}_{name}" if name else plugin_name
+    folder = "/" + plugin_name + "/" + entity_folder(kind, name)
     if unreal.EditorAssetLibrary.does_directory_exist(folder):
         raise RuntimeError("Entity starter refuses an existing destination: " + folder)
     tools = unreal.AssetToolsHelpers.get_asset_tools()
@@ -292,13 +347,13 @@ def populate_entity(plugin_name, content_id, kind, preset=None):
     parent = unreal.Actor
     if kind in ("Enemy", "Boss"):
         if kind == "Enemy":
-            assets.extend(create_creature(plugin_name, folder, preset))
+            assets.extend(create_creature(plugin_name, folder, preset, name))
         else:
-            examples = unreal.AtlasNPCExampleLibrary.create_combat_guard(folder + "/Behavior", plugin_name + "_Guard")
+            examples = unreal.AtlasNPCExampleLibrary.create_combat_guard(folder + "/Behavior", key + "_Guard")
             if not examples or examples[1]:
                 raise RuntimeError("Combat guard authoring failed: " + str(examples))
             assets.extend(examples[0])
-        parent = next(a for a in assets if a.get_name() == "B_" + plugin_name + "_Guard").generated_class()
+        parent = next(a for a in assets if a.get_name() == "B_" + key + "_Guard").generated_class()
     factory = unreal.BlueprintFactory()
     factory.set_editor_property("parent_class", parent)
     actor = tools.create_asset("B_Example" + kind, folder, unreal.Blueprint, factory)
@@ -410,12 +465,9 @@ def populate_entity(plugin_name, content_id, kind, preset=None):
 
     # Reuse the same tested floor recipe as the ordinary floor template. Customize its anchor
     # before the isolated map is created, so no editor-world switch or repair resave is needed.
-    spec = importlib.util.spec_from_file_location("_entity_floor_recipe", Path(__file__).with_name("CreateFloorModExample.py"))
-    floor_recipe = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(floor_recipe)
-
+    floor_recipe = floor_template()
     def create_map(path, unused_anchor_class):
-        anchor = unreal.load_asset("/" + plugin_name + "/World/Floors/Regular/ExampleFloor/B_FloorLayout")
+        anchor = unreal.load_asset(path.rsplit("/", 1)[0] + "/B_FloorLayout")
         _, point = component(anchor, unreal.AtlasActorPlacementComponent, "ExamplePlacement")
         point.set_editor_property("default_actor_class", actor.generated_class())
         # This specific actor reports the arena's victory. Independent additions remain available.
@@ -431,11 +483,17 @@ def populate_entity(plugin_name, content_id, kind, preset=None):
         return unreal.LeFloorModAuthoringLibrary.create_example_floor_map(path, anchor.generated_class())
 
     floor_preset = preset if kind == "Boss" else "endless"
-    result = {"assets": []} if kind == "Enemy" else floor_recipe.populate_template(plugin_name, content_id, floor_preset, _create_map=create_map)
+    if name and kind == "Enemy":
+        return assets
+    if name:
+        drafts = floor_recipe.draft_addition(plugin_name, name, content_id, create_map, floor_preset)
+        quest = drafts[1]
+    else:
+        result = {"assets": []} if kind == "Enemy" else floor_recipe.populate_template(plugin_name, content_id, floor_preset, _create_map=create_map)
+        if kind == "Boss":
+            quest_name = floor_recipe.quest_asset_name(plugin_name)
+            quest = unreal.load_asset("/" + plugin_name + "/World/Floors/Regular/ExampleFloor/" + quest_name)
     if kind == "Boss":
-        quest_name = floor_recipe.quest_asset_name(plugin_name)
-        floor_folder = "/" + plugin_name + "/World/Floors/Regular/ExampleFloor/"
-        quest = unreal.load_asset(floor_folder + quest_name)
         victory_event = unreal.GameplayTag()
         if not victory_event.import_text('(TagName="Quest.Event.Example.BossDefeated")') or not unreal.GameplayTagLibrary.is_gameplay_tag_valid(victory_event):
             raise RuntimeError("The boss arena's progress event is not registered.")
@@ -455,12 +513,20 @@ def populate_entity(plugin_name, content_id, kind, preset=None):
         if not quest_id.import_text("AtlasQuestDefinition:" + quest.get_name()):
             raise RuntimeError("Invalid boss arena quest identity.")
         author_boss(actor, quest_id, victory_event)
-        assets.append(quest)
+        if not name:
+            assets.append(quest)
+    if name:
+        return [*assets, *drafts]
+    return assets, result, inventory_content, definition
+
+
+def populate_entity(plugin_name, content_id, kind, preset=None):
+    assets, result, inventory_content, definition = draft_entity(plugin_name, content_id, kind, preset)
     feature = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
     if not feature and kind == "Enemy":
         factory = unreal.DataAssetFactory()
         factory.set_editor_property("data_asset_class", unreal.GameFeatureData)
-        feature = tools.create_asset(plugin_name, "/" + plugin_name, unreal.GameFeatureData, factory)
+        feature = unreal.AssetToolsHelpers.get_asset_tools().create_asset(plugin_name, "/" + plugin_name, unreal.GameFeatureData, factory)
     if inventory_content is not None:
         inventory_action = unreal.new_object(unreal.AtlasGameFeatureAction_AddInventoryContent, outer=feature)
         inventory_action.set_editor_property("content", inventory_content)

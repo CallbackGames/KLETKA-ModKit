@@ -84,6 +84,7 @@ Material	/ElevatorCore/Characters/Enemies/Warden/Visuals/Materials/MI_Warden.MI_
 Material	/ElevatorCore/Characters/Enemies/Witch/Visuals/Materials/MI_Witch_Body.MI_Witch_Body
 Material	/ElevatorCore/Characters/Enemies/Witch/Visuals/Materials/MI_Witch_Face_Base.MI_Witch_Face_Base
 Material	/ElevatorCore/Characters/Enemies/Witch/Visuals/Materials/MI_Witch_Hair.MI_Witch_Hair
+Material	/ElevatorCore/Characters/Familiars/Arbuz/Visuals/Materials/MI_Arbuz_Body.MI_Arbuz_Body
 Material	/ElevatorCore/Characters/Familiars/FlySucker/Visuals/Materials/MI_FlySucker_Body.MI_FlySucker_Body
 Material	/ElevatorCore/Characters/Familiars/FlySucker/Visuals/Materials/MI_FlySucker_Wings.MI_FlySucker_Wings
 Material	/ElevatorCore/Characters/Familiars/FlySucker/Visuals/Materials/MI_Nevalyash.MI_Nevalyash
@@ -1672,6 +1673,7 @@ Mesh	/ElevatorCore/Characters/Enemies/Seeder/Visuals/Skeletal/SKM_Seeder.SKM_See
 Mesh	/ElevatorCore/Characters/Enemies/Sentinel/Visuals/Skeletal/SKM_Bighead.SKM_Bighead
 Mesh	/ElevatorCore/Characters/Enemies/Warden/Visuals/Skeletal/SKM_Warden.SKM_Warden
 Mesh	/ElevatorCore/Characters/Enemies/Witch/Visuals/Skeletal/SKM_Witch.SKM_Witch
+Mesh	/ElevatorCore/Characters/Familiars/Arbuz/Visuals/Skeletal/SKM_Arbuz.SKM_Arbuz
 Mesh	/ElevatorCore/Characters/Familiars/FlySucker/Visuals/Skeletal/SKM_FlySucker.SKM_FlySucker
 Mesh	/ElevatorCore/Characters/Familiars/FlySucker/Visuals/StaticMeshes/SM_Nevalyash.SM_Nevalyash
 Mesh	/ElevatorCore/Characters/Familiars/Grabber/Visuals/Skeletal/SKM_Grabber.SKM_Grabber
@@ -3916,6 +3918,7 @@ Mesh	/Game/World/BuildingKits/ConstructionTools/PanelPieces/SM_PanelImport_Panel
 Mesh	/Game/World/BuildingKits/ConstructionTools/Visuals/StaticMeshes/SM_StairStep.SM_StairStep
 Mesh	/Game/World/BuildingKits/ConstructionTools/Visuals/StaticMeshes/SM_StairStep100.SM_StairStep100
 Mesh	/GastronomCore/Characters/Bosses/Abracadabius/Visuals/Skeletal/SKM_Abracadabius.SKM_Abracadabius
+Mesh	/GastronomCore/Characters/Bosses/Abracadabius/Visuals/StaticMeshes/SM_Balloons.SM_Balloons
 Mesh	/GastronomCore/Characters/Enemies/Butcher/Visuals/Skeletal/SKM_Butcher.SKM_Butcher
 Mesh	/GastronomCore/Characters/Enemies/Butcher/Visuals/StaticMeshes/SM_ButcherHook.SM_ButcherHook
 Mesh	/GastronomCore/Characters/Enemies/Cloppy/Visuals/Skeletal/SKM_Cloppy.SKM_Cloppy
@@ -3929,8 +3932,8 @@ Mesh	/GastronomCore/Characters/Enemies/Rover/Visuals/StaticMeshes/SM_Rover_Parts
 Mesh	/GastronomCore/Characters/Enemies/SalesConsultant/Visuals/Skeletal/SKM_SalesConsultant.SKM_SalesConsultant
 Mesh	/GastronomCore/Characters/Enemies/ShopGuard/Visuals/Skeletal/SKM_ShopGuard.SKM_ShopGuard
 Mesh	/GastronomCore/Inventory/Weapons/Bream/Visuals/StaticMeshes/SM_Bream.SM_Bream
-Mesh	/GastronomCore/Inventory/Weapons/Cleaver/Visuals/Skeletal/SKM_Cleaver.SKM_Cleaver
 Mesh	/GastronomCore/Inventory/Weapons/Cleaver/Visuals/StaticMeshes/SM_Cleaver.SM_Cleaver
+Mesh	/GastronomCore/Inventory/Weapons/Hook/Visuals/Skeletal/SKM_Hook.SKM_Hook
 Mesh	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Skeletal/SKM_RAMik.SKM_RAMik
 Mesh	/GastronomCore/Inventory/Weapons/RAMik/Visuals/StaticMeshes/SM_RAMik.SM_RAMik
 Mesh	/GastronomCore/Inventory/Weapons/Skalka/SKM_Skalka.SKM_Skalka
@@ -4227,6 +4230,7 @@ Slot	/ElevatorCore/Characters/Enemies/Warden/Visuals/Skeletal/SKM_Warden.SKM_War
 Slot	/ElevatorCore/Characters/Enemies/Witch/Visuals/Skeletal/SKM_Witch.SKM_Witch	Material_002	/ElevatorCore/Characters/Enemies/Witch/Visuals/Materials/MI_Witch_Face_Base.MI_Witch_Face_Base
 Slot	/ElevatorCore/Characters/Enemies/Witch/Visuals/Skeletal/SKM_Witch.SKM_Witch	Material_006	/ElevatorCore/Characters/Enemies/Witch/Visuals/Materials/MI_Witch_Body.MI_Witch_Body
 Slot	/ElevatorCore/Characters/Enemies/Witch/Visuals/Skeletal/SKM_Witch.SKM_Witch	lambert2	/ElevatorCore/Characters/Enemies/Witch/Visuals/Materials/MI_Witch_Hair.MI_Witch_Hair
+Slot	/ElevatorCore/Characters/Familiars/Arbuz/Visuals/Skeletal/SKM_Arbuz.SKM_Arbuz	Material_001	/ElevatorCore/Characters/Familiars/Arbuz/Visuals/Materials/MI_Arbuz_Body.MI_Arbuz_Body
 Slot	/ElevatorCore/Characters/Familiars/FlySucker/Visuals/Skeletal/SKM_FlySucker.SKM_FlySucker	Material_009	/ElevatorCore/Characters/Familiars/FlySucker/Visuals/Materials/MI_FlySucker_Body.MI_FlySucker_Body
 Slot	/ElevatorCore/Characters/Familiars/FlySucker/Visuals/Skeletal/SKM_FlySucker.SKM_FlySucker	Material_010	/ElevatorCore/Characters/Familiars/FlySucker/Visuals/Materials/MI_FlySucker_Wings.MI_FlySucker_Wings
 Slot	/ElevatorCore/Characters/Familiars/FlySucker/Visuals/StaticMeshes/SM_Nevalyash.SM_Nevalyash	nevalyash	/ElevatorCore/Characters/Familiars/FlySucker/Visuals/Materials/MI_Nevalyash.MI_Nevalyash
@@ -8152,6 +8156,7 @@ Slot	/Game/World/BuildingKits/ConstructionTools/PanelPieces/SM_PanelImport_Panel
 Slot	/Game/World/BuildingKits/ConstructionTools/Visuals/StaticMeshes/SM_StairStep.SM_StairStep	WorldGridMaterial	/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial
 Slot	/Game/World/BuildingKits/ConstructionTools/Visuals/StaticMeshes/SM_StairStep100.SM_StairStep100	WorldGridMaterial	/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial
 Slot	/GastronomCore/Characters/Bosses/Abracadabius/Visuals/Skeletal/SKM_Abracadabius.SKM_Abracadabius	Material_021	/GastronomCore/Characters/Bosses/Abracadabius/Visuals/Materials/MI_Abracadabius.MI_Abracadabius
+Slot	/GastronomCore/Characters/Bosses/Abracadabius/Visuals/StaticMeshes/SM_Balloons.SM_Balloons	SpawnEgg	/Game/Materials/Surfaces/MI_Plastic_Red.MI_Plastic_Red
 Slot	/GastronomCore/Characters/Enemies/Butcher/Visuals/Skeletal/SKM_Butcher.SKM_Butcher	butcher	/GastronomCore/Characters/Enemies/Butcher/Visuals/Materials/MI_Butcher.MI_Butcher
 Slot	/GastronomCore/Characters/Enemies/Butcher/Visuals/StaticMeshes/SM_ButcherHook.SM_ButcherHook	butcher	/GastronomCore/Characters/Enemies/Butcher/Visuals/Materials/MI_Butcher.MI_Butcher
 Slot	/GastronomCore/Characters/Enemies/Cloppy/Visuals/Skeletal/SKM_Cloppy.SKM_Cloppy	Material_018	/GastronomCore/Characters/Enemies/Cloppy/Visuals/Materials/MI_Cloppy.MI_Cloppy
@@ -8166,8 +8171,8 @@ Slot	/GastronomCore/Characters/Enemies/Rover/Visuals/StaticMeshes/SM_Rover_Parts
 Slot	/GastronomCore/Characters/Enemies/SalesConsultant/Visuals/Skeletal/SKM_SalesConsultant.SKM_SalesConsultant	Material_2	/GastronomCore/Characters/Enemies/SalesConsultant/Visuals/Materials/MI_SalesConsultant.MI_SalesConsultant
 Slot	/GastronomCore/Characters/Enemies/ShopGuard/Visuals/Skeletal/SKM_ShopGuard.SKM_ShopGuard	Material_1	/GastronomCore/Characters/Enemies/ShopGuard/Visuals/Materials/MI_ShopGuard.MI_ShopGuard
 Slot	/GastronomCore/Inventory/Weapons/Bream/Visuals/StaticMeshes/SM_Bream.SM_Bream	MI_Flewfish_001	/GastronomCore/Characters/Enemies/Flewfish/Visuals/Materials/MI_Flewfish.MI_Flewfish
-Slot	/GastronomCore/Inventory/Weapons/Cleaver/Visuals/Skeletal/SKM_Cleaver.SKM_Cleaver	butcher	/GastronomCore/Characters/Enemies/Butcher/Visuals/Materials/MI_Butcher.MI_Butcher
 Slot	/GastronomCore/Inventory/Weapons/Cleaver/Visuals/StaticMeshes/SM_Cleaver.SM_Cleaver	butcher	/GastronomCore/Characters/Enemies/Butcher/Visuals/Materials/MI_Butcher.MI_Butcher
+Slot	/GastronomCore/Inventory/Weapons/Hook/Visuals/Skeletal/SKM_Hook.SKM_Hook	Material_014	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/Materials/MI_Chainbearer_MetalParts.MI_Chainbearer_MetalParts
 Slot	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Skeletal/SKM_RAMik.SKM_RAMik	Ram	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Materials/MI_RAMik.MI_RAMik
 Slot	/GastronomCore/Inventory/Weapons/RAMik/Visuals/StaticMeshes/SM_RAMik.SM_RAMik	Ram	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Materials/MI_RAMik.MI_RAMik
 Slot	/GastronomCore/Inventory/Weapons/Skalka/SKM_Skalka.SKM_Skalka	MI_Skalka	/GastronomCore/Inventory/Weapons/Skalka/Visuals/Materials/MI_Skalka.MI_Skalka
@@ -8472,6 +8477,7 @@ TargetKind	/ElevatorCore/Characters/Enemies/Seeder/Visuals/Skeletal/SKM_Seeder.S
 TargetKind	/ElevatorCore/Characters/Enemies/Sentinel/Visuals/Skeletal/SKM_Bighead.SKM_Bighead	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Enemies/Warden/Visuals/Skeletal/SKM_Warden.SKM_Warden	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Enemies/Witch/Visuals/Skeletal/SKM_Witch.SKM_Witch	SkeletalMesh
+TargetKind	/ElevatorCore/Characters/Familiars/Arbuz/Visuals/Skeletal/SKM_Arbuz.SKM_Arbuz	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Familiars/FlySucker/Visuals/Skeletal/SKM_FlySucker.SKM_FlySucker	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Familiars/FlySucker/Visuals/StaticMeshes/SM_Nevalyash.SM_Nevalyash	StaticMesh
 TargetKind	/ElevatorCore/Characters/Familiars/Grabber/Visuals/Skeletal/SKM_Grabber.SKM_Grabber	SkeletalMesh
@@ -10716,6 +10722,7 @@ TargetKind	/Game/World/BuildingKits/ConstructionTools/PanelPieces/SM_PanelImport
 TargetKind	/Game/World/BuildingKits/ConstructionTools/Visuals/StaticMeshes/SM_StairStep.SM_StairStep	StaticMesh
 TargetKind	/Game/World/BuildingKits/ConstructionTools/Visuals/StaticMeshes/SM_StairStep100.SM_StairStep100	StaticMesh
 TargetKind	/GastronomCore/Characters/Bosses/Abracadabius/Visuals/Skeletal/SKM_Abracadabius.SKM_Abracadabius	SkeletalMesh
+TargetKind	/GastronomCore/Characters/Bosses/Abracadabius/Visuals/StaticMeshes/SM_Balloons.SM_Balloons	StaticMesh
 TargetKind	/GastronomCore/Characters/Enemies/Butcher/Visuals/Skeletal/SKM_Butcher.SKM_Butcher	SkeletalMesh
 TargetKind	/GastronomCore/Characters/Enemies/Butcher/Visuals/StaticMeshes/SM_ButcherHook.SM_ButcherHook	StaticMesh
 TargetKind	/GastronomCore/Characters/Enemies/Cloppy/Visuals/Skeletal/SKM_Cloppy.SKM_Cloppy	SkeletalMesh
@@ -10729,8 +10736,8 @@ TargetKind	/GastronomCore/Characters/Enemies/Rover/Visuals/StaticMeshes/SM_Rover
 TargetKind	/GastronomCore/Characters/Enemies/SalesConsultant/Visuals/Skeletal/SKM_SalesConsultant.SKM_SalesConsultant	SkeletalMesh
 TargetKind	/GastronomCore/Characters/Enemies/ShopGuard/Visuals/Skeletal/SKM_ShopGuard.SKM_ShopGuard	SkeletalMesh
 TargetKind	/GastronomCore/Inventory/Weapons/Bream/Visuals/StaticMeshes/SM_Bream.SM_Bream	StaticMesh
-TargetKind	/GastronomCore/Inventory/Weapons/Cleaver/Visuals/Skeletal/SKM_Cleaver.SKM_Cleaver	SkeletalMesh
 TargetKind	/GastronomCore/Inventory/Weapons/Cleaver/Visuals/StaticMeshes/SM_Cleaver.SM_Cleaver	StaticMesh
+TargetKind	/GastronomCore/Inventory/Weapons/Hook/Visuals/Skeletal/SKM_Hook.SKM_Hook	SkeletalMesh
 TargetKind	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Skeletal/SKM_RAMik.SKM_RAMik	SkeletalMesh
 TargetKind	/GastronomCore/Inventory/Weapons/RAMik/Visuals/StaticMeshes/SM_RAMik.SM_RAMik	StaticMesh
 TargetKind	/GastronomCore/Inventory/Weapons/Skalka/SKM_Skalka.SKM_Skalka	SkeletalMesh
@@ -11001,6 +11008,7 @@ Texture	/ElevatorCore/Characters/Enemies/Witch/Visuals/Textures/Face_Phase_1.Fac
 Texture	/ElevatorCore/Characters/Enemies/Witch/Visuals/Textures/Face_Phase_1_Alpha.Face_Phase_1_Alpha
 Texture	/ElevatorCore/Characters/Enemies/Witch/Visuals/Textures/Face_Phase_2.Face_Phase_2
 Texture	/ElevatorCore/Characters/Enemies/Witch/Visuals/Textures/Face_Phase_2_Alpha.Face_Phase_2_Alpha
+Texture	/ElevatorCore/Characters/Familiars/Arbuz/Visuals/Textures/T_Friendmelon.T_Friendmelon
 Texture	/ElevatorCore/Characters/Familiars/FlySucker/Visuals/Textures/Chibi_Fly_Material_Diffuse.Chibi_Fly_Material_Diffuse
 Texture	/ElevatorCore/Characters/Familiars/FlySucker/Visuals/Textures/Chibi_Fly_Material_Emissive.Chibi_Fly_Material_Emissive
 Texture	/ElevatorCore/Characters/Familiars/FlySucker/Visuals/Textures/Chibi_Fly_Material_transparent.Chibi_Fly_Material_transparent
@@ -17272,7 +17280,7 @@ Texture	/GastronomCore/Characters/Enemies/Rover/Visuals/Textures/T_RoverHead.T_R
 Texture	/GastronomCore/Characters/Enemies/SalesConsultant/Visuals/Textures/t_consultant.t_consultant
 Texture	/GastronomCore/Characters/Enemies/ShopGuard/Visuals/Textures/t_guard.t_guard
 Texture	/GastronomCore/Inventory/Weapons/Bream/Visuals/Icons/T_Icon_Bream.T_Icon_Bream
-Texture	/GastronomCore/Inventory/Weapons/Cleaver/Visuals/Icons/T_Icon_Cleaver.T_Icon_Cleaver
+Texture	/GastronomCore/Inventory/Weapons/Hook/Visuals/Icons/T_Icon_Hook.T_Icon_Hook
 Texture	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Textures/T_Icon_RAMik.T_Icon_RAMik
 Texture	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Textures/T_RAMik.T_RAMik
 Texture	/GastronomCore/Inventory/Weapons/Skalka/Visuals/Icons/T_Icon_Skalka.T_Icon_Skalka
@@ -17980,6 +17988,13 @@ TextureParameter	/ElevatorCore/Characters/Enemies/Witch/Visuals/Materials/MI_Wit
 TextureParameter	/ElevatorCore/Characters/Enemies/Witch/Visuals/Materials/MI_Witch_Hair.MI_Witch_Hair	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
 TextureParameter	/ElevatorCore/Characters/Enemies/Witch/Visuals/Materials/MI_Witch_Hair.MI_Witch_Hair	Unique Color Mask	/ElevatorCore/Characters/Player/Visuals/Textures/t_ggTextures_colorMap.t_ggTextures_colorMap
 TextureParameter	/ElevatorCore/Characters/Enemies/Witch/Visuals/Materials/MI_Witch_Hair.MI_Witch_Hair	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
+TextureParameter	/ElevatorCore/Characters/Familiars/Arbuz/Visuals/Materials/MI_Arbuz_Body.MI_Arbuz_Body	Diffuse Texture	/ElevatorCore/Characters/Familiars/Arbuz/Visuals/Textures/T_Friendmelon.T_Friendmelon
+TextureParameter	/ElevatorCore/Characters/Familiars/Arbuz/Visuals/Materials/MI_Arbuz_Body.MI_Arbuz_Body	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Familiars/Arbuz/Visuals/Materials/MI_Arbuz_Body.MI_Arbuz_Body	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Familiars/Arbuz/Visuals/Materials/MI_Arbuz_Body.MI_Arbuz_Body	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/ElevatorCore/Characters/Familiars/Arbuz/Visuals/Materials/MI_Arbuz_Body.MI_Arbuz_Body	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/ElevatorCore/Characters/Familiars/Arbuz/Visuals/Materials/MI_Arbuz_Body.MI_Arbuz_Body	Unique Color Mask	/ElevatorCore/Characters/Player/Visuals/Textures/t_ggTextures_colorMap.t_ggTextures_colorMap
+TextureParameter	/ElevatorCore/Characters/Familiars/Arbuz/Visuals/Materials/MI_Arbuz_Body.MI_Arbuz_Body	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
 TextureParameter	/ElevatorCore/Characters/Familiars/FlySucker/Visuals/Materials/MI_FlySucker_Body.MI_FlySucker_Body	Diffuse Texture	/ElevatorCore/Characters/Familiars/FlySucker/Visuals/Textures/Chibi_Fly_Material_Diffuse.Chibi_Fly_Material_Diffuse
 TextureParameter	/ElevatorCore/Characters/Familiars/FlySucker/Visuals/Materials/MI_FlySucker_Body.MI_FlySucker_Body	Emissive Texture	/ElevatorCore/Characters/Familiars/FlySucker/Visuals/Textures/Chibi_Fly_Material_Emissive.Chibi_Fly_Material_Emissive
 TextureParameter	/ElevatorCore/Characters/Familiars/FlySucker/Visuals/Materials/MI_FlySucker_Body.MI_FlySucker_Body	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback

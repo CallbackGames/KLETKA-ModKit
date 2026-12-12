@@ -3,22 +3,35 @@
 	"primaryAssetType": "InventoryItem",
 	"entries": [
 		{
-			"id": "InventoryItem:Gastronom.Bream",
-			"displayName": "Bream",
-			"description": "Hold tight.",
-			"role": "Inventory.Item.Category.Weapon",
-			"ownerMount": "GastronomCore",
+			"id": "InventoryItem:ElevatorCore.Familiar.Arbuz",
+			"displayName": "Arbuz",
+			"description": "An exceptionally loyal member of the gourd family. Rolls at your heels, keeping your worldly possessions safe in its mouth. Can pick its owner out of a crowd of a thousand. Hands your stuff over to the first passerby.",
+			"role": "Inventory.Item.Category.Tool",
+			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Familiar_Arbuz",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
 		{
-			"id": "InventoryItem:Gastronom.Cleaver",
-			"displayName": "Cleaver",
-			"description": "Might be sharp. Be careful!",
+			"id": "InventoryItem:Gastronom.Bream",
+			"displayName": "Bream",
+			"description": "Hold tight.",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "GastronomCore",
+			"assetName": "ID_Bream",
 			"gameplayRevision": 1,
+			"editContract": "InventoryContent.ItemEdits.TargetId",
+			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
+		},
+		{
+			"id": "InventoryItem:Gastronom.Hook",
+			"displayName": "Hook",
+			"description": "Throw to pull characters and loose objects towards you.",
+			"role": "Inventory.Item.Category.Weapon",
+			"ownerMount": "GastronomCore",
+			"assetName": "ID_Hook",
+			"gameplayRevision": 2,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
@@ -28,6 +41,7 @@
 			"description": "",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_BucketOfWater",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -38,6 +52,7 @@
 			"description": "The ex-drunken master of bottle hoarding and self-proclaimed supply expert. Picks up every bottle in sight and delivers it to you without taking a sip, as his lifelong alcoholism got him on liver medication.",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Familiar_Grabber",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -48,6 +63,7 @@
 			"description": "Engineered for surveillance. As there's no one left to watch, feel free to eat these!",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Potates",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -58,16 +74,18 @@
 			"description": "Refuel the Kletka’s tank.",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Canister_Meat",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
 		{
 			"id": "InventoryItem:item_0878E2BC4CA05430C81D439343D903DF",
-			"displayName": "Nails",
+			"displayName": "Nails (ID_Ammo_Kalak)",
 			"description": "",
 			"role": "Inventory.Item.Category.Ammo",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Ammo_Kalak",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -78,6 +96,7 @@
 			"description": "A strong spirit that briefly steels the nerves: slightly increases damage resistance and helps you push through the worst of the Gigastructure.\r\nAlcohol can harm your health. Drink responsibly.",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Vodka",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -88,6 +107,7 @@
 			"description": "If you have long hair, be sure to tie it up. Wait...what I'm even talking about? You're a shaved CONVICT!",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Flamethrower",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -98,6 +118,7 @@
 			"description": "",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_FlareGun",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -108,6 +129,7 @@
 			"description": "Looks edible, but may have unexpected effects.",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_UnknownBerry",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -118,6 +140,7 @@
 			"description": "A short burst stuns susceptible enemies. Four charges.",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "GastronomCore",
+			"assetName": "ID_PepperSpray",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -128,6 +151,7 @@
 			"description": "Repair your Kletka even faster! Disarm mines and much more!",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Gigawrench",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -138,6 +162,7 @@
 			"description": "Rumor has it that the Kletka is very greedy when it comes to organic essences. Maybe we should try to feed her a couple?",
 			"role": "Inventory.Item.Category.Resource.Crafting",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Essence_Burn",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -148,16 +173,18 @@
 			"description": "Mop's handle usage is only for its intended purpose!",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Mop",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
 		{
 			"id": "InventoryItem:item_18358581457C2532A5B1D3AC87CD42F4",
-			"displayName": "Milk Balls",
+			"displayName": "Milk Balls (ID_Ammo_Flamethrower)",
 			"description": "",
 			"role": "Inventory.Item.Category.Ammo",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Ammo_Flamethrower",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -168,6 +195,7 @@
 			"description": "",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Pickaxe",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -178,6 +206,7 @@
 			"description": "A legendary weapon of the capital floors, perfect for settling any conflict before it even starts.",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Rozochka",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -188,6 +217,7 @@
 			"description": "",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_BloodPack",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -198,6 +228,7 @@
 			"description": "The trash can is a part of you, as much as you are a part of it.",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_TrashCannon",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -207,6 +238,7 @@
 			"displayName": "Rat",
 			"description": "",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Rat",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -217,6 +249,7 @@
 			"description": "",
 			"role": "Inventory.Item.Category.UpgradeMaterial",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_UpgradeManual_RedHealth",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -227,6 +260,7 @@
 			"description": "A capsule filled with concentrated Samosbor smoke. Harmful to health and coordination.",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_SamosborGrenade",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -237,6 +271,7 @@
 			"description": "Originally designed as a tool for rapidly opening teleportation rifts. But, as usual, the outcome proved far more destructive than the noble intentions behind it.",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_QuantumGrenade",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -247,6 +282,7 @@
 			"description": "Smells like the old days. Like my grandpa’s garage.",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Shmauser",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -257,6 +293,7 @@
 			"description": "An imported submachine gun, an echo of war. Due to the lack of ammunition, it was modified to fire nails.",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Nailgun",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -267,6 +304,7 @@
 			"description": "",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_RoastedFlesh",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -277,6 +315,7 @@
 			"description": "",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_UpgradeBattery",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -287,6 +326,7 @@
 			"description": "The party overdid it. Words are still superfluous.",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_MeatConcentrate",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -297,6 +337,7 @@
 			"description": "Improve your Kletka’s speed.",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Cog_Speed",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -307,26 +348,29 @@
 			"description": "Rolls out dough. Works on other things, too.",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "GastronomCore",
+			"assetName": "ID_Skalka",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
 		{
 			"id": "InventoryItem:item_38558C864C1366E34B6389B048626889",
-			"displayName": "Schwag",
+			"displayName": "Schwag (ID_Govnyak)",
 			"description": "A cigarette capsule packed with an unknown substance... It helps you recover for a short while, but each puff slightly lowers your maximum health, and heavy use causes nausea, dizziness, and blurred vision.\r\n\r\nSmoking is harmful to your health — and your character’s.",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Govnyak",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
 		{
 			"id": "InventoryItem:item_385636C34BE32D94682FF0B74CCC6B72",
-			"displayName": "Bottle",
+			"displayName": "Bottle (ID_Bottle_5)",
 			"description": "",
 			"role": "Inventory.Item.Category.Currency",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Bottle_5",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -337,6 +381,7 @@
 			"description": "Sometimes... I dream about... Crowbar...",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Crowbar",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -347,6 +392,7 @@
 			"description": "Try to recycle this piece of stone meat into something more useful...",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_MeatOre",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -357,16 +403,18 @@
 			"description": "A homemade triple-barrel gun with a fuse ignition. Occasionally misfires.",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_TripleAction",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
 		{
 			"id": "InventoryItem:item_3A83001A44E307C6E5F293BAFCB38CCC",
-			"displayName": "Gas Can",
+			"displayName": "Gas Can (ID_Canister_Med)",
 			"description": "Refuel the Kletka’s tank.",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Canister_Med",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -377,16 +425,18 @@
 			"description": "",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_HumanFlesh",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
 		{
 			"id": "InventoryItem:item_3B9750E3429340F1C2026F89ADD568DE",
-			"displayName": "Schwag",
+			"displayName": "Schwag (ID_GovnyakBox)",
 			"description": "",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_GovnyakBox",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -397,6 +447,7 @@
 			"description": "Hygiene matters, but discipline matters more. Don’t drop it.",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Soapun",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -407,6 +458,7 @@
 			"description": "The rotor howls. So do the enemies.",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Boltspitter",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -417,6 +469,7 @@
 			"description": "",
 			"role": "Inventory.Item.Category.Ammo",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Ammo_Boltspitter",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -427,6 +480,7 @@
 			"description": "Rumor has it that the Kletka is very greedy when it comes to organic essences. Maybe we should try to feed her a couple?",
 			"role": "Inventory.Item.Category.Resource.Crafting",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Essence_Shock",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -437,16 +491,18 @@
 			"description": "",
 			"role": "Inventory.Item.Category.Ammo",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Ammo_FlareGun",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
 		{
 			"id": "InventoryItem:item_446057854D78C472104EAB8258DE0EAC",
-			"displayName": "Milk Balls",
+			"displayName": "Milk Balls (ID_Ammo_TripleAction)",
 			"description": "",
 			"role": "Inventory.Item.Category.Ammo",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Ammo_TripleAction",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -456,6 +512,7 @@
 			"displayName": "Modular Turret",
 			"description": "",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_TurretTrap",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -466,6 +523,7 @@
 			"description": "",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Medkit",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -476,6 +534,7 @@
 			"description": "Fills the stomach, empties the soul.",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Gruel",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -486,6 +545,7 @@
 			"description": "A status symbol among the Khrushchevka's wealthier residents. It lost its value after the nuclear war, so now it is used as a throwing weapon.",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "GastronomCore",
+			"assetName": "ID_RAMik",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -496,6 +556,7 @@
 			"description": "",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_FireExtinguisher",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -506,6 +567,7 @@
 			"description": "",
 			"role": "Inventory.Item.Category.UpgradeMaterial",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_UpgradeManual_HardWorker",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -516,6 +578,7 @@
 			"description": "",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Snowball",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -526,6 +589,7 @@
 			"description": "You've got a killer tool. It's time to hunt.",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_BearTrap",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -536,16 +600,18 @@
 			"description": "For the naughty ones.",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Handcuffs",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
 		{
 			"id": "InventoryItem:item_59FDA689411762B2BC9CB3AAD3E69492",
-			"displayName": "Bottle",
+			"displayName": "Bottle (ID_Bottle_1)",
 			"description": "",
 			"role": "Inventory.Item.Category.Currency",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Bottle_1",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -556,6 +622,7 @@
 			"description": "",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_MonsterFlesh",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -566,6 +633,7 @@
 			"description": "?",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_TapedeckCassette_281",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -576,6 +644,7 @@
 			"description": "Let's make some art!",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_SprayPaint",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -586,6 +655,7 @@
 			"description": "Adds 1 more slot to your equipment.",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_UpgradeBag",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -596,16 +666,18 @@
 			"description": "Boooom!",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_MineBomb",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
 		{
 			"id": "InventoryItem:item_61D3BA244617840D9BA07CAF651DC581",
-			"displayName": "Nails",
+			"displayName": "Nails (ID_Ammo_Nailgun)",
 			"description": "",
 			"role": "Inventory.Item.Category.Ammo",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Ammo_Nailgun",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -616,6 +688,7 @@
 			"description": "Clear slime with this tool!",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Rake",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -625,16 +698,18 @@
 			"displayName": "Journal",
 			"description": "",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Journal",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
 		{
 			"id": "InventoryItem:item_6ED445364A0DCB8716BF04BA7CD97F49",
-			"displayName": "Bottle",
+			"displayName": "Bottle (ID_Bottle_10)",
 			"description": "",
 			"role": "Inventory.Item.Category.Currency",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Bottle_10",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -644,6 +719,7 @@
 			"displayName": "Schwagorat",
 			"description": "",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Rat_WithGovnyak",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -654,6 +730,7 @@
 			"description": "A powerful single-shot gun.",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Molocannon",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -664,6 +741,7 @@
 			"description": "",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_HumanLeg",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -674,6 +752,7 @@
 			"description": "",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Shakemeter",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -684,6 +763,7 @@
 			"description": "A blunt tool for hands-on electrical work. Mostly on people.",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Zapper",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -694,6 +774,7 @@
 			"description": "",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_PotatoTuber",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -704,6 +785,7 @@
 			"description": "A brutal prison tea concentrate. Kicks your brain into overdrive, then... You'll see...",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Chifir",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -714,6 +796,7 @@
 			"description": "",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Brepsi",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -724,6 +807,7 @@
 			"description": "",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Coggy",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -734,16 +818,18 @@
 			"description": "Repair any vulnerable item with this miracle kit!",
 			"role": "Inventory.Item.Category.Resource.Crafting",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_RepairKit",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
 		{
 			"id": "InventoryItem:item_847C38764D7CA0E496800E912620730F",
-			"displayName": "Gas Can",
+			"displayName": "Gas Can (ID_Canister_Big)",
 			"description": "Refuel the Kletka’s tank.",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Canister_Big",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -754,6 +840,7 @@
 			"description": "A real man's weapon.",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Throwstick",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -764,6 +851,7 @@
 			"description": "A carrot… or a human being grown inside?",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Screechroot",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -774,16 +862,18 @@
 			"description": "See items even through walls. Side effects guaranteed.",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_XRayMushroom",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
 		{
 			"id": "InventoryItem:item_926A8F3F4611690792C58AA20EF6A01E",
-			"displayName": "Gas Can",
+			"displayName": "Gas Can (ID_Canister_Corrosed)",
 			"description": "Refuel the Kletka’s tank.",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Canister_Corrosed",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -794,6 +884,7 @@
 			"description": "A unique cassette recording of a famous artist. Obtained with blood and sweat.",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_TapedeckCassette_Pressure",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -804,6 +895,7 @@
 			"description": "Upgrade one of your Kletka’s technologies.",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Cog",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -814,6 +906,7 @@
 			"description": "Give the whole Gigastructure a good shouting match!",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Megaphone",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -824,6 +917,7 @@
 			"description": "Made of concrete. Made by locals. Made for killing.",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Shank",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -834,6 +928,7 @@
 			"description": "",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Glowstick",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -844,6 +939,7 @@
 			"description": "Make them SCREAM!",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Whip",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -854,6 +950,7 @@
 			"description": "Covers everything within a small radius in poisonous gas.",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_MineGas",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -864,6 +961,7 @@
 			"description": "",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_CarePackage",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -874,6 +972,7 @@
 			"description": "With this thing, you'll descend quite deep. Without a doubt.",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_RoninPlus",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -884,6 +983,7 @@
 			"description": "",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_HumanArm",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -894,6 +994,7 @@
 			"description": "Repair your Kletka even faster! Disarm mines and much more!",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Wrench",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -904,6 +1005,7 @@
 			"description": "Ah... My favourite weapon...",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Guitar",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -914,6 +1016,7 @@
 			"description": "There's definitely something recorded on it! Insert the tape into the player. That's an order.",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_TapedeckCassette",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -924,6 +1027,7 @@
 			"description": "Paves the way to Kletka in all three dimensions.",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_WayseerEye",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -934,16 +1038,18 @@
 			"description": "This glowing thing contains symbols you do not recognize. You may be able to figure out their meaning.",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_TrialAmulet",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
 		{
 			"id": "InventoryItem:item_B7A67C2D4684C05FE544ED9C4D6BECB2",
-			"displayName": "Milk Balls",
+			"displayName": "Milk Balls (ID_Ammo_TrashCannon)",
 			"description": "",
 			"role": "Inventory.Item.Category.Ammo",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Ammo_TrashCannon",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -954,6 +1060,7 @@
 			"description": "",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_SlimeBall",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -964,6 +1071,7 @@
 			"description": "A loaf of bread. About 10 years old.",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Bread",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -974,6 +1082,7 @@
 			"description": "An ancient evil possessed this rifle, turning it into the eternally jamming—yet still murderous—Kalak that fires chunks of meat.",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Kalak",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -984,6 +1093,7 @@
 			"description": "Extremely toxic. It's best to stay away from others after consumption.",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Toxitom",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -994,6 +1104,7 @@
 			"description": "Rumor has it that the Kletka is very greedy when it comes to organic essences. Maybe we should try to feed her a couple?",
 			"role": "Inventory.Item.Category.Resource.Crafting",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Essence_Freeze",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -1004,6 +1115,7 @@
 			"description": "Rumor has it that the Kletka is very greedy when it comes to organic essences. Maybe we should try to feed her a couple?",
 			"role": "Inventory.Item.Category.Resource.Crafting",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Essence_Acid",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -1014,26 +1126,29 @@
 			"description": "It may be flimsy, but it can open a lot of doors!",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Lockpick",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
 		{
 			"id": "InventoryItem:item_C3E72F114959F4C6FD7E5D9C82E43F75",
-			"displayName": "Bottle",
+			"displayName": "Bottle (ID_Bottle_Cheat)",
 			"description": "",
 			"role": "Inventory.Item.Category.Currency",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Bottle_Cheat",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
 		{
 			"id": "InventoryItem:item_C918CADC41D9C30981E9248F752D77DE",
-			"displayName": "Equilibrist",
+			"displayName": "Equilibrist (ID_UpgradeManual_Base)",
 			"description": "",
 			"role": "Inventory.Item.Category.UpgradeMaterial",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_UpgradeManual_Base",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -1044,6 +1159,7 @@
 			"description": "Even junk like this is valuable in the Gigastructure. Might come in handy.",
 			"role": "Inventory.Item.Category.Ammo, Inventory.Item.Category.Resource.Crafting",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Scrap",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -1054,16 +1170,18 @@
 			"description": "",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Flashlight",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
 		{
 			"id": "InventoryItem:item_D28E03CA435B37ADAB00F28C97631B30",
-			"displayName": "Milk Balls",
+			"displayName": "Milk Balls (ID_Ammo_Molocannon)",
 			"description": "",
 			"role": "Inventory.Item.Category.Ammo",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Ammo_Molocannon",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -1073,6 +1191,7 @@
 			"displayName": "Eyeroller",
 			"description": "",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_EyeRoller",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -1083,16 +1202,18 @@
 			"description": "A small wild berry with a rich, sweet flavor and medicinal properties.",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Blueberry",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
 		{
 			"id": "InventoryItem:item_D9CA6B9B4C1E29E6A7B14395FCAC522D",
-			"displayName": "Equilibrist",
+			"displayName": "Equilibrist (ID_UpgradeManual_Equilibrist)",
 			"description": "",
 			"role": "Inventory.Item.Category.UpgradeMaterial",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_UpgradeManual_Equilibrist",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -1103,6 +1224,7 @@
 			"description": "For sweeping floors and clearing a path.",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Broom",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -1113,6 +1235,7 @@
 			"description": "You find a syringe with an unknown substance, haven't you? Contact your local power unit. They will help you quickly.",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Panaceator",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -1123,6 +1246,7 @@
 			"description": "Poisonous berry, dangerous even in small amounts.",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Wolfberry",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -1133,6 +1257,7 @@
 			"description": "",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_BasketballBall",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -1143,16 +1268,18 @@
 			"description": "Squishy demolition expert with highly questionable taste in ammunition. He doesn't aim to shoot but he sure shoots to kill. Every shot landed is a direct hit to one's dignity.",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Familiar_PooShooter",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
 		{
 			"id": "InventoryItem:item_E89D4B9A454662F7E89A90A11F29857F",
-			"displayName": "Gas Can",
+			"displayName": "Gas Can (ID_Canister_Small)",
 			"description": "Refuel the Kletka’s tank.",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Canister_Small",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -1163,6 +1290,7 @@
 			"description": "Resurrects all dead comrades.\r\nAlcohol can harm your health. Drink responsibly.",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Gigabooze",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -1173,6 +1301,7 @@
 			"description": "Nasty little bloodsucking critter with a shark smile and a taste for blood. Latches onto enemies and feeds on their bodily fluids, slowly but surely. Be glad he can be tamed and used against your enemies.",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Familiar_FlySucker",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -1183,6 +1312,7 @@
 			"description": "",
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Cone",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -1193,6 +1323,7 @@
 			"description": "The party did its best. Words are superfluous.",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_FoodConcentrate",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -1203,6 +1334,7 @@
 			"description": "Due to their volatile nature, hogweed spores can serve as food to fuel the Kletka.",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_HogweedSpore",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -1213,6 +1345,7 @@
 			"description": "",
 			"role": "Inventory.Item.Category.Ammo",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_Ammo_Shmauser",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -1223,6 +1356,7 @@
 			"description": "All components of this grenade have degraded over the years - use with caution!",
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_RustyGrenade",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
@@ -1233,6 +1367,7 @@
 			"description": "A revitalizing drink created by an unknown Gigastructure entrepreneur—because even here, small business keeps the lights on.\r\nAlcohol can harm your health. Drink responsibly.",
 			"role": "Inventory.Item.Category.Resource",
 			"ownerMount": "ElevatorCore",
+			"assetName": "ID_LiveBeer",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."

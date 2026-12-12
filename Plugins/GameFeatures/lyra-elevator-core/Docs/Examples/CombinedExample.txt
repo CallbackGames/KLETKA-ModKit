@@ -1,0 +1,45 @@
+A floor, a boss, a trophy and a versioned dependency
+
+In the ModKit editor use Tools > Execute Python Script and select
+Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateRewardArena.py.
+This creates a new local Game Feature named AtlasRewardArena. The script refuses
+to overwrite an existing folder. Restart the editor if asked to mount the plugin.
+
+Open the new feature in the Wizard. Look in World/Floors/Regular/ExampleFloor
+for the arena and the quest. The layout places the boss. The quest listens for
+Quest.Event.Example.BossDefeated. Inspect B_ExampleBoss under Characters/Bosses
+and its DeathLoot component. The fixed loot rule references DA_ExampleDrop.
+Change the trophy name and pickup mesh there. The item belongs to the arena.
+
+The script also adds a separate runtime requirement on AtlasInventoryExample.
+It reads the ContentId and version from that mod's manifest. This demonstrates
+requiring a second content pack without importing any assets from it. Remove
+that dependency if your own arena should stand alone.
+
+1. Choose the installed game in Cook & Test. Cook AtlasInventoryExample first.
+2. Cook AtlasRewardArena against the same target. Use Release Summary to check
+   the requirement and the selected platform. Test in Game installs providers first.
+3. In an isolated test session check the boss, objective and trophy. Try a missing
+   or incorrect provider version in a test copy. The dependency check should
+   identify the requirement before installation. Do not edit a cooked package.
+4. For a workshop release each required mod needs its own store item. Check
+   DependencyWarnings in publish.json. No part of this example uploads anything.
+
+For a separate texture/mesh reference, run Tools/VisualReference.py.
+Ability.Perk.* is the game's ability dictionary. Use exact matching when you
+mean one perk. A perk catalog ID and its pool tag have different purposes.
+Reference existing game tags directly. Do not declare them in your plugin.
+
+Gastronom dependency example
+
+Execute CreateGastronomExample.py from the same directory. It creates a separate
+Endless floor named AtlasGastronomFloor and declares kletka.dlc.gastronom as a
+required content pack. It uses the public sample layout. The authoring check
+reads the bundled descriptor and repeats the lookup with that descriptor omitted
+in memory. Check Output Log for the expected missing-DLC diagnostic. Your account,
+installation and saved games are unchanged by this check.
+
+Release Summary should list PlatformDLC and HostOwnershipSufficient. Check in
+the game with a host that can activate Gastronom and a guest without ownership.
+Then try hosting without the expansion available. The dependency should prevent
+the mod from activating. The editor lookup alone cannot verify account ownership.

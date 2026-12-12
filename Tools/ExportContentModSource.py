@@ -12,6 +12,9 @@ import tempfile
 import zipfile
 
 
+MEDIA_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
+
+
 def source_file(name, plugin):
     parts = name.split("/")
     if any(not p or p in (".", "..") or p.endswith((" ", ".")) or PureWindowsPath(p).is_reserved()
@@ -21,7 +24,7 @@ def source_file(name, plugin):
     return (name in (plugin + ".uplugin", "ams_manifest.json", "Config/AtlasSaveSchemas.json", "Media/README.txt")
             or (len(parts) == 3 and parts[:2] == ["Config", "Tags"] and suffix == ".ini")
             or (len(parts) > 1 and parts[0] == "Content" and suffix in {".uasset", ".umap", ".ubulk", ".uexp", ".uptnl"})
-            or (len(parts) > 1 and parts[0] == "Media" and suffix in {".png", ".jpg", ".jpeg", ".webp"}))
+            or (len(parts) > 1 and parts[0] == "Media" and suffix in MEDIA_SUFFIXES))
 
 
 def validate_identity(plugin, descriptor, manifest):
@@ -40,18 +43,16 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def export(plugin, output):
+def preview(plugin):
     plugin = Path(plugin).resolve(strict=True)
     if plugin.suffix != ".uplugin":
         raise ValueError("Select the source .uplugin.")
-    output = Path(output).resolve()
-    if output.is_relative_to(plugin.parent) or output.exists():
-        raise ValueError("Choose a new ZIP path outside the source plugin.")
     root = plugin.parent
     validate_identity(plugin.stem, json.loads(plugin.read_text(encoding="utf-8-sig")),
                       json.loads((root / "ams_manifest.json").read_text(encoding="utf-8-sig")))
     workflow = runpy.run_path(str(Path(__file__).with_name("ContentModWorkflow.py")))
-    fingerprint = workflow["source_fingerprint"](plugin)
+    skipped = []
+    fingerprint = workflow["source_fingerprint"](plugin, skipped=skipped)
     for name in fingerprint:
         src = root / name
         if (not source_file(name, plugin.stem) or src.resolve() != src or
@@ -60,6 +61,19 @@ def export(plugin, output):
             raise ValueError("Unsupported source file or link: " + name)
     if not any(n.startswith("Content/") and n.endswith(".uasset") for n in fingerprint):
         raise ValueError("Save the Game Feature's content before exporting.")
+    return {"Included": fingerprint, "Skipped": sorted(skipped)}
+
+
+def export(plugin, output, *, expected=None):
+    plugin = Path(plugin).resolve(strict=True)
+    root = plugin.parent
+    output = Path(output).resolve()
+    if output.is_relative_to(root) or output.exists():
+        raise ValueError("Choose a new ZIP path outside the source plugin.")
+    workflow = runpy.run_path(str(Path(__file__).with_name("ContentModWorkflow.py")))
+    fingerprint = preview(plugin)["Included"]
+    if expected is not None and expected != fingerprint:
+        raise ValueError("Source changed since preview. Check the files again.")
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as temp:
         archive = Path(temp) / "source.zip"
@@ -88,6 +102,11 @@ def export(plugin, output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plugin", type=Path, required=True)
-    parser.add_argument("--output", type=Path, required=True)
+    action = parser.add_mutually_exclusive_group(required=True)
+    action.add_argument("--output", type=Path)
+    action.add_argument("--preview", action="store_true")
     args = parser.parse_args()
-    print(export(args.plugin, args.output), args.output)
+    if args.preview:
+        print(json.dumps(preview(args.plugin), indent=2))
+    else:
+        print(export(args.plugin, args.output), args.output)

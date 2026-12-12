@@ -26,17 +26,39 @@ def add_mesh(actor, name, parent_name, mesh, material):
     component.set_collision_profile_name("NoCollision" if parent_name else "BlockAllDynamic")
 
 
-def populate_template(plugin_name, content_id, *, catalog_firearm=False):
+def inventory_owner():
     plugins = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_plugins_dir()))
-    owner = runpy.run_path(str(plugins / "Gameplay/AtlasInventorySystem/Docs/Examples/CreateInventoryModExample.py"))
+    return runpy.run_path(str(plugins / "Gameplay/AtlasInventorySystem/Docs/Examples/CreateInventoryModExample.py"))
+
+
+def plan_addition(plugin_name, name):
+    plan = inventory_owner()["plan_addition"](plugin_name, name)
+    folder = "Inventory/Crafting/" + name + "/"
+    plan["assets"].extend(folder + asset for asset in ("MI_Item", "B_HeldItem", "DA_ItemEquipment"))
+    return plan
+
+
+def draft_addition(plugin_name, name, content_id, *, catalog_firearm=False):
+    return build_item(plugin_name, name, content_id, catalog_firearm)
+
+
+def populate_template(plugin_name, content_id, *, catalog_firearm=False):
+    return build_item(plugin_name, "", content_id, catalog_firearm)
+
+
+def build_item(plugin_name, addition_name, content_id, catalog_firearm):
+    owner = inventory_owner()
     parent = unreal.load_asset("/ElevatorCore/ModKit/Presentation/Materials/Item/MI_ModItem")
     mesh = unreal.load_asset("/Engine/BasicShapes/Cube")
     if not parent or not mesh:
         raise RuntimeError("Missing the public item material or the engine starter mesh.")
-    folder = "/" + plugin_name + "/Inventory/Crafting/ExampleItem"
+    folder = "/" + plugin_name + "/Inventory/Crafting/" + (addition_name or "ExampleItem")
     if unreal.EditorAssetLibrary.does_asset_exist(folder + "/MI_Item"):
         raise RuntimeError("MI_Item already exists.")
-    result = owner["populate_template"](plugin_name, content_id)
+    if addition_name:
+        inventory = owner["draft_addition"](plugin_name, addition_name, content_id)
+    else:
+        result = owner["populate_template"](plugin_name, content_id)
     material = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
         "MI_Item", folder, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew())
     if not material:
@@ -100,6 +122,8 @@ def populate_template(plugin_name, content_id, *, catalog_firearm=False):
     pickup_mesh = next(c for c in meshes if isinstance(c, unreal.StaticMeshComponent) and c.get_name().startswith("PickupMesh"))
     pickup_mesh.set_material(0, material)
     assets.append(pickup)
+    if addition_name:
+        return [*inventory, material, held, equipment]
     for asset in assets:
         if not unreal.EditorAssetLibrary.save_loaded_asset(asset, only_if_is_dirty=False):
             raise RuntimeError("Could not save " + asset.get_path_name())

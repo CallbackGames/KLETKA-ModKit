@@ -6,12 +6,23 @@ import runpy
 import unreal
 
 
-def populate_template(plugin_name, content_id):
-    root = "/" + plugin_name
-    feature = unreal.load_asset(root + "/" + plugin_name)
-    folder = root + "/Inventory/Upgrades/ExampleCassette"
-    if not feature or unreal.EditorAssetLibrary.does_directory_exist(folder):
-        raise RuntimeError("Choose a new Game Feature for the cassette.")
+def plan_addition(plugin_name, name):
+    key = f"{plugin_name}_{name}" if name else plugin_name
+    item = name or "ExampleCassette"
+    folder = "Inventory/Upgrades/" + item + "/"
+    recording = "S_" + key if name else "S_ExampleRecording"
+    return dict(assets=["Audio/Music/Cassettes/" + recording, f"Audio/Music/Radio/DA_{key}_Track",
+                        folder + "ID_" + item, folder + "B_CassettePickup",
+                        folder + f"IO_{key}_PickupItem", folder + f"IP_{key}_ItemPickup",
+                        folder + "DA_CassetteInventory"],
+                scans=[(1, "RoRadioTrackDataAsset")], inventory=[6],
+                source_files=[f"SourceArt/Audio/{recording}.wav"])
+
+
+def draft_addition(plugin_name, name, content_id):
+    root = "/" + plugin_name + "/"
+    paths = plan_addition(plugin_name, name)["assets"]
+    folder = root + paths[2].rsplit("/", 1)[0]
     tools = unreal.AssetToolsHelpers.get_asset_tools()
     assets = []
 
@@ -25,18 +36,17 @@ def populate_template(plugin_name, content_id):
         return obj
 
     create_recording = runpy.run_path(str(Path(__file__).with_name("ModKitSampleAudio.py")))["create_recording"]
-    recording = create_recording(root + "/Audio/Music/Cassettes", plugin_name, tools)
+    audio, filename = paths[0].rsplit("/", 1)
+    recording = create_recording(root + audio, plugin_name, tools, filename)
     if recording is None:
         raise RuntimeError("The example recording could not be imported as a Sound Wave.")
     assets.append(recording)
-    track = create("DA_" + plugin_name + "_Track", root + "/Audio/Music/Radio", unreal.RoRadioTrackDataAsset)
+    radio, track_name = paths[1].rsplit("/", 1)
+    track = create(track_name, root + radio, unreal.RoRadioTrackDataAsset)
     track.set_editor_property("author_display_name", plugin_name)
     track.set_editor_property("track_display_name", "Three tones")
     track.set_editor_property("sound", recording)
-    shared = runpy.run_path(str(Path(__file__).with_name("CreateReadableNoteExample.py")))
-    shared["register_collectible"](feature, track, unreal.RoRadioTrackDataAsset, "RoRadioTrackDataAsset")
-
-    item = create("ID_ExampleCassette", folder, unreal.AtlasInventoryItemDefinition)
+    item = create(paths[2].rsplit("/", 1)[1], folder, unreal.AtlasInventoryItemDefinition)
     item.set_editor_property("display_name", "Three tones cassette")
     item.set_editor_property("description", "Insert this cassette into the elevator's tape deck.")
     tags = unreal.GameplayTagContainer()
@@ -58,7 +68,7 @@ def populate_template(plugin_name, content_id):
         raise RuntimeError("Could not create the cassette pickup.")
     plugins = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_plugins_dir()))
     inventory_recipe = runpy.run_path(str(plugins / "Gameplay/AtlasInventorySystem/Docs/Examples/CreateInventoryModExample.py"))
-    pickup_assets = inventory_recipe["configure_pickup"](pickup, plugin_name, folder, item)
+    pickup_assets = inventory_recipe["configure_pickup"](pickup, f"{plugin_name}_{name}" if name else plugin_name, folder, item)
     for asset in pickup_assets:
         if isinstance(asset, unreal.AtlasInteractionOption):
             asset.set_editor_property("default_display_text", "Pick up cassette")
@@ -67,8 +77,11 @@ def populate_template(plugin_name, content_id):
     content = create("DA_CassetteInventory", folder, unreal.AtlasInventoryContentSet)
     content.set_editor_property("content_id", content_id + ".inventory")
     content.set_editor_property("items", [item])
-    inventory = unreal.new_object(unreal.AtlasGameFeatureAction_AddInventoryContent, outer=feature)
-    inventory.set_editor_property("content", content)
+    return assets
+
+
+def addition_actions(feature, assets, content_id):
+    item = assets[2]
     shop = unreal.new_object(unreal.LeGameFeatureAction_AddShopContent, outer=feature)
     assortment = unreal.PrimaryAssetId()
     if not assortment.import_text("ShopAssortment:kletka.shop.default"):
@@ -81,7 +94,22 @@ def populate_template(plugin_name, content_id):
     change = unreal.LeShopOfferChange()
     change.set_editor_property("offer", offer)
     shop.set_editor_property("changes", [change])
-    feature.set_editor_property("actions", [*feature.get_editor_property("actions"), inventory, shop])
+    return [shop]
+
+
+def populate_template(plugin_name, content_id):
+    root = "/" + plugin_name
+    feature = unreal.load_asset(root + "/" + plugin_name)
+    if not feature or any(unreal.EditorAssetLibrary.does_asset_exist(root + "/" + path)
+                          for path in plan_addition(plugin_name, "")["assets"]):
+        raise RuntimeError("Choose a new Game Feature for the cassette.")
+    assets = draft_addition(plugin_name, "", content_id)
+    shared = runpy.run_path(str(Path(__file__).with_name("CreateReadableNoteExample.py")))
+    shared["register_collectible"](feature, assets[1], unreal.RoRadioTrackDataAsset, "RoRadioTrackDataAsset")
+    inventory = unreal.new_object(unreal.AtlasGameFeatureAction_AddInventoryContent, outer=feature)
+    inventory.set_editor_property("content", assets[-1])
+    feature.set_editor_property("actions", [*feature.get_editor_property("actions"), inventory,
+                                            *addition_actions(feature, assets, content_id)])
     for asset in [*assets, feature]:
         if not unreal.EditorAssetLibrary.save_loaded_asset(asset, only_if_is_dirty=False):
             raise RuntimeError("Could not save " + asset.get_path_name())

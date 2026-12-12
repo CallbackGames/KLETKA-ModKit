@@ -7,7 +7,24 @@
 Follow the walkthrough in English or Russian.</p>
 <p>For other types of mods, see the <a href="Docs/Authoring/recipes.html">Authoring recipes</a> catalogue and the assets each template creates.</p>
 <p><a href="Docs/Authoring/cosmetics.html">Cosmetic mod · Косметический мод</a> — make a wearable model and test it in the wardrobe.</p>
+<h2>Update this installation</h2>
+<p>Close Unreal Editor. Open PowerShell in this folder and run <code>.\Update-ModKit.ps1</code>.
+The updater reads your edition and channel from the installation. Keep your mods in their own
+Game Feature folders. If a changed SDK file blocks an update, save your edits separately first.
+Use <code>.\Update-ModKit.ps1 -Recover</code> after an interrupted update or
+<code>.\Update-ModKit.ps1 -Rollback</code> to undo the last managed update.</p>
+<p>For an older game build, run <code>.\Update-ModKit.ps1 -ListCookingBases</code> and then
+<code>.\Update-ModKit.ps1 -CookingBase RELEASE_NAME</code>. This downloads the optional archive
+and checks the requested files against the SDK catalog. For offline use, download
+<code>KLETKA-ModKit-CookingBases.zip</code> from the same GitHub release. In the folder containing
+both the extracted SDK and that ZIP, run
+<code>.\Update-ModKit.ps1 -AllCookingBases -CookingBaseArchive .\KLETKA-ModKit-CookingBases.zip</code>.</p>
+<h2>Inspect existing content</h2>
+<p>In Unreal Editor choose <strong>Tools → Execute Python Script</strong> and select
+<a href="Tools/VisualReference.py">Tools/VisualReference.py</a> to inspect visual references.
+Use the supplied <code>Ability.Perk.*</code> tags to check existing perks. Do not redeclare them in your mod.</p>
 <h2>Add content to an existing mod</h2>
+<p><a href="Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CombinedExample.txt">Combined mod example</a></p>
 <ol><li>Open <strong>Tools → Atlas: Mod Wizard → Load Existing Mod...</strong> and select the editable mod.
 For external Game Feature source, review the source and destination paths in <strong>Import existing mod?</strong>
 and confirm to copy the editable files into this project's <code>Plugins/GameFeatures</code>.</li>

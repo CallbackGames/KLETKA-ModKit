@@ -10,8 +10,7 @@
 			"description": "Starter Gameplay GameFeature created by Advanced Modding System.",
 			"author": "Atlas Inventory example",
 			"tags": [
-				"Gameplay",
-				"GameFeature"
+				"Items"
 			],
 			"iconPath": "Media/Icon.png",
 			"bannerPath": "Media/Banner.png",

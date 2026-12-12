@@ -78,6 +78,9 @@
         "Label": "Main menu screen",
         "Description": "Creates an editable CommonUI screen and Replace UI Screens action for the published main-menu role. The game retains its standard-menu recovery control.",
         "Recipe": "Documentation/Examples/CreateScreenModExample.py",
+        "AddToExisting": {
+          "Registers": "a replacement for the main menu"
+        },
         "RequiredPlugins": [
           "AtlasUISystem"
         ],
@@ -98,6 +101,9 @@
         "Label": "Loading screen",
         "Description": "Adds an editable loading artwork widget to the active game rotation, retaining standard progress and error reporting.",
         "Recipe": "Documentation/Examples/CreateLoadingScreenModExample.py",
+        "AddToExisting": {
+          "Registers": "a loading screen"
+        },
         "RequiredPlugins": [
           "AtlasUISystem"
         ],

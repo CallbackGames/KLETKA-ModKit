@@ -4,21 +4,43 @@ import importlib.util
 from pathlib import Path
 import unreal
 
-def populate_template(plugin_name, content_id, preset="endless"):
+def floor_recipe():
     if not all(hasattr(unreal, name) for name in ('LeDungeonArchitectAuthoringLibrary', 'LeDungeonArchitectFloorGenerationConfig', 'SnapMapAssetFactory')):
         raise RuntimeError('Install compatible Dungeon Architect, enable KLETKA Dungeon Architect Adapter, and restart the editor.')
     path = Path(__file__).with_name('CreateFloorModExample.py')
     spec = importlib.util.spec_from_file_location('_kletka_da_floor_base', path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    def create_map(package_name, unused_layout_class):
-        return unreal.LeDungeonArchitectAuthoringLibrary.create_example_map(package_name)
-    result = module.populate_template(plugin_name, content_id, preset, _create_map=create_map)
-    floor = unreal.load_asset('/' + plugin_name + '/World/Floors/Regular/ExampleFloor/DA_Floor')
+    return module
+
+
+def create_map(package_name, unused_layout_class):
+    return unreal.LeDungeonArchitectAuthoringLibrary.create_example_map(package_name)
+
+
+def plan_addition(plugin_name, name):
+    plan = floor_recipe().plan_addition(plugin_name, name)
+    folder = f"World/Floors/Regular/{name}/Rooms/"
+    plan["assets"].extend(folder + asset for asset in ("DB_StarterRooms", "Flow_StarterRoom", "L_SquareRoom", "L_LongRoom"))
+    return plan
+
+
+def draft_addition(plugin_name, name, content_id):
+    assets = floor_recipe().draft_addition(plugin_name, name, content_id, create_map, "endless")
+    folder = f"/{plugin_name}/World/Floors/Regular/{name}/Rooms"
+    database, flow = create_rooms(assets[2], folder)
+    return [*assets, database, flow, unreal.load_asset(folder + "/L_SquareRoom"), unreal.load_asset(folder + "/L_LongRoom")]
+
+
+def addition_actions(feature, assets, content_id):
+    recipe = floor_recipe()
+    return [recipe.floor_action(feature, assets[:6], recipe.placement("endless"), content_id + ".floor")]
+
+
+def create_rooms(floor, folder):
     generation = unreal.new_object(unreal.LeFloorGenerationFragment, outer=floor)
     config = unreal.new_object(unreal.LeDungeonArchitectFloorGenerationConfig, outer=generation)
     config.set_editor_property('dungeon_actor_tag', 'KletkaModDungeon')
-    folder = '/' + plugin_name + '/World/Floors/Regular/ExampleFloor/Rooms'
     database, failure = unreal.LeDungeonArchitectAuthoringLibrary.create_example_rooms(folder)
     if not database:
         raise RuntimeError(str(failure))
@@ -32,6 +54,15 @@ def populate_template(plugin_name, content_id, preset="endless"):
     config.set_editor_property('generation_by_player_count', {1: row})
     generation.set_editor_property('backend_config', config)
     floor.set_editor_property('fragments', [*floor.get_editor_property('fragments'), generation])
+    return database, flow
+
+
+def populate_template(plugin_name, content_id, preset="endless"):
+    module = floor_recipe()
+    result = module.populate_template(plugin_name, content_id, preset, _create_map=create_map)
+    floor = unreal.load_asset('/' + plugin_name + '/World/Floors/Regular/ExampleFloor/DA_Floor')
+    folder = '/' + plugin_name + '/World/Floors/Regular/ExampleFloor/Rooms'
+    create_rooms(floor, folder)
     if not unreal.EditorAssetLibrary.save_loaded_asset(floor, only_if_is_dirty=False):
         raise RuntimeError('Could not save the new DA floor configuration.')
     return result

@@ -3,16 +3,41 @@ import importlib.util
 from pathlib import Path
 import unreal
 
-def populate_template(plugin_name, content_id):
+def floor_template():
     spec = importlib.util.spec_from_file_location("_content_floor_recipe", Path(__file__).with_name("CreateFloorModExample.py"))
     recipe = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(recipe)
-    result = recipe.populate_template(plugin_name, content_id)
-    folder = "/" + plugin_name + "/World/Pranks/Curses/ExampleCurse"
-    if unreal.EditorAssetLibrary.does_directory_exist(folder):
-        raise RuntimeError("Starter destination already exists.")
-    floor = unreal.load_asset("/" + plugin_name + "/World/Floors/Regular/ExampleFloor/DA_Floor")
-    feature = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
+    return recipe
+
+
+def register_curse(action, curse):
+    events = unreal.new_object(unreal.LeFloorContentBlock_Pranks, outer=action)
+    events.set_editor_property("pranks", [curse])
+    action.set_editor_property("content_blocks", list(action.get_editor_property("content_blocks")) + [events])
+
+
+def plan_addition(plugin_name, name):
+    folder = "World/Pranks/Curses/" + name + "/"
+    paths = [folder + asset for asset in ['GA_ExampleCurse', 'GE_ExampleCurseDamage', 'DA_ExampleCurse']]
+    return dict(assets=paths + floor_template().plan_addition(plugin_name, name)["assets"],
+                scans=[(2, 'Prank', 'LeFloorPrankDataAssetBase')])
+
+
+def draft_addition(plugin_name, name, content_id):
+    recipe = floor_template()
+    drafts = recipe.draft_addition(plugin_name, name, content_id, preset="endless")
+    folder = "/" + plugin_name + "/World/Pranks/Curses/" + name
+    return [*create_content(recipe, folder, drafts[2]), *drafts]
+
+
+def addition_actions(feature, assets, content_id):
+    recipe = floor_template()
+    action = recipe.floor_action(feature, assets[-6:], recipe.placement("endless"), content_id + ".floor")
+    register_curse(action, assets[2])
+    return [action]
+
+
+def create_content(recipe, folder, floor):
     tools = unreal.AssetToolsHelpers.get_asset_tools()
     assets = []
     def data(name, cls):
@@ -59,10 +84,6 @@ def populate_template(plugin_name, content_id):
     config.set_editor_property("spawn_chance", 100.0)
     config.set_editor_property("max_spawn_chance", 100.0)
     curse.set_editor_property("spawn_config", config)
-    action = list(feature.get_editor_property("actions"))[0]
-    events = unreal.new_object(unreal.LeFloorContentBlock_Pranks, outer=action)
-    events.set_editor_property("pranks", [curse])
-    action.set_editor_property("content_blocks", list(action.get_editor_property("content_blocks")) + [events])
     fragment = unreal.new_object(unreal.LeFloorCursePrankFragment, outer=floor)
     fragment.set_editor_property("activation_chance", 100.0)
     fragment.set_editor_property("maximum_activation_chance", 100.0)
@@ -73,6 +94,20 @@ def populate_template(plugin_name, content_id):
     entry.set_editor_property("prank_id", prank_id)
     fragment.set_editor_property("pranks", [entry])
     floor.set_editor_property("fragments", list(floor.get_editor_property("fragments")) + [fragment])
+    return assets
+
+
+def populate_template(plugin_name, content_id):
+    recipe = floor_template()
+    result = recipe.populate_template(plugin_name, content_id)
+    folder = "/" + plugin_name + "/World/Pranks/Curses/ExampleCurse"
+    if unreal.EditorAssetLibrary.does_directory_exist(folder):
+        raise RuntimeError("Starter destination already exists.")
+    floor = unreal.load_asset("/" + plugin_name + "/World/Floors/Regular/ExampleFloor/DA_Floor")
+    feature = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
+    assets = create_content(recipe, folder, floor)
+    register_curse(list(feature.get_editor_property("actions"))[0], assets[2])
+    curse = assets[2]
     scan = unreal.PrimaryAssetTypeInfo()
     scan.set_editor_property("primary_asset_type", "Prank")
     scan.set_editor_property("asset_base_class", unreal.LeFloorPrankDataAssetBase)

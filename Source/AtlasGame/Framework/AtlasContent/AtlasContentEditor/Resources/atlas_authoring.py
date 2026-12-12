@@ -100,13 +100,13 @@ def inspect_workflow(project, feature_path, asset_name, executable, linux_receip
         return state
     state["job"] = str(path)
     try:
-        job = workflow["read"](path)
+        job = workflow["read_job"](path)
         recorded_game = job["GameExecutable"]
         status = job["Status"]
     except (ValueError, OSError, TypeError, KeyError) as exc:
         state["error"] = f"Could not read build record {path}: {exc}. Choose Cook Mod to start a new build."
         return state
-    if executable and Path(executable).resolve() != Path(recorded_game).resolve():
+    if executable and not linux_receipt and Path(executable).resolve() != Path(recorded_game).resolve():
         return state
     state["status"] = status
     if job.get("Error"):
@@ -136,6 +136,17 @@ def addition_recipes():
                     raise ValueError(f"Duplicate addition {label} in {owner}")
                 recipes[label] = owner, recipe
     return recipes
+
+
+def addition_recipe(label):
+    choice = addition_recipes().get(label)
+    if not choice:
+        raise ValueError("Choose a content addition from an enabled template provider.")
+    provider, template = choice
+    script = (provider.parent / template["Recipe"]).resolve()
+    if not script.is_relative_to(provider.parent.resolve()) or script.suffix != ".py" or not script.is_file():
+        raise ValueError(f"Missing addition recipe in {provider.stem}: {template['Recipe']}")
+    return provider, template, runpy.run_path(str(script))
 
 
 def enemy_types():
@@ -252,8 +263,9 @@ class Authoring:
         return cls
 
     def descriptors(self):
-        return {p.stem: p for p in (self.project / "Plugins").rglob("*.uplugin")
-                if "Intermediate" not in p.parts and "Saved" not in p.parts}
+        root = self.project / "Plugins"
+        return {p.stem: p for p in root.rglob("*.uplugin")
+                if not {"Intermediate", "Saved"}.intersection(p.relative_to(root).parts)}
 
     def preflight(self):
         r = self.request
@@ -281,30 +293,47 @@ class Authoring:
         if self.recipe == "OwnerAddition":
             if not self.feature:
                 raise ValueError("Select the existing Game Feature that will receive this content.")
-            choice = addition_recipes().get(r.get("addition", ""))
-            if not choice:
-                raise ValueError("Choose a content addition from an enabled template provider.")
-            provider, template = choice
+            provider, template, self.owner = addition_recipe(r.get("addition", ""))
             addition = template["AddToExisting"]
-            self.addition_script = (provider.parent / template["Recipe"]).resolve()
-            if (not self.addition_script.is_relative_to(provider.parent.resolve()) or
-                    self.addition_script.suffix != ".py" or not self.addition_script.is_file()):
-                raise ValueError(f"Missing addition recipe in {provider.stem}: {template['Recipe']}")
-            folders[self.recipe] = addition["Folder"]
-            self.names = [asset.format(name=self.name) for asset in addition["Assets"]]
+            self.gameplay_addition = template.get("BaseTemplate") not in ("CosmeticPack", "UIExtension")
+            self.addition_action = addition.get("Action")
+            self.addition_plan = None
+            if "Registers" in addition:
+                # Owners with multiple destinations or structured actions supply one
+                # deterministic plan to preview, collision checks and draft creation.
+                self.addition_plan = self.owner["plan_addition"](self.feature_name, self.name)
+                self.names = self.addition_plan["assets"]
+                folders[self.recipe] = ""
+                root = self.descriptor_paths[self.feature_name].parent.resolve()
+                for source in self.addition_plan.get("source_files", []):
+                    target = (root / source).resolve()
+                    if not target.is_relative_to(root / "SourceArt") or target.exists():
+                        raise ValueError("Destination exists or is outside SourceArt: " + source)
+                    self.message("Will create " + source)
+                self.message("Will register " + addition["Registers"] + " in " + self.result["feature"])
+            else:
+                folders[self.recipe] = addition["Folder"] + "/" + self.name
+                self.names = [asset.format(name=self.name) for asset in addition["Assets"]]
+                self.message("Will append " + self.addition_action["Class"].rsplit(".", 1)[-1] + " to " + self.result["feature"])
+            paths = [folders[self.recipe]] if folders[self.recipe] else []
             if not self.names or any(not re.fullmatch(r"[A-Za-z0-9_]+(/[A-Za-z0-9_]+)*", part)
-                                     for part in [folders[self.recipe], *self.names]) or len(set(self.names)) != len(self.names):
-                raise ValueError(f"Invalid addition paths in {provider}")
-            self.addition_action = addition["Action"]
+                                     for part in [*paths, *self.names]) or len({n.casefold() for n in self.names}) != len(self.names):
+                raise ValueError(f"Invalid or duplicate addition paths in {provider}")
             self.dependencies.update([provider.stem, *template["RequiredPlugins"]])
         if self.recipe not in folders:
             raise ValueError("Unknown linked asset recipe: " + self.recipe)
-        self.folder = "/" + self.feature_name + "/" + folders[self.recipe] + "/" + self.name
+        self.folder = ("/" + self.feature_name + "/" + folders[self.recipe]).rstrip("/")
         self.namespace = self.feature_name.lower() + "." + self.name.lower()
         self.owner_name = self.feature_name + "_" + self.name
         self.source = None
+        if self.recipe != "OwnerAddition":
+            self.folder += "/" + self.name
         if self.recipe == "OwnerAddition":
-            self.message("Will append " + self.addition_action["Class"].rsplit(".", 1)[-1] + " to " + self.result["feature"])
+            previous = self.journal_path(self.feature_name, self.name)
+            if previous.is_file():
+                phase = json.loads(previous.read_text(encoding="utf-8")).get("phase")
+                if phase in ("creating", "prepared", "saving"):
+                    raise ValueError("An unfinished operation owns this name. Review the journal or Resume Save.")
         elif self.recipe == "ItemRecipe":
             self.require("AtlasInventoryModAuthoringLibrary")
             self.dependencies.add("AtlasInventorySystem")
@@ -387,7 +416,7 @@ class Authoring:
             if missing:
                 self.message("Creating this content will enable the following plugin dependencies: " + ", ".join(sorted(missing)))
             manifest = self.descriptor_paths[self.feature_name].parent / "ams_manifest.json"
-            if self.recipe != "OwnerAddition" and manifest.is_file():
+            if (self.recipe != "OwnerAddition" or self.gameplay_addition) and manifest.is_file():
                 package = json.loads(manifest.read_text(encoding="utf-8-sig")).get("package", {})
                 if package.get("network", {}).get("bCosmeticOnly", False):
                     raise ValueError("This mod declares Cosmetic Only. Change its network policy to gameplay in the Mod Wizard before adding gameplay content.")
@@ -395,10 +424,12 @@ class Authoring:
             raise ValueError("Save the selected Game Feature before creating linked content. Existing unsaved changes are not part of this operation.")
         for name in self.names:
             path = self.folder + "/" + name
-            if self.feature and (unreal.EditorAssetLibrary.does_asset_exist(path) or
+            if self.feature and (self.disk_path(path).is_file() or unreal.EditorAssetLibrary.does_asset_exist(path) or
                                  unreal.find_object(None, path + "." + path.rsplit("/", 1)[-1])):
-                raise ValueError("Destination exists; choose a new name or edit the existing asset: " + path)
+                raise ValueError(f"Destination exists: {path}. Edit it or choose a different name, for example {self.name}2.")
             self.message("Will create " + path)
+        if self.recipe == "OwnerAddition" and "check_addition" in self.owner:
+            self.owner["check_addition"](self.feature)
         if self.recipe == "InteractiveObject":
             self.message("Copies the working actor's components and graph. Host interaction/input and any interactor ability requirements remain part of the selected test Experience.")
         self.message("Required plugin dependencies: " + (", ".join(sorted(self.dependencies)) or "Source owner modules in this product"))
@@ -509,6 +540,12 @@ class Authoring:
                 action = unreal.new_object(cls, outer=self.feature)
                 action.set_editor_property(addition["Property"], value)
                 actions.append(action)
+        if "owner_links" in self.journal:
+            links = self.journal["owner_links"]
+            _, template, owner = addition_recipe(links["label"])
+            if template["Id"] != links["id"]:
+                raise ValueError("Template provider changed since creation. Select the original provider before Resume Save.")
+            actions.extend(owner["addition_actions"](self.feature, self.assets, links["namespace"]))
         self.feature.set_editor_property("actions", actions)
         entries = [entry.copy() for entry in prop(self.feature, "primary_asset_types_to_scan")]
         for scan in self.journal["scans"]:
@@ -635,13 +672,33 @@ class Authoring:
                             feature_before=self.disk_hash(self.feature.get_path_name()), inventory_content=[], scans=[])
         self.write_journal()
         if self.recipe == "OwnerAddition":
-            created = runpy.run_path(str(self.addition_script))["draft_addition"](self.folder, self.name)
+            if self.addition_plan:
+                created = self.owner["draft_addition"](self.feature_name, self.name, self.namespace)
+            else:
+                created = self.owner["draft_addition"](self.folder, self.name)
             for asset in created:
                 self.remember(asset)
             expected = [self.folder + "/" + name for name in self.names]
-            if [asset.get_path_name().split(".")[0] for asset in self.assets] != expected:
+            actual = [asset.get_path_name().split(".")[0] for asset in self.assets]
+            if sorted(actual) != sorted(expected):
                 raise ValueError("The addition did not produce its declared assets: " + ", ".join(expected))
-            self.journal["owner_action"] = dict(self.addition_action, asset=self.assets[-1].get_path_name())
+            # Interchange may return imported rig assets in completion order.
+            if actual != expected:
+                by_path = dict(zip(actual, self.assets))
+                self.assets = [by_path[path] for path in expected]
+                self.result["assets"] = [asset.get_path_name() for asset in self.assets]
+            if self.addition_action:
+                self.journal["owner_action"] = dict(self.addition_action, asset=self.assets[-1].get_path_name())
+            if self.addition_plan:
+                if self.addition_plan.get("preload"):
+                    self.journal["preload_assets"] = [self.assets[i].get_path_name() for i in self.addition_plan["preload"]]
+                for index in self.addition_plan.get("inventory", []):
+                    self.pending_actions.append(self.assets[index].get_path_name())
+                for index, asset_type, *base in self.addition_plan.get("scans", []):
+                    self.add_scan(asset_type, self.require(base[0] if base else asset_type), [self.assets[index]])
+                if "addition_actions" in self.owner:
+                    label = self.request["addition"]
+                    self.journal["owner_links"] = dict(label=label, id=addition_recipes()[label][1]["Id"], namespace=self.namespace)
         elif self.recipe == "ItemRecipe":
             created = unreal.AtlasInventoryModAuthoringLibrary.create_inventory_mod_example(
                 self.folder, unreal.Name(self.namespace), self.source, self.station)
@@ -687,55 +744,58 @@ class Authoring:
             blueprint = example.create_actor(self.folder, script, self.lua_event, self.lua_group, self.remember)
             self.message("Place B_LuaActor in your floor and call TriggerScript from an authorized interaction. It reads Door State, passes a copied context to Lua API 2, filters the returned channel and calls Set Door Opened. Live changes and quiet restore project the same panel pose. SaveState uses world group " + self.lua_group + "; disk writes remain explicit. BeginPlay only reads the door state; it does not run Lua.", blueprint)
         else:
-            experience = self.duplicate(self.source, self.names[0])
-            if self.mode_pawn_override:
-                pawn_setup = next((f for f in prop(experience, "fragments") if isinstance(f, unreal.PawnSetupFragment)), None)
-                if not pawn_setup:
-                    pawn_setup = unreal.new_object(unreal.PawnSetupFragment, outer=experience)
-                    experience.set_editor_property("fragments", [*prop(experience, "fragments"), pawn_setup])
-                pawn_setup.set_editor_property("default_pawn_class", self.mode_pawn_override)
-            if self.playground_pawn:
-                pawn = self.duplicate(self.playground_pawn, self.names[4])
-                # The public playground pawn carries a demo weapon and equipment rig that only exist in the SDK.
-                sub = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
-                lib = unreal.SubobjectDataBlueprintFunctionLibrary
-                components = (lib.get_object_for_blueprint(lib.get_data(h), pawn) for h in sub.k2_gather_subobject_data_for_blueprint(pawn))
-                equipment = next(c for c in components if isinstance(c, unreal.AtlasPlayerEquipmentComponent))
-                rig = self.duplicate(prop(equipment, "presentation_profile"), self.names[5])
-                rig.set_editor_property("rig_id", self.namespace + ".Rig")
-                equipment.set_editor_property("presentation_profile", rig)
-                equipment.set_editor_property("fallback_equipment", [])
-                if not unreal.BlueprintEditorLibrary.compile_blueprint(pawn):
-                    raise RuntimeError("The new mode's pawn did not compile.")
-                self.journal["preload_assets"] = [pawn.get_path_name()]
-                for setup in prop(experience, "fragments"):
-                    if isinstance(setup, unreal.PawnSetupFragment) and prop(setup, "default_pawn_class") == self.playground_pawn.generated_class():
-                        setup.set_editor_property("default_pawn_class", pawn.generated_class())
-            pack = self.create_data(self.names[1], unreal.AtlasGameplayExperiencePack, unreal.AtlasGameplayExperiencePackFactory())
-            fragment = unreal.new_object(unreal.AtlasGameplayGameFeatureFragment, outer=pack)
-            fragment.set_editor_property("contribution_id", self.namespace)
-            fragment.set_editor_property("plugin_names", [self.feature_name])
-            pack.set_editor_property("fragments", [fragment])
-            ids = list(prop(experience, "pack_ids"))
-            if not ids and prop(experience, "packs"):
-                raise ValueError("Migrate the base Experience's legacy Packs to Pack IDs with the owner migration tool first.")
-            ids.append(unreal.PrimaryAssetId(unreal.PrimaryAssetType("AtlasGameplayExperiencePack"), prop(pack, "pack_id")))
-            experience.set_editor_property("pack_ids", ids)
-            self.add_scan("AtlasGameplayExperience", unreal.AtlasGameplayExperienceDefinition, [experience])
-            self.add_scan("AtlasGameplayExperiencePack", unreal.AtlasGameplayExperiencePack, [pack])
-            entry_map = self.remember(unreal.AtlasContentAuthoringOptions.create_mode_entry_map(self.folder + "/" + self.names[3]))
-            launch = self.create_data(self.names[2], unreal.AtlasGameplayExperienceLaunchDefinition)
-            launch.set_editor_property("entry_map", entry_map)
-            launch.set_editor_property("gameplay_experience_id", unreal.PrimaryAssetId(unreal.PrimaryAssetType("AtlasGameplayExperience"), prop(experience, "experience_id")))
-            presentation = prop(launch, "presentation")
-            presentation.set_editor_property("title", self.name)
-            launch.set_editor_property("presentation", presentation)
-            self.add_scan("AtlasGameplayExperienceLaunch", unreal.AtlasGameplayExperienceLaunchDefinition, [launch])
-            self.message("Edit the entry map and launch title, then select the new mode in session setup.", launch)
+            self.draft_experience()
         self.journal.update(phase="prepared", assets=[a.get_path_name() for a in self.assets],
                             inventory_content=self.pending_actions, scans=self.pending_scans)
         self.write_journal()
         self.commit()
+
+    def draft_experience(self):
+        experience = self.duplicate(self.source, self.names[0])
+        if self.mode_pawn_override:
+            pawn_setup = next((f for f in prop(experience, "fragments") if isinstance(f, unreal.PawnSetupFragment)), None)
+            if not pawn_setup:
+                pawn_setup = unreal.new_object(unreal.PawnSetupFragment, outer=experience)
+                experience.set_editor_property("fragments", [*prop(experience, "fragments"), pawn_setup])
+            pawn_setup.set_editor_property("default_pawn_class", self.mode_pawn_override)
+        if self.playground_pawn:
+            pawn = self.duplicate(self.playground_pawn, self.names[4])
+            # The public playground pawn carries a demo weapon and equipment rig that only exist in the SDK.
+            sub = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+            lib = unreal.SubobjectDataBlueprintFunctionLibrary
+            components = (lib.get_object_for_blueprint(lib.get_data(h), pawn) for h in sub.k2_gather_subobject_data_for_blueprint(pawn))
+            equipment = next(c for c in components if isinstance(c, unreal.AtlasPlayerEquipmentComponent))
+            rig = self.duplicate(prop(equipment, "presentation_profile"), self.names[5])
+            rig.set_editor_property("rig_id", self.namespace + ".Rig")
+            equipment.set_editor_property("presentation_profile", rig)
+            equipment.set_editor_property("fallback_equipment", [])
+            if not unreal.BlueprintEditorLibrary.compile_blueprint(pawn):
+                raise RuntimeError("The new mode's pawn did not compile.")
+            self.journal["preload_assets"] = [pawn.get_path_name()]
+            for setup in prop(experience, "fragments"):
+                if isinstance(setup, unreal.PawnSetupFragment) and prop(setup, "default_pawn_class") == self.playground_pawn.generated_class():
+                    setup.set_editor_property("default_pawn_class", pawn.generated_class())
+        pack = self.create_data(self.names[1], unreal.AtlasGameplayExperiencePack, unreal.AtlasGameplayExperiencePackFactory())
+        fragment = unreal.new_object(unreal.AtlasGameplayGameFeatureFragment, outer=pack)
+        fragment.set_editor_property("contribution_id", self.namespace)
+        fragment.set_editor_property("plugin_names", [self.feature_name])
+        pack.set_editor_property("fragments", [fragment])
+        ids = list(prop(experience, "pack_ids"))
+        if not ids and prop(experience, "packs"):
+            raise ValueError("Migrate the base Experience's legacy Packs to Pack IDs with the owner migration tool first.")
+        ids.append(unreal.PrimaryAssetId(unreal.PrimaryAssetType("AtlasGameplayExperiencePack"), prop(pack, "pack_id")))
+        experience.set_editor_property("pack_ids", ids)
+        self.add_scan("AtlasGameplayExperience", unreal.AtlasGameplayExperienceDefinition, [experience])
+        self.add_scan("AtlasGameplayExperiencePack", unreal.AtlasGameplayExperiencePack, [pack])
+        entry_map = self.remember(unreal.AtlasContentAuthoringOptions.create_mode_entry_map(self.folder + "/" + self.names[3]))
+        launch = self.create_data(self.names[2], unreal.AtlasGameplayExperienceLaunchDefinition)
+        launch.set_editor_property("entry_map", entry_map)
+        launch.set_editor_property("gameplay_experience_id", unreal.PrimaryAssetId(unreal.PrimaryAssetType("AtlasGameplayExperience"), prop(experience, "experience_id")))
+        presentation = prop(launch, "presentation")
+        presentation.set_editor_property("title", self.name)
+        launch.set_editor_property("presentation", presentation)
+        self.add_scan("AtlasGameplayExperienceLaunch", unreal.AtlasGameplayExperienceLaunchDefinition, [launch])
+        self.message("Edit the entry map and launch title, then select the new mode in session setup.", launch)
 
     def server_pie_world(self):
         for world in unreal.EditorLevelLibrary.get_pie_worlds(True):
@@ -1422,6 +1482,25 @@ class Authoring:
             subprocess.Popen(command, cwd=self.project, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
             self.result.update(success=True, summary="Sign in to check the mod.io item and its ContentId before cooking.")
             return
+        dependency_folder = self.request.get("test_dependency_folder", "")
+        roots = [self.project / dependency_folder] if dependency_folder else []
+        if operation == "export_source":
+            exporter = runpy.run_path(str(self.project / "Tools/ExportContentModSource.py"))
+            plan = exporter["preview"](plugin)
+            output = self.project / "Saved/AtlasAuthoring/Source" / (name + "-" + uuid.uuid4().hex + ".zip")
+            output.parent.mkdir(parents=True, exist_ok=True)
+            report = output.with_suffix(".json")
+            tools["write"](report, plan)
+            note = f"{len(plan['Included'])} files included, {len(plan['Skipped'])} paths skipped. Full list: {report}"
+            if not self.request.get("headless"):
+                unreal.SystemLibrary.launch_url(report.as_uri())
+                if unreal.EditorDialog.show_message("Export source ZIP?", note + "\nCreate this local archive?",
+                        unreal.AppMsgType.YES_NO) != unreal.AppReturnType.YES:
+                    self.result.update(success=True, summary="Preview only. " + note)
+                    return
+            sha = exporter["export"](plugin, output, expected=plan["Included"])
+            self.result.update(success=True, summary=f"Source ZIP: {output}. SHA256: {sha}", source=str(output))
+            return
         if operation == "release_summary":
             manifest = tools["read"](plugin.parent / "ams_manifest.json")
             receipt, job = None, None
@@ -1431,10 +1510,21 @@ class Authoring:
                 receipt = tools["read"](Path(job["Package"]) / "ams_cooked.json")
             except (ValueError, OSError) as error:
                 self.message(str(error), severity="warning")
-            summary = tools["release_summary"](self.project, manifest, receipt, job)
+            verified, published = {}, {}
+            if receipt:
+                folder = Path(job["Package"])
+                cooked = tools["read"](folder / "ams_manifest.json")
+                verified = tools["release_artifact_hashes"](job, cooked, receipt) or {
+                    receipt["Platform"]: tools["digest"](folder / "ams_cooked.json")}
+                publishing = runpy.run_path(str(self.project / "Tools/PublishContentMod.py"))
+                published = publishing["check_published_pins"](self.project, cooked, verified, enforce=False)
+            summary = tools["release_summary"](self.project, manifest, receipt, job, dependency_roots=roots,
+                                                verified=verified, published=published)
+            if linux_receipt and not executable:
+                summary["Steam Workshop"] = "Select the Windows game executable for Workshop metadata."
             self.result.update(success=True, summary="\n".join(f"{k}: {v}" for k, v in summary.items()), release=summary)
             return
-        if operation in ("cook_mod", "test_in_game", "prepare_publish", "publish_mod", "update_release"):
+        if operation in ("cook_mod", "test_in_game", "prepare_publish", "publish_mod", "update_release", "select_release"):
             if operation == "test_in_game":
                 for entry in unreal.AssetRegistryHelpers.get_asset_registry().get_assets_by_path("/" + name, recursive=True):
                     asset = entry.get_asset()
@@ -1466,7 +1556,7 @@ class Authoring:
         job_path = tools["current_job"](self.project, plugin, linux_receipt=linux_receipt, executable=executable)
         if expected_job and str(job_path) != expected_job:
             raise ValueError("This playtest was superseded by a newer cook.")
-        job = tools["read"](job_path)
+        job = tools["read_job"](job_path)
         admission = job.get("ReceivingGameCheck", {})
         admission_note = ""
         if admission.get("Reason"):
@@ -1487,9 +1577,10 @@ class Authoring:
             }.get(job["Status"], "Inspect the job log.")
             self.result.update(success=job["Status"] != "failed", summary=f'Build: {job["Status"]}.{admission_note} {next_action}', job=job)
             return
-        job = tools["check_ready"](job_path, local_test=operation in ("install_mod", "launch_mod"))
-        admission = job.get("ReceivingGameCheck", {})
-        admission_note = f" Selected game ({admission.get('Stage', 'admission')}): {admission['Reason']}" if admission.get("Reason") else ""
+        if operation in ("select_release", "exclude_release"):
+            message = tools["select_release"](job_path, exclude=operation == "exclude_release")
+            self.result.update(success=True, summary=message)
+            return
         if operation in ("publish_mod", "update_release"):
             provider = self.request.get("publish_provider", "SteamWorkshop")
             if provider not in ("SteamWorkshop", "ModIo"):
@@ -1497,6 +1588,10 @@ class Authoring:
             python = Path(job["Engine"]) / "Engine/Binaries/ThirdParty/Python3/Win64/python.exe"
             command = [str(python), "-I", str(self.project / "Tools/WizardStoreUpload.py"),
                        str(job_path), provider, self.request.get("published_item_id", "")]
+            if roots:
+                command.extend(["--dependency-folder", str(roots[0])])
+            if executable:
+                command.extend(["--game", executable])
             if operation == "update_release":
                 if not self.request.get("published_item_id") or not self.request.get("confirm_publish_target"):
                     raise ValueError("Enter the existing store item ID and confirm the target before updating a release.")
@@ -1506,15 +1601,46 @@ class Authoring:
             subprocess.Popen(command, cwd=self.project, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
             self.result.update(success=True, summary="Review the target and confirm the upload in the publishing window. It will show the store receipt or the reason for failure.")
             return
-        if operation == "prepare_publish":
-            publish_tools = runpy.run_path(str(self.project / "Tools/PublishContentMod.py"))
-            result = publish_tools["prepare"](job_path, self.request.get("publish_provider", "SteamWorkshop"),
-                self.request.get("published_item_id", ""), self.request.get("confirm_publish_target", False))
-            self.message("Verified cooked upload prepared. No network upload was performed. Follow " + result["Guide"])
-            self.result.update(success=True, summary="Prepared, not uploaded. Follow PUBLISH.html for store sign-in, upload and download checks.", publication=result)
-            if not self.request.get("headless", False):
-                unreal.SystemLibrary.launch_url(Path(result["Guide"]).as_uri())
+        if operation in ("prepare_publish", "export_saved"):
+            archived = operation == "export_saved"
+            provider = "Manual" if archived else self.request.get("publish_provider", "SteamWorkshop")
+            item = "" if archived else self.request.get("published_item_id", "")
+            confirmed = self.request.get("confirm_publish_target", False)
+            script = self.project / "Tools/PublishContentMod.py"
+            if self.request.get("headless", False):
+                result = runpy.run_path(str(script))["prepare"](job_path, provider, item, confirmed,
+                    dependency_roots=roots, archived=archived, game_executable=executable)
+                self.result.update(success=True, summary="Exported locally. " + result["Guide"], publication=result)
+                return
+            output = job_path.parent / ("Export-" + uuid.uuid4().hex + ".json")
+            engine = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.engine_dir()))
+            python = engine / "Binaries/ThirdParty/Python3/Win64/python.exe"
+            command = [str(python), "-I", str(script), "--job", str(job_path), "--provider", provider,
+                       "--existing-item-id", item, "--game", executable, "--result", str(output)]
+            if roots:
+                command.extend(["--dependency-folder", str(roots[0])])
+            if confirmed:
+                command.append("--confirm-existing")
+            if archived:
+                command.append("--archived")
+            log = output.with_suffix(".log")
+            with log.open("w", encoding="utf-8") as stream:
+                process = subprocess.Popen(command, cwd=self.project, stdout=stream, stderr=subprocess.STDOUT,
+                                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+            def observe_export(_delta):
+                if process.poll() is None:
+                    return
+                unreal.unregister_slate_post_tick_callback(handle)
+                if process.returncode == 0 and output.exists():
+                    unreal.SystemLibrary.launch_url(Path(tools["read"](output)["Guide"]).as_uri())
+                else:
+                    reason = log.read_text(encoding="utf-8", errors="replace").strip().splitlines()
+                    message = (reason[-1] if reason else "Export interrupted.") + "\n" + str(log)
+                    unreal.EditorDialog.show_message("Export failed", message, unreal.AppMsgType.OK)
+            handle = unreal.register_slate_post_tick_callback(observe_export)
+            self.result.update(success=True, summary="Checking files in the background. The export guide will open when ready. Log: " + str(log))
             return
+        job = tools["check_ready"](job_path, local_test=True)
         install_test_packages(tools, self.project, job_path, job, self.request.get("test_dependency_folder", ""))
         if operation == "install_mod":
             self.message("Installed an isolated test copy using the native installer. Journal: " + job["InstallAttempt"])
@@ -1545,7 +1671,7 @@ class Authoring:
                 return
             next_check = now + 1
             try:
-                job = tools["read"](job_path)
+                job = tools["read_job"](job_path)
                 if job["Status"] in ("starting", "cooking"):
                     return
                 if job["Status"] != "cooked":
@@ -1583,14 +1709,23 @@ class Authoring:
                 self.measure_shot()
             elif operation in ("capture_setting", "compare_setting"):
                 self.profile_setting(operation == "capture_setting")
-            elif operation in ("check_modio_target", "release_summary", "cook_mod", "test_in_game", "cook_status", "install_mod", "launch_mod", "playtest_pass", "playtest_fail", "prepare_publish", "publish_mod", "update_release"):
+            elif operation in ("export_source", "export_saved", "select_release", "exclude_release", "check_modio_target", "release_summary", "cook_mod", "test_in_game", "cook_status", "install_mod", "launch_mod", "playtest_pass", "playtest_fail", "prepare_publish", "publish_mod", "update_release"):
                 self.packaged()
             elif operation in ("create", "resume", "validate", "play", "preview_mod", "test_enemy_client"):
                 getattr(self, operation)()
             else:
                 raise ValueError("Unknown operation: " + operation)
         except Exception as exc:
-            if self.journal and self.journal["phase"] == "creating":
+            if self.journal and self.journal["phase"] == "creating" and getattr(self, "addition_plan", None):
+                # Forced deletion of connected Blueprint, StateTree and World packages
+                # can invalidate live class references. Keep the failed graph for review.
+                paths = [self.folder + "/" + name for name in self.names]
+                retained = [path for path in paths if self.disk_path(path).is_file()
+                            or unreal.EditorAssetLibrary.does_asset_exist(path)]
+                self.journal.update(phase="creation_failed", retained=retained, error=str(exc))
+                self.write_journal()
+                self.message("The feature has not been linked. Review retained drafts before retrying: " + str(retained))
+            elif self.journal and self.journal["phase"] == "creating":
                 # No pre-existing package is ever in this list (preflight rejects each destination).
                 # Cleanup happens synchronously before returning control to the author.
                 leftovers = []

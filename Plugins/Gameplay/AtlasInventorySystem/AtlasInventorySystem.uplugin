@@ -55,6 +55,9 @@
         "Label": "Item and recipe",
         "Description": "Creates two item definitions, a crafting recipe, a registered inventory content set, and station/pickup Blueprints. Includes an editable player-inventory access policy and a server-side workbench interaction.",
         "Recipe": "Docs/Examples/CreateInventoryModExample.py",
+        "AddToExisting": {
+          "Registers": "an ingredient, item and recipe with a workbench and pickup"
+        },
         "RequiredPlugins": [
           "AtlasInventorySystem"
         ],

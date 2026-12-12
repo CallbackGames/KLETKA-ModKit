@@ -193,26 +193,26 @@
 		},
 		{
 			"id": "RoguelikePerk:perk_576DBF544744705C157AA49CE24A21D4",
-			"displayName": "Gnome",
-			"description": "You are 20% smaller and move 15% faster, but your maximum health is reduced by 20%.",
+			"displayName": "Repeatedly crawling under the turnstile on a child's fare at the age of 43.",
+			"description": "",
 			"ownerMount": "GastronomCore"
 		},
 		{
 			"id": "RoguelikePerk:perk_D7C1DBCD4944877B68BE649CDF993429",
-			"displayName": "Night Shift",
-			"description": "When KLETKA stops on a floor without power, items within {0} m of you become easier to see.",
+			"displayName": "Selling flashlights in the Gastronom during a blackout. For an extra fee, the accused would point out where the batteries were.",
+			"description": "",
 			"ownerMount": "GastronomCore"
 		},
 		{
 			"id": "RoguelikePerk:perk_D98A9ABE4C05590C1285D089FEBCA25F",
-			"displayName": "Favorite",
-			"description": "When you feed Kletka, she has a 15% chance to give you a gift.",
+			"displayName": "Repeatedly bribing KLETKA with food in expectation of gifts in return.",
+			"description": "",
 			"ownerMount": "GastronomCore"
 		},
 		{
 			"id": "RoguelikePerk:perk_F691735E44BDEEA273F3FBA495D7CA73",
-			"displayName": "Haggler",
-			"description": "When you sell an item, you have a 15% chance to earn three times as many bottles.",
+			"displayName": "Returning the same bottle for a deposit refund on three separate occasions.",
+			"description": "",
 			"ownerMount": "GastronomCore"
 		},
 		{
