@@ -2975,6 +2975,7 @@ Mesh	/ElevatorCore/World/Environment/Shops/Market/Props/SM_ShopPlacer.SM_ShopPla
 Mesh	/ElevatorCore/World/Environment/Shops/Market/Props/SM_Storage_Shelves_2.SM_Storage_Shelves_2
 Mesh	/ElevatorCore/World/Environment/Shops/Market/cart/Visuals/Skeletal/SKM_ShoppingCart.SKM_ShoppingCart
 Mesh	/ElevatorCore/World/Environment/Shops/Market/cart/Visuals/StaticMeshes/SM_Basket.SM_Basket
+Mesh	/ElevatorCore/World/Environment/Shops/Market/cart/Visuals/StaticMeshes/SM_CrushedCart.SM_CrushedCart
 Mesh	/ElevatorCore/World/Environment/Shops/Market/cart/Visuals/StaticMeshes/SM_MarketCart.SM_MarketCart
 Mesh	/ElevatorCore/World/Environment/Shops/ScrambleGamble/Visuals/StaticMeshes/SM_ScrambleGamble_m_musorHead.SM_ScrambleGamble_m_musorHead
 Mesh	/ElevatorCore/World/Environment/Shops/ScrambleGamble/Visuals/StaticMeshes/SM_ScrambleGamble_m_musorTextEng.SM_ScrambleGamble_m_musorTextEng
@@ -6198,6 +6199,8 @@ Slot	/ElevatorCore/World/Environment/Shops/Market/cart/Visuals/Skeletal/SKM_Shop
 Slot	/ElevatorCore/World/Environment/Shops/Market/cart/Visuals/Skeletal/SKM_ShoppingCart.SKM_ShoppingCart	lambert5	/Game/Materials/Surfaces/MI_Fridge_Door.MI_Fridge_Door
 Slot	/ElevatorCore/World/Environment/Shops/Market/cart/Visuals/StaticMeshes/SM_Basket.SM_Basket	shopping-basket_material_0	/Game/Materials/Surfaces/m_yellow2.m_yellow2
 Slot	/ElevatorCore/World/Environment/Shops/Market/cart/Visuals/StaticMeshes/SM_Basket.SM_Basket	shopping-basket_material_1	/Game/Marketplace/OldMonitorShader/Materials/BlackPlastic/M_BlackPlastic.M_BlackPlastic
+Slot	/ElevatorCore/World/Environment/Shops/Market/cart/Visuals/StaticMeshes/SM_CrushedCart.SM_CrushedCart	MI_Fridge_Door_SM_MarketCart	/Game/Materials/Surfaces/MI_Fridge_Door.MI_Fridge_Door
+Slot	/ElevatorCore/World/Environment/Shops/Market/cart/Visuals/StaticMeshes/SM_CrushedCart.SM_CrushedCart	MI_PunchB_SM_MarketCart	/Game/Materials/Surfaces/Prison/MI_PunchB.MI_PunchB
 Slot	/ElevatorCore/World/Environment/Shops/Market/cart/Visuals/StaticMeshes/SM_MarketCart.SM_MarketCart	low-poly-cartoon-super-market-cart_material_0	/Game/Materials/Surfaces/MI_Fridge_Door.MI_Fridge_Door
 Slot	/ElevatorCore/World/Environment/Shops/Market/cart/Visuals/StaticMeshes/SM_MarketCart.SM_MarketCart	low-poly-cartoon-super-market-cart_material_2	/Game/Materials/Surfaces/Prison/MI_PunchB.MI_PunchB
 Slot	/ElevatorCore/World/Environment/Shops/ScrambleGamble/Visuals/StaticMeshes/SM_ScrambleGamble_m_musorHead.SM_ScrambleGamble_m_musorHead	M_greenMetal	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_greenMetal.M_greenMetal
@@ -9772,6 +9775,7 @@ TargetKind	/ElevatorCore/World/Environment/Shops/Market/Props/SM_ShopPlacer.SM_S
 TargetKind	/ElevatorCore/World/Environment/Shops/Market/Props/SM_Storage_Shelves_2.SM_Storage_Shelves_2	StaticMesh
 TargetKind	/ElevatorCore/World/Environment/Shops/Market/cart/Visuals/Skeletal/SKM_ShoppingCart.SKM_ShoppingCart	SkeletalMesh
 TargetKind	/ElevatorCore/World/Environment/Shops/Market/cart/Visuals/StaticMeshes/SM_Basket.SM_Basket	StaticMesh
+TargetKind	/ElevatorCore/World/Environment/Shops/Market/cart/Visuals/StaticMeshes/SM_CrushedCart.SM_CrushedCart	StaticMesh
 TargetKind	/ElevatorCore/World/Environment/Shops/Market/cart/Visuals/StaticMeshes/SM_MarketCart.SM_MarketCart	StaticMesh
 TargetKind	/ElevatorCore/World/Environment/Shops/ScrambleGamble/Visuals/StaticMeshes/SM_ScrambleGamble_m_musorHead.SM_ScrambleGamble_m_musorHead	StaticMesh
 TargetKind	/ElevatorCore/World/Environment/Shops/ScrambleGamble/Visuals/StaticMeshes/SM_ScrambleGamble_m_musorTextEng.SM_ScrambleGamble_m_musorTextEng	StaticMesh

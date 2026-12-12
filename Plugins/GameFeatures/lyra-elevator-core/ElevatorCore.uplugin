@@ -39,6 +39,14 @@
       "Enabled": true
     },
     {
+      "Name": "AtlasVehicleSystem",
+      "Enabled": true
+    },
+    {
+      "Name": "ChaosVehiclesPlugin",
+      "Enabled": true
+    },
+    {
       "Name": "AtlasSettingsFramework",
       "Enabled": true
     },

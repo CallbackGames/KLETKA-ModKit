@@ -30,7 +30,7 @@
     "seedInput": "PlacementSeed",
     "baseWeight": 1,
     "floorPrank": "Prank:prank_2D5A067243196FA1A5DCF08D03EB7F16",
-    "floorSpawnChancePercent": 24.0,
+    "floorSpawnChancePercent": 25.0,
     "maxPerFloor": 4
   }
 }

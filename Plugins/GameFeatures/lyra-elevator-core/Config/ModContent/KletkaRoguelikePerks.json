@@ -137,7 +137,7 @@
 		},
 		{
 			"id": "RoguelikePerk:Killer",
-			"displayName": "Killing a priest from the 451th floor. ",
+			"displayName": "Killing a priest from the 451st floor. ",
 			"description": "",
 			"role": "Perk.Pool.Sentence",
 			"ownerMount": "ElevatorCore"
