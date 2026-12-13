@@ -1,10 +1,17 @@
 {
   "SchemaVersion": 1,
-  "ReviewedOn": "2026-11-02",
+  "ReviewedOn": "2026-12-13",
   "Meaning": "Upper bound for existing Blueprint exposure, not endorsement of every legacy entry or permission to remove serialized APIs. New entries require audience, authority, result and migration review.",
-  "MaxCallablePure": 341,
+  "MaxCallablePure": 349,
   "RequiredNativeSdkHeaders": [
+    "Source/AtlasInventorySystemRuntime/Contributions/AtlasInventoryContentEdits.h",
+    "Source/AtlasInventorySystemRuntime/Contributions/AtlasInventoryContentSet.h",
+    "Source/AtlasInventorySystemRuntime/Items/AtlasInventoryItemInstance.h",
     "Source/AtlasInventorySystemRuntime/Inventory/AtlasInventoryPredictionStoreComponent.h",
+    "Source/AtlasInventorySystemRuntime/Items/Fragments/World/InventoryFragment_DroppedActor.h",
+    "Source/AtlasInventorySystemRuntime/Items/Fragments/World/InventoryFragment_WorldActor.h",
+    "Source/AtlasInventorySystemRuntime/World/Actors/AtlasInventoryReleaseActorComponent.h",
+    "Source/AtlasInventorySystemRuntime/World/Actors/AtlasInventoryWorldCollectable.h",
     "Source/AtlasInventorySystemUI/UI/AtlasInventoryDragDropOperation.h"
   ],
   "AllowedBlueprintFunctions": [
@@ -79,6 +86,7 @@
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Containers/AtlasInventoryContainerComponent.h::ClearRuntimeSlotFilter",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Containers/AtlasInventoryContainerComponent.h::ContainsItemDefinition",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Containers/AtlasInventoryContainerComponent.h::ExportSaveData",
+    "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Containers/AtlasInventoryContainerComponent.h::FindAcceptingFixedSlotInRange",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Containers/AtlasInventoryContainerComponent.h::FindFirstEmptySlotForItemDefinition",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Containers/AtlasInventoryContainerComponent.h::FindFirstEmptySlotForItemInstance",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Containers/AtlasInventoryContainerComponent.h::FindItemViewByDefinition",
@@ -115,6 +123,7 @@
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Containers/AtlasInventoryContainerComponent.h::IsContainerInitialized",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Containers/AtlasInventoryContainerComponent.h::IsStaticStackAtSlot",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Containers/AtlasInventoryContainerComponent.h::LoadFromSaveDataWithRecovery",
+    "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Containers/AtlasInventoryContainerComponent.h::MaterializeEntry",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Containers/AtlasInventoryContainerComponent.h::PreviewConsumeItemDefinition",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Containers/AtlasInventoryContainerComponent.h::PreviewItemDropFromContainerToSlot",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Containers/AtlasInventoryContainerComponent.h::PreviewItemDropToSlot",
@@ -272,6 +281,7 @@
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Operations/AtlasInventoryOperationsSubsystem.h::ConsumeActiveQuickBarItem",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Operations/AtlasInventoryOperationsSubsystem.h::ConsumeCursorItem",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Operations/AtlasInventoryOperationsSubsystem.h::ConsumeEntry",
+    "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Operations/AtlasInventoryOperationsSubsystem.h::ConsumeExactItemView",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Operations/AtlasInventoryOperationsSubsystem.h::ConsumeItemInstance",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Operations/AtlasInventoryOperationsSubsystem.h::ConsumeItemsByDefinition",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Operations/AtlasInventoryOperationsSubsystem.h::CreateItemInstanceFromDefinition",
@@ -279,6 +289,7 @@
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Operations/AtlasInventoryOperationsSubsystem.h::FindInventoryManagerForActor",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Operations/AtlasInventoryOperationsSubsystem.h::GetCompletedOperationResult",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Operations/AtlasInventoryOperationsSubsystem.h::GetCursorItemView",
+    "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Operations/AtlasInventoryOperationsSubsystem.h::GetInventoryDomainItemViews",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Operations/AtlasInventoryOperationsSubsystem.h::GetInventoryOperationsSubsystem",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Operations/AtlasInventoryOperationsSubsystem.h::MoveAllItemsBetweenActors",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Operations/AtlasInventoryOperationsSubsystem.h::MoveEntryBetweenActors",
@@ -320,12 +331,16 @@
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/World/Actors/AtlasInventoryWorldCollectable.h::ApplyStaticWorldPresentation",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/World/Actors/AtlasInventoryWorldCollectable.h::GetItemDefinition",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/World/Actors/AtlasInventoryWorldCollectable.h::GetItemInstance",
+    "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/World/Actors/AtlasInventoryWorldCollectable.h::GetOrCreateWorldItemState",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/World/Actors/AtlasInventoryWorldCollectable.h::GetSingleItemContainerComponent",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/World/Actors/AtlasInventoryWorldCollectable.h::GetStackCount",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/World/Actors/AtlasInventoryWorldCollectable.h::InitializeWorldItem",
+    "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/World/Actors/AtlasInventoryWorldCollectable.h::IsInventoryDropInProgress",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/World/Actors/AtlasInventoryWorldCollectable.h::ReplaceWorldItem",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/World/Actors/AtlasInventoryWorldCollectable.h::SetItemSaveData",
+    "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/World/Actors/AtlasInventoryWorldCollectable.h::SetWorldGravityEnabled",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/World/Actors/AtlasInventoryWorldCollectable.h::UpdateMesh",
+    "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/World/Actors/AtlasInventoryWorldCollectable.h::WasDroppedFromInventory",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/World/Actors/AtlasInventoryWorldContainer.h::GetContainerComponent",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/World/Actors/AtlasInventoryWorldContainer.h::GetInventoryReplicationProfile",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/World/Actors/AtlasInventoryWorldContainer.h::SetInventoryReplicationProfile",
@@ -390,6 +405,70 @@
       "Result": "True only when a mesh is available. Pending/empty state clears mesh, material overrides and overlay instead of showing a placeholder. Referenced visual assets may load synchronously.",
       "Migration": "Preserves existing serialized UpdateMesh callers; no reflected rename.",
       "Validation": "AtlasInventoryWorldDropLifecycleTests.cpp covers pending/late/replaced presentation and rejecting a foreign component."
+    },
+    {
+      "Entry": "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Containers/AtlasInventoryContainerComponent.h::FindAcceptingFixedSlotInRange",
+      "Audience": "Fixed-slot equipment authors",
+      "Authority": "Read-only on the local view.",
+      "Result": "First slot accepting the item in the requested range, or INDEX_NONE. Occupancy is independent.",
+      "Migration": "Use for filtering. Keep placement checks on the actual operation.",
+      "Validation": "Reviewed range handling and slot filtering in AtlasInventoryContainerComponent.cpp."
+    },
+    {
+      "Entry": "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Containers/AtlasInventoryContainerComponent.h::MaterializeEntry",
+      "Audience": "Server inventory behavior authors",
+      "Authority": "BlueprintAuthorityOnly. Resolves an entry before materializing its instance.",
+      "Result": "Runtime item or null if resolution or materialization fails.",
+      "Migration": "Use a revision check for previously captured references.",
+      "Validation": "Reviewed the entry lookup and AtlasInventoryExchangeTests.cpp coverage."
+    },
+    {
+      "Entry": "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Operations/AtlasInventoryOperationsSubsystem.h::GetInventoryDomainItemViews",
+      "Audience": "Inventory UI and domain query authors",
+      "Authority": "Read-only snapshot of a same-world actor domain.",
+      "Result": "Occupied item views ordered by stable entry ID.",
+      "Migration": "Refresh the snapshot after mutations. Use entry references for subsequent operations.",
+      "Validation": "Reviewed domain lookup, stack filtering and ordering in AtlasInventoryOperationsSubsystem.cpp."
+    },
+    {
+      "Entry": "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Operations/AtlasInventoryOperationsSubsystem.h::ConsumeExactItemView",
+      "Audience": "Server item-use authors",
+      "Authority": "BlueprintAuthorityOnly. Validates the domain, entry revision, quantity and policy.",
+      "Result": "Mutation result for the selected entry or an explicit rejection.",
+      "Migration": "Use when a different stack of the same item must not be substituted.",
+      "Validation": "Reviewed exact-entry resolution and transaction guards in AtlasInventoryOperationsSubsystem.cpp."
+    },
+    {
+      "Entry": "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/World/Actors/AtlasInventoryWorldCollectable.h::IsInventoryDropInProgress",
+      "Audience": "World behavior initialization authors",
+      "Authority": "Read-only transient authority state.",
+      "Result": "True during initialization for a live inventory drop. False on remote peers and restore.",
+      "Migration": "Bind OnWorldItemDropped for a completed drop.",
+      "Validation": "Reviewed timing in the world collectable drop path."
+    },
+    {
+      "Entry": "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/World/Actors/AtlasInventoryWorldCollectable.h::WasDroppedFromInventory",
+      "Audience": "World presentation authors",
+      "Authority": "Read-only replicated origin flag.",
+      "Result": "Reports inventory origin independently of current initialization.",
+      "Migration": "Use for appearance. Do not replay drop actions from this flag.",
+      "Validation": "Reviewed replication and the cursor drop case in AtlasCursorGameplayConsumptionTests.cpp."
+    },
+    {
+      "Entry": "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/World/Actors/AtlasInventoryWorldCollectable.h::SetWorldGravityEnabled",
+      "Audience": "Server world behavior authors",
+      "Authority": "BlueprintAuthorityOnly. Updates gravity on the primitive root and replicates the setting.",
+      "Result": "No return value. Disabling gravity on a simulated stationary root can enable dropped physics.",
+      "Migration": "Use the collectable setter to keep peers in sync.",
+      "Validation": "Reviewed root and authority guards in AtlasInventoryWorldCollectable.cpp."
+    },
+    {
+      "Entry": "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/World/Actors/AtlasInventoryWorldCollectable.h::GetOrCreateWorldItemState",
+      "Audience": "Server-side world behavior authors",
+      "Authority": "BlueprintAuthorityOnly. Rejects presentation, teardown, incomplete initialization and active transactions.",
+      "Result": "Returns the current item instance, materializing the same entry on first use. Returns null when unavailable or replaced.",
+      "Migration": "Keep temporary state on the component. Use the existing stat or asset state setters on the instance for persistent changes.",
+      "Validation": "Reviewed authority, transaction and entry identity checks in AtlasInventoryWorldCollectable.cpp."
     }
   ]
 }

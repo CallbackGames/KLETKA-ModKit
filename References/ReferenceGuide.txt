@@ -19,8 +19,10 @@ Find a target for a visual patch
 
 The wireframe is a flat projection. The bounds include authored extensions.
 Socket positions are local to the parent bone or the static mesh. Some entries
-provide only metadata. Dense models can have a sampled projection without a
-UV download. No source textures or mesh packages are embedded in the viewer.
+provide only metadata. Select Bounds only for top and side diagrams drawn from
+the dimensions. The gold dot marks the local pivot. Dense models use a sampled
+wireframe. UV downloads require a complete channel and include every triangle.
+No source textures or mesh packages are embedded in the viewer.
 
 Check proportions and grips
 

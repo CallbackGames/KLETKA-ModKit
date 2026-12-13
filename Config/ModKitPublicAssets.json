@@ -1,6 +1,15 @@
 {
   "SchemaVersion": 1,
   "Description": "Explicit allow-list of curated KLETKA reference, template, and sample assets distributed with the external ModKit.",
+  "VisualPreviewRoots": [
+    "/ElevatorCore/Characters/",
+    "/ElevatorCore/ModKit/",
+    "/ElevatorCore/Inventory/",
+    "/ElevatorCore/World/",
+    "/GastronomCore/Characters/",
+    "/GastronomCore/Inventory/",
+    "/GastronomCore/World/"
+  ],
   "Assets": [
     {
       "Source": "Scripts/Distribution/Update-ModKit.ps1",
@@ -302,6 +311,7 @@
     {
       "Source": "Build/ModKit/Templates/Content/Marketplace/PipeSystem/Textures/T_DirtMask_M.uasset",
       "Destination": "Content/Marketplace/PipeSystem/Textures/T_DirtMask_M.uasset",
+      "GeneratedPlaceholderSha256": "1614c60ffd879f9e140094f06167dbfcfafffe65a80fe7d9aac943fd3dfdeadc",
       "RequireClosedDependencies": true,
       "Description": "Standalone grayscale preview for the frozen surface effect. The installed game supplies its original PipeSystem mask at this package path."
     },
@@ -2596,6 +2606,36 @@
       "Source": "Build/ModKit/CookingBase/shipping-20261213-cl6860-542e7985-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
       "Destination": "Releases/shipping-20261213-cl6860-542e7985-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
       "Description": "Verified Linux Shipping cooking base for KLETKA CL 6860."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261214-cl7028-9b080a17-win64/cooking-base.json",
+      "Destination": "Releases/shipping-20261214-cl7028-9b080a17-win64/cooking-base.json",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 7028."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261214-cl7028-9b080a17-win64/Windows/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261214-cl7028-9b080a17-win64/Windows/AssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 7028."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261214-cl7028-9b080a17-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261214-cl7028-9b080a17-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 7028."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261214-cl7028-772c8b6b-linux/cooking-base.json",
+      "Destination": "Releases/shipping-20261214-cl7028-772c8b6b-linux/cooking-base.json",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 7028."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261214-cl7028-772c8b6b-linux/Linux/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261214-cl7028-772c8b6b-linux/Linux/AssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 7028."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261214-cl7028-772c8b6b-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261214-cl7028-772c8b6b-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 7028."
     }
   ]
 }

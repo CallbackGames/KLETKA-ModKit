@@ -71,7 +71,7 @@ section h3{margin-top:0}img{background:#101519;max-height:360px;display:block;ob
 </style>
 <aside><header><h1>KLETKA · Visual references</h1>
 <input id="search" type="search" aria-label="Search" placeholder="Mesh, path, slot, parameter, socket…">
-<select id="type" aria-label="Filter"><option value="">All targets</option><option>StaticMesh</option><option>SkeletalMesh</option><option value="uv">With UV template</option><option value="dlc">Gastronom DLC</option></select>
+<select id="type" aria-label="Filter"><option value="">All targets</option><option>StaticMesh</option><option>SkeletalMesh</option><option value="view">With wireframe</option><option value="uv">With UV template</option><option value="bounds">Bounds only</option><option value="dlc">Gastronom DLC</option></select>
 <div id="status" role="status"></div></header><nav id="list" aria-label="Visual targets"></nav></aside>
 <main><article id="details"></article></main>
 <script type="application/json" id="catalog">@CATALOG@</script>
@@ -88,6 +88,24 @@ const put=(parent,tag,text="",style="")=>{
 };
 const details=by("details"), list=by("list");
 let current;
+function boundsDiagram(grid,t){
+  const panel=put(grid,"section");put(panel,"h3","Bounds only · pivot in gold");
+  const canvas=put(panel,"canvas");canvas.width=640;canvas.height=320;canvas.style.width="100%";
+  canvas.setAttribute("aria-label","Top and side views of the bounding box relative to the pivot");
+  const ctx=canvas.getContext("2d");ctx.font="16px system-ui";ctx.textAlign="center";
+  const low=t.origin.map((v,i)=>v-t.size[i]/2),high=t.origin.map((v,i)=>v+t.size[i]/2);
+  const min=low.map(v=>Math.min(0,v)),max=high.map(v=>Math.max(0,v));
+  const scale=232/Math.max(0.01,...max.map((v,i)=>v-min[i]));
+  for(const [x,axis,title] of [[160,1,"Top · X / Y"],[480,2,"Side · X / Z"]]){
+    const px=x-(min[0]+max[0])*scale/2,py=145+(min[axis]+max[axis])*scale/2;
+    ctx.fillStyle="#101519";ctx.fillRect(x-154,0,308,282);
+    ctx.strokeStyle="#86b9c9";ctx.lineWidth=2;
+    ctx.strokeRect(px+low[0]*scale,py-high[axis]*scale,Math.max(1,t.size[0]*scale),Math.max(1,t.size[axis]*scale));
+    ctx.fillStyle="#ffbf61";ctx.beginPath();ctx.arc(px,py,5,0,2*Math.PI);ctx.fill();
+    ctx.fillStyle="#e1edf0";ctx.fillText(title,x,308);
+  }
+  put(panel,"small","Scaled from dimensions. Check the actual shape and surface in game.");
+}
 function draw(id){
   const t=targets[id]; if(!t)return;
   current=id;details.replaceChildren();details.parentElement.scrollTop=0;
@@ -106,6 +124,7 @@ function draw(id){
   if(t.skeleton){put(box,"div","Skeleton","field");put(box,"code",t.skeleton)}
   if(t.notice)put(details,"p",t.notice,"hint");
   const grid=put(details,"div","","grid");
+  if(!t.view)boundsDiagram(grid,t);
   for(const [key,label] of [["view","Wireframe"],["uv","UV 0 · 1024 px"]]){
     if(!t[key])continue;
     const panel=put(grid,"section");put(panel,"h3",label);
@@ -133,11 +152,12 @@ function draw(id){
     put(panel,"div",bone?"Parent bone    "+bone:"Relative to mesh");
     put(panel,"div","XYZ    "+pos.join(", ")+" cm   ·   Pitch, yaw, roll    "+rot.join(", ")+"°","hint");
   }
-  put(details,"p","Use the ID for a visual patch. The wireframe shows a projected reference pose. Verify materials and animation in the installed game.","hint");
+  put(details,"p","Use the ID for a visual patch. Verify materials and animation in the installed game.","hint");
 }
 function refresh(){
   const q=by("search").value.trim().toLowerCase(), type=by("type").value;
   const filtered=searchable.filter(([id,t,index])=>(!type||t.kind===type||(type==="uv"&&t.uv)||
+    (type==="view"&&t.view)||(type==="bounds"&&!t.view)||
     (type==="dlc"&&id.startsWith("/GastronomCore/")))&&(!q||index.includes(q)));
   by("status").textContent=filtered.length+" / "+searchable.length+" targets";
   list.replaceChildren();list.scrollTop=0;

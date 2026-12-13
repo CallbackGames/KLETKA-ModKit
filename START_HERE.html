@@ -13,9 +13,12 @@ The updater reads your edition and channel from the installation. Keep your mods
 Game Feature folders. If a changed SDK file blocks an update, save your edits separately first.
 Use <code>.\Update-ModKit.ps1 -Recover</code> after an interrupted update or
 <code>.\Update-ModKit.ps1 -Rollback</code> to undo the last managed update.</p>
+<p>For an older BlueprintBinary snapshot from GitHub main, run the latest updater from a
+separate extracted SDK with <code>.\Update-ModKit.ps1 -Directory "D:\OldModKit" -Channel beta-test</code>.
+Keep the original SDK files intact so the updater can verify their origin.</p>
 <p>For an older game build, run <code>.\Update-ModKit.ps1 -ListCookingBases</code> and then
-<code>.\Update-ModKit.ps1 -CookingBase RELEASE_NAME</code>. This downloads the optional archive
-and checks the requested files against the SDK catalog. For offline use, download
+<code>.\Update-ModKit.ps1 -CookingBase RELEASE_NAME</code>. This downloads the requested part of the archive
+and checks each file against the SDK catalog. For offline use or if a proxy blocks range requests, download
 <code>KLETKA-ModKit-CookingBases.zip</code> from the same GitHub release. In the folder containing
 both the extracted SDK and that ZIP, run
 <code>.\Update-ModKit.ps1 -AllCookingBases -CookingBaseArchive .\KLETKA-ModKit-CookingBases.zip</code>.</p>

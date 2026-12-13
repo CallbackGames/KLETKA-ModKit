@@ -1,0 +1,110 @@
+World item behaviors
+
+Try the Item and recipe template
+
+1. Place B_IngredientPickup and B_ExampleStation in your test level.
+2. Open DA_Ingredient. Under World Presentation > World Behavior, expand
+   Local visuals > BPC_IngredientGlow. Attenuation Radius is 140 cm here.
+   The class default is 80 cm. Use defaults removes this item's overrides.
+   Customize lets you tune this item without changing the component class.
+3. Open BPC_IngredientGlow. Begin Play starts a 1.5 second delay and then
+   hides the light. Change Delay to adjust the duration for every item using
+   this Blueprint. The graph needs no Tick.
+4. Start PIE with a host and a client near the pickup. Each sees a short
+   light when their copy of the pickup appears. Pick up the ingredient and
+   use the station. The ingredient count should fall by one and the product
+   count should rise by one.
+
+Add a behavior to your own item
+
+Open one Item Definition and add World Presentation if it is missing.
+Expand World Behavior. Use the class picker next to + Add Behavior under
+Gameplay or Local visuals. Choose a native component or an Actor Component
+Blueprint in your mod. Expose tuning variables as Instance Editable in the
+Blueprint and compile it. Edit their values on the item card and save the
+definition. Up changes creation order. Place a component before any behavior
+that looks it up in Begin Play. Use one entry per class. Avoid pairing a
+base class with a derived class, even across the two sections.
+
+Preview in 3D opens a separate scene for meshes, materials, lights and
+supported effects. Switch mesh compares the static and skeletal options.
+The preview skips gameplay and does not run Blueprint Begin Play. Check
+timed effects, replication and interactions in PIE.
+
+Gameplay creates components on the server. Enable component replication in
+class defaults if clients need a copy. The Server badge means server only.
+The Replicated badge means clients receive replicated properties. Explicitly
+replicate any gameplay state that clients need, including initial overrides.
+Local visuals creates non-replicated components on each visual peer. A late
+joiner can see a fresh local reveal. Keep inventory changes on the server.
+
+Item settings belong to a component template within the definition. Each
+world actor receives its own component instance. Keep timers and mutable
+state on that instance. To release a creature on a real single-item drop,
+set Release Actor Class, offset and speed under Dropped Actor. The release
+component is selected automatically. Loading a saved pickup never releases it.
+
+Declare dependencies
+
+A behavior Blueprint may expose RequiredWorldComponents as an array of
+Actor Component class references. Fill the array in Class Defaults. The item
+editor checks the chosen pickup's built-in components and the preceding
+entries in the same section. Use Add required or Move before to fix order.
+Choose a different class if a component on the pickup already handles that
+role. Its existing instance keeps the settings authored on the pickup.
+
+Customize a single spawn
+
+Spawn Behaviors on Spawn Actor accepts server component classes for this
+specific carrier. These have priority over item and feature assignments.
+Set component replication on the class when a client needs the behavior.
+A Presentation Only spawn skips item behaviors and transfer operations.
+Use it for a temporary display with its own interaction. The extra behavior
+belongs to the spawned carrier and is not part of the player's saved item.
+Keep state you want to carry across drops on the item itself.
+
+React to inventory events
+
+In the server component's Begin Play, use Get Owner, cast to Atlas Inventory
+World Collectable and bind a custom event to the desired dispatcher. Each
+dispatcher supplies Pickup, Item Definition, Quantity and Other Actor.
+
+On World Item Appeared fires for a new entry, including a restored entry.
+On World Item Dropped fires on a committed live drop after initialization.
+Other Actor is the dropping pawn when known.
+On World Item Picked Up reports the quantity collected and its recipient.
+A partial pickup can leave the component active.
+On World Item Removed is the cleanup hook for removal, replacement or End Play.
+
+For a mod using AtlasCombat, add Atlas Impact Trigger Component before the
+gameplay behavior. In Begin Play get that component from the owner, bind
+On Impact Received and use Get Last Impact for the accepted contact details.
+
+Keep state across pickup and drop
+
+On the server call Get or Create World Item State on the collectable when
+you need a persistent change. Check Is Valid before writing. A transaction
+in progress, an empty pickup or a retiring pickup can return no instance.
+Use Set Stat Value for an integer tracked by tag, or Set Asset State for
+a primary data asset. Read the current instance again after replacement.
+
+Extend an existing item
+
+1. In your Inventory Content Set, add an entry to World Extensions.
+   Select an Item Id from the public catalog or supply Required Tags.
+   Every tag must match. Supplying an Id and tags requires both.
+2. Add components and overrides under Behavior. Leave mesh, material and
+   pickup name settings empty. The item keeps its own presentation.
+3. For an item owned by another mod, declare that dependency. The owner
+   must expose the item for mod references. Tag rules also respect access.
+4. Register the set through Add Inventory Content on your Game Feature.
+   Higher feature priority runs first. Increase Gameplay Revision when
+   changing behavior or settings in a released rule.
+
+Editor scripting
+
+CreateInventoryModExample.py uses AtlasInventoryModAuthoringLibrary.
+edit_world_behavior(fragment, component_class, True) returns the local
+template. Pass False for gameplay. Reuse that template to change properties.
+remove_world_behavior(fragment, component_class) removes the behavior.
+Save the owning definition after editing it.

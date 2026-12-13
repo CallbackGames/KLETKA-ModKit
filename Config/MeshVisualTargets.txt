@@ -1550,6 +1550,7 @@ Material	/GastronomCore/World/Environment/Shops/Market/Visuals/Materials/MI_Zara
 Material	/GastronomCore/World/Environment/Shops/Market/Visuals/Materials/MI_cloth.MI_cloth
 Material	/GastronomCore/World/Environment/Shops/Market/Visuals/Materials/MI_numberplate.MI_numberplate
 Material	/GastronomCore/World/Environment/Shops/Market/Visuals/Materials/MI_raz777m.MI_raz777m
+Material	/GastronomCore/World/Environment/Shops/Market/Visuals/Materials/MI_wet_floor_sign.MI_wet_floor_sign
 Material	/GastronomCore/World/Floors/Anomalies/Souls/Visuals/Materials/MI_Sword.MI_Sword
 Material	/GastronomCore/World/Vehicles/Drivable/BumperCar/Visuals/Materials/MI_BumperCarBody.MI_BumperCarBody
 Material	/PCG/BP_Elements/Resources/MaterialsAndRTs/WorldNormalsPP.WorldNormalsPP
@@ -4047,6 +4048,7 @@ Mesh	/GastronomCore/World/Environment/Shops/Market/Visuals/StaticMeshes/SM_Truss
 Mesh	/GastronomCore/World/Environment/Shops/Market/Visuals/StaticMeshes/SM_Zara01.SM_Zara01
 Mesh	/GastronomCore/World/Environment/Shops/Market/Visuals/StaticMeshes/SM_merin.SM_merin
 Mesh	/GastronomCore/World/Environment/Shops/Market/Visuals/StaticMeshes/SM_raz777m.SM_raz777m
+Mesh	/GastronomCore/World/Environment/Shops/Market/Visuals/StaticMeshes/SM_wet_floor_sign.SM_wet_floor_sign
 Mesh	/GastronomCore/World/Floors/Anomalies/Souls/Visuals/StaticMeshes/SM_Sword.SM_Sword
 Mesh	/GastronomCore/World/Vehicles/Drivable/BumperCar/Visuals/Skeletal/SK_BumperCar.SK_BumperCar
 Mesh	/GastronomCore/World/Vehicles/Drivable/BumperCar/Visuals/StaticMeshes/SM_BumperCar.SM_BumperCar
@@ -8341,6 +8343,7 @@ Slot	/GastronomCore/World/Environment/Shops/Market/Visuals/StaticMeshes/SM_raz77
 Slot	/GastronomCore/World/Environment/Shops/Market/Visuals/StaticMeshes/SM_raz777m.SM_raz777m	MI_Jiguli_Body	/GastronomCore/World/Environment/Shops/Market/Visuals/Materials/MI_numberplate.MI_numberplate
 Slot	/GastronomCore/World/Environment/Shops/Market/Visuals/StaticMeshes/SM_raz777m.SM_raz777m	low-poly-zaz-968-968_material_1	/GastronomCore/World/Environment/Shops/Market/Visuals/Materials/MI_raz777m.MI_raz777m
 Slot	/GastronomCore/World/Environment/Shops/Market/Visuals/StaticMeshes/SM_raz777m.SM_raz777m	m_zhiguli	/ElevatorCore/World/Vehicles/Drivable/Jiguli/Visuals/Materials/MI_Jiguli_Wheel.MI_Jiguli_Wheel
+Slot	/GastronomCore/World/Environment/Shops/Market/Visuals/StaticMeshes/SM_wet_floor_sign.SM_wet_floor_sign	material_0	/GastronomCore/World/Environment/Shops/Market/Visuals/Materials/MI_wet_floor_sign.MI_wet_floor_sign
 Slot	/GastronomCore/World/Floors/Anomalies/Souls/Visuals/StaticMeshes/SM_Sword.SM_Sword	Material__27_002	/GastronomCore/World/Floors/Anomalies/Souls/Visuals/Materials/MI_Sword.MI_Sword
 Slot	/GastronomCore/World/Vehicles/Drivable/BumperCar/Visuals/Skeletal/SK_BumperCar.SK_BumperCar	M_BumperCar_Unified	/GastronomCore/World/Vehicles/Drivable/BumperCar/Visuals/Materials/MI_BumperCarBody.MI_BumperCarBody
 Slot	/GastronomCore/World/Vehicles/Drivable/BumperCar/Visuals/StaticMeshes/SM_BumperCar.SM_BumperCar	M_BumperCar_Unified	/GastronomCore/World/Vehicles/Drivable/BumperCar/Visuals/Materials/MI_BumperCarBody.MI_BumperCarBody
@@ -10851,6 +10854,7 @@ TargetKind	/GastronomCore/World/Environment/Shops/Market/Visuals/StaticMeshes/SM
 TargetKind	/GastronomCore/World/Environment/Shops/Market/Visuals/StaticMeshes/SM_Zara01.SM_Zara01	StaticMesh
 TargetKind	/GastronomCore/World/Environment/Shops/Market/Visuals/StaticMeshes/SM_merin.SM_merin	StaticMesh
 TargetKind	/GastronomCore/World/Environment/Shops/Market/Visuals/StaticMeshes/SM_raz777m.SM_raz777m	StaticMesh
+TargetKind	/GastronomCore/World/Environment/Shops/Market/Visuals/StaticMeshes/SM_wet_floor_sign.SM_wet_floor_sign	StaticMesh
 TargetKind	/GastronomCore/World/Floors/Anomalies/Souls/Visuals/StaticMeshes/SM_Sword.SM_Sword	StaticMesh
 TargetKind	/GastronomCore/World/Vehicles/Drivable/BumperCar/Visuals/Skeletal/SK_BumperCar.SK_BumperCar	SkeletalMesh
 TargetKind	/GastronomCore/World/Vehicles/Drivable/BumperCar/Visuals/StaticMeshes/SM_BumperCar.SM_BumperCar	StaticMesh
@@ -11008,12 +11012,16 @@ Texture	/ElevatorCore/Characters/Enemies/Witch/Visuals/Textures/Face_Phase_1.Fac
 Texture	/ElevatorCore/Characters/Enemies/Witch/Visuals/Textures/Face_Phase_1_Alpha.Face_Phase_1_Alpha
 Texture	/ElevatorCore/Characters/Enemies/Witch/Visuals/Textures/Face_Phase_2.Face_Phase_2
 Texture	/ElevatorCore/Characters/Enemies/Witch/Visuals/Textures/Face_Phase_2_Alpha.Face_Phase_2_Alpha
+Texture	/ElevatorCore/Characters/Familiars/Arbuz/UI/T_Icon_Familiar_Arbuz.T_Icon_Familiar_Arbuz
 Texture	/ElevatorCore/Characters/Familiars/Arbuz/Visuals/Textures/T_Friendmelon.T_Friendmelon
+Texture	/ElevatorCore/Characters/Familiars/FlySucker/UI/T_Icon_Familiar_FlySucker.T_Icon_Familiar_FlySucker
 Texture	/ElevatorCore/Characters/Familiars/FlySucker/Visuals/Textures/Chibi_Fly_Material_Diffuse.Chibi_Fly_Material_Diffuse
 Texture	/ElevatorCore/Characters/Familiars/FlySucker/Visuals/Textures/Chibi_Fly_Material_Emissive.Chibi_Fly_Material_Emissive
 Texture	/ElevatorCore/Characters/Familiars/FlySucker/Visuals/Textures/Chibi_Fly_Material_transparent.Chibi_Fly_Material_transparent
 Texture	/ElevatorCore/Characters/Familiars/FlySucker/Visuals/Textures/t_nevalyash.t_nevalyash
+Texture	/ElevatorCore/Characters/Familiars/Grabber/UI/T_Icon_Familiar_Grabber.T_Icon_Familiar_Grabber
 Texture	/ElevatorCore/Characters/Familiars/Grabber/Visuals/Textures/Hobo__uv_checker_material_uv_grid_1024x1024_Diffuse.Hobo__uv_checker_material_uv_grid_1024x1024_Diffuse
+Texture	/ElevatorCore/Characters/Familiars/PooShooter/UI/T_Icon_Familiar_PooShooter.T_Icon_Familiar_PooShooter
 Texture	/ElevatorCore/Characters/Familiars/PooShooter/Visuals/Textures/Poopman_uv_checker_material_uv_grid_1024x1024_Diffuse.Poopman_uv_checker_material_uv_grid_1024x1024_Diffuse
 Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Icons/T_SKMP_Hero_GentlemanThief_Body_removeBG.T_SKMP_Hero_GentlemanThief_Body_removeBG
 Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Icons/T_SKMP_Hero_GentlemanThief_Head_removeBG.T_SKMP_Hero_GentlemanThief_Head_removeBG
@@ -17380,6 +17388,7 @@ Texture	/GastronomCore/World/Environment/Shops/Market/Visuals/Textures/T_Zara_11
 Texture	/GastronomCore/World/Environment/Shops/Market/Visuals/Textures/T_cloth.T_cloth
 Texture	/GastronomCore/World/Environment/Shops/Market/Visuals/Textures/T_raz777m.T_raz777m
 Texture	/GastronomCore/World/Environment/Shops/Market/Visuals/Textures/T_shwarma.T_shwarma
+Texture	/GastronomCore/World/Environment/Shops/Market/Visuals/Textures/T_wet_floor_sign.T_wet_floor_sign
 Texture	/GastronomCore/World/Environment/Shops/Market/Visuals/Textures/t_merinPoster.t_merinPoster
 Texture	/GastronomCore/World/Environment/Shops/Market/Visuals/Textures/t_number.t_number
 Texture	/GastronomCore/World/Environment/Shops/Market/Visuals/Textures/t_shopWallpaper.t_shopWallpaper
@@ -25568,6 +25577,13 @@ TextureParameter	/GastronomCore/World/Environment/Shops/Market/Visuals/Materials
 TextureParameter	/GastronomCore/World/Environment/Shops/Market/Visuals/Materials/MI_raz777m.MI_raz777m	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
 TextureParameter	/GastronomCore/World/Environment/Shops/Market/Visuals/Materials/MI_raz777m.MI_raz777m	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
 TextureParameter	/GastronomCore/World/Environment/Shops/Market/Visuals/Materials/MI_raz777m.MI_raz777m	Tex	/GastronomCore/World/Environment/Shops/Market/Visuals/Textures/T_raz777m.T_raz777m
+TextureParameter	/GastronomCore/World/Environment/Shops/Market/Visuals/Materials/MI_wet_floor_sign.MI_wet_floor_sign	Alpha Texture	/Game/Materials/PostProcess/CelShader/Textures/flatwhite.flatwhite
+TextureParameter	/GastronomCore/World/Environment/Shops/Market/Visuals/Materials/MI_wet_floor_sign.MI_wet_floor_sign	Emissive Texture	/Engine/EngineResources/Black.Black
+TextureParameter	/GastronomCore/World/Environment/Shops/Market/Visuals/Materials/MI_wet_floor_sign.MI_wet_floor_sign	Normal Texture	/Engine/EngineMaterials/BaseFlattenNormalMap.BaseFlattenNormalMap
+TextureParameter	/GastronomCore/World/Environment/Shops/Market/Visuals/Materials/MI_wet_floor_sign.MI_wet_floor_sign	Roughness Texture	/Engine/EngineMaterials/DefaultWhiteGrid.DefaultWhiteGrid
+TextureParameter	/GastronomCore/World/Environment/Shops/Market/Visuals/Materials/MI_wet_floor_sign.MI_wet_floor_sign	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/GastronomCore/World/Environment/Shops/Market/Visuals/Materials/MI_wet_floor_sign.MI_wet_floor_sign	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/GastronomCore/World/Environment/Shops/Market/Visuals/Materials/MI_wet_floor_sign.MI_wet_floor_sign	Tex	/GastronomCore/World/Environment/Shops/Market/Visuals/Textures/T_wet_floor_sign.T_wet_floor_sign
 TextureParameter	/GastronomCore/World/Floors/Anomalies/Souls/Visuals/Materials/MI_Sword.MI_Sword	Alpha Texture	/Game/Materials/PostProcess/CelShader/Textures/flatwhite.flatwhite
 TextureParameter	/GastronomCore/World/Floors/Anomalies/Souls/Visuals/Materials/MI_Sword.MI_Sword	Emissive Texture	/Engine/EngineResources/Black.Black
 TextureParameter	/GastronomCore/World/Floors/Anomalies/Souls/Visuals/Materials/MI_Sword.MI_Sword	Normal Texture	/Engine/EngineMaterials/BaseFlattenNormalMap.BaseFlattenNormalMap

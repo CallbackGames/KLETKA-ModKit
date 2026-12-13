@@ -239,7 +239,7 @@
 			"description": "",
 			"ownerMount": "ElevatorCore",
 			"assetName": "ID_Rat",
-			"gameplayRevision": 1,
+			"gameplayRevision": 2,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
@@ -590,7 +590,7 @@
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
 			"assetName": "ID_BearTrap",
-			"gameplayRevision": 1,
+			"gameplayRevision": 2,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
@@ -612,7 +612,7 @@
 			"role": "Inventory.Item.Category.Currency",
 			"ownerMount": "ElevatorCore",
 			"assetName": "ID_Bottle_1",
-			"gameplayRevision": 1,
+			"gameplayRevision": 2,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
@@ -667,7 +667,7 @@
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
 			"assetName": "ID_MineBomb",
-			"gameplayRevision": 1,
+			"gameplayRevision": 2,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
@@ -720,7 +720,7 @@
 			"description": "",
 			"ownerMount": "ElevatorCore",
 			"assetName": "ID_Rat_WithGovnyak",
-			"gameplayRevision": 1,
+			"gameplayRevision": 2,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
@@ -929,7 +929,7 @@
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
 			"assetName": "ID_Glowstick",
-			"gameplayRevision": 1,
+			"gameplayRevision": 2,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
@@ -951,7 +951,7 @@
 			"role": "Inventory.Item.Category.Weapon",
 			"ownerMount": "ElevatorCore",
 			"assetName": "ID_MineGas",
-			"gameplayRevision": 1,
+			"gameplayRevision": 2,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
@@ -1039,7 +1039,7 @@
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
 			"assetName": "ID_TrialAmulet",
-			"gameplayRevision": 1,
+			"gameplayRevision": 2,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
@@ -1192,7 +1192,7 @@
 			"description": "",
 			"ownerMount": "ElevatorCore",
 			"assetName": "ID_EyeRoller",
-			"gameplayRevision": 1,
+			"gameplayRevision": 2,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},

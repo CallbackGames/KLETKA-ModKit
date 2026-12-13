@@ -225,6 +225,45 @@ def create_workbench(folder, plugin_name, station, recipe):
     return [policy, ability, option, profile]
 
 
+def create_ingredient_glow(folder, ingredient):
+    """The Blueprint owns the reveal timing. Each definition can override the light radius."""
+    factory = unreal.BlueprintFactory()
+    factory.set_editor_property("parent_class", unreal.PointLightComponent)
+    glow = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
+        "BPC_IngredientGlow", folder, unreal.Blueprint, factory)
+    if not glow:
+        raise RuntimeError("Could not create the ingredient light component.")
+    graph = unreal.BlueprintGraphEditor.get_graph_editor_by_name(glow, "EventGraph")
+    graph.remove_nodes(list(graph.list_all_nodes()))
+    flow = CraftGraph(glow, event="ReceiveBeginPlay")
+    delay = flow.call("Engine.KismetSystemLibrary:Delay")
+    hide = flow.call("Engine.SceneComponent:SetVisibility")
+    flow.value(delay, "Duration", "1.5")
+    flow.value(hide, "bNewVisibility", "false")
+    flow.link(flow.entry, "then", delay, "execute")
+    flow.link(delay, "then", hide, "execute")
+    flow.editor.set_node_pos(delay, unreal.IntPoint(320, 0))
+    flow.editor.set_node_pos(hide, unreal.IntPoint(660, 0))
+    if not flow.editor.compile_blueprint(glow):
+        raise RuntimeError("Could not compile BPC_IngredientGlow.")
+
+    cls = glow.generated_class()
+    defaults = unreal.get_default_object(cls)
+    defaults.set_editor_property("cast_shadows", False)
+    defaults.set_editor_property("use_inverse_squared_falloff", False)
+    defaults.set_editor_property("intensity", 3.0)
+    defaults.set_editor_property("attenuation_radius", 80.0)
+    defaults.set_editor_property("light_color", unreal.Color(100, 220, 255, 255))
+    presentation = unreal.new_object(unreal.InventoryFragment_WorldActor, outer=ingredient)
+    presentation.set_editor_property("static_mesh", unreal.load_asset("/Engine/BasicShapes/Cube"))
+    ingredient.set_editor_property("fragments", [*ingredient.get_editor_property("fragments"), presentation])
+    template = unreal.AtlasInventoryModAuthoringLibrary.edit_world_behavior(presentation, cls, True)
+    if not template:
+        raise RuntimeError("Could not configure BPC_IngredientGlow on DA_Ingredient.")
+    template.set_editor_property("attenuation_radius", 140.0)
+    return glow
+
+
 def configure_pickup(pickup, plugin_name, folder, ingredient):
     tools = unreal.AssetToolsHelpers.get_asset_tools()
     assets = []
@@ -275,7 +314,8 @@ def plan_addition(plugin_name, name):
     key = f"{plugin_name}_{name}" if name else plugin_name
     names = ("DA_Ingredient", "DA_ExampleItem", "DA_ExampleRecipe", "DA_InventoryContent",
              "BP_WorkbenchPolicy", "GA_WorkbenchCraft", f"IO_{key}_Workbench", f"IP_{key}_Workbench",
-             f"IO_{key}_PickupItem", f"IP_{key}_ItemPickup", "B_ExampleStation", "B_IngredientPickup")
+             f"IO_{key}_PickupItem", f"IP_{key}_ItemPickup", "B_ExampleStation", "B_IngredientPickup",
+             "BPC_IngredientGlow")
     return dict(assets=[folder + value for value in names], inventory=[3])
 
 
@@ -293,6 +333,7 @@ def draft_addition(plugin_name, name, content_id):
         raise RuntimeError("Could not create the ingredient definition.")
     # The definition generates its own stable ID; identity is deliberately hidden from Python editing.
     ingredient.set_editor_property("display_name", "Example ingredient")
+    glow = create_ingredient_glow(folder, ingredient)
     tag = unreal.GameplayTag()
     if not tag.import_text('(TagName="Inventory.Crafting.Station.Workbench")'):
         raise RuntimeError("Inventory's Workbench station tag is unavailable.")
@@ -319,7 +360,7 @@ def draft_addition(plugin_name, name, content_id):
     key = f"{plugin_name}_{name}" if name else plugin_name
     workbench = create_workbench(folder, key, station, recipe)
     pickup_assets = configure_pickup(pickup, key, folder, ingredient)
-    return [ingredient, item, recipe, content, *workbench, *pickup_assets, station, pickup]
+    return [ingredient, item, recipe, content, *workbench, *pickup_assets, station, pickup, glow]
 
 
 def populate_template(plugin_name, content_id):

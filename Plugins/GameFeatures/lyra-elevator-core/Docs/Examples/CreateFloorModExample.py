@@ -31,7 +31,8 @@ def authored_primary_asset_id(asset, expected_type):
     return identity
 
 
-def create_example(plugin_name="AtlasFloorExample", content_id="atlas.floor.example", additional_required_plugins=()):
+def create_example(plugin_name="AtlasFloorExample", content_id="atlas.floor.example", additional_required_plugins=(),
+                   *, create_map=None):
     identity = unreal.AMSModAuthoringIdentity()
     identity.set_editor_property("template", unreal.AMSModTemplate.GAMEPLAY_GAME_FEATURE)
     identity.set_editor_property("content_id", content_id)
@@ -45,7 +46,7 @@ def create_example(plugin_name="AtlasFloorExample", content_id="atlas.floor.exam
     result = unreal.AMSModAuthoringBlueprintLibrary.create_mod_from_template(request)
     if result is None or not result.get_editor_property("success"):
         raise RuntimeError("Mod Wizard rejected the destination; inspect its validation messages.")
-    created = populate_template(plugin_name, content_id)
+    created = populate_template(plugin_name, content_id, _create_map=create_map)
     created.update(root=result.get_editor_property("mod_root"), manifest=result.get_editor_property("manifest_path"))
     return created
 

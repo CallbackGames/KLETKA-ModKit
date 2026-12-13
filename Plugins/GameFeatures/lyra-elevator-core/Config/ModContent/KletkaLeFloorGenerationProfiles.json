@@ -148,6 +148,27 @@
 					"bundle": "/ElevatorCore/World/Floors/Bundles/FB_Anomalies.FB_Anomalies",
 					"weight": 100,
 					"switch": ""
+				},
+				{
+					"slot": "Floor.Flow.Slot.Endless.Boss",
+					"id": "LeBiomeDataAsset:DAB_Boss_Level_01",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/BossTiers/Level_01/DAB_Boss_Level_01.DAB_Boss_Level_01",
+					"weight": 100,
+					"switch": ""
+				},
+				{
+					"slot": "Floor.Flow.Slot.Endless.Boss",
+					"id": "LeBiomeDataAsset:DAB_Boss_Level_02",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/BossTiers/Level_02/DAB_Boss_Level_02.DAB_Boss_Level_02",
+					"weight": 100,
+					"switch": ""
+				},
+				{
+					"slot": "Floor.Flow.Slot.Endless.Boss",
+					"id": "LeBiomeDataAsset:DAB_Boss_Level_03",
+					"bundle": "/ElevatorCore/World/Floors/Biomes/BossTiers/Level_03/DAB_Boss_Level_03.DAB_Boss_Level_03",
+					"weight": 100,
+					"switch": ""
 				}
 			]
 		},

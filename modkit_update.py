@@ -187,7 +187,9 @@ def restore(root, tx, allow_partial=False):
     for name, operation in meta["operations"].items():
         current = fingerprint(child(root, name))
         allowed = [operation["after"]]
-        if allow_partial:
+        # A retired cooking base may have been reinstalled from the optional
+        # archive. Only its exact original bytes are safe to keep on rollback.
+        if allow_partial or (operation["after"] is None and name.startswith("Releases/")):
             allowed.append(operation["before"])
         if current not in allowed:
             raise ValueError("Rollback conflict; user file retained: " + name)
@@ -239,10 +241,10 @@ def install(root, archive, asset, release, fault=None, origin=None):
             raise ValueError("Interrupted update: run with --recover first")
         old = read(folder / "state.json") if (folder / "state.json").exists() else {}
         if not old and origin:
-            # Trust a manually extracted inventory only after matching an official release.
+            # The prior inventory must match an official release or a verified main commit.
             tag, prior = origin
             old = {"schema_version": 1, "repository": REPOSITORY, "kind": prior["kind"],
-                   "release": tag, "archive_sha256": prior["sha256"],
+                   "release": tag, "archive_sha256": prior.get("sha256"),
                    "files": inventory(child(root, MANIFEST).read_bytes(), prior)}
         if old and old.get("kind") != asset["kind"]:
             raise ValueError("Use a separate directory for a different distribution kind")
@@ -330,7 +332,7 @@ def rollback(root, recover=False):
 def allowed_url(url):
     u = urlsplit(url)
     if (u.scheme != "https" or u.username or u.password or u.port not in (None, 443)
-            or u.hostname not in {"api.github.com", "github.com", "release-assets.githubusercontent.com",
+            or u.hostname not in {"api.github.com", "github.com", "raw.githubusercontent.com", "release-assets.githubusercontent.com",
                                   "objects.githubusercontent.com"}):
         raise ValueError("Unexpected download host")
     return url
@@ -389,6 +391,26 @@ def remote_json(url, directory, limit):
     return read(file)
 
 
+class UnknownInventory(ValueError):
+    pass
+
+
+def main_origin(installed, directory):
+    """Match bytes from main history. Never use a local version string to authorize writes."""
+    digest = sha(installed)
+    history = remote_json(f"https://api.github.com/repos/{REPOSITORY}/commits?sha=main&path={MANIFEST}&per_page=100",
+                          directory, 8 * 1024**2)
+    for row in history:
+        commit = row["sha"]
+        if not re.fullmatch("[a-f0-9]{40}", commit):
+            raise ValueError("Invalid main commit")
+        copy = directory / (commit + ".json")
+        download(f"https://raw.githubusercontent.com/{REPOSITORY}/{commit}/{MANIFEST}", copy, 8 * 1024**2)
+        if sha(copy) == digest:
+            return "main@" + commit, {"kind": "BlueprintBinary", "release_manifest_sha256": digest}
+    raise UnknownInventory("The SDK does not match an official release or recent main commit. Keep local edits and install in a separate folder.")
+
+
 def remote_release(channel, tag, directory, installed=None):
     if not re.fullmatch("[A-Za-z0-9._-]{1,120}", channel):
         raise ValueError("Invalid release channel")
@@ -419,7 +441,7 @@ def remote_release(channel, tag, directory, installed=None):
                                 for a in result["assets"]):
             return result
     if installed:
-        raise ValueError("Could not verify this extracted SDK. Pass -InstalledTag with its exact GitHub release tag.")
+        raise UnknownInventory("Could not verify this extracted SDK. Pass -InstalledTag with its exact GitHub release tag.")
     raise ValueError("No published ModKit for this channel; choose an available release explicitly")
 
 
@@ -438,6 +460,57 @@ def fetch_archive(release, asset, temp):
     download(f"https://github.com/{REPOSITORY}/releases/download/{release['tag']}/{asset['file']}",
              archive, asset["size"])
     return archive
+
+
+class RemoteBaseZip(io.RawIOBase):
+    """Seekable single-window reader for zipfile. Verify the selected files against the SDK catalog."""
+    def __init__(self, release, asset):
+        self.size = asset["size"]
+        if (asset["file"] != OFFLINE or not isinstance(self.size, int) or not 0 < self.size < MAX_ARCHIVE
+                or not tag_channel(release["tag"])):
+            raise ValueError("Invalid cooking archive identity")
+        self.url = allowed_url(f"https://github.com/{REPOSITORY}/releases/download/{release['tag']}/{OFFLINE}")
+        self.opener = urllib.request.build_opener(Redirect)
+        self.pos = self.start = self.transferred = 0
+        self.block = b""
+
+    def seekable(self):
+        return True
+
+    def tell(self):
+        return self.pos
+
+    def seek(self, offset, whence=0):
+        pos = (0, self.pos, self.size)[whence] + offset
+        if not 0 <= pos <= self.size:
+            raise OSError("Invalid ZIP offset")
+        self.pos = pos
+        return pos
+
+    def read(self, size=-1):
+        count = self.size - self.pos if size < 0 else min(size, self.size - self.pos)
+        if count > 16 * 1024**2:
+            raise ValueError("Oversized ZIP directory or read")
+        if not count:
+            return b""
+        if not self.start <= self.pos <= self.start + len(self.block) - count:
+            # The directory is at EOF. The requested base is contiguous in the sorted ZIP.
+            start = min(self.pos, max(0, self.size - 128 * 1024))
+            stop = min(self.size, max(start + 2 * 1024**2, self.pos + count))
+            req = urllib.request.Request(self.url, headers={"Range": f"bytes={start}-{stop-1}",
+                                         "Accept-Encoding": "identity", "User-Agent": "KLETKA-ModKit-Updater/1"})
+            with self.opener.open(req, timeout=60) as response:
+                if response.status != 206 or response.headers.get("Content-Range") != f"bytes {start}-{stop-1}/{self.size}":
+                    raise ValueError("Server did not return the requested bytes. Download " + OFFLINE + " and pass -CookingBaseArchive.")
+                block = response.read(stop - start + 1)
+                if len(block) != stop - start:
+                    raise ValueError("Incomplete cooking archive response")
+                self.url = allowed_url(response.geturl())
+                self.transferred += len(block)
+                self.start, self.block = start, block
+        offset = self.pos - self.start
+        self.pos += count
+        return self.block[offset:offset+count]
 
 
 def base_catalog(root):
@@ -481,10 +554,11 @@ def install_bases(root, archive, selection=None):
         if total > MAX_EXPANDED or shutil.disk_usage(folder).free < total:
             raise ValueError("Insufficient free space or oversized package")
         if missing:
-            with zipfile.ZipFile(archive()) as package:
+            source = archive()
+            with zipfile.ZipFile(source) as package:
                 if len({n.casefold() for n in package.namelist()}) != len(package.namelist()):
                     raise ValueError("Duplicate cooking base entries")
-                for name, expected in missing.items():
+                for name, expected in sorted(missing.items()):
                     if name not in package.namelist() or package.getinfo(name).file_size != expected["size"]:
                         raise ValueError("Missing or incorrect cooking base entry: " + name)
                     staged = child(Path(temp), name)
@@ -507,7 +581,10 @@ def install_bases(root, archive, selection=None):
                     if target.samefile(child(Path(temp), name)):
                         target.unlink()
                 raise
-        return {"verified_bases": len(selected), "added_files": len(missing)}
+        result = {"verified_bases": len(selected), "added_files": len(missing)}
+        if missing and isinstance(source, RemoteBaseZip):
+            result["downloaded_bytes"] = source.transferred
+        return result
 
 
 def main():
@@ -558,6 +635,10 @@ def main():
                     asset = source.get("cooking_bases", {})
                     if asset.get("file") != OFFLINE:
                         raise ValueError("No cooking base archive was published with this SDK")
+                    if args.cooking_base:
+                        if sha(child(root, CATALOG)) != release_asset(source, kind).get("cooking_catalog_sha256"):
+                            raise ValueError("Installed base catalog differs from the published release")
+                        return RemoteBaseZip(source, asset)
                     path = fetch_archive(source, asset, temp)
                     if fingerprint(path) != {"size": asset["size"], "sha256": asset["sha256"]}:
                         raise ValueError("Cooking base archive SHA-256/size mismatch")
@@ -569,8 +650,13 @@ def main():
                 prior = None
                 if (installed and not no_links(root / STATE / "state.json").exists()
                         and sha(installed_path) != asset["release_manifest_sha256"]):
-                    source = original()
-                    prior = source["tag"], release_asset(source, kind)
+                    try:
+                        source = original()
+                        prior = source["tag"], release_asset(source, kind)
+                    except UnknownInventory:
+                        if previous or kind != "BlueprintBinary":
+                            raise
+                        prior = main_origin(installed_path, temp)
                 archive = fetch_archive(release, asset, temp)
                 result = install(root, archive, asset, release["tag"], origin=prior)
     print(json.dumps(result, ensure_ascii=False, indent=2))
