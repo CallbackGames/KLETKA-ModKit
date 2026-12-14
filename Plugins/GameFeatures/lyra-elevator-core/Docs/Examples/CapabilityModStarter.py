@@ -47,29 +47,6 @@ def base(plugin_name, content_id):
     return recipe, result, actor, feature
 
 
-def cage_action(feature, actor):
-    target = unreal.LeCageDeviceContentLibrary.get_device_addon_target(unreal.LeCageDeviceSite.SCANNER)
-    if not target:
-        raise RuntimeError('The public scanner addon target is unavailable.')
-    rule = unreal.AtlasActorPlacementRule()
-    rule.set_editor_property('target_placement_id', target[0])
-    rule.set_editor_property('operation', unreal.AtlasActorPlacementOperation.ADD)
-    rule.set_editor_property('actor_class', actor.generated_class())
-    action = unreal.new_object(unreal.AtlasGameFeatureAction_AddActorPlacements, outer=feature)
-    action.set_editor_property('rules', [rule])
-    return action, target[0]
-
-
-def populate_cage(plugin_name, content_id):
-    _, result, actor, feature = base(plugin_name, content_id)
-    defaults = unreal.get_default_object(actor.generated_class())
-    defaults.set_editor_property('always_relevant', True)
-    action, target = cage_action(feature, actor)
-    feature.set_editor_property('actions', list(feature.get_editor_property('actions')) + [action])
-    result['device_target'] = str(target)
-    return finish(result, [actor, feature])
-
-
 def configure_progression(recipe, actor, folder, content_id):
     tools = unreal.AssetToolsHelpers.get_asset_tools()
     factory = unreal.DataAssetFactory()
@@ -275,9 +252,7 @@ def draft_capability(plugin_name, name, content_id, kind):
     recipe = owner_recipe()
     assets = recipe.draft_entity(plugin_name, content_id, "WorldActor", name=name)
     actor = assets[0]
-    if kind == "cage":
-        unreal.get_default_object(actor.generated_class()).set_editor_property("always_relevant", True)
-    elif kind == "progression":
+    if kind == "progression":
         assets.append(configure_progression(recipe, actor, f"/{plugin_name}/Progression/{name}", content_id))
     elif kind == "subtitles":
         assets.extend(configure_subtitles(recipe, actor, f"/{plugin_name}/UI/HUD/Subtitles/{name}", content_id))
@@ -286,8 +261,6 @@ def draft_capability(plugin_name, name, content_id, kind):
 
 def capability_actions(feature, assets, content_id, kind):
     actions = owner_recipe().entity_actions(feature, assets[:7], content_id, "WorldActor")
-    if kind == "cage":
-        actions.append(cage_action(feature, assets[0])[0])
-    elif kind == "subtitles":
+    if kind == "subtitles":
         actions.append(subtitle_action(feature, assets[-1]))
     return actions

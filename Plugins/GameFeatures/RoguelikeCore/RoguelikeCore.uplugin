@@ -42,6 +42,10 @@
       "Enabled": true
     },
     {
+      "Name": "AtlasContextEffectsSystem",
+      "Enabled": true
+    },
+    {
       "Name": "AtlasInventorySystem",
       "Enabled": true
     },

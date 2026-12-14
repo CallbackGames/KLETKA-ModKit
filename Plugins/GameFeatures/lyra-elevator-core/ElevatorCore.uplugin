@@ -314,6 +314,147 @@
         }
       },
       {
+        "Id": "ElevatorCore.SelectableCabinSkin",
+        "Label": "Elevator | Selectable cabin skin",
+        "Category": "Cosmetics & UI",
+        "BaseTemplate": "CosmeticPack",
+        "Description": "Add a local choice to the elevator storage screen. Choose one or more cabin surfaces.",
+        "SearchKeywords": [
+          "lift",
+          "elevator",
+          "skin",
+          "cage",
+          "material"
+        ],
+        "RequiredPlugins": [
+          "ElevatorCore"
+        ],
+        "Recipe": "Docs/Examples/CreateSelectableCabinSkin.py",
+        "AssetPaths": [
+          "World/Environment/CabinFinish/Definitions/DA_CabinFinish"
+        ],
+        "AddToExisting": {
+          "Folder": "World/Environment",
+          "Assets": [
+            "Definitions/DA_{name}"
+          ],
+          "Action": {
+            "Class": "/Script/ElevatorCoreContent.LeGameFeatureAction_AddCageOption",
+            "Property": "definition",
+            "Array": false
+          }
+        },
+        "NextSteps": [
+          "Open DA_CabinFinish. Set Display Name and replace the sample Metal material. Wood and Brick are optional.",
+          "Keep Key stable after release. Open the elevator mouth inventory and select your skin. Original cabin resets it.",
+          "Each player selects independently. Both frame sizes use the same definition."
+        ]
+      },
+      {
+        "Id": "ElevatorCore.CageUpgrade",
+        "Label": "Elevator | Upgrade branch",
+        "Category": "Quests & progression",
+        "BaseTemplate": "GameplayGameFeature",
+        "Description": "Add a saved upgrade to the elevator storage screen. Each rank costs standard cogs.",
+        "SearchKeywords": [
+          "lift",
+          "elevator",
+          "upgrade",
+          "cage",
+          "cog"
+        ],
+        "RequiredPlugins": [
+          "ElevatorCore"
+        ],
+        "Recipe": "Docs/Examples/CreateElevatorUpgrade.py",
+        "StarterPresets": [
+          {
+            "Id": "max_weight",
+            "Label": "Cargo capacity"
+          },
+          {
+            "Id": "max_fuel",
+            "Label": "Fuel capacity"
+          },
+          {
+            "Id": "scanner_distance",
+            "Label": "Scanner range"
+          }
+        ],
+        "AssetPaths": [
+          "World/Environment/CabinUpgrade/Definitions/DA_CabinUpgrade"
+        ],
+        "AddToExisting": {
+          "Folder": "World/Environment",
+          "Assets": [
+            "Definitions/DA_{name}"
+          ],
+          "Action": {
+            "Class": "/Script/ElevatorCoreContent.LeGameFeatureAction_AddCageOption",
+            "Property": "definition",
+            "Array": false
+          }
+        },
+        "NextSteps": [
+          "Open DA_CabinUpgrade. Edit the display name, description, attribute and ranks. Each bonus adds to earlier ranks.",
+          "Keep Key stable after release. Mark this gameplay mod as required for both server and clients.",
+          "Open the elevator mouth inventory with an ordinary cog. Buy a rank, stop at a floor, then resume the run."
+        ]
+      },
+      {
+        "Id": "ElevatorCore.CageSkin",
+        "SearchKeywords": [
+          "lift",
+          "cage",
+          "elevator",
+          "skin",
+          "material",
+          "retexture"
+        ],
+        "AddToExisting": {
+          "Folder": "World/Environment",
+          "Assets": [
+            "Definitions/DA_{name}"
+          ],
+          "Action": {
+            "Class": "/Script/AtlasCosmeticsSystemRuntime.AtlasGameFeatureAction_PatchMeshVisuals",
+            "Property": "replacements",
+            "Array": false
+          }
+        },
+        "BaseTemplate": "CosmeticPack",
+        "Category": "Cosmetics & UI",
+        "Label": "Elevator | Always-on material replacement",
+        "Description": "Change a surface on both elevator frames. The original meshes stay in the game. Add to Existing starts with metal.",
+        "Recipe": "Docs/Examples/CreateCageSkinModExample.py",
+        "StarterPresets": [
+          {
+            "Id": "metal",
+            "Label": "Metal frame"
+          },
+          {
+            "Id": "wood",
+            "Label": "Wood panels"
+          },
+          {
+            "Id": "brick",
+            "Label": "Brick panels"
+          }
+        ],
+        "RequiredPlugins": [
+          "ElevatorCore",
+          "AtlasCosmeticsSystem"
+        ],
+        "AssetPaths": [
+          "World/Environment/VisualReplacements/Definitions/DA_VisualReplacements"
+        ],
+        "NextSteps": [
+          "Open DA_VisualReplacements. Replace the sample material in both rows with your material.",
+          "Keep the selected slot on each row. Wood and brick have different slot names on the two frames.",
+          "Save, cook and test both elevator sizes. The active mod changes every use of each targeted mesh."
+        ]
+      },
+      {
         "Id": "ElevatorCore.NoteVisualPatch",
         "SearchKeywords": [
           "job application",
@@ -799,28 +940,68 @@
       {
         "Id": "ElevatorCore.CageAddon",
         "Category": "World objects & vehicles",
-        "Label": "Persistent cage device addition",
+        "Label": "Elevator | Cabin or device addon",
         "SortOrder": 134,
-        "Description": "Adds a replicated actor to the existing scanner through an Add-only published target, with world persistence and an isolated test floor.",
+        "Description": "Mount a persistent actor on the cabin or a device. Choose its location below. Works on both elevator sizes without adding a floor.",
         "Recipe": "Docs/Examples/CreateCageAddonModExample.py",
+        "StarterPresets": [
+          {
+            "Id": "scanner",
+            "Label": "Device | Scanner"
+          },
+          {
+            "Id": "fuel_tank",
+            "Label": "Device | Fuel tank"
+          },
+          {
+            "Id": "tech_panel",
+            "Label": "Device | Technical panel"
+          },
+          {
+            "Id": "mouth",
+            "Label": "Device | Mouth"
+          },
+          {
+            "Id": "lever",
+            "Label": "Device | Lever"
+          },
+          {
+            "Id": "cabin_floor",
+            "Label": "Cabin | Floor center"
+          },
+          {
+            "Id": "cabin_ceiling",
+            "Label": "Cabin | Ceiling center"
+          },
+          {
+            "Id": "cabin_left_wall",
+            "Label": "Cabin | Left wall facing the doors"
+          },
+          {
+            "Id": "cabin_right_wall",
+            "Label": "Cabin | Right wall facing the doors"
+          },
+          {
+            "Id": "cabin_back_wall",
+            "Label": "Cabin | Back wall opposite the doors"
+          }
+        ],
         "AddToExisting": {
-          "Registers": "a scanner device and an Endless test floor"
+          "Registers": "a persistent elevator addon on the scanner. Change Target Tags to move it to any cabin surface or device"
         },
         "RequiredPlugins": [
           "ElevatorCore",
-          "AtlasQuestSystem",
           "AtlasGameplayActorsFramework",
           "AtlasSaveGameFramework"
         ],
         "AssetPaths": [
-          "World/Environment/Props/ExampleActor/B_ExampleWorldActor",
-          "World/Floors/Regular/ExampleFloor/L_ExampleFloor",
-          "World/Floors/Regular/ExampleFloor/DA_Biome"
+          "World/Environment/Props/ExampleActor/B_ExampleWorldActor"
         ],
         "NextSteps": [
-          "Edit the actor and the Add World Actor Rules offset. Keep a movable root, replication and Always Relevant.",
-          "Get Owner is the elevator; query its public Elevator Ability System. The required scanner remains installed.",
-          "Test the real game cage, host/client, save/restore and tombstones. Existing saved selections do not reselect after a rule update. See Docs/CageAndRespawn.md."
+          "Replace the marker mesh in the actor Blueprint. Keep the root movable and leave Replicates and Always Relevant enabled.",
+          "In Add World Actor Rules edit Offset in cm. Change Target Tags to one World.Actor.Slot.Cage leaf to move the addon. Keep Add.",
+          "Use Get Elevator For Addon to read device state or bind server events for floor changes, doors, feeding and threshold crossings.",
+          "Start a new run to test placement. Existing saves preserve the accepted addons, offsets and destroyed objects."
         ]
       },
       {

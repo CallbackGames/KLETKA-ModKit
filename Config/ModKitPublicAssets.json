@@ -1329,8 +1329,8 @@
       "Description": "Published gameplay IDs, target permissions, save behavior and runtime integration boundaries."
     },
     {
-      "Source": "Docs/Modding/CAGE_AND_RESPAWN_MODDING.md",
-      "Destination": "Docs/CageAndRespawn.md",
+      "Source": "Docs/Modding/CAGE_AND_RESPAWN_MODDING.txt",
+      "Destination": "Docs/CageAndRespawn.txt",
       "Description": "Persistent cage additions and authoritative respawn selection through public owners."
     },
     {
@@ -2636,6 +2636,36 @@
       "Source": "Build/ModKit/CookingBase/shipping-20261214-cl7028-772c8b6b-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
       "Destination": "Releases/shipping-20261214-cl7028-772c8b6b-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
       "Description": "Verified Linux Shipping cooking base for KLETKA CL 7028."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261214-cl7100-56844305-win64/cooking-base.json",
+      "Destination": "Releases/shipping-20261214-cl7100-56844305-win64/cooking-base.json",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 7100."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261214-cl7100-56844305-win64/Windows/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261214-cl7100-56844305-win64/Windows/AssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 7100."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261214-cl7100-56844305-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261214-cl7100-56844305-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 7100."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261214-cl7100-50bd1ce1-linux/cooking-base.json",
+      "Destination": "Releases/shipping-20261214-cl7100-50bd1ce1-linux/cooking-base.json",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 7100."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261214-cl7100-50bd1ce1-linux/Linux/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261214-cl7100-50bd1ce1-linux/Linux/AssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 7100."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261214-cl7100-50bd1ce1-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261214-cl7100-50bd1ce1-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 7100."
     }
   ]
 }

@@ -1,0 +1,138 @@
+Elevator addons and respawn rules
+
+Create an elevator addon
+
+1. In New Mod, choose World objects & vehicles > Elevator | Cabin or device addon.
+   Select one of the ten locations. Scanner is the default. In an existing mod,
+   Add Content starts at the scanner. You can move it in step 3.
+2. Open B_ExampleWorldActor. Replace AddonMarker with your mesh or components.
+   Keep the root movable and leave Replicates and Always Relevant enabled.
+   The example marker has no collision. Keep the entrance and devices usable.
+3. In Game Feature Data open Add World Actor Rules. Keep Operation set to Add.
+   To move the addon, select one leaf under World.Actor.Slot.Cage in Target Tags.
+   Leave the advanced Target Placement Id empty for a tag-based rule.
+   Duplicate a rule to add another object. Each entry must keep its own identity.
+4. Set Offset in centimeters relative to the chosen point. Start a new run to
+   test changes. This template does not add a floor or require a quest.
+
+Placement
+
+FuelTank, TechPanel, Scanner, Mouth and Lever follow the device's local axes.
+Cabin.Floor and Cabin.Ceiling are centered on their respective surfaces.
+Local X points to the doors and Z points up. Use negative Z below the ceiling.
+Cabin.LeftWall and Cabin.RightWall are relative to a player looking out through
+the doors from inside. Cabin.BackWall is opposite the doors. On every wall,
+positive X moves into the cabin and Z points up. The center and extents follow
+the actual cabin size. Test both sizes and adjust offsets for clearance.
+
+Use the full leaf, for example World.Actor.Slot.Cage.Cabin.BackWall.Addon.
+Broader queries can select multiple surfaces. Additions from different mods
+stack at the same target. They can overlap. The game does not shift them.
+Get Device Addon Target returns the stable placement ID and tags for each site.
+Get Device Slot Tag only applies to the five devices. Replace and Remove are
+rejected. Older rules with an explicit placement ID still work.
+
+React to the elevator in Blueprint
+
+In BeginPlay on the server, call Get Elevator For Addon with Self. Bind the
+event you need on the returned component. For example, bind On Elevator Doors
+Toggled and use Opened to update a replicated lamp on your addon. Unbind
+when the addon ends play. Other server events are On Elevator Floor Changed
+(displayed number and scene ID), On Elevator Mouth Consumed Item (check Eaten)
+and On Elevator Threshold Crossed (actor and direction). These are live events.
+Loading a save or joining later does not replay them.
+
+For client presentation wait for the replicated owner. Bind On Elevator Devices
+Changed, then call Get Elevator Device State to initialize the current door,
+power and upgrade display. Check Available. Use public abilities and gameplay
+effects for gameplay changes. Never spawn a second copy on the client.
+
+The run saves selection, class, local offset and destruction. Mark your own
+persistent properties SaveGame. Keep the contribution and entry identities
+stable across releases. Existing checkpoints retain the original selections.
+If a provider is inactive its optional addons remain dormant. Re-enable the
+provider to restore them. A destroyed addon stays destroyed.
+
+Elevator upgrades
+
+For an addon that tracks an existing upgrade, read Fuel Tank Level, Tech Panel
+Level or Scanner Level from Get Elevator Device State at initialization and
+when On Elevator Devices Changed fires. For example, switch a display on at
+scanner level 2. Derive the display from the current level after a restore.
+Do not award currency or apply another permanent bonus on each notification.
+
+Create a purchasable branch
+
+1. Choose Quests & progression > Elevator | Upgrade branch. The starter can
+   increase cargo capacity, fuel capacity or scanner range. For an existing
+   mod, Add Content starts with cargo capacity.
+2. Open DA_CabinUpgrade. Enter a stable Key, Display Name, Description and
+   optional Icon. Use letters, digits and underscores for the key. Each
+   option gets its own ID such as author.example:cabinupgrade.
+3. Pick an Attribute and configure Ranks in order. Cogs is the number of
+   ordinary cogs paid for that rank. Bonus adds to earlier ranks. For example,
+   +5 and +10 give +15 at rank two. Fuel Economy reduces consumption by the
+   entered amount. Native attribute limits still apply. Use 1 to 32 ranks
+   and 1 to 99 cogs per purchase. Keep the key and released rank order stable.
+4. For custom logic choose Custom. Find the Elevator Upgrade Progress
+   component on the elevator, read Get Elevator Upgrade Level with the
+   qualified ID and refresh on On Elevator Ranks Changed. Read once when
+   binding. Rebuild the effect from the current level on the server. An
+   observation can also mean load or replication, so do not award another
+   permanent bonus on each notification.
+5. The Wizard registers the definition with Add Elevator Upgrade or Skin
+   in Game Feature Data. Use another action and a unique key for each extra
+   definition. Set gameplay mods as required by the server and clients.
+6. Open the mouth inventory with ordinary cogs in your own inventory. Use
+   the arrows at the top to find the branch and choose Upgrade. The rank
+   is shared by the party. Stop at a floor before resuming the saved run.
+   Existing device entries show the current rank. Use a cog at the device
+   itself to perform its original upgrade.
+
+Elevator skins
+
+Choose Cosmetics & UI > Elevator | Selectable cabin skin. In DA_CabinFinish
+replace the sample Metal material. Wood and Brick are optional. Empty slots
+keep their existing appearance. The same definition covers both cabin sizes.
+Set the display name and a stable key. In the mouth inventory use the arrows
+to find the skin, then Select. Choose Original cabin to reset. Each player
+chooses locally. A missing skin falls back to the original materials.
+
+For a permanent visual replacement while the mod is active, use Cosmetics &
+UI > Elevator | Always-on material replacement. Select metal, wood or brick
+and assign your material in both rows of DA_VisualReplacements. Add to Existing
+starts with metal. Keep both original mesh names and material slots. This
+changes every instance of the target mesh and does not add a menu entry.
+
+Respawn rules
+
+Add one LeRespawnCostPolicyComponent to GameState through the existing Game
+Feature Add Components action and assign a LeRespawnPricePolicy asset.
+
+The policy can independently disable single respawns, group respawns or reviving
+item purchases. Override SelectRecipients to retain an ordered subset of the
+game-provided candidates. It cannot introduce a player whom the game did not
+offer, duplicate a recipient, or produce an empty immediate respawn. A single
+purchase keeps the game's single candidate; this is not a replacement for the
+private eligibility algorithm.
+
+CalculatePrice receives the selected recipients and the original game price.
+The default price remains the original group total even if a custom policy keeps
+fewer recipients; override the price calculation explicitly when a different
+economy is intended. Both policy functions are read-only: do not mutate inventory,
+save state or respawn actors. They also run for UI previews; the server evaluates
+again before accepting payment.
+
+The interaction owner freezes recipients and price in its reservation. Later
+policy changes cannot retarget or reprice that accepted operation. Duplicate
+bindings, invalid selections, reentry or binding removal during evaluation fail
+before charging. Removing the binding restores the original quote rules for new
+purchases. This API does not replace match-end, difficulty, account progression,
+or the entire run lifecycle.
+
+Acceptance evidence
+
+Native checks are KLETKA.ModKit.CageDevices.PersistentAdditions,
+KLETKA.Interaction.RespawnPricePolicy, and Atlas.Content.WorldPlacements.
+These names identify checks, not proof that they have passed. The implementation
+task records the actual build/test receipts, external ModKit and network results.

@@ -1,6 +1,6 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.44",
+  "ReleaseVersion": "0.1.0-rc.45",
   "PublicPerkAbilityTags": [
     "Ability.Perk.Acrobat",
     "Ability.Perk.BankRobber",
@@ -40,8 +40,8 @@
   "CookingBases": {
     "Channel": "beta-test",
     "DefaultReleases": [
-      "shipping-20261214-cl7028-9b080a17-win64",
-      "shipping-20261214-cl7028-772c8b6b-linux"
+      "shipping-20261214-cl7100-56844305-win64",
+      "shipping-20261214-cl7100-50bd1ce1-linux"
     ]
   },
   "PublicApiVersion": "0.8.0",
@@ -1414,7 +1414,9 @@
         "Source/ElevatorCoreContent/Vehicles/LeSceneryVehicleControl.h",
         "Source/ElevatorCoreContent/Shop/LeShopAssortment.h",
         "Source/ElevatorCoreContent/Shop/LeGameFeatureAction_AddShopContent.h",
-        "Source/ElevatorCoreContent/Cage/LeCageDeviceContentLibrary.h"
+        "Source/ElevatorCoreContent/Cage/LeCageDeviceContentLibrary.h",
+        "Source/ElevatorCoreContent/Cage/LeCageCatalog.h",
+        "Source/ElevatorCoreContent/Cage/LeCageProgressComponent.h"
       ],
       "DescriptorModulesExcluded": [
         "ElevatorCoreRuntime",
@@ -1535,6 +1537,9 @@
         "Docs/ShopAssortments.html",
         "Docs/Examples/CapabilityModStarter.py",
         "Docs/Examples/CreateCageAddonModExample.py",
+        "Docs/Examples/CreateCageSkinModExample.py",
+        "Docs/Examples/CreateElevatorUpgrade.py",
+        "Docs/Examples/CreateSelectableCabinSkin.py",
         "Docs/Examples/CreateProgressionModExample.py",
         "Docs/Examples/CreateEquipmentModExample.py",
         "Docs/Examples/CreatePlayerVehicleModExample.py",
