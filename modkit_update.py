@@ -12,6 +12,7 @@ import re
 import shutil
 import stat
 import subprocess
+import sys
 import tempfile
 import urllib.request
 from urllib.parse import urlsplit
@@ -117,9 +118,11 @@ def locked(root):
 
 def editor_closed():
     if os.name == "nt":
-        result = subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True, check=True)
+        tasklist = Path(os.environ["SystemRoot"]) / "System32/tasklist.exe"
+        result = subprocess.run([tasklist, "/FO", "CSV", "/NH"], capture_output=True, check=True,
+                                creationflags=subprocess.CREATE_NO_WINDOW)
         rows = csv.reader(io.StringIO(result.stdout.decode(errors="replace")))
-        if any(row and row[0].lower() in ("unrealeditor.exe", "unrealeditor-cmd.exe") for row in rows):
+        if any(row and re.fullmatch(r"UnrealEditor(?:-[a-zA-Z0-9]+)*\.exe", row[0], re.IGNORECASE) for row in rows):
             raise ValueError("Close Unreal Editor before changing ModKit files")
 
 
@@ -233,7 +236,7 @@ def clean_payload(tx):
         shutil.rmtree(payload)
 
 
-def install(root, archive, asset, release, fault=None, origin=None):
+def install(root, archive, asset, release, fault=None, origin=None, before_commit=None):
     root = no_links(root)
     with locked(root) as folder:
         pending = folder / "pending.json"
@@ -281,6 +284,8 @@ def install(root, archive, asset, release, fault=None, origin=None):
             for name, operation in operations.items():
                 if fingerprint(child(root, name)) != operation["before"]:
                     raise ValueError("SDK changed while preparing update")
+            if before_commit:
+                before_commit()
             atomic_json(pending, {"transaction": tx_id})
         finally:
             # Failure before commit has no recovery journal. Keep any backups and
@@ -587,7 +592,58 @@ def install_bases(root, archive, selection=None):
         return result
 
 
-def main():
+def compare_release(root, channel, release, asset):
+    installed = child(root, MANIFEST)
+    if not installed.is_file():
+        raise ValueError("Choose an existing ModKit folder with " + MANIFEST)
+    if no_links(root / STATE / "pending.json").exists():
+        raise ValueError("Interrupted update. Close Unreal Editor and run Update-ModKit.ps1 -Recover.")
+    digest = sha(installed)
+    return {"kind": asset["kind"], "channel": channel, "tag": release["tag"],
+            "installed_version": read(installed).get("ReleaseVersion", "unknown"),
+            "published_version": asset["release_version"], "archive_sha256": asset["sha256"],
+            "installed_sha256": digest, "published_sha256": asset["release_manifest_sha256"],
+            "current": digest == asset["release_manifest_sha256"]}
+
+
+def check_update(root, kind=None, channel=None, tag=None):
+    root = no_links(root)
+    kind, channel = update_selection(root, kind, channel, tag)
+    with tempfile.TemporaryDirectory(prefix="kletka-check-") as temp:
+        release = remote_release(channel, tag, Path(temp))
+        return compare_release(root, channel, release, release_asset(release, kind))
+
+
+def editor_dialog(message, confirm=False):
+    import ctypes
+    # This separate process must stay usable after the editor exits. Default to Cancel.
+    flags = 0x10000 | (0x01 | 0x100 | 0x30 if confirm else 0x40)
+    return ctypes.windll.user32.MessageBoxW(None, message, "KLETKA ModKit", flags) == 1
+
+
+def editor_update(root, dialog=editor_dialog):
+    result = check_update(root)
+    title = "{kind}   /   {channel}\nInstalled  {installed_version}\nPublished  {published_version}   ({tag})".format(**result)
+    if result["current"]:
+        dialog(title + "\n\nYour installed manifest matches this release.")
+        return
+    prompt = (title + "\n\nThe published build differs from your copy in\n" + str(root)
+              + "\n\nSave your work and close all Unreal Editor windows normally. "
+                "Then click OK to install this release and wait for the completion message before reopening. "
+                "Cancel keeps your current copy.")
+    while dialog(prompt, confirm=True):
+        try:
+            editor_closed()
+        except ValueError as exc:
+            dialog(str(exc) + ". The update has not started.")
+            continue
+        main(["--directory", str(root), "--kind", result["kind"], "--channel", result["channel"],
+              "--tag", result["tag"]], confirmed=result)
+        dialog("Installed " + result["tag"] + ". You can reopen the ModKit.")
+        return
+
+
+def main(argv=None, confirmed=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", required=True)
     parser.add_argument("--kind", choices=("BlueprintBinary", "NativeSdk"))
@@ -596,13 +652,17 @@ def main():
     parser.add_argument("--installed-tag")
     parser.add_argument("--cooking-base-archive", type=Path)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="Compare release manifests without installing files")
     mode.add_argument("--rollback", action="store_true")
     mode.add_argument("--recover", action="store_true")
     mode.add_argument("--cooking-base")
     mode.add_argument("--all-cooking-bases", action="store_true")
     mode.add_argument("--list-cooking-bases", action="store_true")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     root = no_links(args.directory)
+    if args.check:
+        print(json.dumps(check_update(root, args.kind, args.channel, args.tag), ensure_ascii=False, indent=2))
+        return
     if args.list_cooking_bases:
         for base in base_catalog(root)["Bases"]:
             receipt = child(root, "Releases/" + base["Release"] + "/cooking-base.json")
@@ -647,6 +707,8 @@ def main():
             else:
                 release = remote_release(channel, args.tag, temp)
                 asset = release_asset(release, kind)
+                if confirmed and compare_release(root, channel, release, asset) != confirmed:
+                    raise ValueError("The installed or published release changed. Check for updates again.")
                 prior = None
                 if (installed and not no_links(root / STATE / "state.json").exists()
                         and sha(installed_path) != asset["release_manifest_sha256"]):
@@ -658,9 +720,17 @@ def main():
                             raise
                         prior = main_origin(installed_path, temp)
                 archive = fetch_archive(release, asset, temp)
-                result = install(root, archive, asset, release["tag"], origin=prior)
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+                result = install(root, archive, asset, release["tag"], origin=prior, before_commit=editor_closed)
+    if not confirmed:
+        print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--editor"] and os.name == "nt":
+        try:
+            editor_update(Path(__file__).absolute().parent)
+        except Exception as error:
+            editor_dialog("ModKit update stopped.\n\n" + str(error))
+            sys.exit(1)
+    else:
+        main()

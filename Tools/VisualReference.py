@@ -45,7 +45,7 @@ def build(root):
 PAGE = r"""<!doctype html>
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:">
 <title>Visual references • KLETKA ModKit</title>
 <style>
 *{box-sizing:border-box}
@@ -65,6 +65,9 @@ code{font:13px/1.45 ui-monospace,monospace;color:#c1d9e7;user-select:all;display
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
 section{padding:16px;border:1px solid #344047;background:#1a2024;border-radius:8px;margin-bottom:10px;min-width:0}
 section h3{margin-top:0}img{background:#101519;max-height:360px;display:block;object-fit:contain;aspect-ratio:1;width:100%}
+canvas{width:100%;display:block;touch-action:none;cursor:grab;background:#101519}canvas:active{cursor:grabbing}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.presets button{padding:5px 10px}
+.comparison{margin-top:10px}.comparison input{margin-top:10px}.comparison img{aspect-ratio:auto}
 .row{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:12px}
 .row button{flex:none}.field{border-top:1px solid #354048;padding-top:8px;margin-top:10px}#status{font-size:13px}
 @media(max-width:720px){body{display:block}aside{height:42dvh}header{padding:10px}main{height:58dvh}h1{font-size:15px}}
@@ -88,23 +91,72 @@ const put=(parent,tag,text="",style="")=>{
 };
 const details=by("details"), list=by("list");
 let current;
+// This view uses public dimensions and mesh-relative socket positions only. Bone-relative sockets need a pose.
+function projectBounds(t,yaw,pitch){
+  const c=Math.cos(yaw),s=Math.sin(yaw),u=Math.cos(pitch),v=Math.sin(pitch);
+  const rotate=([x,y,z])=>[x*c-y*s,(x*s+y*c)*v-z*u,(x*s+y*c)*u+z*v];
+  const points=Array.from({length:8},(_,mask)=>t.origin.map((o,i)=>o+((mask>>i)&1?1:-1)*t.size[i]/2));
+  const sockets=(t.sockets||[]).filter(([,bone])=>!bone).map(([,bone,pos])=>pos);
+  const all=[...points,[0,0,0],...sockets].map(rotate);
+  const low=[0,1].map(i=>Math.min(...all.map(p=>p[i]))),high=[0,1].map(i=>Math.max(...all.map(p=>p[i])));
+  const scale=Math.min(528/Math.max(.001,high[0]-low[0]),272/Math.max(.001,high[1]-low[1]));
+  const screen=([x,y])=>[320+(x-(low[0]+high[0])/2)*scale,164+(y-(low[1]+high[1])/2)*scale];
+  return {corners:all.slice(0,8).map(screen),pivot:screen(all[8]),sockets:all.slice(9).map(screen),scale,rotate};
+}
 function boundsDiagram(grid,t){
   const panel=put(grid,"section");put(panel,"h3","Bounds only · pivot in gold");
-  const canvas=put(panel,"canvas");canvas.width=640;canvas.height=320;canvas.style.width="100%";
-  canvas.setAttribute("aria-label","Top and side views of the bounding box relative to the pivot");
-  const ctx=canvas.getContext("2d");ctx.font="16px system-ui";ctx.textAlign="center";
-  const low=t.origin.map((v,i)=>v-t.size[i]/2),high=t.origin.map((v,i)=>v+t.size[i]/2);
-  const min=low.map(v=>Math.min(0,v)),max=high.map(v=>Math.max(0,v));
-  const scale=232/Math.max(0.01,...max.map((v,i)=>v-min[i]));
-  for(const [x,axis,title] of [[160,1,"Top · X / Y"],[480,2,"Side · X / Z"]]){
-    const px=x-(min[0]+max[0])*scale/2,py=145+(min[axis]+max[axis])*scale/2;
-    ctx.fillStyle="#101519";ctx.fillRect(x-154,0,308,282);
-    ctx.strokeStyle="#86b9c9";ctx.lineWidth=2;
-    ctx.strokeRect(px+low[0]*scale,py-high[axis]*scale,Math.max(1,t.size[0]*scale),Math.max(1,t.size[axis]*scale));
-    ctx.fillStyle="#ffbf61";ctx.beginPath();ctx.arc(px,py,5,0,2*Math.PI);ctx.fill();
-    ctx.fillStyle="#e1edf0";ctx.fillText(title,x,308);
+  const canvas=put(panel,"canvas");canvas.width=640;canvas.height=416;canvas.tabIndex=0;
+  canvas.setAttribute("aria-label","Bounding box and pivot. Drag or use arrow keys to rotate.");
+  const ctx=canvas.getContext("2d"),presets=put(panel,"div","","presets");
+  let yaw=.65,pitch=-.48;
+  function drawBox(){
+    const {corners,pivot,sockets,scale,rotate}=projectBounds(t,yaw,pitch);
+    ctx.clearRect(0,0,640,416);ctx.font="16px system-ui";ctx.textAlign="center";ctx.lineWidth=2;
+    const line=([x,y],[a,b],color)=>{ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke()};
+    const dot=([x,y],r,color)=>{ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fill()};
+    for(let i=0;i<8;i++)for(const bit of [1,2,4])if(!(i&bit))line(corners[i],corners[i|bit],"#86b9c9");
+    for(const pos of sockets)dot(pos,4,"#83e3ab");
+    dot(pivot,6,"#ffbf61");
+    for(const [axis,name,color] of [[[1,0,0],"X","#ff918d"],[[0,1,0],"Y","#83e3ab"],[[0,0,1],"Z","#89bcff"]]){
+      const [x,y]=rotate(axis);if(Math.hypot(x,y)<.1)continue;
+      line([60,357],[60+x*32,357+y*32],color);
+      ctx.fillStyle=color;ctx.fillText(name,60+x*47,362+y*47);
+    }
+    const step=10**Math.floor(Math.log10(150/scale)),unit=[5,2,1].find(v=>v*step*scale<=150)||1;
+    const cm=unit*step,end=603-cm*scale;
+    line([end,374],[603,374],"#c4d2d9");for(const x of [end,603])line([x,369],[x,379],"#c4d2d9");
+    ctx.fillStyle="#e1edf0";ctx.fillText(Number(cm.toPrecision(3))+" cm",(end+603)/2,360);
   }
-  put(panel,"small","Scaled from dimensions. Check the actual shape and surface in game.");
+  for(const [label,a,b] of [["3D",.65,-.48],["Top · XY",0,-Math.PI/2],["Side · XZ",0,0],["End · YZ",-Math.PI/2,0]]){
+    put(presets,"button",label).onclick=()=>{yaw=a;pitch=b;drawBox()};
+  }
+  const turn=(dx,dy)=>{yaw+=dx;pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch+dy));drawBox()};
+  canvas.onpointerdown=e=>{if(e.isPrimary)canvas.setPointerCapture(e.pointerId)};
+  canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))turn(e.movementX*.01,e.movementY*.01)};
+  canvas.onkeydown=e=>{
+    const move={ArrowRight:[.1,0],ArrowLeft:[-.1,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];
+    if(move){e.preventDefault();turn(...move)}
+  };
+  drawBox();
+  put(panel,"small","Drag or use arrow keys to rotate. This box shows scale and pivot only.");
+  if((t.sockets||[]).some(([,bone])=>!bone))put(panel,"small","Green dots mark mesh-relative sockets.");
+  put(panel,"p","In Unreal, open Tools → Atlas: Mod Inspector and search for the copied ID. Open local mesh preview is available for meshes in your editor project.","hint");
+  const comparison=put(panel,"details","","comparison");
+  put(comparison,"summary","Compare a screenshot from your installed game");
+  put(comparison,"small","Choose a local PNG or JPEG. It stays in this view until you change targets.");
+  const input=put(comparison,"input");input.type="file";input.accept="image/png,image/jpeg";
+  input.setAttribute("aria-label","Local game screenshot");
+  const preview=put(comparison,"div");
+  input.onchange=()=>{
+    preview.replaceChildren();
+    const file=input.files[0];if(!file)return;
+    if(!["image/png","image/jpeg"].includes(file.type)){put(preview,"p","Choose a PNG or JPEG.");return}
+    const img=put(preview,"img"),url=URL.createObjectURL(file);
+    img.alt="Local screenshot for comparison";
+    img.onload=()=>URL.revokeObjectURL(url);
+    img.onerror=()=>{URL.revokeObjectURL(url);img.remove();put(preview,"p","Unable to read the selected image.")};
+    img.src=url;
+  };
 }
 function draw(id){
   const t=targets[id]; if(!t)return;

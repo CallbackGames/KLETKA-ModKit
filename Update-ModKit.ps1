@@ -12,6 +12,7 @@ param(
     [switch]$ListCookingBases,
     [string]$EngineRoot,
     [string]$PythonPath,
+    [switch]$Check,
     [switch]$Rollback,
     [switch]$Recover
 )
@@ -43,6 +44,7 @@ $arguments = @('-X', 'utf8', (Join-Path $PSScriptRoot 'modkit_update.py'),
 if ($Kind) { $arguments += @('--kind', $Kind) }
 if ($Channel) { $arguments += @('--channel', $Channel) }
 if ($Tag) { $arguments += @('--tag', $Tag) }
+if ($Check) { $arguments += '--check' }
 if ($InstalledTag) { $arguments += @('--installed-tag', $InstalledTag) }
 if ($CookingBase) { $arguments += @('--cooking-base', $CookingBase) }
 if ($AllCookingBases) { $arguments += '--all-cooking-bases' }

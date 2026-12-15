@@ -15,8 +15,20 @@ The ModKit's package admission report records the validation stage and reason be
 is selected automatically. The same panel is available from <strong>Tools → Create Atlas Content</strong>.
 Choose <strong>Cook &amp; Test</strong> for your Game Feature and select the installed
 KLETKA executable in <strong>Packaged Game</strong>. This path is saved in your editor preferences.</p>
-<ol><li>Choose <strong>Test in Game</strong> to save the feature, use its current verified cook or start a cook,
-then install and launch an isolated test copy. To run a fresh cook explicitly, choose
+<h3>Test in Game</h3>
+<p>Choose <strong>Test Scenario</strong> under <strong>Packaged Game</strong>, then click <strong>Test in Game</strong>
+to save the feature, reuse its verified cook or start a cook, and launch the isolated test copy.</p>
+<ul><li>Start with <strong>Single player</strong>. For an update, choose the previous save scenario and select the earlier
+<code>launch.json</code> in <strong>Previous Launch</strong>. The test uses a copy of the saved games.</li>
+<li>LAN scenarios let you test matching mods, a host-only cosmetic, a missing guest dependency or a late join.
+Create a LAN session on the host. For late join, click <strong>Launch Guest</strong> when the host is ready.
+Join from the guest and inspect <strong>Test Report</strong> after the test.</li></ul>
+<p>After cooking, use <strong>Export Profile</strong> to share the test configuration. To check a shared file,
+select it in <strong>Test Profile</strong> and click <strong>Compare Profile</strong> before launching.
+To verify a tester's files, choose the unpacked package folder under <strong>Packaged Game → Advanced → Tester Download</strong>
+and click <strong>Compare Download</strong>.</p>
+<h3>Manual cook and launch</h3>
+<ol><li>To run a fresh cook explicitly, choose
 <strong>Cook Mod</strong> (<strong>Rebuild Mod</strong> after the first build).
 The tool prefers a delivered base matching the installed game and reports when it must use another.</li>
 <li>Choose <strong>Build Status</strong> for the job result and diagnostic paths.
@@ -32,15 +44,16 @@ DLC cooker. Run <code>python Tools/CookContentMod.py --help</code> for its path 
 <strong>Linux Cooking Base</strong> and choose <strong>Cook Mod</strong> or <strong>Rebuild Mod</strong>.
 The command-line equivalents are <code>--platform Linux --base-release-root Releases --base-release RELEASE_NAME</code>.
 Test this package in a Linux installation. Clear Linux Cooking Base to resume Windows playtests.</p>
-<p>For a cross-platform release, cook each target from the same saved source and version before preparing the store files.
+<p>For a cross-platform release, choose <strong>Cook Windows + Linux</strong> in <strong>Cook &amp; Test</strong>
+to cook each target from the same saved source and version before preparing the store files.
 Each file carries its own payload and the verified receipt hashes of the other targets. If you add a target later, prepare
 and update the earlier store files so their hosts can offer the new build to joining players.</p>
 <p>Testing an add-on that depends on a released mod by ContentId? Under <strong>Packaged Game → Advanced</strong>,
 set <strong>Test Dependency Folder</strong> to its installed or extracted package, or put the packages in
 <code>Saved/AtlasAuthoring/Dependencies</code>. Test in Game checks the version, files and game compatibility before installing.
 Editing assets that reference another mod's assets still requires its authoring files.</p>
-<p>Delivered cooking bases:</p><ul><li><a href="../../Releases/shipping-20261215-cl7124-6737975e-win64/cooking-base.json">shipping-20261215-cl7124-6737975e-win64 (Win64)</a></li>
-<li><a href="../../Releases/shipping-20261215-cl7124-78903b7a-linux/cooking-base.json">shipping-20261215-cl7124-78903b7a-linux (Linux)</a></li></ul>
+<p>Delivered cooking bases:</p><ul><li><a href="../../Releases/shipping-20261215-cl7231-7b245eec-win64/cooking-base.json">shipping-20261215-cl7231-7b245eec-win64 (Win64)</a></li>
+<li><a href="../../Releases/shipping-20261215-cl7231-c46dc246-linux/cooking-base.json">shipping-20261215-cl7231-c46dc246-linux (Linux)</a></li></ul>
 <p>For a dependency-based receipt, the game checks the cook format and the released assets and native
 contracts that the mod uses. A different game build can accept the package when these checks pass.
 An exact-base receipt requires its recorded base. Check <strong>Release Summary</strong> for the receipt

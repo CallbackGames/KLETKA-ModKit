@@ -1,0 +1,31 @@
+{
+  "SchemaVersion": 1,
+  "Release": "shipping-20261215-cl7231-7b245eec-win64",
+  "Engine": "5.8",
+  "Platform": "Win64",
+  "Files": [
+    {
+      "Path": "Windows/AssetRegistry.bin",
+      "Sha256": "9400d735db20910541ad0ed95aa9cdb45b62e8a496bb9c9cc2c88b3e61b8b018"
+    },
+    {
+      "Path": "Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Sha256": "34ba5dbd713e3bc9f137e2a8025486e4f4168b06e34155bb3b9ae5c6fb88443f"
+    },
+    {
+      "Path": "Windows/ModCompatibility.json",
+      "Sha256": "50fbd3cee70ef1b53f188ba685d75291d132285277af64d5e70588390096a26f"
+    },
+    {
+      "Path": "Windows/NativeContracts.json",
+      "Sha256": "976f7ded5dc21de224a5985b8ace860cae74c3574b270806c931da427e786a3e"
+    }
+  ],
+  "GameExecutables": [
+    {
+      "Configuration": "Shipping",
+      "Target": "KLETKA",
+      "Sha256": "7b245eece067a35cd36f951cc083504a51550f536c8e7703f3627f8918c3b6b3"
+    }
+  ]
+}

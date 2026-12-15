@@ -1,0 +1,24 @@
+{
+  "RoguelikeCoreComponents": {
+    "RoBossEncounterComponent": "boss",
+    "RoBossEncounterDefinition": "boss",
+    "RoFamiliarComponent": "pet",
+    "RoPerkCheats": "perk",
+    "RoPerkGrantLibrary": "perk-library",
+    "RoPerkSelectionComponent": "perk"
+  },
+  "RoguelikeCoreContent": {
+    "InventoryFragment_TapeDeckCassette": "tape-fragment",
+    "RoguelikeGameFeatureAction_AddPerkContent": "perk-action",
+    "RoguelikePerkAbilityFragment": "perk-fragment",
+    "RoguelikePerkBlueprintLibrary": "perk-library",
+    "RoguelikePerkCatalog": "perk-subsystem",
+    "RoguelikePerkDefinition": "perk",
+    "RoguelikePerkEligibilityFragment": "perk-fragment",
+    "RoguelikePerkFragment": "perk-fragment",
+    "RoguelikePerkMagnitudeFragment": "perk-fragment",
+    "RoguelikePerkPresentationFragment": "perk-fragment",
+    "RoNoteDataAsset": "note",
+    "RoRadioTrackDataAsset": "tape"
+  }
+}

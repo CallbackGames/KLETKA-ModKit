@@ -1,6 +1,7 @@
 {
   "BuildId": "55116800",
   "Modules": {
+    "AtlasClassIconsEditor": "UnrealEditor-AtlasClassIconsEditor.dll",
     "AtlasContentCuratorSystemEditor": "UnrealEditor-AtlasContentCuratorSystemEditor.dll"
   }
 }

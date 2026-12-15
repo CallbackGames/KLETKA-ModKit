@@ -1,6 +1,6 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.46",
+  "ReleaseVersion": "0.1.0-rc.47",
   "PublicPerkAbilityTags": [
     "Ability.Perk.Acrobat",
     "Ability.Perk.BankRobber",
@@ -40,8 +40,8 @@
   "CookingBases": {
     "Channel": "beta-test",
     "DefaultReleases": [
-      "shipping-20261215-cl7124-6737975e-win64",
-      "shipping-20261215-cl7124-78903b7a-linux"
+      "shipping-20261215-cl7231-7b245eec-win64",
+      "shipping-20261215-cl7231-c46dc246-linux"
     ]
   },
   "PublicApiVersion": "0.8.0",
@@ -1499,6 +1499,7 @@
         "Docs/Examples/CreateReadableNoteExample.py",
         "Docs/Examples/CreateNoteVisualPatch.py",
         "Docs/Examples/CreateItemSurfaceModExample.py",
+        "Resources/AtlasClassIcons.json",
         "Resources/DataAssetIcons/LeFloorBossPrankDataAsset.svg",
         "Resources/DataAssetIcons/LeFloorBossPrankDataAsset.png",
         "Resources/DataAssetIcons/LeFloorCommonPrankDataAsset.svg",
@@ -1712,6 +1713,7 @@
       "DescriptorAuthoringOnly": true,
       "IncludeRoots": [
         "RoguelikeCore.uplugin",
+        "Resources/AtlasClassIcons.json",
         "Source/RoguelikeCoreContent",
         "Source/RoguelikeCoreComponents"
       ],
@@ -1862,6 +1864,7 @@
       "Owner": "Atlas Content Curator System",
       "Disposition": "EditorTool",
       "Modules": [
+        "AtlasClassIconsEditor",
         "AtlasContentCuratorSystemEditor"
       ],
       "NativeSdkModules": [],
@@ -1871,7 +1874,10 @@
       ],
       "IncludeRoots": [
         "AtlasContentCuratorSystem.uplugin",
+        "Source/AtlasClassIconsEditor",
         "Source/AtlasContentCuratorSystemEditor",
+        "Resources/ClassIcons",
+        "Resources/AtlasClassIcons.json",
         "Resources/DataAssetIcons",
         "Config"
       ]

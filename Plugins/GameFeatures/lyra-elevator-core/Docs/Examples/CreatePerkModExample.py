@@ -68,6 +68,9 @@ def draft_addition(plugin_name, name, content_id):
     defaults.set_editor_property("instancing_policy", unreal.GameplayAbilityInstancingPolicy.INSTANCED_PER_ACTOR)
     defaults.set_editor_property("activation_policy", unreal.AtlasAbilityActivationPolicy.ON_SPAWN)
     defaults.set_editor_property("net_execution_policy", unreal.GameplayAbilityNetExecutionPolicy.SERVER_ONLY)
+    # Refresh the Blueprint's post-construction defaults for instances spawned in this editor session.
+    if not editor.compile_blueprint(ability):
+        raise RuntimeError("Could not compile the passive perk with its activation settings.")
 
     factory = unreal.DataAssetFactory()
     factory.set_editor_property("data_asset_class", unreal.RoguelikePerkDefinition)

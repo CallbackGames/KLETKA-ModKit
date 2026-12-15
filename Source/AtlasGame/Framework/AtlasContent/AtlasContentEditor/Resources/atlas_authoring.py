@@ -44,14 +44,25 @@ def operation_journal(project, feature_name, name):
     return project / "Saved/AtlasAuthoring/Operations" / (key + ".json")
 
 
-def install_test_packages(tools, project, job_path, job, dependency_folder=""):
-    roots = [project / dependency_folder] if dependency_folder else []
-    packages = tools["test_packages"](project, job["Package"], dependency_roots=roots, job=job)
+def install_test_packages(tools, job_path, job, packages):
     dependencies = {str(p): tools["digest"](p / "ams_cooked.json") for p in packages[:-1]}
     if (job["Status"] != "cooked" and dependencies == job.get("TestDependencyReceipts", {})
             and (not dependencies or "InstalledDependencyFingerprints" in job)):
         return
+    installed, members, attempt = install_isolated(tools, job_path, packages)
+    member = next(reversed(members))
+    job.update(Status="installed", InstalledRoot=str(installed), InstallAttempt=attempt,
+               TestDependencyReceipts=dependencies, InstalledModRoot=member, InstalledFingerprint=members.pop(member), InstalledDependencyFingerprints=members)
+    job.pop("LastLaunch", None)
+    job.pop("AuthorPlaytest", None)
+    tools["write"](job_path, job)
+
+
+def install_isolated(tools, job_path, packages):
     installed = job_path.parent / ("TestInstall-" + uuid.uuid4().hex)
+    if not packages:
+        installed.mkdir()
+        return installed, {}, ""
     settings = unreal.get_default_object(unreal.AtlasModdingDeveloperSettings)
     previous = unreal.DirectoryPath()
     previous.import_text(prop(settings, "installed_content_root").export_text())
@@ -65,9 +76,7 @@ def install_test_packages(tools, project, job_path, job, dependency_folder=""):
                 raise ValueError(f"Native install failed for {package}: " + (str(prop(result, "messages")) if result else "no result"))
             member = str(prop(result, "installed_mod_root"))
             members[member] = tools["installed_fingerprint"](member)
-        job.update(Status="installed", InstalledRoot=str(installed), InstallAttempt=str(prop(result, "install_attempt_root")),
-                   TestDependencyReceipts=dependencies, InstalledModRoot=member, InstalledFingerprint=members.pop(member), InstalledDependencyFingerprints=members)
-        tools["write"](job_path, job)
+        return installed, members, str(prop(result, "install_attempt_root"))
     finally:
         settings.set_editor_property("installed_content_root", previous)
 
@@ -1150,9 +1159,17 @@ class Authoring:
         providers = enemy_types()
         supported = ("AtlasCosmeticDefinition", "Enemy", "AtlasInventoryItemDefinition",
                      "AtlasGameplayExperienceLaunchDefinition", "World")
-        selected = {a.get_path_name() for a in unreal.EditorUtilityLibrary.get_selected_assets()}
+        selected = {a.get_path_name(): a for a in unreal.EditorUtilityLibrary.get_selected_assets()
+                    if a.get_path_name().startswith(mount) and a != self.feature}
+        if self.request.get("enemy_subject"):
+            selected = {self.request["enemy_subject"]: None}
+        if len(selected) > 1:
+            raise ValueError(f"Select just one asset in {mount} to preview. Selected: " + ", ".join(sorted(selected)))
+        selected_packages = {path.split(".", 1)[0] for path in selected}
         candidates = []
         for row in rows:
+            if selected_packages and str(row.package_name) not in selected_packages:
+                continue
             kind = str(row.asset_class_path.asset_name)
             if kind not in supported and providers and enemy_provider(row.get_class(), providers):
                 kind = "Enemy"
@@ -1160,19 +1177,42 @@ class Authoring:
                 obj = row.get_asset()
                 if obj:
                     candidates.append((kind, obj))
-        if self.request.get("enemy_subject"):
-            selected = {self.request["enemy_subject"]}
         chosen = [entry for entry in candidates if entry[1].get_path_name() in selected]
-        if self.request.get("enemy_subject") and not chosen:
+        if self.request.get("enemy_subject") and (not chosen or chosen[0][0] != "Enemy"):
             raise ValueError("The selected enemy is absent from the active mod.")
+        probe = None
+        if selected:
+            path, asset = next(iter(selected.items()))
+            tool = self.project / "Tools/PreviewSelection.py"
+            if not tool.is_file():
+                tool = self.project / "Scripts/ModKit/PreviewSelection.py"
+            if tool.is_file() and asset:
+                selection = runpy.run_path(str(tool))
+                audio = selection["audition"](unreal, asset)
+                if audio:
+                    self.message(audio, asset)
+                    self.result.update(success=True, summary=audio)
+                    return
+                if not chosen:
+                    probe = selection["preview"](unreal, asset, self.feature)
+        if selected and not chosen:
+            if probe:
+                chosen = [("Selection", asset)]
+            else:
+                message = f"{path} has no individual preview. Run the entire feature without spawning another asset?"
+                if self.request.get("headless"):
+                    raise ValueError(message)
+                if unreal.EditorDialog.show_message("Test in Editor", message, unreal.AppMsgType.YES_NO) != unreal.AppReturnType.YES:
+                    self.result.update(success=True, summary="Preview cancelled. Select a different asset or the feature.")
+                    return
         # A mode's entry world and its launch definition form one scenario.
-        if not chosen:
+        if not selected:
             for kind in ("AtlasGameplayExperienceLaunchDefinition", "AtlasCosmeticDefinition",
                          "Enemy", "AtlasInventoryItemDefinition", "World"):
                 chosen = [entry for entry in candidates if entry[0] == kind]
                 if chosen:
                     break
-        if not selected.intersection(obj.get_path_name() for _, obj in chosen) and len(chosen) > 1 and chosen[0][0] == "AtlasInventoryItemDefinition":
+        if not selected and len(chosen) > 1 and chosen[0][0] == "AtlasInventoryItemDefinition":
             # The item/recipe starter contains both the crafted product and its ingredient.
             products = set()
             for row in rows:
@@ -1239,6 +1279,14 @@ class Authoring:
                 if not pawn:
                     if time.monotonic() - started > 90:
                         raise RuntimeError(f"No possessed player on {map_path} after 90 seconds.")
+                    return
+                if probe:
+                    result = probe(server, pawn)
+                    if result:
+                        unreal.unregister_slate_post_tick_callback(handle)
+                        unreal.log(result)
+                        if not self.request.get("headless"):
+                            unreal.EditorDialog.show_message(subject.get_name(), result, unreal.AppMsgType.OK)
                     return
                 if kind == "AtlasCosmeticDefinition":
                     self.update_preview_rigs(worlds, pawn, rigs, subject)
@@ -1557,7 +1605,7 @@ class Authoring:
                 summary["Steam Workshop"] = "Select the Windows game executable for Workshop metadata."
             self.result.update(success=True, summary="\n".join(f"{k}: {v}" for k, v in summary.items()), release=summary)
             return
-        if operation in ("cook_mod", "test_in_game", "prepare_publish", "publish_mod", "update_release", "select_release"):
+        if operation in ("cook_mod", "cook_desktop", "test_in_game", "prepare_publish", "publish_mod", "update_release", "select_release"):
             if operation == "test_in_game":
                 for entry in unreal.AssetRegistryHelpers.get_asset_registry().get_assets_by_path("/" + name, recursive=True):
                     asset = entry.get_asset()
@@ -1568,6 +1616,13 @@ class Authoring:
                 asset = entry.get_asset()
                 if not asset or self.require("AtlasContentAuthoringOptions").is_asset_dirty(asset):
                     raise ValueError("Save this asset before cooking: " + str(entry.object_path if hasattr(entry, "object_path") else entry.package_name))
+        if operation == "cook_desktop":
+            editor = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.engine_dir()))
+            checks = runpy.run_path(str(self.project / "Tools/PlaytestTools.py"))
+            queue, receipt, state = checks["queue_desktop"](tools, self.project, plugin, editor, executable)
+            self.follow_desktop(queue, receipt, state)
+            self.result.update(success=True, summary="Desktop queue started. Keep the editor open for both targets. Report: " + str(receipt))
+            return
         if operation == "test_in_game":
             previous = tools["current_job"](self.project, plugin, required=False, executable=executable)
             if previous:
@@ -1673,27 +1728,100 @@ class Authoring:
             handle = unreal.register_slate_post_tick_callback(observe_export)
             self.result.update(success=True, summary="Checking files in the background. The export guide will open when ready. Log: " + str(log))
             return
+        checks = runpy.run_path(str(self.project / "Tools/PlaytestTools.py"))
+        if operation == "test_report":
+            result = checks["report"](tools, checks["local_launch"](tools, job_path, job))
+            self.result.update(success=True, summary=result)
+            if not self.request.get("headless"):
+                unreal.EditorDialog.show_message("Test Report", result, unreal.AppMsgType.OK)
+            return
         job = tools["check_ready"](job_path, local_test=True)
-        install_test_packages(tools, self.project, job_path, job, self.request.get("test_dependency_folder", ""))
+        if operation == "launch_guest":
+            launch, processes = checks["launch_guest"](tools, job_path, job, self.request)
+            self.follow_players(tools, checks, job_path, job, processes)
+            self.result.update(success=True, summary=launch["Guest"].get("LanWarning", "") +
+                " Guest launched. Play → Find Sessions → LAN On → Refresh. Join the host, then choose Test Report.")
+            return
+        if operation == "compare_download":
+            folder = self.request.get("tester_download")
+            if not folder:
+                raise ValueError("Select the folder containing the tester's downloaded manifest and receipt.")
+            self.result.update(success=True, summary=checks["verify_download"](tools, job, self.project / folder))
+            return
+        exporting = operation == "export_profile"
+        packages, plan, changes = checks["resolve"](tools, self.project, job, self.request, exporting=exporting)
+        if exporting:
+            path = checks["export_profile"](tools, self.project, plan)
+            self.result.update(success=True, summary="Exported " + str(path) + "\n" + checks["describe"](plan))
+            return
+        if operation == "compare_profile" or changes:
+            summary = checks["describe"](plan) + "\n" + ("\n".join(changes) or "All package pins match.")
+            self.result.update(success=not changes, summary=summary)
+            if not self.request.get("headless"):
+                unreal.EditorDialog.show_message("Compare Profile", summary, unreal.AppMsgType.OK)
+            return
+        if self.request.get("test_profile") and not self.request.get("headless"):
+            if unreal.EditorDialog.show_message("Install this isolated test profile?", checks["describe"](plan),
+                    unreal.AppMsgType.YES_NO) != unreal.AppReturnType.YES:
+                self.result.update(success=True, summary="Profile installation cancelled.")
+                return
+        install_test_packages(tools, job_path, job, packages)
         if operation == "install_mod":
             self.message("Installed an isolated test copy using the native installer. Journal: " + job["InstallAttempt"])
             self.result.update(success=True, summary="Test copy installed. Choose Launch Game and open Mods → Installed." + admission_note, job=job)
             return
-        # Every launch receives a separate user directory; normal saves and content preferences stay outside it.
-        user = job_path.parent / ("Play-" + uuid.uuid4().hex)
-        user.mkdir()
-        command = tools["playtest_command"](job, user)
-        if self.request.get("headless", False):
-            command.extend(["-nullrhi", "-unattended", "-nosound", "-NoSteam"])
-        process = subprocess.Popen(command, cwd=Path(command[0]).parent)
-        launch = dict(Status="launched-unverified", Pid=process.pid, Command=command, UserDir=str(user),
-                      InstalledModRoot=job["InstalledModRoot"], Log=str(user / "game.log"))
-        tools["write"](user / "launch.json", launch)
-        job.update(Status="launched-unverified", LastLaunch=str(user / "launch.json"))
-        job.pop("AuthorPlaytest", None)
-        tools["write"](job_path, job)
-        self.message("Game launched with the isolated mod installation. In Mods, enable the mod if disabled; include it when hosting a local session. Launching alone does not prove activation or gameplay. Log: " + launch["Log"])
-        self.result.update(success=True, summary="Game launched. Open Mods → Installed to inspect the test copy." + admission_note, launch=launch)
+        launch, processes = checks["launch"](tools, job_path, job, self.request, packages, plan,
+            lambda selected: install_isolated(tools, job_path, selected)[0])
+        self.follow_players(tools, checks, job_path, job, processes)
+        guide = "Game launched. Open Mods → Installed to inspect the test copy."
+        if "Guest" in launch:
+            warning = launch.get("LanWarning") or launch["Guest"].get("LanWarning", "")
+            guide = ((warning + " " if warning else "") +
+                "For local tests choose Continue Offline if store login fails. Host → LAN → at least 2 players. " +
+                ("Choose Launch Guest when ready. " if launch["Scenario"] == "LateJoin" else "") +
+                "Guest → Find Sessions → LAN On → Refresh → join the host.")
+        elif "Migration" in launch:
+            guide = "Open the copied save. " + " ".join(launch["Migration"]["Changes"])
+        self.message(guide + " Log: " + launch["Log"])
+        self.result.update(success=True, summary=guide + " Use Test Report for observed events. Launch record: " + job["LastLaunch"] + admission_note, launch=launch)
+
+    def follow_desktop(self, queue, receipt, state):
+        next(queue, None)
+        next_check = 0
+        def watch(_delta):
+            nonlocal next_check
+            if time.monotonic() < next_check:
+                return
+            next_check = time.monotonic() + 2
+            try:
+                next(queue)
+                return
+            except StopIteration:
+                result = "\n".join(f"{platform}: {stage['Status']} {stage.get('Error', '')}" for platform, stage in state["Stages"].items())
+            except Exception as exc:
+                result = str(exc)
+            unreal.unregister_slate_post_tick_callback(handle)
+            unreal.log("Desktop queue: " + result)
+            if not self.request.get("headless"):
+                unreal.EditorDialog.show_message("Desktop queue", result + "\nExisting release selections are retained.\n" + str(receipt), unreal.AppMsgType.OK)
+        handle = unreal.register_slate_post_tick_callback(watch)
+
+    def follow_players(self, tools, checks, job_path, job, processes):
+        next_check = 0
+        def watch(_delta):
+            nonlocal next_check
+            if time.monotonic() < next_check:
+                return
+            next_check = time.monotonic() + 10
+            try:
+                host = checks["local_launch"](tools, job_path, job)
+                checks["report"](tools, host)
+                if any(p.poll() is None for p in processes):
+                    return
+            except Exception as exc:
+                unreal.log_warning("Open Test Report to retry: " + str(exc))
+            unreal.unregister_slate_post_tick_callback(handle)
+        handle = unreal.register_slate_post_tick_callback(watch)
 
     def follow_test_cook(self, tools, plugin, job_path):
         next_check = 0.0
@@ -1742,7 +1870,8 @@ class Authoring:
                 self.measure_shot()
             elif operation in ("capture_setting", "compare_setting"):
                 self.profile_setting(operation == "capture_setting")
-            elif operation in ("export_source", "export_saved", "select_release", "exclude_release", "check_modio_target", "release_summary", "cook_mod", "test_in_game", "cook_status", "install_mod", "launch_mod", "playtest_pass", "playtest_fail", "prepare_publish", "publish_mod", "update_release"):
+            elif operation in ("export_source", "export_saved", "select_release", "exclude_release", "check_modio_target", "release_summary", "cook_mod", "test_in_game", "cook_status", "install_mod", "launch_mod", "playtest_pass", "playtest_fail", "prepare_publish", "publish_mod", "update_release",
+                               "cook_desktop", "test_report", "launch_guest", "compare_profile", "export_profile", "compare_download"):
                 self.packaged()
             elif operation in ("create", "resume", "validate", "play", "preview_mod", "test_enemy_client"):
                 getattr(self, operation)()

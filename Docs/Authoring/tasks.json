@@ -61,7 +61,9 @@
           "Kind": "Component"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateEnemyModExample.py"
+      ]
     },
     {
       "Owner": "AtlasAbilitiesSystem",
@@ -136,7 +138,9 @@
           "Kind": "DataAsset"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreatePerkModExample.py"
+      ]
     },
     {
       "Owner": "AtlasAgentControlSystem",
@@ -192,7 +196,8 @@
       "Workflow": [
         "Create a Rule Set/Naming Convention and choose the relevant asset scope.",
         "Run Validate Assets and follow each diagnostic to its asset. Naming rules complement, rather than replace, semantic owner validation.",
-        "Test one deliberately invalid asset and a corrected asset, including actionable property/asset location."
+        "Test one deliberately invalid asset and a corrected asset, including actionable property/asset location.",
+        "See GetSuggestedNameForAsset in EntityModStarter.py for an import that follows the project naming rules."
       ],
       "Types": [
         {
@@ -206,7 +211,9 @@
           "Kind": "DataAsset"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/EntityModStarter.py"
+      ]
     },
     {
       "Owner": "AtlasContextEffectsSystem",
@@ -274,7 +281,11 @@
         }
       ],
       "Examples": [
-        "Plugins/Gameplay/AtlasCosmeticsSystem/Documentation/Examples/CreateCosmeticsExample.py"
+        "Plugins/Gameplay/AtlasCosmeticsSystem/Documentation/Examples/CreateCosmeticsExample.py",
+        "Plugins/Gameplay/AtlasCosmeticsSystem/Documentation/Examples/CreateCosmeticModExample.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateBodyModExample.py",
+        "Plugins/Gameplay/AtlasCosmeticsSystem/Documentation/Examples/CreateMeshVisualPatch.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateNoteVisualPatch.py"
       ]
     },
     {
@@ -331,7 +342,9 @@
           "Kind": "Component"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "Plugins/Modding/AtlasModdingSystemAuthoring/Examples/FoundationLifecycle/create_sample.py"
+      ]
     },
     {
       "Owner": "AtlasGameplayActorsFramework",
@@ -380,7 +393,9 @@
           "Kind": "Game Feature Action"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateWorldActorModExample.py"
+      ]
     },
     {
       "Owner": "AtlasGameplayExperienceFramework",
@@ -436,7 +451,9 @@
           "Kind": "Component"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateArenaMode.py"
+      ]
     },
     {
       "Owner": "AtlasGameplayMessagesFramework",
@@ -476,7 +493,10 @@
         "Inspect active phases; test parent/child activation, sibling replacement and cancellation before changing the session content set."
       ],
       "Types": [],
-      "Examples": []
+      "Examples": [
+        "Plugins/Framework/AtlasGameplayPhaseFramework/Docs/Examples/CreatePhaseBindingsExample.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/AddQuestCompletionPhase.py"
+      ]
     },
     {
       "Owner": "AtlasInputFramework",
@@ -626,7 +646,10 @@
         }
       ],
       "Examples": [
-        "Plugins/Gameplay/AtlasInventorySystem/Docs/Examples/CreateInventoryModExample.py"
+        "Plugins/Gameplay/AtlasInventorySystem/Docs/Examples/CreateInventoryModExample.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateItemSurfaceModExample.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateShopModExample.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreatePlayableCassetteExample.py"
       ]
     },
     {
@@ -686,7 +709,8 @@
       "Workflow": [
         "Use Content Browser → Atlas → Locomotion to create an Animation, Movement, Navigation Obstacle, Surface or Flight profile.",
         "Assign the chosen profile to its matching component; an animation profile is not a navigation capability profile. Select Character or ordinary-Actor flight deliberately.",
-        "Check a supported route and a blocked route, movement transitions and obstacle changes. Inspect physical collision separately from traversal policy."
+        "Check a supported route and a blocked route, movement transitions and obstacle changes. Inspect physical collision separately from traversal policy.",
+        "See SetGait in EntityModStarter.py for a boss switching to Sprint."
       ],
       "Types": [
         {
@@ -760,7 +784,9 @@
           "Kind": "Component"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/EntityModStarter.py"
+      ]
     },
     {
       "Owner": "AtlasLootSystem",
@@ -801,7 +827,9 @@
           "Kind": "Component"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateResourceModExample.py"
+      ]
     },
     {
       "Owner": "AtlasModdingSystem",
@@ -842,7 +870,9 @@
           "Kind": "Settings"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "Plugins/Modding/AtlasModdingSystemAuthoring/Examples/FoundationLifecycle/create_sample.py"
+      ]
     },
     {
       "Owner": "AtlasModdingSystemAuthoring",
@@ -917,7 +947,9 @@
           "Kind": "Component"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateProgressionModExample.py"
+      ]
     },
     {
       "Owner": "AtlasQuestSystem",
@@ -954,7 +986,9 @@
         }
       ],
       "Examples": [
-        "Tools/CreatePlayground.py"
+        "Tools/CreatePlayground.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateQuestFloorExample.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/AddQuestCompletionPhase.py"
       ]
     },
     {
@@ -992,7 +1026,11 @@
           "Kind": "DataAsset"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "Plugins/Modding/AtlasModdingSystemAuthoring/Examples/FoundationLifecycle/create_sample.py",
+        "Plugins/Framework/AtlasLuaFramework/Docs/Examples/CreateLuaDoorExample.py",
+        "Plugins/Framework/AtlasSaveGameFramework/Docs/SaveContentCompatibility.html"
+      ]
     },
     {
       "Owner": "AtlasSettingsFramework",
@@ -1127,7 +1165,10 @@
           "Kind": "DataAsset"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "Plugins/Modding/AtlasModdingSystemAuthoring/Examples/FoundationLifecycle/create_sample.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateSettingsScreenModExample.py"
+      ]
     },
     {
       "Owner": "AtlasStatisticsSystem",
@@ -1219,7 +1260,9 @@
           "Kind": "Component"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateSubtitleModExample.py"
+      ]
     },
     {
       "Owner": "AtlasSubtitleUI",
@@ -1239,7 +1282,9 @@
           "Kind": "DataAsset"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateSubtitleModExample.py"
+      ]
     },
     {
       "Owner": "AtlasTargetingAssistanceSystem",
@@ -1282,7 +1327,8 @@
       "Workflow": [
         "Create Atlas → Teams → Team Display Asset. Author material/Niagara parameter names exactly as they exist on the target asset.",
         "Add Team Agent to the actor and set team/squad membership on authority. Apply the display asset through the presentation consumer.",
-        "Change membership and verify ally/enemy queries, replication and visuals independently. Missing visual parameters must not change team logic."
+        "Change membership and verify ally/enemy queries, replication and visuals independently. Missing visual parameters must not change team logic.",
+        "See compare_teams in TestEnemyOnClient.py for a check between an enemy and a player on the server."
       ],
       "Types": [
         {
@@ -1301,19 +1347,21 @@
           "Kind": "Component"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/TestEnemyOnClient.py"
+      ]
     },
     {
       "Owner": "AtlasTranslationSystem",
-      "Entry": "Tools → Atlas → Mod Localization; production translation pipeline",
+      "Entry": "Translate your mod with Tools → Mod Localization",
       "Modules": [
         "AtlasTranslationSystem",
         "AtlasTranslationSystemEditor"
       ],
       "Workflow": [
-        "Use Tools → Atlas → Mod Localization for mod translations; the production translation pipeline has separate project configuration.",
-        "Gather source strings, review translations and compile localization resources. Preview external synchronization before publishing it.",
-        "Check localized text, missing translations and rich-text formatting. Perforce integration changes are merged, never copied over dirty workspaces."
+        "Choose Tools → Mod Localization in the Atlas section. Select your mod plugin.",
+        "Gather source strings, review the translations and compile the localization resources.",
+        "Validate the mod and check translated text, missing translations and rich-text formatting in the game."
       ],
       "Types": [
         {
@@ -1371,7 +1419,11 @@
           "Kind": "GameFeatureAction"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "Plugins/Presentation/AtlasUISystem/Documentation/Examples/CreateScreenModExample.py",
+        "Plugins/Presentation/AtlasUISystem/Documentation/Examples/CreateLoadingScreenModExample.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateSettingsScreenModExample.py"
+      ]
     },
     {
       "Owner": "AtlasVariantDataFramework",
@@ -1385,7 +1437,9 @@
         "Test a correct value, missing key and mismatched type; propagate the failure instead of treating it as a valid default."
       ],
       "Types": [],
-      "Examples": []
+      "Examples": [
+        "Plugins/Framework/AtlasLuaFramework/Docs/Examples/CreateLuaDoorExample.py"
+      ]
     },
     {
       "Owner": "AtlasViewpointSystem",
@@ -1447,26 +1501,34 @@
         }
       ],
       "Examples": [
-        "Tools/CreateVehiclePlayground.py"
+        "Tools/CreateVehiclePlayground.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreatePlayerVehicleModExample.py"
       ]
     },
     {
       "Owner": "GastronomCore",
-      "Entry": "Контентная Game Feature",
+      "Entry": "Create a floor for the Gastronom DLC",
       "Modules": [],
       "Workflow": [
-        "Inspect the existing GameFeatureData root and declare its required feature dependencies.",
-        "Add concrete content through the same owner actions used by the game; keep new assets in their owning feature.",
-        "Compile, activate and deactivate in the selected Experience; inspect dependency and asset validation errors."
+        "Open /Game/AtlasExamples/Authoring/DA_GastronomAuthoring in the ModKit for reference. Build the map inside your own Game Feature and use your own art.",
+        "Choose Tools → Execute Python Script and select CreateGastronomExample.py. It creates AtlasGastronomFloor with a supermarket aisle made from Engine shapes. If the example already exists, use Load Existing Mod in the Wizard.",
+        "Open /AtlasGastronomFloor/World/Floors/Regular/ExampleFloor/L_ExampleFloor. Replace the sample geometry. Keep kletka.dlc.gastronom in package.dependencies in ams_manifest.json. Reuse the published DLC tags without declaring them again.",
+        "Inspect Release Summary. Test the floor with a host who has access to Gastronom and verify the missing dependency diagnostic separately."
       ],
       "Types": [],
-      "Examples": []
+      "Examples": [
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateGastronomExample.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/GastronomMannequins.html",
+        "Config/ModKitBundledContent/GastronomCore.json",
+        "Config/Tags/GastronomCoreTags.ini"
+      ]
     },
     {
       "Owner": "RoguelikeCore",
       "Entry": "Perk Definition and its presentation, ability, magnitude and eligibility fragments",
       "Modules": [
-        "RoguelikeCoreContent"
+        "RoguelikeCoreContent",
+        "RoguelikeCoreComponents"
       ],
       "Workflow": [
         "Create a Roguelike Perk Definition using the Data Asset class picker. Add Presentation and Ability fragments, then optional Magnitudes and Eligibility fragments.",
@@ -1479,9 +1541,29 @@
           "Class": "URoguelikePerkDefinition",
           "Module": "RoguelikeCoreContent",
           "Kind": "DataAsset"
+        },
+        {
+          "Class": "URoRadioTrackDataAsset",
+          "Module": "RoguelikeCoreContent",
+          "Kind": "DataAsset"
+        },
+        {
+          "Class": "URoNoteDataAsset",
+          "Module": "RoguelikeCoreContent",
+          "Kind": "DataAsset"
+        },
+        {
+          "Class": "URoBossEncounterComponent",
+          "Module": "RoguelikeCoreComponents",
+          "Kind": "Component"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreatePerkModExample.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateReadableNoteExample.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreatePlayableCassetteExample.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateBossModExample.py"
+      ]
     },
     {
       "Owner": "ElevatorCore",
@@ -1598,20 +1680,31 @@
       ],
       "Examples": [
         "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateFloorModExample.py",
-        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateRespawnPolicyExample.py"
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateRespawnPolicyExample.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateQuestFloorExample.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateArenaMode.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateBiomeSoundtrack.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateRoomSoundtrack.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateCageAddonModExample.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateSelectableCabinSkin.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateCageSkinModExample.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateElevatorUpgrade.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateGastronomExample.py"
       ]
     },
     {
       "Owner": "AtlasContent",
-      "Entry": "Source-композиция content ownership",
+      "Entry": "Add content to an existing Game Feature",
       "Modules": [],
       "Workflow": [
-        "Integrator surface: own product content registration and dependency diagnostics in Source.",
-        "Route each authored capability to its canonical owner registry; avoid product-specific mirror definitions.",
-        "Check missing owner/dependency diagnostics and deterministic activation/removal."
+        "Open Tools → Atlas: Mod Wizard → Load Existing Mod and select the editable plugin.",
+        "Choose Add content to this mod, pick a recipe and give the addition a unique name. Inspect Preview before Create Linked Assets.",
+        "Check Release Summary for dependencies and validate the feature. Test activation and removal in separate sessions."
       ],
       "Types": [],
-      "Examples": []
+      "Examples": [
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CombinedExample.txt"
+      ]
     },
     {
       "Owner": "AtlasSettings",
@@ -1664,7 +1757,9 @@
           "Kind": "DataAsset"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateSettingsScreenModExample.py"
+      ]
     },
     {
       "Owner": "AtlasAI",
@@ -1761,7 +1856,10 @@
         }
       ],
       "Examples": [
-        "Tools/CreatePlayground.py"
+        "Tools/CreatePlayground.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateEnemyModExample.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateBossModExample.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/TestEnemyOnClient.py"
       ]
     },
     {
@@ -1904,7 +2002,9 @@
           "Kind": "DataAsset"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateEquipmentModExample.py"
+      ]
     },
     {
       "Owner": "AtlasEquipment",
@@ -2002,7 +2102,8 @@
         }
       ],
       "Examples": [
-        "Tools/CreatePlayground.py"
+        "Tools/CreatePlayground.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateEquipmentModExample.py"
       ]
     },
     {
@@ -2061,7 +2162,8 @@
         }
       ],
       "Examples": [
-        "Tools/CreatePlayground.py"
+        "Tools/CreatePlayground.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreatePerkModExample.py"
       ]
     },
     {
@@ -2164,7 +2266,9 @@
         }
       ],
       "Examples": [
-        "Tools/CreatePlayground.py"
+        "Tools/CreatePlayground.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateQuestFloorExample.py",
+        "Plugins/Framework/AtlasLuaFramework/Docs/Examples/CreateLuaDoorExample.py"
       ]
     },
     {
@@ -2214,7 +2318,8 @@
         }
       ],
       "Examples": [
-        "Tools/CreatePlayground.py"
+        "Tools/CreatePlayground.py",
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateResourceModExample.py"
       ]
     },
     {
@@ -2235,7 +2340,9 @@
           "Kind": "Component"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateRewardArena.py"
+      ]
     },
     {
       "Owner": "AtlasVehicles",
@@ -2249,7 +2356,9 @@
         "Check control handover, damage, destruction and feature removal in the target game."
       ],
       "Types": [],
-      "Examples": []
+      "Examples": [
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreatePlayerVehicleModExample.py"
+      ]
     },
     {
       "Owner": "AtlasLuaFramework",
@@ -2259,7 +2368,8 @@
         "AtlasLuaFrameworkEditor"
       ],
       "Workflow": [
-        "Create a Lua Script asset and assign it to Lua Behavior on an authored actor or a Game Feature component. Source is cooked inside the asset and covered by the mod artifact hash; no loose script files or DLL loading are required.",
+        "Choose Scripting → Lua behavior (Game Feature) in the Mod Wizard for a new script. Open System/Scripts/DA_LuaBehavior. For a working door, use Tools → Create Atlas Content → Linked Assets → Lua behavior: saved door example in your feature. The recipe runs CreateLuaDoorExample.py.",
+        "Assign your Lua Script asset to Lua Behavior on an authored actor or a Game Feature component. Source is cooked inside the asset and covered by the mod artifact hash; no loose script files or DLL loading are required.",
         "The Lua Behavior recipe creates an editable door from engine geometry. TriggerScript reads Door State into a copied Variant Store, invokes Lua API 2, filters its signal channel and uses Set Door Opened. Both live and restored states update the same panel pose; BeginPlay only projects current state.",
         "Call Run Lua Event explicitly from the owning Blueprint and handle On Signal through existing public gameplay APIs. Gameplay events run on authority by default; Presentation Only is reserved for local visual/audio behavior.",
         "For owner context, explicitly select Lua API 2 and call Run Lua Event with Context using an Atlas Variant Store. The fifth argument is a copied table keyed by gameplay tags. Bind a public floor, phase or device event, read current state immediately, then send updated snapshots. Keep and remove observer handles at teardown. API 1 retains exactly four arguments.",
@@ -2438,18 +2548,60 @@
           "Kind": "DataAsset"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateWorldActorModExample.py",
+        "Plugins/Framework/AtlasGameplayPhaseFramework/Docs/Examples/CreatePhaseBindingsExample.py"
+      ]
     }
   ],
   "CheckedLocalLinks": [
+    "Config/ModKitBundledContent/GastronomCore.json",
+    "Config/Tags/GastronomCoreTags.ini",
     "Docs/Authoring/accolade-catalog.json",
+    "Plugins/Framework/AtlasGameplayPhaseFramework/Docs/Examples/CreatePhaseBindingsExample.py",
     "Plugins/Framework/AtlasLuaFramework/Docs/Examples/CreateLuaDoorExample.py",
+    "Plugins/Framework/AtlasSaveGameFramework/Docs/SaveContentCompatibility.html",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/AddQuestCompletionPhase.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CombinedExample.txt",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateArenaMode.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateBiomeSoundtrack.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateBodyModExample.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateBossModExample.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateCageAddonModExample.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateCageSkinModExample.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateElevatorUpgrade.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateEnemyModExample.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateEquipmentModExample.py",
     "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateFloorModExample.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateGastronomExample.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateItemSurfaceModExample.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateNoteVisualPatch.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreatePerkModExample.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreatePlayableCassetteExample.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreatePlayerVehicleModExample.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateProgressionModExample.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateQuestFloorExample.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateReadableNoteExample.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateResourceModExample.py",
     "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateRespawnPolicyExample.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateRewardArena.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateRoomSoundtrack.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateSelectableCabinSkin.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateSettingsScreenModExample.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateShopModExample.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateSubtitleModExample.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/CreateWorldActorModExample.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/EntityModStarter.py",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/GastronomMannequins.html",
+    "Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/TestEnemyOnClient.py",
+    "Plugins/Gameplay/AtlasCosmeticsSystem/Documentation/Examples/CreateCosmeticModExample.py",
     "Plugins/Gameplay/AtlasCosmeticsSystem/Documentation/Examples/CreateCosmeticsExample.py",
+    "Plugins/Gameplay/AtlasCosmeticsSystem/Documentation/Examples/CreateMeshVisualPatch.py",
     "Plugins/Gameplay/AtlasInventorySystem/Docs/Examples/CreateInventoryModExample.py",
     "Plugins/Modding/AtlasModdingSystemAuthoring/Docs/ModTemplates.html",
     "Plugins/Modding/AtlasModdingSystemAuthoring/Examples/FoundationLifecycle/create_sample.py",
+    "Plugins/Presentation/AtlasUISystem/Documentation/Examples/CreateLoadingScreenModExample.py",
+    "Plugins/Presentation/AtlasUISystem/Documentation/Examples/CreateScreenModExample.py",
     "Tools/CreatePlayground.py",
     "Tools/CreateVehiclePlayground.py"
   ]

@@ -75,6 +75,9 @@ def create_content(recipe, folder, floor):
     defaults = unreal.get_default_object(ability.generated_class())
     defaults.set_editor_property("activation_policy", unreal.AtlasAbilityActivationPolicy.ON_SPAWN)
     defaults.set_editor_property("net_execution_policy", unreal.GameplayAbilityNetExecutionPolicy.SERVER_ONLY)
+    # Instances spawned before the next editor restart must also inherit the on-spawn policy.
+    if not unreal.BlueprintEditorLibrary.compile_blueprint(ability):
+        raise RuntimeError("Could not compile the curse with its activation settings.")
     curse = data("DA_ExampleCurse", unreal.LeFloorCursePrankDataAsset)
     curse.set_editor_property("prank_class", ability.generated_class())
     curse.set_editor_property("display_name", "Example curse")

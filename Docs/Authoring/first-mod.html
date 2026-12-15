@@ -19,7 +19,7 @@ Enable <strong>Show Engine Content</strong> in the picker if needed. Set Scale X
 <li>Open <code>World/Floors/Regular/ExampleFloor/L_ExampleFloor</code>. Select its layout actor and inspect <strong>ExamplePlacement → Default Actor Class</strong>.
 It points to your Blueprint. The floor creates this placement during gameplay.</li>
 <li>Fill in the mod card and version. Open <strong>Release → Cook &amp; Publish...</strong>, select the matching installed KLETKA executable under <strong>Packaged Game</strong>,
-then choose <strong>Cook Mod → Build Status → Install Test Copy → Launch Game</strong>. Enable the mod, include it in the session and visit its example floor. Look for the sphere at the layout anchor.</li>
+then choose <strong>Cook &amp; Test → Test in Game</strong>. Enable the mod, include it in the session and visit its example floor. Look for the sphere at the layout anchor.</li>
 <li>After cooking, open <strong>Store &amp; Export</strong>, choose a store, leave the item ID empty and choose <strong>Publish Privately...</strong>. Open the returned page.
 For your next release save a new version, cook again, enter and confirm that store’s item ID and choose <strong>Update Existing Release...</strong>.</li>
 </ol></section>
@@ -33,8 +33,8 @@ For your next release save a new version, cook again, enter and confirm that sto
 <li>Открой <code>World/Floors/Regular/ExampleFloor/L_ExampleFloor</code>. У актора разметки этажа выбери <strong>ExamplePlacement</strong>.
 В <strong>Default Actor Class</strong> уже задан изменённый Blueprint. Этаж создаёт этот объект во время игры.</li>
 <li>Заполни карточку мода и версию. На вкладке <strong>Release</strong> нажми <strong>Cook &amp; Publish...</strong>.
-В <strong>Packaged Game</strong> укажи установленную KLETKA подходящей версии, нажми <strong>Cook Mod</strong> и проверь <strong>Build Status</strong>.
-После успешного cook нажми <strong>Install Test Copy → Launch Game</strong>. Включи мод в игре и при создании сессии. На тестовом этаже проверь сферу у точки размещения.</li>
+В <strong>Cook &amp; Test → Packaged Game</strong> укажи установленную KLETKA подходящей версии и нажми <strong>Test in Game</strong>.
+Включи мод в игре и при создании сессии. На тестовом этаже проверь сферу у точки размещения.</li>
 <li>После cook открой <strong>Store &amp; Export</strong>, выбери площадку, оставь ID пустым и нажми <strong>Publish Privately...</strong>. Открой страницу из результата.
 При обновлении сохрани новую версию, повтори cook, введи и подтверди ID этой страницы и выбери <strong>Update Existing Release...</strong>. Видимость страницы сохранится.</li>
 </ol></section><p><a href="packaging.html">Package and install</a></p>
@@ -47,9 +47,10 @@ health received by the player. Resistances can change the final amount.</p>
 Save it inside your mod. For a custom skeleton select the joints, then click <b>Generate Fragments</b>.
 Use <b>Preview Generated Fragment</b> to inspect a part. Add <b>Atlas Limb Damage</b> to the enemy
 Blueprint and assign the profile. Damage To Detach is the accumulated health loss for one limb.</p>
-<h2>Replay a floor</h2><p>Create a Floor template, open World/Floors/Regular/ExampleFloor/DA_Floor, choose a seed and run its
-floor preview. Save the result before changing the layout. Repeat with the same seed and compare placement
-identities after reload.</p></section>
+<h2>Check a floor</h2><p>Open DA_Floor in your Floor mod and save both the definition and the map.
+Choose <b>Preview seed</b> and <b>Seed count</b>, then click <b>Test saved map</b>. The test samples navigation
+from the layout origin and checks actors tagged <code>FloorTest.Exit</code>. Without these markers the exit check is skipped.
+Use <b>Replay seed</b> to repeat a failed sample. Procedural layouts and checkpoint recovery need an in-game test.</p></section>
 <section lang="ru"><h2>Изменить урон охранника</h2><p>Создай мод из шаблона Enemy. В
 <b>EntityExample/NPC/GA_ExampleGuardAttack → Apply Combat Damage</b> замени Damage с 10 на 15,
 скомпилируй и сохрани. Дальность и задержка между атаками задаются в созданном определении NPC → Attacks.
@@ -60,8 +61,9 @@ identities after reload.</p></section>
 Кнопка <b>Preview Generated Fragment</b> откроет выбранную часть. Добавь в Blueprint врага компонент
 <b>Atlas Limb Damage</b> и назначь ему профиль. Damage To Detach задаёт, сколько здоровья враг должен
 потерять от попаданий в одну конечность для её отделения.</p>
-<h2>Повторить этаж</h2><p>Создай мод этажа и открой World/Floors/Regular/ExampleFloor/DA_Floor. Задай seed, запусти
-предпросмотр и сохрани результат. После правки запусти тот же seed и сравни идентификаторы
-размещённых объектов после загрузки.</p></section><p><a href="../../Plugins/GameFeatures/lyra-elevator-core/Docs/PublicApiAuthoring.html">Enemy, placement and floor reference</a></p></main>
+<h2>Проверить этаж</h2><p>Открой DA_Floor в моде этажа и сохрани определение и карту.
+Задай <b>Preview seed</b> и <b>Seed count</b>, нажми <b>Test saved map</b>. Тест проверит пути от начала разметки
+до выбранных точек и акторов с тегом <code>FloorTest.Exit</code>. Без таких акторов проверка выходов пропускается.
+Кнопка <b>Replay seed</b> повторит неудачную пробу. Процедурную генерацию и загрузку сохранения проверь в игре.</p></section><p><a href="../../Plugins/GameFeatures/lyra-elevator-core/Docs/PublicApiAuthoring.html">Enemy, placement and floor reference</a></p></main>
 <footer>KLETKA ModKit · BlueprintBinary · API 0.8.0<br>
 Copyright Callback LLP. All Rights Reserved.</footer></body></html>

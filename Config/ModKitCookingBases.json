@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 1,
   "DefaultReleases": [
-    "shipping-20261215-cl7124-6737975e-win64",
-    "shipping-20261215-cl7124-78903b7a-linux"
+    "shipping-20261215-cl7231-7b245eec-win64",
+    "shipping-20261215-cl7231-c46dc246-linux"
   ],
   "Bases": [
     {
@@ -2956,6 +2956,82 @@
           "Path": "Releases/shipping-20261215-cl7124-78903b7a-linux/cooking-base.json",
           "Size": 930,
           "Sha256": "3d49d1d0e662db45de4046299e5fddb5650bbf6442f61a36176234f5c46bcdfc"
+        }
+      ]
+    },
+    {
+      "Release": "shipping-20261215-cl7231-7b245eec-win64",
+      "Platform": "Win64",
+      "GameExecutables": [
+        {
+          "Configuration": "Shipping",
+          "Target": "KLETKA",
+          "Sha256": "7b245eece067a35cd36f951cc083504a51550f536c8e7703f3627f8918c3b6b3"
+        }
+      ],
+      "Files": [
+        {
+          "Path": "Releases/shipping-20261215-cl7231-7b245eec-win64/Windows/AssetRegistry.bin",
+          "Size": 5452320,
+          "Sha256": "9400d735db20910541ad0ed95aa9cdb45b62e8a496bb9c9cc2c88b3e61b8b018"
+        },
+        {
+          "Path": "Releases/shipping-20261215-cl7231-7b245eec-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+          "Size": 14730772,
+          "Sha256": "34ba5dbd713e3bc9f137e2a8025486e4f4168b06e34155bb3b9ae5c6fb88443f"
+        },
+        {
+          "Path": "Releases/shipping-20261215-cl7231-7b245eec-win64/Windows/ModCompatibility.json",
+          "Size": 8393791,
+          "Sha256": "50fbd3cee70ef1b53f188ba685d75291d132285277af64d5e70588390096a26f"
+        },
+        {
+          "Path": "Releases/shipping-20261215-cl7231-7b245eec-win64/Windows/NativeContracts.json",
+          "Size": 7600063,
+          "Sha256": "976f7ded5dc21de224a5985b8ace860cae74c3574b270806c931da427e786a3e"
+        },
+        {
+          "Path": "Releases/shipping-20261215-cl7231-7b245eec-win64/cooking-base.json",
+          "Size": 938,
+          "Sha256": "89e4d2577fba1196f2ced30ba28cf5c78302785d8617f4fbcdcc49aa2f650b25"
+        }
+      ]
+    },
+    {
+      "Release": "shipping-20261215-cl7231-c46dc246-linux",
+      "Platform": "Linux",
+      "GameExecutables": [
+        {
+          "Configuration": "Shipping",
+          "Target": "KLETKA",
+          "Sha256": "c46dc24632dd0e94cd84b812428202996bfabab49a91b18afcd3cee081d4a950"
+        }
+      ],
+      "Files": [
+        {
+          "Path": "Releases/shipping-20261215-cl7231-c46dc246-linux/Linux/AssetRegistry.bin",
+          "Size": 5452320,
+          "Sha256": "0ea7b01ab71abaf3c70003e40602e68a0be6ddc31e46bc1fcfad1773c5345602"
+        },
+        {
+          "Path": "Releases/shipping-20261215-cl7231-c46dc246-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+          "Size": 14730740,
+          "Sha256": "0409693226669c629493012217e148653e0fad217265488a4c9aceff89d9dea6"
+        },
+        {
+          "Path": "Releases/shipping-20261215-cl7231-c46dc246-linux/Linux/ModCompatibility.json",
+          "Size": 8393791,
+          "Sha256": "7f1ca1a1da6d8116433f24b9956f21fd02bb7f762051132e9d8c5a8ce8f189a1"
+        },
+        {
+          "Path": "Releases/shipping-20261215-cl7231-c46dc246-linux/Linux/NativeContracts.json",
+          "Size": 7600063,
+          "Sha256": "78f0d3626601959406e0e3b2a6967cde2259cfb577002d828463874a2b8bc999"
+        },
+        {
+          "Path": "Releases/shipping-20261215-cl7231-c46dc246-linux/cooking-base.json",
+          "Size": 930,
+          "Sha256": "7dff3f63ce0521fecbea5f36a0754b78cf494ff3b84f85728605c15e3e3a8827"
         }
       ]
     },

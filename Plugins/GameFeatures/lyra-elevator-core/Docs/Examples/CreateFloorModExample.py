@@ -5,6 +5,19 @@ Creates an isolated map without switching or saving the current editor world.
 The Wizard and command-line example share the same populate_template recipe.
 Destinations must be new. The starter quest completes immediately; extend its
 Quest Flow in the owner editor before designing a real objective.
+
+Open the saved floor definition and choose Test saved map to check navigation
+in a separate editor process. Set Preview seed and Seed count (1 to 256).
+To test a specific exit, put the actor tag FloorTest.Exit on a marker at its
+walkable approach. Markers are optional, and each tagged exit is checked.
+The map check builds navigation in memory and samples a route from the layout
+origin for each seed. It cannot verify a procedural backend, mode, player
+count or save. Use the Development game for those checks.
+
+Batch example after creating and saving the example plugin:
+UnrealEditor-Cmd.exe <project.uproject> -run=LeFloorSeedTest -Floor=/AtlasFloorExample/World/Floors/Regular/ExampleFloor/DA_Floor.DA_Floor -Seed=29458 -Count=25 -unattended -nullrhi -NoP4
+Reports appear under Saved/ModKitFloorTests/<run id>/report.json.
+Use Replay seed or set -Count=1 and -Seed=<replaySeed> on the same saved map.
 """
 import json
 from pathlib import Path
@@ -263,17 +276,44 @@ def populate_template(plugin_name, content_id, preset="endless", _create_map=Non
             "profile": profile_id.export_text() if profile_id else ""}
 
 
+def _floor_map_issues(report):
+    """Read-only checks on inspection data. Do not equate editor layout with runtime readiness."""
+    issues = []
+    cooked = [entry for entry in report["LayoutOrigins"] if not entry["EditorOnly"]]
+    if len(cooked) != 1:
+        issues.append(f"Expected one cooked Le Floor Layout component. Found {len(cooked)}.")
+    if not any(min(volume["Extent"]) > 0 for volume in report["NavigationBounds"]):
+        issues.append("Add a Nav Mesh Bounds Volume around the playable floor to test navigation.")
+    keys = {}
+    for point in report["PlacementPoints"]:
+        key = point["Id"].strip("{}").replace("-", "").lower()
+        if not key or not key.strip("0"):
+            issues.append(point["Component"] + " has no stable placement key. Recreate this component.")
+        elif key in keys:
+            issues.append(point["Component"] + " shares a placement key with " + keys[key] + ".")
+        else:
+            keys[key] = point["Component"]
+        if point["RegenerateFromSeed"] and point["InitializeOnBeginPlay"]:
+            issues.append(point["Component"] + " must disable Initialize on Begin Play on managed floors.")
+    return issues
+
+
 def inspect_open_floor():
     """Summarize the open floor without changing maps, selecting actors or saving packages."""
     actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors()
     def xyz(v):
         return [v.x, v.y, v.z]
 
-    report = {"LayoutOrigins": [], "NavigationBounds": [], "PlacementPoints": [], "PlayerStarts": []}
+    report = {"LayoutOrigins": [], "NavigationBounds": [], "PlacementPoints": [], "PlayerStarts": [],
+              "ExitMarkers": []}
     for actor in sorted(actors, key=lambda value: value.get_path_name()):
         name = actor.get_path_name()
         for layout in actor.get_components_by_class(unreal.LeFloorLayoutComponent):
-            report["LayoutOrigins"].append({"Actor": name, "Location": xyz(layout.get_world_location())})
+            report["LayoutOrigins"].append({"Actor": name, "Location": xyz(layout.get_world_location()),
+                                            "EditorOnly": actor.get_editor_property("is_editor_only_actor")
+                                            or layout.get_editor_property("is_editor_only")})
+        if actor.actor_has_tag("FloorTest.Exit"):
+            report["ExitMarkers"].append({"Actor": name, "Location": xyz(actor.get_actor_location())})
         if isinstance(actor, unreal.NavMeshBoundsVolume):
             center, extent = actor.get_actor_bounds(False)
             report["NavigationBounds"].append({"Actor": name, "Center": xyz(center), "Extent": xyz(extent)})
@@ -283,7 +323,10 @@ def inspect_open_floor():
             report["PlacementPoints"].append({"Component": point.get_path_name(),
                 "Location": xyz(actor.get_actor_location()), "Id": point.get_editor_property("placement_id").to_string(),
                 "Tags": point.get_editor_property("placement_tags").export_text(),
+                "RegenerateFromSeed": point.get_editor_property("regenerate_from_seed"),
+                "InitializeOnBeginPlay": point.get_editor_property("initialize_on_begin_play"),
                 "BlocksSceneReadiness": point.get_editor_property("blocks_scene_readiness")})
+    report["Issues"] = _floor_map_issues(report)
     return report
 
 

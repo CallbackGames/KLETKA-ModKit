@@ -17,6 +17,11 @@
   "Installed": true,
   "Modules": [
     {
+      "Name": "AtlasClassIconsEditor",
+      "Type": "Editor",
+      "LoadingPhase": "PreDefault"
+    },
+    {
       "Name": "AtlasContentCuratorSystemEditor",
       "Type": "Editor",
       "LoadingPhase": "PostEngineInit"

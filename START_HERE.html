@@ -8,7 +8,12 @@ Follow the walkthrough in English or Russian.</p>
 <p>For other types of mods, see the <a href="Docs/Authoring/recipes.html">Authoring recipes</a> catalogue and the assets each template creates.</p>
 <p><a href="Docs/Authoring/cosmetics.html">Cosmetic mod · Косметический мод</a> — make a wearable model and test it in the wardrobe.</p>
 <h2>Update this installation</h2>
-<p>Close Unreal Editor. Open PowerShell in this folder and run <code>.\Update-ModKit.ps1</code>.
+<p>On Windows choose <strong>Tools → Atlas: Check for ModKit Updates</strong> in Unreal Editor.
+The check compares your edition against its published release channel. Cancel keeps your current copy.
+To install the displayed release, save your work, close all Unreal Editor windows, then click OK in
+the separate updater window. Wait for the result before reopening the project.</p>
+<p>In PowerShell, run <code>.\Update-ModKit.ps1 -Check</code> in this folder to compare versions.
+To install from PowerShell, close Unreal Editor and run <code>.\Update-ModKit.ps1</code>.
 The updater reads your edition and channel from the installation. Keep your mods in their own
 Game Feature folders. If a changed SDK file blocks an update, save your edits separately first.
 Use <code>.\Update-ModKit.ps1 -Recover</code> after an interrupted update or
@@ -45,6 +50,7 @@ After creation, <strong>Open Generated Assets</strong> takes you to the files in
 <li><b>Boss encounter and test floor</b> — pick the boss tiers, edit the arena map and the boss Blueprint, then test the victory objective.</li>
 <li><b>Weapon with fire, reload and player animations</b> — open the item and its equipment definition to edit the magazine, actions and presentation.</li>
 <li><b>Perk and ability</b> — edit the displayed name and effect in the generated perk and ability. The Wizard registers it in the sentence perk pool.</li>
+<li><b>Lua behavior (Game Feature)</b> — edit <code>System/Scripts/DA_LuaBehavior</code>, attach a Lua Behavior component to your actor and call Run Lua Event. The <a href="Docs/Authoring/recipes.html">Authoring recipes</a> page includes a saved door example.</li>
 <li><b>Readable note</b> — open the note definition and write its title and text. Enable random selection to include it in the floor note pool.</li>
 <li><b>Playable cassette</b> — replace the three-tone sample with your recording, set the title and artist, then try the cassette in the elevator tape deck.</li>
 <li><b>Biome soundtrack</b> or <b>Room soundtrack</b> — select the biome or room and replace the example sound with your playlist.</li></ul>
