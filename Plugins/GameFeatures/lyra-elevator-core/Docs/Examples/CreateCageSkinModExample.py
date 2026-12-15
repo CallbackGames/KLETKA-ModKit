@@ -33,8 +33,8 @@ def frame_patches(surface):
     return patches
 
 
-def draft_addition(folder, name):
-    return [visual_recipe()["build_definition"](folder + "/Definitions", "DA_" + name, frame_patches("metal"))]
+def draft_addition(folder, name, preset="metal"):
+    return [visual_recipe()["build_definition"](folder + "/Definitions", "DA_" + name, frame_patches(preset))]
 
 
 def populate_template(plugin_name, content_id, preset="metal"):

@@ -39,8 +39,8 @@ def definition(folder, name, preset):
     return asset
 
 
-def draft_addition(folder, name):
-    return [definition(folder, name, "max_weight")]
+def draft_addition(folder, name, preset="max_weight"):
+    return [definition(folder, name, preset)]
 
 
 def populate_template(plugin_name, content_id, preset="max_weight"):

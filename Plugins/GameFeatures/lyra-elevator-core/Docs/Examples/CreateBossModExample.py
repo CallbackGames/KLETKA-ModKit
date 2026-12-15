@@ -13,12 +13,12 @@ def plan_addition(plugin_name, name):
     return owner().entity_plan(plugin_name, name, "Boss")
 
 
-def draft_addition(plugin_name, name, content_id):
-    return owner().draft_entity(plugin_name, content_id, "Boss", name=name)
+def draft_addition(plugin_name, name, content_id, preset=None):
+    return owner().draft_entity(plugin_name, content_id, "Boss", preset=preset, name=name)
 
 
-def addition_actions(feature, assets, content_id):
-    return owner().entity_actions(feature, assets, content_id, "Boss")
+def addition_actions(feature, assets, content_id, preset="all_boss_tiers"):
+    return owner().entity_actions(feature, assets, content_id, "Boss", preset)
 
 
 def populate_template(plugin_name, content_id, preset="all_boss_tiers"):

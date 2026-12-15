@@ -152,5 +152,5 @@ def author_damage_curse(ability, effect, graph_class):
     g.value(apply, "Level", "1.0")
     end = g.call("/Script/GameplayAbilities.GameplayAbility:K2_EndAbility")
     g.link(loop, "Completed", end, "execute")
-    g.graph.add_comment_node("Server-only instantaneous curse: 10 damage through the pawn's canonical health GAS attribute. Iterate player states once, skip unpossessed/no-ASC players, and end after the loop. No ticking effect or restore replay.", unreal.Vector2D(-40, -110), unreal.Vector2D(1800, 100))
+    g.graph.add_comment_node("Server-only instantaneous curse: 10 damage through the pawn's canonical health GAS attribute. Iterate player states once, skip players without a pawn or ability system component, and end after the loop. No ticking effect or restore replay.", unreal.Vector2D(-40, -110), unreal.Vector2D(1800, 100))
     g.compile()

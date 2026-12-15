@@ -235,8 +235,8 @@ def floor_action(feature, assets, targets, entry_id):
     return action
 
 
-def addition_actions(feature, assets, content_id):
-    return [floor_action(feature, assets, placement("all_regular"), content_id + ".floor")]
+def addition_actions(feature, assets, content_id, preset="all_regular"):
+    return [floor_action(feature, assets, placement(preset), content_id + ".floor")]
 
 
 def populate_template(plugin_name, content_id, preset="endless", _create_map=None):

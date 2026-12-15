@@ -13,8 +13,8 @@ def plan_addition(plugin_name, name):
     return owner().entity_plan(plugin_name, name, "Enemy")
 
 
-def draft_addition(plugin_name, name, content_id):
-    return owner().draft_entity(plugin_name, content_id, "Enemy", name=name)
+def draft_addition(plugin_name, name, content_id, preset=None):
+    return owner().draft_entity(plugin_name, content_id, "Enemy", preset=preset, name=name)
 
 
 def addition_actions(feature, assets, content_id):

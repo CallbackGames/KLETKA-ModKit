@@ -134,12 +134,21 @@ def addition_recipes():
                 label = f"{recipe['Label']} ({owner.stem})"
                 if label in recipes:
                     raise ValueError(f"Duplicate addition {label} in {owner}")
+                if recipe.get("StarterPresetGroup"):
+                    recipe = dict(recipe, StarterPresets=provider["StarterPresetGroups"][recipe["StarterPresetGroup"]])
                 recipes[label] = owner, recipe
     return recipes
 
 
-def addition_recipe(label):
-    choice = addition_recipes().get(label)
+def addition_recipe(label, template_id=""):
+    recipes = addition_recipes()
+    if template_id:
+        matches = [value for value in recipes.values() if value[1]["Id"].casefold() == template_id.casefold()]
+        if len(matches) != 1:
+            raise ValueError(f"Missing or ambiguous content template {template_id}. Check enabled plugins.")
+        choice = matches[0]
+    else:
+        choice = recipes.get(label)  # Requests from earlier tools use the owner-qualified label.
     if not choice:
         raise ValueError("Choose a content addition from an enabled template provider.")
     provider, template = choice
@@ -147,6 +156,17 @@ def addition_recipe(label):
     if not script.is_relative_to(provider.parent.resolve()) or script.suffix != ".py" or not script.is_file():
         raise ValueError(f"Missing addition recipe in {provider.stem}: {template['Recipe']}")
     return provider, template, runpy.run_path(str(script))
+
+
+def preset_args(template, preset, callback):
+    # Old requests and interrupted saves retain their recipe's original defaults.
+    if not preset:
+        return {}
+    choices = [p if isinstance(p, str) else p["Id"] for p in template.get("StarterPresets", [])]
+    if preset not in choices:
+        raise ValueError(f"Unknown preset {preset} for {template['Id']}. Choose a current preset.")
+    import inspect
+    return {"preset": preset} if "preset" in inspect.signature(callback).parameters else {}
 
 
 def enemy_types():
@@ -226,7 +246,9 @@ def refresh_workflow(form):
     try:
         state = inspect_workflow(project, feature.get_path_name(), prop(form, "name"),
                                  prop(prop(form, "game_executable"), "file_path"), prop(prop(form, "linux_cooking_base"), "file_path")) if feature else {}
-        form.set_editor_property("available_additions", sorted(addition_recipes()))
+        recipes = addition_recipes()
+        form.set_editor_property("available_additions", sorted(recipes))
+        state["addition_ids"] = [recipes[label][1]["Id"] for label in sorted(recipes)]
         if feature:
             providers = enemy_types()
             mount = "/" + feature.get_path_name().split("/")[1]
@@ -293,7 +315,16 @@ class Authoring:
         if self.recipe == "OwnerAddition":
             if not self.feature:
                 raise ValueError("Select the existing Game Feature that will receive this content.")
-            provider, template, self.owner = addition_recipe(r.get("addition", ""))
+            provider, template, self.owner = addition_recipe(r.get("addition", ""), r.get("addition_id", ""))
+            self.template_id = template["Id"]
+            self.preset = r.get("addition_preset", "")
+            self.draft_args = preset_args(template, self.preset, self.owner["draft_addition"])
+            if self.preset:
+                if not self.draft_args and not ("addition_actions" in self.owner and
+                                                preset_args(template, self.preset, self.owner["addition_actions"])):
+                    raise ValueError(f"{template['Label']} cannot apply this preset to existing mods.")
+                self.message("Preset: " + next(p if isinstance(p, str) else p["Label"]
+                             for p in template["StarterPresets"] if (p if isinstance(p, str) else p["Id"]) == self.preset))
             addition = template["AddToExisting"]
             self.gameplay_addition = template.get("BaseTemplate") not in ("CosmeticPack", "UIExtension")
             self.addition_action = addition.get("Action")
@@ -310,7 +341,8 @@ class Authoring:
                     if not target.is_relative_to(root / "SourceArt") or target.exists():
                         raise ValueError("Destination exists or is outside SourceArt: " + source)
                     self.message("Will create " + source)
-                self.message("Will register " + addition["Registers"] + " in " + self.result["feature"])
+                registration = template["Label"] if self.preset else addition["Registers"]
+                self.message("Will register " + registration + " in " + self.result["feature"])
             else:
                 folders[self.recipe] = addition["Folder"] + "/" + self.name
                 self.names = [asset.format(name=self.name) for asset in addition["Assets"]]
@@ -542,10 +574,11 @@ class Authoring:
                 actions.append(action)
         if "owner_links" in self.journal:
             links = self.journal["owner_links"]
-            _, template, owner = addition_recipe(links["label"])
+            _, template, owner = addition_recipe(links["label"], links["id"])
             if template["Id"] != links["id"]:
                 raise ValueError("Template provider changed since creation. Select the original provider before Resume Save.")
-            actions.extend(owner["addition_actions"](self.feature, self.assets, links["namespace"]))
+            arguments = preset_args(template, links.get("preset", ""), owner["addition_actions"])
+            actions.extend(owner["addition_actions"](self.feature, self.assets, links["namespace"], **arguments))
         self.feature.set_editor_property("actions", actions)
         entries = [entry.copy() for entry in prop(self.feature, "primary_asset_types_to_scan")]
         for scan in self.journal["scans"]:
@@ -673,9 +706,9 @@ class Authoring:
         self.write_journal()
         if self.recipe == "OwnerAddition":
             if self.addition_plan:
-                created = self.owner["draft_addition"](self.feature_name, self.name, self.namespace)
+                created = self.owner["draft_addition"](self.feature_name, self.name, self.namespace, **self.draft_args)
             else:
-                created = self.owner["draft_addition"](self.folder, self.name)
+                created = self.owner["draft_addition"](self.folder, self.name, **self.draft_args)
             for asset in created:
                 self.remember(asset)
             expected = [self.folder + "/" + name for name in self.names]
@@ -697,8 +730,8 @@ class Authoring:
                 for index, asset_type, *base in self.addition_plan.get("scans", []):
                     self.add_scan(asset_type, self.require(base[0] if base else asset_type), [self.assets[index]])
                 if "addition_actions" in self.owner:
-                    label = self.request["addition"]
-                    self.journal["owner_links"] = dict(label=label, id=addition_recipes()[label][1]["Id"], namespace=self.namespace)
+                    self.journal["owner_links"] = dict(label=self.request.get("addition", ""), id=self.template_id,
+                                                       preset=self.preset, namespace=self.namespace)
         elif self.recipe == "ItemRecipe":
             created = unreal.AtlasInventoryModAuthoringLibrary.create_inventory_mod_example(
                 self.folder, unreal.Name(self.namespace), self.source, self.station)

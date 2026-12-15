@@ -1,9 +1,9 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.45",
+  "ReleaseVersion": "0.1.0-rc.46",
   "PublicApiVersion": "0.8.0",
-  "ManifestSha256": "bc0ddbd96c8071963ef9e11db7a11eca77df16de046e0ead5847f82353003493",
-  "SymbolCount": 17555,
+  "ManifestSha256": "aa457b7c9a764aa893a0e5fb689d100405d5bf41d467698ee85e50a1778cda8a",
+  "SymbolCount": 17557,
   "Symbols": [
     {
       "Plugin": "AtlasAbilitiesSystem",
@@ -150295,6 +150295,24 @@
       "Owner": "Atlas Inventory System",
       "Disposition": "PublicGameplay",
       "Kind": "Property",
+      "Name": "EnchantmentLabel",
+      "File": "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Items/Descriptions/AtlasItemStatDescriptionRow.h",
+      "Line": 28,
+      "NativeExport": false,
+      "NativeExportAssessment": "LexicalHeuristicNotCppAccessOrLinkage",
+      "NativeSdkHeaderSelected": true,
+      "BlueprintExposure": [
+        "BlueprintReadOnly"
+      ],
+      "Metadata": "EditAnywhere, BlueprintReadOnly, Category=\"Crafting\"",
+      "ReviewStatus": "GeneratedDefault"
+    },
+    {
+      "Plugin": "AtlasInventorySystem",
+      "Module": "AtlasInventorySystemRuntime",
+      "Owner": "Atlas Inventory System",
+      "Disposition": "PublicGameplay",
+      "Kind": "Property",
       "Name": "Endpoints",
       "File": "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Persistence/AtlasInventoryDurabilityProvider.h",
       "Line": 60,
@@ -292530,7 +292548,7 @@
       "NativeExportAssessment": "LexicalHeuristicNotCppAccessOrLinkage",
       "NativeSdkHeaderSelected": true,
       "BlueprintExposure": [],
-      "Metadata": "meta=(DisplayName=\"Add Elevator Upgrade or Skin\", AtlasGameFeatureActionCategory=\"World\")",
+      "Metadata": "meta=(AtlasUnusedActionPriority, DisplayName=\"Add Elevator Upgrade or Skin\", AtlasGameFeatureActionCategory=\"World\")",
       "ReviewStatus": "GeneratedDefault"
     },
     {
@@ -302314,6 +302332,24 @@
       "Owner": "KLETKA optional Dungeon Architect floor adapter",
       "Disposition": "PublicProductContent",
       "Kind": "Property",
+      "Name": "bConnectAdjacentOpenings",
+      "File": "Plugins/Product/ElevatorCoreDungeonArchitect/Source/ElevatorCoreDungeonArchitect/Floor/Generation/LeDungeonArchitectFloorGenerationConfig.h",
+      "Line": 60,
+      "NativeExport": false,
+      "NativeExportAssessment": "LexicalHeuristicNotCppAccessOrLinkage",
+      "NativeSdkHeaderSelected": true,
+      "BlueprintExposure": [
+        "BlueprintReadOnly"
+      ],
+      "Metadata": "EditAnywhere, BlueprintReadOnly, Category = \"Dungeon Architect\"",
+      "ReviewStatus": "GeneratedDefault"
+    },
+    {
+      "Plugin": "ElevatorCoreDungeonArchitect",
+      "Module": "ElevatorCoreDungeonArchitect",
+      "Owner": "KLETKA optional Dungeon Architect floor adapter",
+      "Disposition": "PublicProductContent",
+      "Kind": "Property",
       "Name": "bDungeonInitialChunksLoaded",
       "File": "Plugins/Product/ElevatorCoreDungeonArchitect/Source/ElevatorCoreDungeonArchitect/Floor/Generation/LeDungeonArchitectFloorGenerationBackend.h",
       "Line": 114,
@@ -302352,7 +302388,7 @@
       "Kind": "Property",
       "Name": "CabinClearance",
       "File": "Plugins/Product/ElevatorCoreDungeonArchitect/Source/ElevatorCoreDungeonArchitect/Floor/Generation/LeDungeonArchitectFloorGenerationConfig.h",
-      "Line": 60,
+      "Line": 65,
       "NativeExport": false,
       "NativeExportAssessment": "LexicalHeuristicNotCppAccessOrLinkage",
       "NativeSdkHeaderSelected": true,
@@ -302546,7 +302582,7 @@
       "Kind": "Property",
       "Name": "GenerationByPlayerCount",
       "File": "Plugins/Product/ElevatorCoreDungeonArchitect/Source/ElevatorCoreDungeonArchitect/Floor/Generation/LeDungeonArchitectFloorGenerationConfig.h",
-      "Line": 64,
+      "Line": 69,
       "NativeExport": false,
       "NativeExportAssessment": "LexicalHeuristicNotCppAccessOrLinkage",
       "NativeSdkHeaderSelected": true,

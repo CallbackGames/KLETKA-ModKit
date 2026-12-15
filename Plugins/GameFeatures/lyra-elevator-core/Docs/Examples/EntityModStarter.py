@@ -310,7 +310,7 @@ def entity_plan(plugin_name, name, kind):
     return dict(assets=paths, inventory=[6] if kind == "Boss" else [])
 
 
-def entity_actions(feature, assets, content_id, kind):
+def entity_actions(feature, assets, content_id, kind, preset=None):
     if kind == "Enemy":
         action = unreal.new_object(unreal.LeGameFeatureAction_AddEnemyContent, outer=feature)
         entry = unreal.LeEnemyArchetypeContribution()
@@ -318,7 +318,7 @@ def entity_actions(feature, assets, content_id, kind):
         action.set_editor_property("entries", [entry])
         return [action]
     floor = floor_template()
-    placement = floor.placement("all_boss_tiers" if kind == "Boss" else "endless")
+    placement = floor.placement((preset or "all_boss_tiers") if kind == "Boss" else "endless")
     return [floor.floor_action(feature, assets[-6:], placement, content_id + ".floor")]
 
 
