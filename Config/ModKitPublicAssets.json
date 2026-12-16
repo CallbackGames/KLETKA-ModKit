@@ -2799,6 +2799,36 @@
       "Source": "Build/ModKit/CookingBase/shipping-20261215-cl7231-c46dc246-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
       "Destination": "Releases/shipping-20261215-cl7231-c46dc246-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
       "Description": "Verified Linux Shipping cooking base for KLETKA CL 7231."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261216-cl7275-dafd7990-win64/cooking-base.json",
+      "Destination": "Releases/shipping-20261216-cl7275-dafd7990-win64/cooking-base.json",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 7275."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261216-cl7275-dafd7990-win64/Windows/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261216-cl7275-dafd7990-win64/Windows/AssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 7275."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261216-cl7275-dafd7990-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261216-cl7275-dafd7990-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 7275."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261216-cl7275-a8e2d269-linux/cooking-base.json",
+      "Destination": "Releases/shipping-20261216-cl7275-a8e2d269-linux/cooking-base.json",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 7275."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261216-cl7275-a8e2d269-linux/Linux/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261216-cl7275-a8e2d269-linux/Linux/AssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 7275."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261216-cl7275-a8e2d269-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261216-cl7275-a8e2d269-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 7275."
     }
   ]
 }

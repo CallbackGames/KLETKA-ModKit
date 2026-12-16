@@ -557,63 +557,63 @@
   "CookingBases": [
     {
       "SchemaVersion": 1,
-      "Release": "shipping-20261215-cl7231-7b245eec-win64",
-      "Engine": "5.8",
-      "Platform": "Win64",
-      "Files": [
-        {
-          "Path": "Windows/AssetRegistry.bin",
-          "Sha256": "9400d735db20910541ad0ed95aa9cdb45b62e8a496bb9c9cc2c88b3e61b8b018"
-        },
-        {
-          "Path": "Windows/Metadata/DevelopmentAssetRegistry.bin",
-          "Sha256": "34ba5dbd713e3bc9f137e2a8025486e4f4168b06e34155bb3b9ae5c6fb88443f"
-        },
-        {
-          "Path": "Windows/ModCompatibility.json",
-          "Sha256": "50fbd3cee70ef1b53f188ba685d75291d132285277af64d5e70588390096a26f"
-        },
-        {
-          "Path": "Windows/NativeContracts.json",
-          "Sha256": "976f7ded5dc21de224a5985b8ace860cae74c3574b270806c931da427e786a3e"
-        }
-      ],
-      "GameExecutables": [
-        {
-          "Configuration": "Shipping",
-          "Target": "KLETKA",
-          "Sha256": "7b245eece067a35cd36f951cc083504a51550f536c8e7703f3627f8918c3b6b3"
-        }
-      ]
-    },
-    {
-      "SchemaVersion": 1,
-      "Release": "shipping-20261215-cl7231-c46dc246-linux",
+      "Release": "shipping-20261216-cl7275-a8e2d269-linux",
       "Engine": "5.8",
       "Platform": "Linux",
       "Files": [
         {
           "Path": "Linux/AssetRegistry.bin",
-          "Sha256": "0ea7b01ab71abaf3c70003e40602e68a0be6ddc31e46bc1fcfad1773c5345602"
+          "Sha256": "5127f3f454f96c000f72ee3526496cf3e7bf601caba61e4ae74a5aeebab13f61"
         },
         {
           "Path": "Linux/Metadata/DevelopmentAssetRegistry.bin",
-          "Sha256": "0409693226669c629493012217e148653e0fad217265488a4c9aceff89d9dea6"
+          "Sha256": "4219c97e99798e24445f5de17514103cdd3dd0baca8ce038d9662c65149dcde1"
         },
         {
           "Path": "Linux/ModCompatibility.json",
-          "Sha256": "7f1ca1a1da6d8116433f24b9956f21fd02bb7f762051132e9d8c5a8ce8f189a1"
+          "Sha256": "ba25779d653f8a2fbef16452f59ae307dd08fdd61a16becff76cba6f085d1040"
         },
         {
           "Path": "Linux/NativeContracts.json",
-          "Sha256": "78f0d3626601959406e0e3b2a6967cde2259cfb577002d828463874a2b8bc999"
+          "Sha256": "a26dd5bd741d2a059784d42f6f1f330e7ff934e96047000f45acb1aac0e40ca9"
         }
       ],
       "GameExecutables": [
         {
           "Configuration": "Shipping",
           "Target": "KLETKA",
-          "Sha256": "c46dc24632dd0e94cd84b812428202996bfabab49a91b18afcd3cee081d4a950"
+          "Sha256": "a8e2d2692eea07f31260428783e99f6eb60dc4dc8b2f621a3f2c23ed6791b8e6"
+        }
+      ]
+    },
+    {
+      "SchemaVersion": 1,
+      "Release": "shipping-20261216-cl7275-dafd7990-win64",
+      "Engine": "5.8",
+      "Platform": "Win64",
+      "Files": [
+        {
+          "Path": "Windows/AssetRegistry.bin",
+          "Sha256": "d2c775a7ace633a0d83f278da24b3c5b1e3a5893d7d5a7d4c0b9f2877a6791a1"
+        },
+        {
+          "Path": "Windows/Metadata/DevelopmentAssetRegistry.bin",
+          "Sha256": "f547d42a67b15f3cd3fea8d08f92e9707e3017fb69b9148c71aad0bee8b4b0f0"
+        },
+        {
+          "Path": "Windows/ModCompatibility.json",
+          "Sha256": "1e3e11d2b540ffc9f54c8c659c40c1852e71309cf312106102764c9589425162"
+        },
+        {
+          "Path": "Windows/NativeContracts.json",
+          "Sha256": "0d730c23312fca756c296e75f3d0414ebd88fe57ac195b868e802907ad921ab5"
+        }
+      ],
+      "GameExecutables": [
+        {
+          "Configuration": "Shipping",
+          "Target": "KLETKA",
+          "Sha256": "dafd79902603139dbcb48614199fdfc5889465e7ccc61515b6be739be92f05aa"
         }
       ]
     }
@@ -672,8 +672,8 @@
     "Plugins/Modding/AtlasModdingSystem/Docs/Examples/ams_manifest.example.json",
     "Plugins/Presentation/AtlasUISystem/Documentation/Examples/CreateLoadingScreenModExample.py",
     "Plugins/Presentation/AtlasUISystem/Documentation/Examples/CreateScreenModExample.py",
-    "Releases/shipping-20261215-cl7231-7b245eec-win64/cooking-base.json",
-    "Releases/shipping-20261215-cl7231-c46dc246-linux/cooking-base.json",
+    "Releases/shipping-20261216-cl7275-a8e2d269-linux/cooking-base.json",
+    "Releases/shipping-20261216-cl7275-dafd7990-win64/cooking-base.json",
     "START_HERE.html",
     "Tools/CookContentMod.py",
     "Tools/VisualReference.py"

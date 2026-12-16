@@ -3968,6 +3968,9 @@ Mesh	/GastronomCore/World/Environment/Props/FlagGarland/Visuals/StaticMeshes/SM_
 Mesh	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_Bottle_Full.SM_Bottle_Full
 Mesh	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Frame.SM_HermoMarket_Frame
 Mesh	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Main.SM_HermoMarket_Main
+Mesh	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Twin_L.SM_HermoMarket_Twin_L
+Mesh	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Twin_Latch.SM_HermoMarket_Twin_Latch
+Mesh	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Twin_R.SM_HermoMarket_Twin_R
 Mesh	/GastronomCore/World/Environment/Shops/ArcadeMachine/Visuals/StaticMeshes/SM_AradeMachine.SM_AradeMachine
 Mesh	/GastronomCore/World/Environment/Shops/ArcadeMachine/Visuals/StaticMeshes/SM_Magistral.SM_Magistral
 Mesh	/GastronomCore/World/Environment/Shops/ArcadeMachine/Visuals/StaticMeshes/SM_Polet.SM_Polet
@@ -8218,8 +8221,19 @@ Slot	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_
 Slot	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Main.SM_HermoMarket_Main	MI_Hermodoor_Body_00	/ElevatorCore/World/Environment/Doors/Hermodoors/Hermodoor_00/Visuals/Materials/MI_Hermodoor_Body_00.MI_Hermodoor_Body_00
 Slot	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Main.SM_HermoMarket_Main	MI_Hermodoor_Body_01_001	/ElevatorCore/World/Environment/Doors/Hermodoors/Hermodoor_00/Visuals/Materials/MI_Hermodoor_Body_00.MI_Hermodoor_Body_00
 Slot	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Main.SM_HermoMarket_Main	MI_Hermodoor_Body_01_1	/ElevatorCore/World/Environment/Doors/Hermodoors/Hermodoor_00/Visuals/Materials/MI_Hermodoor_Body_00.MI_Hermodoor_Body_00
-Slot	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Main.SM_HermoMarket_Main	MI_Hermodoor_Body_01_2	/Game/Materials/Surfaces/M_rustmetal.M_rustmetal
+Slot	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Main.SM_HermoMarket_Main	MI_Hermodoor_Body_01_2	/Game/Materials/Surfaces/MI_Fridge_Door.MI_Fridge_Door
 Slot	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Main.SM_HermoMarket_Main	M_ProtoTools_Wall_003	/ElevatorCore/World/Environment/Doors/Hermodoors/Hermodoor_00/Visuals/Materials/MI_Hermodoor_Body_00.MI_Hermodoor_Body_00
+Slot	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Twin_L.SM_HermoMarket_Twin_L	MI_Hermodoor_Body_00	/ElevatorCore/World/Environment/Doors/Hermodoors/Hermodoor_00/Visuals/Materials/MI_Hermodoor_Body_00.MI_Hermodoor_Body_00
+Slot	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Twin_L.SM_HermoMarket_Twin_L	MI_Hermodoor_Body_01_001	/ElevatorCore/World/Environment/Doors/Hermodoors/Hermodoor_00/Visuals/Materials/MI_Hermodoor_Body_00.MI_Hermodoor_Body_00
+Slot	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Twin_L.SM_HermoMarket_Twin_L	MI_Hermodoor_Body_01_1	/ElevatorCore/World/Environment/Doors/Hermodoors/Hermodoor_00/Visuals/Materials/MI_Hermodoor_Body_00.MI_Hermodoor_Body_00
+Slot	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Twin_L.SM_HermoMarket_Twin_L	MI_Hermodoor_Body_01_2	/Game/Materials/Surfaces/MI_Fridge_Door.MI_Fridge_Door
+Slot	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Twin_L.SM_HermoMarket_Twin_L	M_ProtoTools_Wall_003	/ElevatorCore/World/Environment/Doors/Hermodoors/Hermodoor_00/Visuals/Materials/MI_Hermodoor_Body_00.MI_Hermodoor_Body_00
+Slot	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Twin_Latch.SM_HermoMarket_Twin_Latch	M_rustmetal	/Game/Materials/Surfaces/MI_Fridge_Door.MI_Fridge_Door
+Slot	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Twin_R.SM_HermoMarket_Twin_R	MI_Hermodoor_Body_00	/ElevatorCore/World/Environment/Doors/Hermodoors/Hermodoor_00/Visuals/Materials/MI_Hermodoor_Body_00.MI_Hermodoor_Body_00
+Slot	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Twin_R.SM_HermoMarket_Twin_R	MI_Hermodoor_Body_01_001	/ElevatorCore/World/Environment/Doors/Hermodoors/Hermodoor_00/Visuals/Materials/MI_Hermodoor_Body_00.MI_Hermodoor_Body_00
+Slot	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Twin_R.SM_HermoMarket_Twin_R	MI_Hermodoor_Body_01_1	/ElevatorCore/World/Environment/Doors/Hermodoors/Hermodoor_00/Visuals/Materials/MI_Hermodoor_Body_00.MI_Hermodoor_Body_00
+Slot	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Twin_R.SM_HermoMarket_Twin_R	MI_Hermodoor_Body_01_2	/Game/Materials/Surfaces/MI_Fridge_Door.MI_Fridge_Door
+Slot	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Twin_R.SM_HermoMarket_Twin_R	M_ProtoTools_Wall_003	/ElevatorCore/World/Environment/Doors/Hermodoors/Hermodoor_00/Visuals/Materials/MI_Hermodoor_Body_00.MI_Hermodoor_Body_00
 Slot	/GastronomCore/World/Environment/Shops/ArcadeMachine/Visuals/StaticMeshes/SM_AradeMachine.SM_AradeMachine	MI_ArcadeScreenSniper	/GastronomCore/World/Environment/Shops/ArcadeMachine/Visuals/Materials/MI_ArcadeScreenSniper.MI_ArcadeScreenSniper
 Slot	/GastronomCore/World/Environment/Shops/ArcadeMachine/Visuals/StaticMeshes/SM_AradeMachine.SM_AradeMachine	MI_Arcade_Sniper_SM_ArcadeMachine	/GastronomCore/World/Environment/Shops/ArcadeMachine/Visuals/Materials/MI_ArcadeSniper.MI_ArcadeSniper
 Slot	/GastronomCore/World/Environment/Shops/ArcadeMachine/Visuals/StaticMeshes/SM_Magistral.SM_Magistral	Cabinet	/GastronomCore/World/Environment/Shops/ArcadeMachine/Visuals/Materials/MI_ArcadeMagistral.MI_ArcadeMagistral
@@ -10774,6 +10788,9 @@ TargetKind	/GastronomCore/World/Environment/Props/FlagGarland/Visuals/StaticMesh
 TargetKind	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_Bottle_Full.SM_Bottle_Full	StaticMesh
 TargetKind	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Frame.SM_HermoMarket_Frame	StaticMesh
 TargetKind	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Main.SM_HermoMarket_Main	StaticMesh
+TargetKind	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Twin_L.SM_HermoMarket_Twin_L	StaticMesh
+TargetKind	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Twin_Latch.SM_HermoMarket_Twin_Latch	StaticMesh
+TargetKind	/GastronomCore/World/Environment/Props/Visuals/StaticMeshes/SM_HermoMarket_Twin_R.SM_HermoMarket_Twin_R	StaticMesh
 TargetKind	/GastronomCore/World/Environment/Shops/ArcadeMachine/Visuals/StaticMeshes/SM_AradeMachine.SM_AradeMachine	StaticMesh
 TargetKind	/GastronomCore/World/Environment/Shops/ArcadeMachine/Visuals/StaticMeshes/SM_Magistral.SM_Magistral	StaticMesh
 TargetKind	/GastronomCore/World/Environment/Shops/ArcadeMachine/Visuals/StaticMeshes/SM_Polet.SM_Polet	StaticMesh
