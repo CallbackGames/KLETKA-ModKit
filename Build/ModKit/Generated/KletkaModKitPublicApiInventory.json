@@ -1,9 +1,9 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.49",
+  "ReleaseVersion": "0.1.0-rc.50",
   "PublicApiVersion": "0.8.0",
-  "ManifestSha256": "d25fed35b8db3da7bdf910eba8d2eb3f52935e56ffec1facab77b39eb35d667a",
-  "SymbolCount": 17574,
+  "ManifestSha256": "8aa66ec24b3c567ed9251553d6aac6c1bfe25ffd6f735a06d21d0766bcffd9e6",
+  "SymbolCount": 17575,
   "Symbols": [
     {
       "Plugin": "AtlasAbilitiesSystem",
@@ -95057,7 +95057,7 @@
       "Kind": "NativeType",
       "Name": "FAtlasResolvedDomainSnapshotRegistry",
       "File": "Plugins/Framework/AtlasGameFeaturesFramework/Source/AtlasGameFeaturesFrameworkRuntime/ResolvedDomains/AtlasResolvedDomainSnapshotRegistry.h",
-      "Line": 66,
+      "Line": 71,
       "NativeExport": true,
       "NativeExportAssessment": "LexicalHeuristicNotCppAccessOrLinkage",
       "NativeSdkHeaderSelected": true,
@@ -95465,6 +95465,22 @@
         "BlueprintReadWrite"
       ],
       "Metadata": "EditAnywhere, BlueprintReadWrite, Category = \"Atlas Modding System|Resolved Domains\", meta = (ClampMin = \"1\"",
+      "ReviewStatus": "GeneratedDefault"
+    },
+    {
+      "Plugin": "AtlasGameFeaturesFramework",
+      "Module": "AtlasGameFeaturesFrameworkRuntime",
+      "Owner": "Atlas Game Features Framework",
+      "Disposition": "PublicFramework",
+      "Kind": "Property",
+      "Name": "SessionContractHash",
+      "File": "Plugins/Framework/AtlasGameFeaturesFramework/Source/AtlasGameFeaturesFrameworkRuntime/ResolvedDomains/AtlasResolvedDomainSnapshotRegistry.h",
+      "Line": 52,
+      "NativeExport": false,
+      "NativeExportAssessment": "LexicalHeuristicNotCppAccessOrLinkage",
+      "NativeSdkHeaderSelected": true,
+      "BlueprintExposure": [],
+      "Metadata": "",
       "ReviewStatus": "GeneratedDefault"
     },
     {
