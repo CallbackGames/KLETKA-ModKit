@@ -1,0 +1,13 @@
+Translate one display name
+
+Setup
+
+Give a mod item a localizable display name. Open Tools > Mod Localization in Atlas and select the mod plugin.
+
+Try it
+
+Gather the text, edit the translation for a second culture and compile the localization. Cook and test with each language selected.
+
+Expected result
+
+The name changes with the language. The item ID and asset path stay the same. If it stays in the source language, check the selected plugin and culture.

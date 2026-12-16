@@ -1,0 +1,13 @@
+Compare two difficulty profiles
+
+Setup
+
+Create one Difficulty Schema with a numeric parameter and an allowed range from 1 to 3. Create two Difficulty Profiles using that schema, with values 1 and 2.
+
+Try it
+
+Register the schema and profiles through Add Difficulty Content. In a test session, inspect the resolved value on the Difficulty State component for each profile.
+
+Expected result
+
+The selected profile supplies the expected value. Check that the host and guest see the same effective setting.

@@ -14,6 +14,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
 import uuid
@@ -592,6 +593,17 @@ def install_bases(root, archive, selection=None):
         return result
 
 
+def earlier_release(installed, published):
+    """Compare KLETKA versions numerically, including e.g. rc.9 vs rc.10."""
+    def version(label):
+        match = re.fullmatch(r"([0-9]{1,9})\.([0-9]{1,9})\.([0-9]{1,9})(?:-rc\.([0-9]{1,9}))?", str(label))
+        if match:
+            a, b, c, rc = match.groups()
+            return int(a), int(b), int(c), rc is None, int(rc or 0)
+    local, remote = version(installed), version(published)
+    return local is not None and remote is not None and remote < local
+
+
 def compare_release(root, channel, release, asset):
     installed = child(root, MANIFEST)
     if not installed.is_file():
@@ -599,8 +611,10 @@ def compare_release(root, channel, release, asset):
     if no_links(root / STATE / "pending.json").exists():
         raise ValueError("Interrupted update. Close Unreal Editor and run Update-ModKit.ps1 -Recover.")
     digest = sha(installed)
-    return {"kind": asset["kind"], "channel": channel, "tag": release["tag"],
-            "installed_version": read(installed).get("ReleaseVersion", "unknown"),
+    local = read(installed).get("ReleaseVersion", "unknown")
+    return {"installed_newer": earlier_release(local, asset["release_version"]),
+            "kind": asset["kind"], "channel": channel, "tag": release["tag"],
+            "installed_version": local,
             "published_version": asset["release_version"], "archive_sha256": asset["sha256"],
             "installed_sha256": digest, "published_sha256": asset["release_manifest_sha256"],
             "current": digest == asset["release_manifest_sha256"]}
@@ -626,6 +640,9 @@ def editor_update(root, dialog=editor_dialog):
     title = "{kind}   /   {channel}\nInstalled  {installed_version}\nPublished  {published_version}   ({tag})".format(**result)
     if result["current"]:
         dialog(title + "\n\nYour installed manifest matches this release.")
+        return
+    if result["installed_newer"]:
+        dialog(title + "\n\nYour copy is newer than the latest published archive. Keep your current installation.")
         return
     prompt = (title + "\n\nThe published build differs from your copy in\n" + str(root)
               + "\n\nSave your work and close all Unreal Editor windows normally. "
@@ -709,14 +726,21 @@ def main(argv=None, confirmed=None):
                 asset = release_asset(release, kind)
                 if confirmed and compare_release(root, channel, release, asset) != confirmed:
                     raise ValueError("The installed or published release changed. Check for updates again.")
+                if not args.tag and earlier_release(installed.get("ReleaseVersion"), asset.get("release_version")):
+                    raise ValueError("Your installed SDK is newer than the published archive. "
+                                     "To install an older release intentionally, specify its exact -Tag.")
                 prior = None
                 if (installed and not no_links(root / STATE / "state.json").exists()
                         and sha(installed_path) != asset["release_manifest_sha256"]):
                     try:
                         source = original()
                         prior = source["tag"], release_asset(source, kind)
-                    except UnknownInventory:
-                        if previous or kind != "BlueprintBinary":
+                    except (UnknownInventory, urllib.error.HTTPError) as exc:
+                        # main may carry a planned tag before its release exists. Only adopt
+                        # the installation if its exact manifest bytes occur on official main.
+                        if isinstance(exc, urllib.error.HTTPError) and (exc.code != 404 or not previous):
+                            raise
+                        if args.installed_tag or kind != "BlueprintBinary":
                             raise
                         prior = main_origin(installed_path, temp)
                 archive = fetch_archive(release, asset, temp)

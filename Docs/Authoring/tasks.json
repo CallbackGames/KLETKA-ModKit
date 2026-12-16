@@ -165,7 +165,9 @@
           "Kind": "Component"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "References/AtlasAgentControlSystem.txt"
+      ]
     },
     {
       "Owner": "AtlasAssetManagementFramework",
@@ -185,7 +187,9 @@
           "Kind": "Settings"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "References/AtlasAssetManagementFramework.txt"
+      ]
     },
     {
       "Owner": "AtlasContentCuratorSystem",
@@ -239,7 +243,9 @@
           "Kind": "Component"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "References/AtlasContextEffectsSystem.txt"
+      ]
     },
     {
       "Owner": "AtlasCosmeticsSystem",
@@ -322,7 +328,9 @@
           "Kind": "DataAsset"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "References/AtlasDifficultySystem.txt"
+      ]
     },
     {
       "Owner": "AtlasGameFeaturesFramework",
@@ -479,7 +487,9 @@
           "Kind": "Component"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "References/AtlasGameplayMessagesFramework.txt"
+      ]
     },
     {
       "Owner": "AtlasGameplayPhaseFramework",
@@ -531,7 +541,9 @@
           "Kind": "DataAsset"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "References/AtlasInputFramework.txt"
+      ]
     },
     {
       "Owner": "AtlasInventorySystem",
@@ -697,7 +709,9 @@
           "Kind": "DataAsset"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "References/AtlasJournalSystem.txt"
+      ]
     },
     {
       "Owner": "AtlasLocomotionSystem",
@@ -921,7 +935,9 @@
           "Kind": "Component"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "References/AtlasPlayerCameraSystem.txt"
+      ]
     },
     {
       "Owner": "AtlasProgressionSystem",
@@ -1315,7 +1331,9 @@
           "Kind": "DataAsset"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "References/AtlasTargetingAssistanceSystem.txt"
+      ]
     },
     {
       "Owner": "AtlasTeamSystem",
@@ -1370,7 +1388,9 @@
           "Kind": "Settings"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "References/AtlasTranslationSystem.txt"
+      ]
     },
     {
       "Owner": "AtlasUISystem",
@@ -1453,7 +1473,9 @@
         "Switch camera/view target and verify owner and remote-observer visibility separately."
       ],
       "Types": [],
-      "Examples": []
+      "Examples": [
+        "References/AtlasViewpointSystem.txt"
+      ]
     },
     {
       "Owner": "AtlasWorldIndicatorSystem",
@@ -1479,7 +1501,9 @@
           "Kind": "DataAsset"
         }
       ],
-      "Examples": []
+      "Examples": [
+        "References/AtlasWorldIndicatorSystem.txt"
+      ]
     },
     {
       "Owner": "AtlasVehicleSystem",
@@ -2602,6 +2626,18 @@
     "Plugins/Modding/AtlasModdingSystemAuthoring/Examples/FoundationLifecycle/create_sample.py",
     "Plugins/Presentation/AtlasUISystem/Documentation/Examples/CreateLoadingScreenModExample.py",
     "Plugins/Presentation/AtlasUISystem/Documentation/Examples/CreateScreenModExample.py",
+    "References/AtlasAgentControlSystem.txt",
+    "References/AtlasAssetManagementFramework.txt",
+    "References/AtlasContextEffectsSystem.txt",
+    "References/AtlasDifficultySystem.txt",
+    "References/AtlasGameplayMessagesFramework.txt",
+    "References/AtlasInputFramework.txt",
+    "References/AtlasJournalSystem.txt",
+    "References/AtlasPlayerCameraSystem.txt",
+    "References/AtlasTargetingAssistanceSystem.txt",
+    "References/AtlasTranslationSystem.txt",
+    "References/AtlasViewpointSystem.txt",
+    "References/AtlasWorldIndicatorSystem.txt",
     "Tools/CreatePlayground.py",
     "Tools/CreateVehiclePlayground.py"
   ]

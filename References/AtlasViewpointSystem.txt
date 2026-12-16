@@ -1,0 +1,13 @@
+Hide a prop for its wearer
+
+Setup
+
+Use the local player view context to decide whether to show an attached prop. Hide it in the local first-person view and keep it visible to another observer.
+
+Try it
+
+Test as the wearer and a remote observer, then switch the observer to spectate and back. Refresh visibility when the observed subject changes.
+
+Expected result
+
+The prop follows each observer’s view. Changing one view never changes the replicated equipment state.

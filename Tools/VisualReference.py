@@ -29,7 +29,7 @@ def read_catalog(catalog, references):
         raise ValueError("Incomplete visual references. Restore this SDK from its original archive.")
     for key, entry in info["targets"].items():
         entry.update(kind=kinds[key], slots=slots.get(key, []))
-    return {"targets": info["targets"], "materials": materials}
+    return {"targets": info["targets"], "materials": materials, "catalog": info["catalog"]}
 
 
 def build(root):
@@ -74,14 +74,18 @@ canvas{width:100%;display:block;touch-action:none;cursor:grab;background:#101519
 </style>
 <aside><header><h1>KLETKA · Visual references</h1>
 <input id="search" type="search" aria-label="Search" placeholder="Mesh, path, slot, parameter, socket…">
-<select id="type" aria-label="Filter"><option value="">All targets</option><option>StaticMesh</option><option>SkeletalMesh</option><option value="view">With wireframe</option><option value="uv">With UV template</option><option value="bounds">Bounds only</option><option value="dlc">Gastronom DLC</option></select>
+<select id="type" aria-label="Filter"><option value="">All targets</option><option>StaticMesh</option><option>SkeletalMesh</option><option value="view">With wireframe</option><option value="uv">With UV template</option><option value="cards">Game silhouettes</option><option value="bounds">Bounds only</option><option value="dlc">Gastronom DLC</option></select>
+<details><summary>Load game silhouettes</summary>
+<small>Choose KLETKA/Plugins/GameFeatures/lyra-elevator-core/Resources/ModVisuals/MeshSilhouettes.json from the installed game. Older builds may only support bounds. The file stays local.</small>
+<input type="file" id="gallery" aria-label="Game silhouette file" accept=".json">
+<small id="feedback" role="status"></small></details>
 <div id="status" role="status"></div></header><nav id="list" aria-label="Visual targets"></nav></aside>
 <main><article id="details"></article></main>
 <script type="application/json" id="catalog">@CATALOG@</script>
 <script>
 "use strict";
 const by=id=>document.getElementById(id);
-const {targets,materials}=JSON.parse(by("catalog").textContent);
+const {targets,materials,catalog}=JSON.parse(by("catalog").textContent);
 by("catalog").remove();
 const meshName=id=>id.slice(id.lastIndexOf(".")+1);
 const searchable=Object.entries(targets).map(([id,t])=>[id,t,[id,t.skeleton,t.sockets,t.slots,
@@ -158,6 +162,33 @@ function boundsDiagram(grid,t){
     img.src=url;
   };
 }
+function readMasks(data,catalog,targets){
+  if(data?.schema!==1||data.catalog!==catalog||!data.masks||Array.isArray(data.masks))
+    throw Error("Choose a silhouette file matching this ModKit version.");
+  const keys=Object.keys(targets).filter(key=>!targets[key].view);
+  if(keys.length!==Object.keys(data.masks).length)throw Error("Incomplete silhouette file.");
+  const masks=new Map();
+  for(const key of keys){
+    const value=data.masks[key];
+    if(typeof value!=="string"||value.length!==1536||!/^[A-Za-z0-9+/]+$/.test(value))
+      throw Error("Invalid silhouette for "+key);
+    masks.set(key,atob(value));
+  }
+  return masks;
+}
+let masks=new Map();
+by("gallery").onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{
+    if(file.size>16777216)throw Error("Choose MeshSilhouettes.json under 16 MB.");
+    const parsed=readMasks(JSON.parse(await file.text()),catalog,targets);
+    if(e.target.files[0]!==file)return;
+    masks=parsed;
+    by("feedback").textContent=masks.size+" local silhouettes loaded.";
+    if(by("type").value==="bounds")by("type").value="cards";
+    refresh();
+  }catch(error){by("feedback").textContent=error.message}
+};
 function draw(id){
   const t=targets[id]; if(!t)return;
   current=id;details.replaceChildren();details.parentElement.scrollTop=0;
@@ -174,8 +205,17 @@ function draw(id){
   put(box,"strong","Bounds (X × Y × Z)    "+t.size.join(" × ")+" cm");
   put(box,"div","Center relative to pivot    "+t.origin.join(", ")+" cm","hint");
   if(t.skeleton){put(box,"div","Skeleton","field");put(box,"code",t.skeleton)}
-  if(t.notice)put(details,"p",t.notice,"hint");
+  if(t.notice&&!masks.has(id))put(details,"p",t.notice,"hint");
   const grid=put(details,"div","","grid");
+  if(masks.has(id)){
+    const card=put(grid,"section");put(card,"h3","Game silhouette");
+    const canvas=put(card,"canvas");canvas.width=canvas.height=96;
+    canvas.setAttribute("aria-label","Silhouette of "+meshName(id));
+    const ctx=canvas.getContext("2d"),bits=masks.get(id);
+    ctx.fillStyle="#ffbf61";
+    for(let i=0;i<96*96;i++)if(bits.charCodeAt(i>>3)&(1<<(i&7)))ctx.fillRect(i%96,Math.floor(i/96),1,1);
+    put(card,"small","For identification only. Use the bounds for measurements.");
+  }
   if(!t.view)boundsDiagram(grid,t);
   for(const [key,label] of [["view","Wireframe"],["uv","UV 0 · 1024 px"]]){
     if(!t[key])continue;
@@ -209,7 +249,7 @@ function draw(id){
 function refresh(){
   const q=by("search").value.trim().toLowerCase(), type=by("type").value;
   const filtered=searchable.filter(([id,t,index])=>(!type||t.kind===type||(type==="uv"&&t.uv)||
-    (type==="view"&&t.view)||(type==="bounds"&&!t.view)||
+    (type==="view"&&t.view)||(type==="cards"&&masks.has(id))||(type==="bounds"&&!t.view&&!masks.has(id))||
     (type==="dlc"&&id.startsWith("/GastronomCore/")))&&(!q||index.includes(q)));
   by("status").textContent=filtered.length+" / "+searchable.length+" targets";
   list.replaceChildren();list.scrollTop=0;
@@ -220,7 +260,7 @@ function refresh(){
     item.onclick=()=>{draw(id);history.replaceState(null,"","#"+encodeURIComponent(id))};
   }
   list.append(fragment);
-  if(!filtered.length){details.replaceChildren();put(details,"h2","No matching targets");return}
+  if(!filtered.length){details.replaceChildren();put(details,"h2",type==="cards"&&!masks.size?"Load game silhouettes from your installation":"No matching targets");return}
   const choice=filtered.find(([id])=>id===current)||filtered[0];
   draw(choice[0]);by("row"+choice[0]).scrollIntoView({block:"center"});
 }

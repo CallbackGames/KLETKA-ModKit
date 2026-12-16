@@ -1,0 +1,13 @@
+Give a panel its own shortcut
+
+Setup
+
+Create an Enhanced Input Action for the panel. In Input Config map it to a supported semantic tag. Activate the input surface only while the panel is open.
+
+Try it
+
+Bind one keyboard key and one gamepad button. Open the panel, trigger each once, then close and repeat.
+
+Expected result
+
+Each press triggers one action inside the panel. The panel stops consuming input after it closes.

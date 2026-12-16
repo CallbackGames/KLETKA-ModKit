@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.47",
+  "ReleaseVersion": "0.1.0-rc.48",
   "PublicApiVersion": "0.8.0",
-  "ManifestSha256": "d829dbadc8719751c83e7692558026fba93e3f1979949e9785e41f55f0d8c7c0",
+  "ManifestSha256": "451b14e1d16cc1cbd93b4b0a9f1b50b19fef6e7f75fb2720616e8ac255ed1d69",
   "SymbolCount": 17571,
   "Symbols": [
     {

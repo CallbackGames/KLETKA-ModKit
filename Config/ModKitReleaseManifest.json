@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.47",
+  "ReleaseVersion": "0.1.0-rc.48",
   "Channel": "beta-test",
-  "Tag": null,
+  "Tag": "kletka-beta-test-27426329",
   "AllCookingBases": false,
   "PublicApiVersion": "0.8.0",
   "DistributionKind": "BlueprintBinary",
@@ -10,7 +10,7 @@
     "MajorMinor": "5.8",
     "Root": "K:/Programs/UE_5.8"
   },
-  "SourceManifestSha256": "d829dbadc8719751c83e7692558026fba93e3f1979949e9785e41f55f0d8c7c0",
+  "SourceManifestSha256": "451b14e1d16cc1cbd93b4b0a9f1b50b19fef6e7f75fb2720616e8ac255ed1d69",
   "ProjectDescriptorPolicy": {
     "Default": {
       "FileVersion": 3,
@@ -443,9 +443,9 @@
       "ElevatorCoreDungeonArchitect"
     ]
   },
-  "LatestSubmittedKletkaChange": 7231,
+  "LatestSubmittedKletkaChange": 7232,
   "RequireCleanSource": false,
-  "FileCount": 908,
+  "FileCount": 920,
   "Files": [
     {
       "Path": "Binaries/Win64/KLETKA_ModKitEditor.target",
@@ -555,12 +555,12 @@
     {
       "Path": "Build/ModKit/Generated/KletkaModKitPublicApiInventory.json",
       "Size": 12769277,
-      "Sha256": "6be9d085cfdac3a109129e71b92addd43d7d4b72f4b2ba497e8cfbef74825a24"
+      "Sha256": "09a3b3a06e73471b43ac95a3566155672102cd938ed0876994b8538a4e9b3c1e"
     },
     {
       "Path": "Build/ModKit/Generated/ModKitSourceInputs.json",
-      "Size": 763926,
-      "Sha256": "3888c3a28c8f40ec8a25476664f4187f0acfbc8d895f77c496f672090dcf0062"
+      "Size": 765591,
+      "Sha256": "4d6c1cacae9559612720fb4658bbd40bfcfce03e2419dbb49389a5755a5e86e8"
     },
     {
       "Path": "Config/AtlasSaveHostCatalog.ini",
@@ -614,13 +614,13 @@
     },
     {
       "Path": "Config/ModKitDistribution.json",
-      "Size": 106265,
-      "Sha256": "d829dbadc8719751c83e7692558026fba93e3f1979949e9785e41f55f0d8c7c0"
+      "Size": 106244,
+      "Sha256": "451b14e1d16cc1cbd93b4b0a9f1b50b19fef6e7f75fb2720616e8ac255ed1d69"
     },
     {
       "Path": "Config/ModKitPublicAssets.json",
-      "Size": 166319,
-      "Sha256": "00915d9c6936175b21c163784b4f41d3d1a62dcbeba44f5b11b8402857a67001"
+      "Size": 168871,
+      "Sha256": "70f7014128e30db88821ea10a98536dfe8be7a773f86b53ee5d0543fa57fa3d7"
     },
     {
       "Path": "Config/ModKitPublishing.json",
@@ -1149,8 +1149,8 @@
     },
     {
       "Path": "Docs/Authoring/index.html",
-      "Size": 93297,
-      "Sha256": "0bec48b6fb941d5f5f3dbff639390480ff57cb3bc3a80bdbb9b10ce85bf2adc0"
+      "Size": 94959,
+      "Sha256": "d0b6dd5d00ca1121990754503188def44ebfa0170c04711991ab4269253adbdb"
     },
     {
       "Path": "Docs/Authoring/modules.html",
@@ -1179,8 +1179,8 @@
     },
     {
       "Path": "Docs/Authoring/tasks.json",
-      "Size": 109162,
-      "Sha256": "6ba592b460979473668374b058699b9907ef43172a512d3b1b7488284038a8f4"
+      "Size": 110440,
+      "Sha256": "d96a6a5355778657a4859a5eb971cd97e92ecc98d2dd31d616f84892f631966c"
     },
     {
       "Path": "Docs/CageAndRespawn.txt",
@@ -1214,8 +1214,8 @@
     },
     {
       "Path": "modkit_update.py",
-      "Size": 35728,
-      "Sha256": "da2350ee12c391226d3fad3ba384dc5229a9b59b232b6a8a1607fae55adc19c2"
+      "Size": 37237,
+      "Sha256": "84ce90aef5ed5991109b50621cdb0b28de522ea94248d274ad9c0a24a494833e"
     },
     {
       "Path": "Plugins/EditorTools/AtlasContentCuratorSystem/AtlasContentCuratorSystem.uplugin",
@@ -1264,13 +1264,13 @@
     },
     {
       "Path": "Plugins/EditorTools/AtlasContentCuratorSystem/Resources/ClassIcons/Icons16.png",
-      "Size": 97495,
-      "Sha256": "6bdd92d39cb77e92bf70c65b9c94f9380505998a8e8ebc3e2cdac264f8dd2107"
+      "Size": 97772,
+      "Sha256": "582e533f27a18b1427b390ddf6de64d0b146c54bf4642feb60728703e2ccac32"
     },
     {
       "Path": "Plugins/EditorTools/AtlasContentCuratorSystem/Resources/ClassIcons/Icons64.png",
-      "Size": 429127,
-      "Sha256": "fb1e71e2aeb4eadc8f8c8426dcb3ebd5920eb4d1a0f566c8fe4f4283002d932c"
+      "Size": 431498,
+      "Sha256": "52eda323cd94948eb5456530e5c72faac8ee8a7bd1cec46e487d315ea2c31be3"
     },
     {
       "Path": "Plugins/EditorTools/AtlasContentCuratorSystem/Resources/ClassIcons/Sheet.json",
@@ -3184,8 +3184,8 @@
     },
     {
       "Path": "Plugins/Gameplay/AtlasInventorySystem/Binaries/Win64/UnrealEditor-AtlasInventorySystemRuntime.dll",
-      "Size": 4353536,
-      "Sha256": "4605fc284ae837c77771bb3fd7a37e4336d06f05455c18e7319f3d66c6dd9911"
+      "Size": 4355072,
+      "Sha256": "8a9ca9de40faf191b2df2118a74953ffc66c93a774173cbdf9bbbc69fecf8071"
     },
     {
       "Path": "Plugins/Gameplay/AtlasInventorySystem/Binaries/Win64/UnrealEditor-AtlasInventorySystemUI.dll",
@@ -3999,8 +3999,8 @@
     },
     {
       "Path": "Plugins/Modding/AtlasModdingSystem/Binaries/Win64/UnrealEditor-AtlasModdingSystemRuntime.dll",
-      "Size": 2224128,
-      "Sha256": "fdc1c2dbce88c5a7e4acb39aef6d4ee25f7185682e9c2870a347fef54c94bc69"
+      "Size": 2225664,
+      "Sha256": "6a00a05e3650073765bd8f07d460c699bac6e02fdfbe19ecf849154ceb769442"
     },
     {
       "Path": "Plugins/Modding/AtlasModdingSystem/Binaries/Win64/UnrealEditor.modules",
@@ -4291,6 +4291,66 @@
       "Path": "Plugins/Product/ElevatorCoreDungeonArchitect/ElevatorCoreDungeonArchitect.uplugin",
       "Size": 1094,
       "Sha256": "d634027b5cf89417a68c06c16a3dd7f4031b0415df31644c65b00fb7e2700e27"
+    },
+    {
+      "Path": "References/AtlasAgentControlSystem.txt",
+      "Size": 396,
+      "Sha256": "6e0a066314ef5e45883b0cb94108b645733aed32cb6c9a7ed0063098105ff1af"
+    },
+    {
+      "Path": "References/AtlasAssetManagementFramework.txt",
+      "Size": 578,
+      "Sha256": "2cad0801ceac45daf8c2749c813cbf451ef2feb27c607f3c5f9d38f3ec1f47c0"
+    },
+    {
+      "Path": "References/AtlasContextEffectsSystem.txt",
+      "Size": 470,
+      "Sha256": "eda15e7e3af40b04c207dae2e15affeb59b637c3250023a1493373914f277376"
+    },
+    {
+      "Path": "References/AtlasDifficultySystem.txt",
+      "Size": 501,
+      "Sha256": "b824de3e168a8c5cc2da6fb4f564516d6f53f3529ba41335457f429b4439ee66"
+    },
+    {
+      "Path": "References/AtlasGameplayMessagesFramework.txt",
+      "Size": 455,
+      "Sha256": "4b97810a7852d730fb2ffdea4868f883ef1d76e4de75a6f26812d8fc5c19acb4"
+    },
+    {
+      "Path": "References/AtlasInputFramework.txt",
+      "Size": 423,
+      "Sha256": "2d731b07d2d467003699a4cee08e7ab42dd258a68a66bf5eaf6de3fac2bc59d4"
+    },
+    {
+      "Path": "References/AtlasJournalSystem.txt",
+      "Size": 435,
+      "Sha256": "6355a2aa8fc7146928ac7e025c1d52a82ed278cad5a02963386f9fa62d7d6b4f"
+    },
+    {
+      "Path": "References/AtlasPlayerCameraSystem.txt",
+      "Size": 446,
+      "Sha256": "42fc79ee71d36bd39503b5a5ab29ba3427cba9c762bd92fa3ece5aacff734f9d"
+    },
+    {
+      "Path": "References/AtlasTargetingAssistanceSystem.txt",
+      "Size": 436,
+      "Sha256": "f531d271d7e5ef36d375eeb66b8404d746beeaaba31bf7eab2364e3269c38bd1"
+    },
+    {
+      "Path": "References/AtlasTranslationSystem.txt",
+      "Size": 457,
+      "Sha256": "fcee49e7ec35c78e7dbe4bd03af1ef7fc0a1ad8a0f19648aebcd4cd5c43670b1"
+    },
+    {
+      "Path": "References/AtlasViewpointSystem.txt",
+      "Size": 468,
+      "Sha256": "79b9667a55cc41aadfcc2020c165be03aa0c031697103985471767ef5d918e95"
+    },
+    {
+      "Path": "References/AtlasWorldIndicatorSystem.txt",
+      "Size": 478,
+      "Sha256": "a6d3296245a07c4433200a331fcdd2a4430276bb69727abff580a0f29fdf7269"
     },
     {
       "Path": "References/Body/SKM_ModBody_FP.fbx",
@@ -4974,8 +5034,8 @@
     },
     {
       "Path": "Tools/VisualReference.py",
-      "Size": 15465,
-      "Sha256": "582af36c86d76681165796c607b31e7051af4e0a7964988aaae973c3c26b656d"
+      "Size": 17789,
+      "Sha256": "2f608c483c14be7815812dbe6141056d6a64bb3bbfeb62772c072782a5f90860"
     },
     {
       "Path": "Tools/WizardStoreUpload.py",

@@ -1,0 +1,13 @@
+Share a cart
+
+Setup
+
+Add Agent Control Source to each player and Agent Control Target to the cart. Limit the target to a Driver role and set a short acquisition distance.
+
+Try it
+
+Have player A acquire Driver, steer and release. Let player B try before and after the release.
+
+Expected result
+
+Only the current driver moves the cart. Releasing stops the last input, and B can then take the role.

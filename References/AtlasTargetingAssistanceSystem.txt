@@ -1,0 +1,13 @@
+Check eligible targets
+
+Setup
+
+Create a Targeting Assistance Profile for a test input modifier. Add a Target component to one of two otherwise equivalent actors.
+
+Try it
+
+Move the view past both actors at a steady speed using a controller. Repeat with the target outside the configured range.
+
+Expected result
+
+Only the eligible actor can influence the view inside the configured range. Compare against a pass with assistance disabled.

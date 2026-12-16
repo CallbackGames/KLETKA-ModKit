@@ -1,0 +1,13 @@
+Find a missing item after cooking
+
+Setup
+
+Create an item with the Wizard in your mod plugin. Record the primary asset ID and the plugin path from the asset picker. Keep its references inside the plugin or the public SDK.
+
+Try it
+
+Validate and cook the mod. Launch a test copy, enable it, then use the item through its registered contribution. Compare the ID and mount path in the build output if the item is missing.
+
+Expected result
+
+The same ID resolves from a fresh start. If only the editor succeeds, check the plugin scan root and cook references with the host integrator.

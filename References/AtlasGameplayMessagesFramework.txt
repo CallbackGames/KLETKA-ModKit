@@ -1,0 +1,13 @@
+Update a counter once
+
+Setup
+
+Choose one registered channel and a matching message payload. Attach a listener to a test widget and store its handle. Increment a counter on delivery.
+
+Try it
+
+Send one matching message locally. Close the widget, release the handle, reopen it and send one more message.
+
+Expected result
+
+Each message reaches one active listener. Closing the widget removes its listener. Local dispatch alone does not test network delivery.

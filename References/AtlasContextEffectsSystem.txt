@@ -1,0 +1,13 @@
+Footsteps on two surfaces
+
+Setup
+
+In a Context Effects Library, assign two distinct short sounds to the same footstep motion with different surface contexts. Use two physical materials already mapped by the game.
+
+Try it
+
+Register the library on the actor through its Context Effect component. Trigger the same step notify on each surface in turn.
+
+Expected result
+
+The sound follows the contacted surface. Test an unmapped surface too, to catch an unintended fallback.

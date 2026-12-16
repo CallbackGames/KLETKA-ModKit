@@ -1,0 +1,13 @@
+Blend into a close view
+
+Setup
+
+Create a Camera Mode Blueprint with a narrower field of view than the usual mode. Choose a short blend and configure the camera owner to select it while inspecting an object.
+
+Try it
+
+Begin an inspection and cancel halfway through the blend. Repeat until the blend completes and leave the interaction.
+
+Expected result
+
+Both exits restore the initial view and input limits. A second player keeps their own camera.

@@ -1,0 +1,13 @@
+Mark an active objective
+
+Setup
+
+Create an Indicator Profile with one icon. Use an existing source tag and the corresponding layer mapping provided by the host. Register one indicator for the active objective.
+
+Try it
+
+Start the objective, move the camera until the target is off screen and finish the objective. Then repeat the same sequence.
+
+Expected result
+
+The icon uses the intended layer and visibility rules. Finishing removes the icon, and restarting creates just one.

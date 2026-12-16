@@ -1,0 +1,13 @@
+Add a journal page
+
+Setup
+
+Create a Journal Definition, a category and one Journal Entry with a stable ID. Assign the entry to the category and choose a Presentation Profile.
+
+Try it
+
+Register the definitions in Add Journal Content. Use the supported discovery trigger twice and reopen the journal.
+
+Expected result
+
+The correct category shows one page with the intended title and icon. Retain the same entry ID when editing the text.

@@ -12,6 +12,66 @@
   ],
   "Assets": [
     {
+      "Source": "Build/ModKit/Templates/References/AtlasAgentControlSystem.txt",
+      "Destination": "References/AtlasAgentControlSystem.txt",
+      "Description": "Share a cart."
+    },
+    {
+      "Source": "Build/ModKit/Templates/References/AtlasAssetManagementFramework.txt",
+      "Destination": "References/AtlasAssetManagementFramework.txt",
+      "Description": "Find a missing item after cooking."
+    },
+    {
+      "Source": "Build/ModKit/Templates/References/AtlasContextEffectsSystem.txt",
+      "Destination": "References/AtlasContextEffectsSystem.txt",
+      "Description": "Footsteps on two surfaces."
+    },
+    {
+      "Source": "Build/ModKit/Templates/References/AtlasDifficultySystem.txt",
+      "Destination": "References/AtlasDifficultySystem.txt",
+      "Description": "Compare two difficulty profiles."
+    },
+    {
+      "Source": "Build/ModKit/Templates/References/AtlasGameplayMessagesFramework.txt",
+      "Destination": "References/AtlasGameplayMessagesFramework.txt",
+      "Description": "Update a counter once."
+    },
+    {
+      "Source": "Build/ModKit/Templates/References/AtlasInputFramework.txt",
+      "Destination": "References/AtlasInputFramework.txt",
+      "Description": "Give a panel its own shortcut."
+    },
+    {
+      "Source": "Build/ModKit/Templates/References/AtlasJournalSystem.txt",
+      "Destination": "References/AtlasJournalSystem.txt",
+      "Description": "Add a journal page."
+    },
+    {
+      "Source": "Build/ModKit/Templates/References/AtlasPlayerCameraSystem.txt",
+      "Destination": "References/AtlasPlayerCameraSystem.txt",
+      "Description": "Blend into a close view."
+    },
+    {
+      "Source": "Build/ModKit/Templates/References/AtlasTargetingAssistanceSystem.txt",
+      "Destination": "References/AtlasTargetingAssistanceSystem.txt",
+      "Description": "Check eligible targets."
+    },
+    {
+      "Source": "Build/ModKit/Templates/References/AtlasTranslationSystem.txt",
+      "Destination": "References/AtlasTranslationSystem.txt",
+      "Description": "Translate one display name."
+    },
+    {
+      "Source": "Build/ModKit/Templates/References/AtlasViewpointSystem.txt",
+      "Destination": "References/AtlasViewpointSystem.txt",
+      "Description": "Hide a prop for its wearer."
+    },
+    {
+      "Source": "Build/ModKit/Templates/References/AtlasWorldIndicatorSystem.txt",
+      "Destination": "References/AtlasWorldIndicatorSystem.txt",
+      "Description": "Mark an active objective."
+    },
+    {
       "Source": "Scripts/Distribution/Update-ModKit.ps1",
       "Destination": "Update-ModKit.ps1",
       "Description": "Launch the safe in-place SDK update from PowerShell."
