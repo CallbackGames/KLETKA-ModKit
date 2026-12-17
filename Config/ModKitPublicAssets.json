@@ -2889,6 +2889,36 @@
       "Source": "Build/ModKit/CookingBase/shipping-20261217-cl7289-s7292-7293-a5cf7fb8-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
       "Destination": "Releases/shipping-20261217-cl7289-s7292-7293-a5cf7fb8-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
       "Description": "Verified Linux Shipping cooking base for KLETKA CL 7289 with shelves 7292 and 7293."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261217-cl7334-c210bc82-win64/cooking-base.json",
+      "Destination": "Releases/shipping-20261217-cl7334-c210bc82-win64/cooking-base.json",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 7334."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261217-cl7334-c210bc82-win64/Windows/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261217-cl7334-c210bc82-win64/Windows/AssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 7334."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261217-cl7334-c210bc82-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261217-cl7334-c210bc82-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 7334."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261217-cl7334-505ae2a0-linux/cooking-base.json",
+      "Destination": "Releases/shipping-20261217-cl7334-505ae2a0-linux/cooking-base.json",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 7334."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261217-cl7334-505ae2a0-linux/Linux/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261217-cl7334-505ae2a0-linux/Linux/AssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 7334."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261217-cl7334-505ae2a0-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261217-cl7334-505ae2a0-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 7334."
     }
   ]
 }
