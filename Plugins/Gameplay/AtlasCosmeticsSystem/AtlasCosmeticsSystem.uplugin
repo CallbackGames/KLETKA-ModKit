@@ -79,7 +79,7 @@
           }
         },
         "BaseTemplate": "CosmeticPack",
-        "Category": "Cosmetics & UI",
+        "Category": "Cosmetics",
         "Label": "Replace existing mesh visuals",
         "Description": "Change a texture, a material slot or the visible model of existing props and characters. Search by original mesh name, even if its asset is absent from the SDK.",
         "Recipe": "Documentation/Examples/CreateMeshVisualPatch.py",
@@ -117,7 +117,7 @@
           }
         },
         "BaseTemplate": "CosmeticPack",
-        "Category": "Cosmetics & UI",
+        "Category": "Cosmetics",
         "Label": "Mod cosmetic",
         "Description": "Start with a cosmetic Blueprint and a Cosmetic Definition. Add Mod Cosmetics is already set up. No inventory item or crafting recipe is needed.",
         "Recipe": "Documentation/Examples/CreateCosmeticModExample.py",

@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.50",
+  "ReleaseVersion": "0.1.0-rc.51",
   "PublicApiVersion": "0.8.0",
-  "ManifestSha256": "8aa66ec24b3c567ed9251553d6aac6c1bfe25ffd6f735a06d21d0766bcffd9e6",
+  "ManifestSha256": "5d371f30013e7c1e2d191fdc34defffc33ba3377e13614b9228d2d9231eea47e",
   "SymbolCount": 17575,
   "Symbols": [
     {
@@ -203961,7 +203961,7 @@
       "Kind": "NativeType",
       "Name": "FAMSModAuthoringProjectTemplates",
       "File": "Plugins/Modding/AtlasModdingSystemAuthoring/Source/AtlasModdingSystemAuthoringEditor/ModAuthoring/AMSModAuthoringProjectTemplates.h",
-      "Line": 71,
+      "Line": 74,
       "NativeExport": true,
       "NativeExportAssessment": "LexicalHeuristicNotCppAccessOrLinkage",
       "NativeSdkHeaderSelected": true,

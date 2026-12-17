@@ -158,6 +158,11 @@ def addition_recipe(label, template_id=""):
         choice = matches[0]
     else:
         choice = recipes.get(label)  # Requests from earlier tools use the owner-qualified label.
+        if not choice:
+            legacy = [(owner, recipe) for owner, recipe in recipes.values()
+                      if recipe.get("LegacyLabel") and label == f"{recipe['LegacyLabel']} ({owner.stem})"]
+            if len(legacy) == 1:
+                choice = legacy[0]
     if not choice:
         raise ValueError("Choose a content addition from an enabled template provider.")
     provider, template = choice
