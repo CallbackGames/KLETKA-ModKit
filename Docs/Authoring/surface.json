@@ -557,7 +557,38 @@
   "CookingBases": [
     {
       "SchemaVersion": 1,
-      "Release": "shipping-20261218-cl7447-25c9bbda-win64",
+      "Release": "shipping-20261218-cl7476-10fa7629-linux",
+      "Engine": "5.8",
+      "Platform": "Linux",
+      "Files": [
+        {
+          "Path": "Linux/AssetRegistry.bin",
+          "Sha256": "d52eb220c3621063c25262c89241efac4135f93d1fe5de3939c7c97e3396f80c"
+        },
+        {
+          "Path": "Linux/Metadata/DevelopmentAssetRegistry.bin",
+          "Sha256": "095ace9f063237d7a59c70c54677ce2093783d989e76de5901e6c0022e9e7688"
+        },
+        {
+          "Path": "Linux/ModCompatibility.json",
+          "Sha256": "a2cd999ebc3430ffbdc5dc44895bb6ae951bb75795bddcaac6de56c1ef1b3238"
+        },
+        {
+          "Path": "Linux/NativeContracts.json",
+          "Sha256": "95ba04958ea1afbfce8d209eb8da106f76f62fa456f3c3497b92ed9c5a0069fd"
+        }
+      ],
+      "GameExecutables": [
+        {
+          "Configuration": "Shipping",
+          "Target": "KLETKA",
+          "Sha256": "10fa76297fba828bf6813052c7144e1ba4c7b6cc98fbc405276e005e5ab9bc4c"
+        }
+      ]
+    },
+    {
+      "SchemaVersion": 1,
+      "Release": "shipping-20261218-cl7476-b5f9278f-win64",
       "Engine": "5.8",
       "Platform": "Win64",
       "Files": [
@@ -567,53 +598,22 @@
         },
         {
           "Path": "Windows/Metadata/DevelopmentAssetRegistry.bin",
-          "Sha256": "c6687c1de15f3522a531f81eeb0e6b999d37164ebb817b110c2c0201146031c0"
+          "Sha256": "2035cac51b68b483631adfe70f6259032ba4520a415b9b897592a5e738332df6"
         },
         {
           "Path": "Windows/ModCompatibility.json",
-          "Sha256": "59ac96d58df57b932cce10a11bae6c84785af584c33609ea6012465a08386209"
+          "Sha256": "c53b5064d755b4db1423ff4cb3f87fee27948e1128fd5ae9b31c586f143aa92f"
         },
         {
           "Path": "Windows/NativeContracts.json",
-          "Sha256": "4c08b756fe96ff49aae6db93c455c8a26d964138664963394aafe2908485d4fd"
+          "Sha256": "70bc02893daeae5ed79fd6cf78995ab6dc6582217064ea97f827ce0d744cfba8"
         }
       ],
       "GameExecutables": [
         {
           "Configuration": "Shipping",
           "Target": "KLETKA",
-          "Sha256": "25c9bbdafd68b2b261dea0b649356f55da9e21d8f81dff54ddc44cdf3f52447e"
-        }
-      ]
-    },
-    {
-      "SchemaVersion": 1,
-      "Release": "shipping-20261218-cl7447-856a3f0b-linux",
-      "Engine": "5.8",
-      "Platform": "Linux",
-      "Files": [
-        {
-          "Path": "Linux/AssetRegistry.bin",
-          "Sha256": "7d83d120a4ca63e14ed0910b42560a9982b1979cdfa775e4a0f9790ec4b7d524"
-        },
-        {
-          "Path": "Linux/Metadata/DevelopmentAssetRegistry.bin",
-          "Sha256": "c4b6cd886f2dfd799c98da00c5049af9f3b7e2c42f30ba78e79e65e59de2f8a9"
-        },
-        {
-          "Path": "Linux/ModCompatibility.json",
-          "Sha256": "070167e9080ceeed5876ab61811035223eb5f591accf45e58f17b96d3392fd64"
-        },
-        {
-          "Path": "Linux/NativeContracts.json",
-          "Sha256": "666ba769a410ce0c116eb6213994ea1cbb2ebbf5c78a47d247849da5ef6f4f9a"
-        }
-      ],
-      "GameExecutables": [
-        {
-          "Configuration": "Shipping",
-          "Target": "KLETKA",
-          "Sha256": "856a3f0b1933460173f9ebc649a3220b730c764629f0653c720b7181f52b056b"
+          "Sha256": "b5f9278fd6dda10a2b2345cee0beed931a06f70ffd1e9e0dacee89d5f2faa7d8"
         }
       ]
     }
@@ -672,8 +672,8 @@
     "Plugins/Modding/AtlasModdingSystem/Docs/Examples/ams_manifest.example.json",
     "Plugins/Presentation/AtlasUISystem/Documentation/Examples/CreateLoadingScreenModExample.py",
     "Plugins/Presentation/AtlasUISystem/Documentation/Examples/CreateScreenModExample.py",
-    "Releases/shipping-20261218-cl7447-25c9bbda-win64/cooking-base.json",
-    "Releases/shipping-20261218-cl7447-856a3f0b-linux/cooking-base.json",
+    "Releases/shipping-20261218-cl7476-10fa7629-linux/cooking-base.json",
+    "Releases/shipping-20261218-cl7476-b5f9278f-win64/cooking-base.json",
     "START_HERE.html",
     "Tools/CookContentMod.py",
     "Tools/VisualReference.py"
