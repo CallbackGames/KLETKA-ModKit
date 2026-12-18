@@ -4,6 +4,16 @@
   "contentId": "kletka.dlc.gastronom",
   "profile": {
     "displayName": "GASTRONOM",
+    "presentations": {
+      "en": {
+        "title": "Welcome to Gastronom!",
+        "body": "Explore a new biome filled with strange enemies, weapons and tools. Bring your friends along! Only the host needs the expansion.\n\nTo visit Gastronom right away, choose it as the first biome when creating a session. Leave the default settings on for a chance to start there at random."
+      },
+      "ru": {
+        "title": "Добро пожаловать в Гастроном!",
+        "body": "В новом биоме вас ждут необычные враги, оружие и инструменты. Берите с собой друзей! Достаточно, чтобы дополнение было у хоста.\n\nЧтобы сразу попасть в Гастроном, при создании сессии выберите его в качестве первого биома. Если оставить стандартные настройки, Гастроном может выпасть случайно."
+      }
+    },
     "card": {
       "shortDescription": "Gastronom biome for KLETKA.",
       "author": "Callback Games",
