@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.52",
+  "ReleaseVersion": "0.1.0-rc.53",
   "PublicApiVersion": "0.8.0",
-  "ManifestSha256": "145d4a60bf442e1e9e5c820e4fbb8aa1e9865a3d6951bba059b39e5f0abf2846",
+  "ManifestSha256": "7de0faad4f035dfadad3e91d808f26642434058899d3b9da7c5791031091b1b6",
   "SymbolCount": 17577,
   "Symbols": [
     {
@@ -267839,7 +267839,7 @@
       "Kind": "Property",
       "Name": "bCanSteadilyHideLoadingScreen",
       "File": "Plugins/Presentation/AtlasUISystem/Source/AtlasUISystemRuntime/Loading/AtlasLoadingScreenManagerSubsystem.h",
-      "Line": 87,
+      "Line": 90,
       "NativeExport": false,
       "NativeExportAssessment": "LexicalHeuristicNotCppAccessOrLinkage",
       "NativeSdkHeaderSelected": false,
@@ -269617,7 +269617,7 @@
       "Kind": "Property",
       "Name": "LoadingScreenVisibilityChangedBP",
       "File": "Plugins/Presentation/AtlasUISystem/Source/AtlasUISystemRuntime/Loading/AtlasLoadingScreenManagerSubsystem.h",
-      "Line": 70,
+      "Line": 73,
       "NativeExport": false,
       "NativeExportAssessment": "LexicalHeuristicNotCppAccessOrLinkage",
       "NativeSdkHeaderSelected": false,
