@@ -557,38 +557,38 @@
   "CookingBases": [
     {
       "SchemaVersion": 1,
-      "Release": "shipping-20261219-cl7510-d6b93487-linux",
+      "Release": "shipping-20261219-cl7517-1a08f7b9-linux",
       "Engine": "5.8",
       "Platform": "Linux",
       "Files": [
         {
           "Path": "Linux/AssetRegistry.bin",
-          "Sha256": "d52eb220c3621063c25262c89241efac4135f93d1fe5de3939c7c97e3396f80c"
+          "Sha256": "d80e51b35174c48eac1cb2a00c7b31538b530625330715052ff95a5b0c8c8db7"
         },
         {
           "Path": "Linux/Metadata/DevelopmentAssetRegistry.bin",
-          "Sha256": "94ca0977803ee42524bbcc26d0091ed1ea9fa2ab1dce78bb70a7f35501b70e2c"
+          "Sha256": "9ce0664065dee3482a1cf9a956757b11172540867e4ee54c8cd88a6be734eb2b"
         },
         {
           "Path": "Linux/ModCompatibility.json",
-          "Sha256": "79d4713701610bebeb1af6125f07da21b06608d0f3f20a7151ea947958cb68b1"
+          "Sha256": "69ce762319ab29741bf84e71260d337a37f92ecc5ef9e13a858da64a22ef12a6"
         },
         {
           "Path": "Linux/NativeContracts.json",
-          "Sha256": "96bd851d417a181b36aa3bd1712a04ff04bbb96246d70e034be4201d58c07834"
+          "Sha256": "d1183fa1498799eb4b3ddf1bb706b22c6107be1504f1108fdf1c5126abe132e8"
         }
       ],
       "GameExecutables": [
         {
           "Configuration": "Shipping",
           "Target": "KLETKA",
-          "Sha256": "d6b93487a79544e9b797e8396f6d9fd8d38ac28d1380ba7f8f3b4b5e04a88a0c"
+          "Sha256": "1a08f7b9f12e8319b39f989fb3de628fc8fcb565fd8cd2abd17dabc31c6e634a"
         }
       ]
     },
     {
       "SchemaVersion": 1,
-      "Release": "shipping-20261219-cl7510-f47a35ea-win64",
+      "Release": "shipping-20261219-cl7517-2ec5a3da-win64",
       "Engine": "5.8",
       "Platform": "Win64",
       "Files": [
@@ -598,22 +598,22 @@
         },
         {
           "Path": "Windows/Metadata/DevelopmentAssetRegistry.bin",
-          "Sha256": "4543205505bd55fa110559f4f9b2459b28fb5a7518f0228b287dde8bcd44d3da"
+          "Sha256": "a782c9e849e1859dbb33eba31b7bc87ecb55d7870c8b5fd4cd6e1aac98d30cdb"
         },
         {
           "Path": "Windows/ModCompatibility.json",
-          "Sha256": "f030c5c0f6c5bae9fa29268a8a93ff4a13520a2b308467eaf1bae19fbc6764f2"
+          "Sha256": "5e7a758bcb43f44f0e3712431f8db8d68667413898c2d3c219c9ada2a853e9c1"
         },
         {
           "Path": "Windows/NativeContracts.json",
-          "Sha256": "6acbe2061984fcf97b7fa23716cff3cf11164225752eea13628f2b6ada97be49"
+          "Sha256": "f851dca8fcfbd38ade68139cef9cf2334b08539802182bb8219921ee81c479ad"
         }
       ],
       "GameExecutables": [
         {
           "Configuration": "Shipping",
           "Target": "KLETKA",
-          "Sha256": "f47a35eab680402fee61fa624e3533994f446f7c2a696d01d42cbf87041b0593"
+          "Sha256": "2ec5a3da9e222509afc7dfa9f1dfa94077c0a097a8a1a659fa88f5c0cb9b4449"
         }
       ]
     }
@@ -672,8 +672,8 @@
     "Plugins/Modding/AtlasModdingSystem/Docs/Examples/ams_manifest.example.json",
     "Plugins/Presentation/AtlasUISystem/Documentation/Examples/CreateLoadingScreenModExample.py",
     "Plugins/Presentation/AtlasUISystem/Documentation/Examples/CreateScreenModExample.py",
-    "Releases/shipping-20261219-cl7510-d6b93487-linux/cooking-base.json",
-    "Releases/shipping-20261219-cl7510-f47a35ea-win64/cooking-base.json",
+    "Releases/shipping-20261219-cl7517-1a08f7b9-linux/cooking-base.json",
+    "Releases/shipping-20261219-cl7517-2ec5a3da-win64/cooking-base.json",
     "START_HERE.html",
     "Tools/CookContentMod.py",
     "Tools/VisualReference.py"
