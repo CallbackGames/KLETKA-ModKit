@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.57",
+  "ReleaseVersion": "0.1.0-rc.58",
   "Channel": "beta-test",
-  "Tag": null,
+  "Tag": "kletka-beta-test-27525448",
   "AllCookingBases": false,
   "PublicApiVersion": "0.8.0",
   "DistributionKind": "BlueprintBinary",
@@ -10,7 +10,7 @@
     "MajorMinor": "5.8",
     "Root": "K:/Programs/UE_5.8"
   },
-  "SourceManifestSha256": "545a88aef18a072461af6e32b665d9be770a3e2e6fab0026994e0a1ac19bee81",
+  "SourceManifestSha256": "8b135ed8915005138e04008cea0368916eee4686f6b6bbdc6be7237a73ea005a",
   "ProjectDescriptorPolicy": {
     "Default": {
       "FileVersion": 3,
@@ -443,7 +443,7 @@
       "ElevatorCoreDungeonArchitect"
     ]
   },
-  "LatestSubmittedKletkaChange": 7488,
+  "LatestSubmittedKletkaChange": 7492,
   "RequireCleanSource": false,
   "FileCount": 920,
   "Files": [
@@ -455,17 +455,17 @@
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasAI.dll",
       "Size": 2263040,
-      "Sha256": "d0b24d9b59b43eb529062cc355252c75d549bf5b325ea657040a1c6a30c7ad3c"
+      "Sha256": "0714b5d3745d1f65365ed167dd2352d4394b71faac33a4089373aeeda2183c19"
     },
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasAIEditor.dll",
       "Size": 681472,
-      "Sha256": "61e38728dc5e1673c2a6cb4b2fa5045d1fce258d2bafc11e5ceeb941d3d7ad70"
+      "Sha256": "cb30bab6c21675a71f40949e50a91abb1ecc4bf7a30005a326931702db140c74"
     },
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasCombat.dll",
-      "Size": 4254720,
-      "Sha256": "28145bd3cb9e3d3f837201373b98fd06679b0c10193e64c9b4dcdc472adbce44"
+      "Size": 4261376,
+      "Sha256": "efd30765e91b827f1842b56a1c56208f3347fdfe8df555ee3bb3a6bb3790d8f0"
     },
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasCombatEditor.dll",
@@ -475,7 +475,7 @@
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasCombatUI.dll",
       "Size": 399360,
-      "Sha256": "bbe9b5d317b9fc68a09470d753561c5d084595677fcd53d946e6ab16abbc6f85"
+      "Sha256": "9a3063be78ae1ea9f05b7ae2d2bcc3f21dbcb6727072ef2822a5f8237680c9ea"
     },
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasContentEditor.dll",
@@ -484,38 +484,38 @@
     },
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasEquipment.dll",
-      "Size": 2252288,
-      "Sha256": "fa4940cc2b7f7f4dff27cb770e1e3784026cc0ef7c76960a77e32020d57a1d5e"
+      "Size": 2254848,
+      "Sha256": "bfcb0df70148ac36b3f5518cd217c39feb5eb80325f9976ac140013119219111"
     },
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasEquipmentEditor.dll",
       "Size": 1172480,
-      "Sha256": "8863d8a071e69fa2bd35723cd21ef438becef4980ab3112c064ae26efbe4d53c"
+      "Sha256": "baa93ab005265ffc3b1a0f5f07ccf7ae6973be6ea09a27ad9261c3d2aa758e75"
     },
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasEquipmentUI.dll",
       "Size": 551424,
-      "Sha256": "51f49ff3d80b3e7cf6a21275936da6ea1bf7a82f495950aab8b46d030ee79f69"
+      "Sha256": "f0d66737d4f9c7a8cd69a0ad4482c3d42300e6fbe7689619f14d2e508329213f"
     },
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasGameplayAbilities.dll",
       "Size": 1352704,
-      "Sha256": "43ce774650ab68fb8e29ff95ecf0cf25e33666e326ccee58bb71722e74548ba8"
+      "Sha256": "32a6fd8634640f39ebc2b30f34b58896638deb0d2a26496ca7925355575108f5"
     },
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasInteraction.dll",
-      "Size": 2278400,
-      "Sha256": "d2140823fdb8149ddbdc59a4fc258880bbe3c95d9269c336aab6cafed7660d06"
+      "Size": 2278912,
+      "Sha256": "067b0ec652af467ba4a2ae1ff89227545333e005947335b18b779731946beee5"
     },
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasInteractionEditor.dll",
       "Size": 867328,
-      "Sha256": "76091bf748e5759de180c091374adb443814e414035cd910104e28f3f9784cda"
+      "Sha256": "bf5577c7fa4d357cbf0681b32d0734aa105af49aaa160e57b67387a84c9b7d71"
     },
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasLoot.dll",
       "Size": 1068544,
-      "Sha256": "2629204a97f606887e8d5709c5c175bc579d8b1715e5791ef2b703b980888851"
+      "Sha256": "5e70d47a20209cdea334115a82d2b121d87aa36b382da5b34553d5ec76fbe9f1"
     },
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasRewards.dll",
@@ -545,7 +545,7 @@
     {
       "Path": "Binaries/Win64/UnrealEditor-AtlasVehicles.dll",
       "Size": 416256,
-      "Sha256": "103fed01cc4ff7f179ebc73effd2dd4ac2a77630be4dc9fc6de54604475c6181"
+      "Sha256": "75d984af030b61948f4f02d9804b0df3ff9087961baaec11afd279ab0f54b6b4"
     },
     {
       "Path": "Binaries/Win64/UnrealEditor.modules",
@@ -555,12 +555,12 @@
     {
       "Path": "Build/ModKit/Generated/KletkaModKitPublicApiInventory.json",
       "Size": 12784106,
-      "Sha256": "427f8884814f19b87968bdd3e43e109974af8fc684ce27ad1a1f0ec4e2ea26b6"
+      "Sha256": "0e0702e0970046f2d445c5884260442ffb699f5ac9b9157c8a1efb4728998618"
     },
     {
       "Path": "Build/ModKit/Generated/ModKitSourceInputs.json",
-      "Size": 780428,
-      "Sha256": "ec8200a39ace40e4e50163b5f504b424b399e1fce3831acf675eb422701e5039"
+      "Size": 782128,
+      "Sha256": "deebb4abc0d6e32b6b33105b977bc9462b991b88c2a5376f414cd010fb20a42d"
     },
     {
       "Path": "Config/AtlasSaveHostCatalog.ini",
@@ -609,18 +609,18 @@
     },
     {
       "Path": "Config/ModKitCookingBases.json",
-      "Size": 144468,
-      "Sha256": "a352b1b72090f840bd25886cac0ecef6e552d1f733794cb90345edb00dcde1fd"
+      "Size": 147474,
+      "Sha256": "765d6a7e476b8321617ed21c807e2c29a265f5a66d54fca88bee649c760f155b"
     },
     {
       "Path": "Config/ModKitDistribution.json",
       "Size": 106244,
-      "Sha256": "545a88aef18a072461af6e32b665d9be770a3e2e6fab0026994e0a1ac19bee81"
+      "Sha256": "8b135ed8915005138e04008cea0368916eee4686f6b6bbdc6be7237a73ea005a"
     },
     {
       "Path": "Config/ModKitPublicAssets.json",
-      "Size": 184221,
-      "Sha256": "cfdcfbb306f4e5799888ed9aa70cb1c223e089df55fffda2493985c70789d50d"
+      "Size": 186103,
+      "Sha256": "d87f1b6888e2e85fe4f83fa937f0e84a27084efe9fa3809ca43675c461fe6eaa"
     },
     {
       "Path": "Config/ModKitPublishing.json",
@@ -1160,7 +1160,7 @@
     {
       "Path": "Docs/Authoring/packaging.html",
       "Size": 8827,
-      "Sha256": "18ed02a5e42eda696f35d7bad2757d4454ae0004c1f6517bf22a22d6b8be436d"
+      "Sha256": "89581ed3fc70b5d24c0ae5813593770504850122a39b906c3b32fae1765282f6"
     },
     {
       "Path": "Docs/Authoring/recipes.html",
@@ -1175,7 +1175,7 @@
     {
       "Path": "Docs/Authoring/surface.json",
       "Size": 20618,
-      "Sha256": "3e38d1ab75117b2c52db52dde777409072f99b2afdf94144fbf341734409649d"
+      "Sha256": "046f08d3e79d1b088610eee730c7d77dc06319dab7b72e3f13e2ad95fcf9526e"
     },
     {
       "Path": "Docs/Authoring/tasks.json",
@@ -1564,8 +1564,8 @@
     },
     {
       "Path": "Plugins/Framework/AtlasInputFramework/Binaries/Win64/UnrealEditor-AtlasInputFrameworkRuntime.dll",
-      "Size": 655360,
-      "Sha256": "ef279e451ee2d655d996f37bc6e52cc2d59ec71ac971daf6266919838576a149"
+      "Size": 659456,
+      "Sha256": "31b3504bef6b0780d1187dbcdf9039a36804c2e9a8aa684a813a409058e16c4e"
     },
     {
       "Path": "Plugins/Framework/AtlasInputFramework/Binaries/Win64/UnrealEditor.modules",
@@ -1914,8 +1914,8 @@
     },
     {
       "Path": "Plugins/GameFeatures/lyra-elevator-core/Binaries/Win64/UnrealEditor-ElevatorCoreContent.dll",
-      "Size": 1768960,
-      "Sha256": "23992697a7cefc0d0c5879a729f51e1ec827d590d82c173c6ab0ed05b4f7bcf6"
+      "Size": 1771520,
+      "Sha256": "ca3d9f0825c020142a0f5b3ef80141a582904af52438b9e8247d317eda379ea4"
     },
     {
       "Path": "Plugins/GameFeatures/lyra-elevator-core/Binaries/Win64/UnrealEditor-ElevatorCoreContentEditor.dll",
@@ -2680,7 +2680,7 @@
     {
       "Path": "Plugins/Gameplay/AtlasAbilitiesSystem/Binaries/Win64/UnrealEditor-AtlasAbilitiesSystemRuntime.dll",
       "Size": 1177088,
-      "Sha256": "e89cd8457e9feb6bfd2f8ea765d43ff227f255988fe536c1f5b3ffe2bb76bcf6"
+      "Sha256": "31a7f0697ac0914bf0a040463c6ec2c2f62a5a81fad7b6faa58a2b8d696961a1"
     },
     {
       "Path": "Plugins/Gameplay/AtlasAbilitiesSystem/Binaries/Win64/UnrealEditor.modules",
@@ -3184,8 +3184,8 @@
     },
     {
       "Path": "Plugins/Gameplay/AtlasInventorySystem/Binaries/Win64/UnrealEditor-AtlasInventorySystemRuntime.dll",
-      "Size": 4364800,
-      "Sha256": "95bc2d3a72742c086eeba7969a59563665bc3c279520bf8a546bd849dfa66667"
+      "Size": 4365824,
+      "Sha256": "ffc8a3a13b9b5c9a159502d01ac7fa44e5d402908fa186e0c483ee92075e807e"
     },
     {
       "Path": "Plugins/Gameplay/AtlasInventorySystem/Binaries/Win64/UnrealEditor-AtlasInventorySystemUI.dll",
@@ -3789,8 +3789,8 @@
     },
     {
       "Path": "Plugins/Gameplay/AtlasStatisticsSystem/Binaries/Win64/UnrealEditor-AtlasStatisticsSystemRuntime.dll",
-      "Size": 1111552,
-      "Sha256": "1451062f71c310dafb08acba0579e85954a65d719c3904792cb34426cfb4756b"
+      "Size": 1112576,
+      "Sha256": "f065ca1bb61e863c62e0dc26f2876a5b6d327925a17390ff47b16d418a1de9b6"
     },
     {
       "Path": "Plugins/Gameplay/AtlasStatisticsSystem/Binaries/Win64/UnrealEditor.modules",
@@ -4393,54 +4393,54 @@
       "Sha256": "bcb10ef77ae7c68e824e892107189c4f9ab19c395b316d84e45d5a2aa3a51a65"
     },
     {
-      "Path": "Releases/shipping-20261218-cl7476-10fa7629-linux/cooking-base.json",
-      "Size": 930,
-      "Sha256": "48fae271feba33810812a113adab55677be0bbad5933b76bb0706c1257e12ab4"
+      "Path": "Releases/shipping-20261219-cl7492-83c53e35-win64/cooking-base.json",
+      "Size": 938,
+      "Sha256": "4b97999688aae98d4ee2eef4e9b3644d060c6cb53d6b9fca26218e743a6b0973"
     },
     {
-      "Path": "Releases/shipping-20261218-cl7476-10fa7629-linux/Linux/AssetRegistry.bin",
+      "Path": "Releases/shipping-20261219-cl7492-83c53e35-win64/Windows/AssetRegistry.bin",
       "Size": 5473036,
       "Sha256": "d52eb220c3621063c25262c89241efac4135f93d1fe5de3939c7c97e3396f80c"
     },
     {
-      "Path": "Releases/shipping-20261218-cl7476-10fa7629-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
-      "Size": 14772549,
-      "Sha256": "095ace9f063237d7a59c70c54677ce2093783d989e76de5901e6c0022e9e7688"
-    },
-    {
-      "Path": "Releases/shipping-20261218-cl7476-10fa7629-linux/Linux/ModCompatibility.json",
-      "Size": 8415658,
-      "Sha256": "a2cd999ebc3430ffbdc5dc44895bb6ae951bb75795bddcaac6de56c1ef1b3238"
-    },
-    {
-      "Path": "Releases/shipping-20261218-cl7476-10fa7629-linux/Linux/NativeContracts.json",
-      "Size": 7604485,
-      "Sha256": "95ba04958ea1afbfce8d209eb8da106f76f62fa456f3c3497b92ed9c5a0069fd"
-    },
-    {
-      "Path": "Releases/shipping-20261218-cl7476-b5f9278f-win64/cooking-base.json",
-      "Size": 938,
-      "Sha256": "9bf482e5d27b800dbf7e1ce3ef89352257b1898f10c4c765c690f23da40b0c49"
-    },
-    {
-      "Path": "Releases/shipping-20261218-cl7476-b5f9278f-win64/Windows/AssetRegistry.bin",
-      "Size": 5473036,
-      "Sha256": "d8eac389eacd89da6dce5d6887551cf8faac932d90ff869fc1c102249c20531f"
-    },
-    {
-      "Path": "Releases/shipping-20261218-cl7476-b5f9278f-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Path": "Releases/shipping-20261219-cl7492-83c53e35-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
       "Size": 14772565,
-      "Sha256": "2035cac51b68b483631adfe70f6259032ba4520a415b9b897592a5e738332df6"
+      "Sha256": "bb8436c781c7e1828dbfe37d7978c640fb7cd823afbb3de2d17233bdbee606e0"
     },
     {
-      "Path": "Releases/shipping-20261218-cl7476-b5f9278f-win64/Windows/ModCompatibility.json",
+      "Path": "Releases/shipping-20261219-cl7492-83c53e35-win64/Windows/ModCompatibility.json",
       "Size": 8415658,
-      "Sha256": "c53b5064d755b4db1423ff4cb3f87fee27948e1128fd5ae9b31c586f143aa92f"
+      "Sha256": "992dffda47cdc85cbb89d6aeb246b372123e424d3b42ca490efed5597b85bfe7"
     },
     {
-      "Path": "Releases/shipping-20261218-cl7476-b5f9278f-win64/Windows/NativeContracts.json",
+      "Path": "Releases/shipping-20261219-cl7492-83c53e35-win64/Windows/NativeContracts.json",
       "Size": 7604485,
-      "Sha256": "70bc02893daeae5ed79fd6cf78995ab6dc6582217064ea97f827ce0d744cfba8"
+      "Sha256": "6a6796a158f0d1f27056c4238484168c8f257cf8334799459a543f86e918890e"
+    },
+    {
+      "Path": "Releases/shipping-20261219-cl7492-885a44c8-linux/cooking-base.json",
+      "Size": 930,
+      "Sha256": "aee7dc402e2bc3f89cff0f243dea5f977b2722ba250ce37ebfe2c3eb74f3541f"
+    },
+    {
+      "Path": "Releases/shipping-20261219-cl7492-885a44c8-linux/Linux/AssetRegistry.bin",
+      "Size": 5473036,
+      "Sha256": "d80e51b35174c48eac1cb2a00c7b31538b530625330715052ff95a5b0c8c8db7"
+    },
+    {
+      "Path": "Releases/shipping-20261219-cl7492-885a44c8-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Size": 14772549,
+      "Sha256": "8eeb73e4c06de5e53077932130eb459792ae2458c07030c0118fbf2c72943c83"
+    },
+    {
+      "Path": "Releases/shipping-20261219-cl7492-885a44c8-linux/Linux/ModCompatibility.json",
+      "Size": 8415658,
+      "Sha256": "936105c739ad10e885e4da30ebcf0807a2849d0d4bb31105b7be7e816c8ade3f"
+    },
+    {
+      "Path": "Releases/shipping-20261219-cl7492-885a44c8-linux/Linux/NativeContracts.json",
+      "Size": 7604485,
+      "Sha256": "e8240f7d963c81eb9d9178dd6c8a799e42342b192c87af022900c752d12f0076"
     },
     {
       "Path": "Source/AtlasGame/Framework/AtlasContent/AtlasContentEditor/Resources/atlas_authoring.py",

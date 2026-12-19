@@ -1,6 +1,6 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.57",
+  "ReleaseVersion": "0.1.0-rc.58",
   "PublicPerkAbilityTags": [
     "Ability.Perk.Acrobat",
     "Ability.Perk.BankRobber",
@@ -39,7 +39,7 @@
   ],
   "CookingBases": {
     "Channel": "beta-test",
-    "DefaultReleases": ["shipping-20261218-cl7476-b5f9278f-win64", "shipping-20261218-cl7476-10fa7629-linux"]
+    "DefaultReleases": ["shipping-20261219-cl7492-83c53e35-win64", "shipping-20261219-cl7492-885a44c8-linux"]
   },
   "PublicApiVersion": "0.8.0",
   "Engine": {
