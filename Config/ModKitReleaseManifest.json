@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.56",
+  "ReleaseVersion": "0.1.0-rc.57",
   "Channel": "beta-test",
-  "Tag": "kletka-beta-test-27516739",
+  "Tag": null,
   "AllCookingBases": false,
   "PublicApiVersion": "0.8.0",
   "DistributionKind": "BlueprintBinary",
@@ -10,7 +10,7 @@
     "MajorMinor": "5.8",
     "Root": "K:/Programs/UE_5.8"
   },
-  "SourceManifestSha256": "3d54cee9ddd7632527eb4ba6bb61566f0d27543ece1f4413a90e433f9c2a6904",
+  "SourceManifestSha256": "545a88aef18a072461af6e32b665d9be770a3e2e6fab0026994e0a1ac19bee81",
   "ProjectDescriptorPolicy": {
     "Default": {
       "FileVersion": 3,
@@ -443,7 +443,7 @@
       "ElevatorCoreDungeonArchitect"
     ]
   },
-  "LatestSubmittedKletkaChange": 7476,
+  "LatestSubmittedKletkaChange": 7488,
   "RequireCleanSource": false,
   "FileCount": 920,
   "Files": [
@@ -555,12 +555,12 @@
     {
       "Path": "Build/ModKit/Generated/KletkaModKitPublicApiInventory.json",
       "Size": 12784106,
-      "Sha256": "f6a9e6415e641c3e0e51f92b22ae40894a5dd8a6e9f176fb052e72e9575ac052"
+      "Sha256": "427f8884814f19b87968bdd3e43e109974af8fc684ce27ad1a1f0ec4e2ea26b6"
     },
     {
       "Path": "Build/ModKit/Generated/ModKitSourceInputs.json",
       "Size": 780428,
-      "Sha256": "65a5c60f977fb927956a2b64c073a11d636f36d798bcd805c0210e1e7d9402f4"
+      "Sha256": "ec8200a39ace40e4e50163b5f504b424b399e1fce3831acf675eb422701e5039"
     },
     {
       "Path": "Config/AtlasSaveHostCatalog.ini",
@@ -615,7 +615,7 @@
     {
       "Path": "Config/ModKitDistribution.json",
       "Size": 106244,
-      "Sha256": "3d54cee9ddd7632527eb4ba6bb61566f0d27543ece1f4413a90e433f9c2a6904"
+      "Sha256": "545a88aef18a072461af6e32b665d9be770a3e2e6fab0026994e0a1ac19bee81"
     },
     {
       "Path": "Config/ModKitPublicAssets.json",
@@ -5009,8 +5009,8 @@
     },
     {
       "Path": "Tools/ModIoPublisher.py",
-      "Size": 21156,
-      "Sha256": "b2808257d42e3b39a1740a77eb5cb5c123515e9ea89b5c5fd9560502323ca282"
+      "Size": 21636,
+      "Sha256": "a3ab9ff873928af8106bdf52f9b85791a0b16aaaed39b1668c16701be7154560"
     },
     {
       "Path": "Tools/PlaytestTools.py",
@@ -5029,8 +5029,8 @@
     },
     {
       "Path": "Tools/SteamWorkshopMetadata.py",
-      "Size": 34605,
-      "Sha256": "a10534d9ffa38afdb4ab66c3da9db54ff75475869daa735ad46735a0c6eb3222"
+      "Size": 37734,
+      "Sha256": "ede220739715bfd6c0064aeba6b947135c592b490b3b7329d89c5efaa6e26025"
     },
     {
       "Path": "Tools/VisualReference.py",
@@ -5039,8 +5039,8 @@
     },
     {
       "Path": "Tools/WizardStoreUpload.py",
-      "Size": 13503,
-      "Sha256": "7436d4ec8ef6130db78233df3c51f7e867f1af0a2bcb07ebd81287d4dde824c6"
+      "Size": 14991,
+      "Sha256": "3788bb072773716d6f9aaaf97ffad0a306bd1ebba3cf00d92c699566985519a5"
     },
     {
       "Path": "Update-ModKit.ps1",

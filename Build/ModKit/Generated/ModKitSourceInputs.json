@@ -653,7 +653,7 @@
     "Config/DefaultEngine.ini:selected:ModKitSettings": "784dfe74ad7d3a9bf4f220385c67d97769db643dadbb4b67dd58ea355dfc1d25",
     "Config/DefaultGame.ini:selected:ModKitSettings": "ae56602814377242ee3de3a8225806c4c3735c09e6b9a0182a3f71f2b16c4adb",
     "Config/DefaultInput.ini:selected:ModKitSettings": "721ed8f47f3d61990e18e803df94795953c218d9f9887e9b0a4a405e9e58eedb",
-    "Config/ModKitDistribution.json": "3d54cee9ddd7632527eb4ba6bb61566f0d27543ece1f4413a90e433f9c2a6904",
+    "Config/ModKitDistribution.json": "545a88aef18a072461af6e32b665d9be770a3e2e6fab0026994e0a1ac19bee81",
     "Config/ModKitPresentationAssets.json": "a98f6967853a02a924763d4b660770f9f385d81101ed9297d43b798e88c97565",
     "Config/ModKitPublicAssets.json": "cfdcfbb306f4e5799888ed9aa70cb1c223e089df55fffda2493985c70789d50d",
     "Config/ModKitPublishing.json:SteamWorkshop.CatalogTags": "046aa3f1dbd255f6eb82b565e121062f55b3a2eb2bb324673e39fa071ff82fc7",
@@ -3294,13 +3294,13 @@
     "Scripts/ModKit/ExportMannequinTargets.py": "abe5a1b859534a709304fe1f3fbc8a16c81d8f11dba789f9cc5924b4b1f4d3f9",
     "Scripts/ModKit/ExportMeshVisualTargets.py": "a5956a0d827a9ff3cc8bf08af48c31b0ca69edcb8aac3d6deaba610da7d42a0d",
     "Scripts/ModKit/ExportVisualReferences.py": "13f837f205f4f89dc1d05d090b53ba7f106bd994e0e251e2d98f31bd9eff5f22",
-    "Scripts/ModKit/ModIoPublisher.py": "b2808257d42e3b39a1740a77eb5cb5c123515e9ea89b5c5fd9560502323ca282",
+    "Scripts/ModKit/ModIoPublisher.py": "a3ab9ff873928af8106bdf52f9b85791a0b16aaaed39b1668c16701be7154560",
     "Scripts/ModKit/PlaytestTools.py": "5ac46631234c0902a74d3120d8c6eafdefc42330af83e660683f519de890349a",
     "Scripts/ModKit/PreviewSelection.py": "347227b7cb5b3fc7a01e258e82e9de4899fc9bf8b7ace323e228bdfe6869af9d",
     "Scripts/ModKit/PublishContentMod.py": "494ce57a44aec7c951264ab5a4c89b3e698b063610269ae152a06522aa87ef66",
-    "Scripts/ModKit/SteamWorkshopMetadata.py": "a10534d9ffa38afdb4ab66c3da9db54ff75475869daa735ad46735a0c6eb3222",
+    "Scripts/ModKit/SteamWorkshopMetadata.py": "ede220739715bfd6c0064aeba6b947135c592b490b3b7329d89c5efaa6e26025",
     "Scripts/ModKit/VisualReference.py": "2f608c483c14be7815812dbe6141056d6a64bb3bbfeb62772c072782a5f90860",
-    "Scripts/ModKit/WizardStoreUpload.py": "7436d4ec8ef6130db78233df3c51f7e867f1af0a2bcb07ebd81287d4dde824c6",
+    "Scripts/ModKit/WizardStoreUpload.py": "3788bb072773716d6f9aaaf97ffad0a306bd1ebba3cf00d92c699566985519a5",
     "Source/AtlasGame/Framework/AtlasContent/AtlasContentEditor/AtlasContentEditor.Build.cs": "4f3fbe2f504ece294bd8ebed63e66962c26a6a88aa399de78a0facaf91fa9149",
     "Source/AtlasGame/Framework/AtlasContent/AtlasContentEditor/AtlasContentEditorModule.cpp": "abfcd0d77be1ad4024a0d06e261ad3b701a9f7786bff377c1cfe2ce290180297",
     "Source/AtlasGame/Framework/AtlasContent/AtlasContentEditor/Authoring/AtlasContentAuthoring.cpp": "2217d5bb4898ab65ad0be7a8f53cf182addd52a2b831940cb3cb120289b38c47",
@@ -4394,7 +4394,7 @@
     "Tests/ModKit/TestContentModWorkflow.py": "65fe4fff5804e6142587a9a2c88c48c81714b1b761668de80d4603a3ddc9aa8c",
     "Tests/ModKit/TestMeshVisualCatalogExport.py": "831cd9c245a8a02891bf5659bfff6117ffa13a0ed481afa32058d2a8efd47a62",
     "Tests/ModKit/TestPlaytestTools.py": "6b3c768adb0fcdc78fb07e4204ade56a800b8413eb2bfeee0702405be125db48",
-    "Tests/ModKit/TestPublishContentMod.py": "6489bcd803a998a6060efe9f7a84116a43d4623e0677896390d59c6f0a8fc7ef",
+    "Tests/ModKit/TestPublishContentMod.py": "86dd5b36a9df81e104b727a74fab387b0efb523e4a88d6328aa511503beef18d",
     "Tests/ModKit/TestVisualReference.py": "fccf55d8d3059757c81775c088ba0a3dfb7bc3d7c6c0af9d819b17914e93c334",
     "Tests/ModKit/VerifyArenaMode.py": "d52c1b445d413bff5a54695c02c28dbf63ef8af9989376b2e8ea1c517da97ae3",
     "Tests/ModKit/VerifyCapabilityRuntime.py": "9524ef6f2c472d1fbff1ebc459f25a921f787be9d91b56e047cdaecc51dd2d85",
@@ -4411,5 +4411,5 @@
     "Engine/Build/Build.version": "80a6af0f427f373b43a1c373082acf2b3de07305d215a67c27f18272e6dff24f",
     "Engine/Binaries/Win64/UnrealEditor.modules": "bbe466e4330f3fddea1120a9070a7402f5a9655404223f55c9e0d1d322568747"
   },
-  "Fingerprint": "025bd36b72c5692ca132ba8f69fdf81a43c2a5e1050f6bba4de59cdc6e5c0116"
+  "Fingerprint": "07f8d3f1a1d2a4da4b22df0eed7f4d1af74a883b59b2a0ad4c1df8fe8f4b35cc"
 }

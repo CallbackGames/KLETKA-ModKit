@@ -63,7 +63,7 @@ def modio_session(config, game, agreed, notify, email_login):
 
 
 def publish(job_path, provider, existing="", confirmed=False, agreed=False, notify=lambda text: None,
-            email_login=None, *, update_release=False, dependency_folder=None, game_executable=""):
+            email_login=None, *, update_release=False, dependency_folder=None, game_executable="", confirm_legacy=None):
     job_path = Path(job_path).resolve(strict=True)
     job = packages.read(job_path)
     project = Path(job["Project"])
@@ -105,8 +105,9 @@ def publish(job_path, provider, existing="", confirmed=False, agreed=False, noti
             receipt = packages.read(previous / "workshop-target.json")
             if receipt.get("ContentId") == content and str(receipt.get("PublishedFileId")) == (existing or item):
                 packages.write(bundle / "workshop-target.json", receipt)
-        state = dict(Bundle=str(bundle), Item=existing or item)
-        save_state(state_path, state)
+        # A cancelled migration must not pin a previously unbound project to the entered ID.
+        if provider != "SteamWorkshop" or not update_release or item:
+            save_state(state_path, dict(Bundle=str(bundle), Item=existing or item))
         client = None
         try:
             if provider == "SteamWorkshop":
@@ -115,7 +116,8 @@ def publish(job_path, provider, existing="", confirmed=False, agreed=False, noti
                     raise ValueError("Steamworks changed since verification.")
                 client = workshop.Steam(library, int(record["GameId"]))
                 notify("Uploading Workshop item and verifying its release metadata...")
-                result = workshop.upload(client, bundle, packages.read(bundle / "publish.json"))
+                result = workshop.upload(client, bundle, packages.read(bundle / "publish.json"),
+                                         confirm_legacy=confirm_legacy if update_release else None)
             else:
                 api = modio_session(config, job["GameExecutable"], agreed, notify, email_login)
                 notify("Uploading the mod.io release and checking the file hash...")
@@ -125,6 +127,14 @@ def publish(job_path, provider, existing="", confirmed=False, agreed=False, noti
         finally:
             if client:
                 client.close()
+
+
+def migration_prompt(item, title, replacement, content_id, platform):
+    return (f'Steam Workshop #{item} — {title or "(untitled)"}\n\n'
+            f'This is your older Workshop item. Replace its files, listing and metadata with '
+            f'"{replacement}" ({platform}) and bind it to {content_id}?\n\n'
+            'The Workshop ID and visibility will stay the same. Existing subscribers will receive the update. '
+            'Continue only if this is the same mod.')
 
 
 def dialog(args):
@@ -191,6 +201,11 @@ def dialog(args):
                 raise RuntimeError("Email sign-in was cancelled.")
             api.token = api.request("POST", "/oauth/emailexchange", {"email": address, "security_code": code})["access_token"]
 
+        def confirm_legacy(*details):
+            reply = queue.Queue()
+            messages.put(("migration", (migration_prompt(*details), reply)))
+            return reply.get()
+
         def worker():
             try:
                 if args.check_target:
@@ -201,7 +216,8 @@ def dialog(args):
                     return
                 result = publish(args.job, args.provider, args.item, args.confirm_existing, agreed,
                                  lambda update: messages.put(("status", update)), email_login if use_email else None,
-                                 update_release=args.update_release, dependency_folder=args.dependency_folder, game_executable=args.game)
+                                 update_release=args.update_release, dependency_folder=args.dependency_folder,
+                                 game_executable=args.game, confirm_legacy=confirm_legacy)
                 messages.put(("success", result))
             except Exception as error:
                 messages.put(("error", str(error)))
@@ -213,6 +229,16 @@ def dialog(args):
             kind, value = messages.get_nowait()
             if kind == "code":
                 value.put(simpledialog.askstring("mod.io sign-in", "Code from mod.io", parent=root))
+            elif kind == "migration":
+                prompt, reply = value
+                approved = False
+                try:
+                    approved = messagebox.askyesno("Update older Workshop item?", prompt, parent=root,
+                                                    default=messagebox.NO, icon=messagebox.WARNING)
+                except tk.TclError:
+                    approved = False
+                finally:
+                    reply.put(approved)
             elif kind == "checked":
                 running = False
                 status.set(value)

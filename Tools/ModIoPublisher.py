@@ -16,10 +16,11 @@ from PublishContentMod import contained, digest, read, write
 from SteamWorkshopMetadata import delivery_manifest, hint_ids, managed_change, release_fingerprint, set_managed, tag_selection
 
 PART_SIZE = 50 * 1024 * 1024
+DIRECT_UPLOAD_LIMIT = 100 * 1024 * 1024
 
 
 class StoreError(RuntimeError):
-    def __init__(self, status, response):
+    def __init__(self, status, response, operation=""):
         error = response.get("error", {})
         self.status = status
         self.reference = error.get("error_ref")
@@ -30,7 +31,8 @@ class StoreError(RuntimeError):
             11074: "Review the Terms of Use and Privacy Policy, then select the agreement checkbox to continue.",
             14037: "Ask the game administrator to enable per-platform files and the selected platform in Platform approvals. Retry to resume the same private item.",
         }.get(self.reference, "")
-        super().__init__(f"mod.io HTTP {status} ({self.reference}): {message} {hint}".rstrip())
+        where = f" [{operation}]" if operation else ""
+        super().__init__(f"mod.io HTTP {status} ({self.reference}){where}: {message} {hint}".rstrip())
 
 
 class ModIo:
@@ -40,7 +42,7 @@ class ModIo:
         self.key = settings["PublicApiKey"]
         self.token = None
 
-    def request(self, method, path, fields=None, file=None, raw=None, headers=None):
+    def request(self, method, path, fields=None, file=None, raw=None, headers=None, *, multipart=False):
         headers = dict(headers or {})
         headers.update({"Accept": "application/json", "User-Agent": "KLETKA ModKit"})
         if self.token:
@@ -48,14 +50,18 @@ class ModIo:
         else:
             path += ("&" if "?" in path else "?") + urlencode({"api_key": self.key})
         parts = []
-        if file:
-            field, source = file
+        # Edit Mod and Add Modfile require multipart even for a text-only body.
+        if file or multipart:
             boundary = uuid.uuid4().hex
             for name, value in (fields or {}).items():
-                parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{value}\r\n'.encode())
-            suffix = source.suffix.lower()
-            mime = mimetypes.guess_type("file" + suffix)[0] or "application/octet-stream"
-            parts.extend([f'--{boundary}\r\nContent-Disposition: form-data; name="{field}"; filename="upload{suffix}"\r\nContent-Type: {mime}\r\n\r\n'.encode(), source, f'\r\n--{boundary}--\r\n'.encode()])
+                for entry in value if isinstance(value, (list, tuple)) else (value,):
+                    parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{name}"\r\n\r\n{entry}\r\n'.encode())
+            if file:
+                field, source = file
+                suffix = source.suffix.lower()
+                mime = mimetypes.guess_type("file" + suffix)[0] or "application/octet-stream"
+                parts.extend([f'--{boundary}\r\nContent-Disposition: form-data; name="{field}"; filename="upload{suffix}"\r\nContent-Type: {mime}\r\n\r\n'.encode(), source, b'\r\n'])
+            parts.append(f'--{boundary}--\r\n'.encode())
             headers["Content-Type"] = "multipart/form-data; boundary=" + boundary
         elif raw is not None:
             parts.append(raw)
@@ -83,7 +89,7 @@ class ModIo:
             except ValueError:
                 raise RuntimeError(f"mod.io HTTP {response.status}: response was not JSON") from None
             if not 200 <= response.status < 300:
-                raise StoreError(response.status, result)
+                raise StoreError(response.status, result, f"{method} {path.partition('?')[0]}")
             return result
         finally:
             connection.close()
@@ -250,7 +256,7 @@ def sync_catalog(client, page, data, remote, metadata):
         if add or remove:
             operations.append((field, add, remove, (original - remove) | add))
     if operations:
-        client.request("POST", page, {"metadata_blob": json.dumps(pending, separators=(",", ":"))})
+        client.request("POST", page, {"metadata_blob": json.dumps(pending, separators=(",", ":"))}, multipart=True)
         for field, add, remove, wanted in operations:
             for method, values in (("DELETE", remove), ("POST", add)):
                 ordered = sorted(values)
@@ -340,9 +346,9 @@ def publish(client, bundle, data, multipart_state):
         fields = {"version": data["Version"], "active": "true", "filehash": md5, "platforms[]": platform}
         if data["Changelog"]:
             fields["changelog"] = data["Changelog"]
-        if archive.stat().st_size > 100 * 1024 * 1024:
+        if archive.stat().st_size > DIRECT_UPLOAD_LIMIT:
             fields["upload_id"] = large_upload(client, files, archive, multipart_state)
-            uploaded = client.request("POST", files, fields)
+            uploaded = client.request("POST", files, fields, multipart=True)
         else:
             uploaded = client.request("POST", files, fields, ("filedata", archive))
         file_id = uploaded["id"]
@@ -356,7 +362,7 @@ def publish(client, bundle, data, multipart_state):
     metadata[key] = dict(id=file_id, md5=md5, content=invariant, version=data["Version"], hints=hints)
     skipped = sync_catalog(client, page, data, remote, metadata)
     profile["metadata_blob"] = json.dumps(metadata, separators=(",", ":"))
-    client.request("POST", page, profile)
+    client.request("POST", page, profile, multipart=True)
     if not created_now:
         client.request("POST", page + "/media", file=("logo", logo))
     remote = client.request("GET", page)

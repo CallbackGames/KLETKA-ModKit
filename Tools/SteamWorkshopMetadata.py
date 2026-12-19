@@ -207,6 +207,9 @@ class Steam:
         bind('SteamAPI_ISteamUGC_SubmitItemUpdate', u64, ptr, u64, c.c_char_p)
         bind('SteamAPI_ISteamUGC_CreateQueryUGCDetailsRequest', u64, ptr, c.POINTER(u64), u32)
         bind('SteamAPI_ISteamUGC_SetReturnMetadata', flag, ptr, u64, flag)
+        bind('SteamAPI_ISteamUGC_SetReturnKeyValueTags', flag, ptr, u64, flag)
+        bind('SteamAPI_ISteamUGC_GetQueryUGCNumKeyValueTags', u32, ptr, u64, u32)
+        bind('SteamAPI_ISteamUGC_GetQueryUGCKeyValueTag', flag, ptr, u64, u32, u32, ptr, u32, ptr, u32)
         bind('SteamAPI_ISteamUGC_SetReturnChildren', flag, ptr, u64, flag)
         bind('SteamAPI_ISteamUGC_GetQueryUGCChildren', flag, ptr, u64, u32, c.POINTER(u64), u32)
         bind('SteamAPI_ISteamUGC_GetQueryUGCNumTags', u32, ptr, u64, u32)
@@ -277,7 +280,7 @@ class Steam:
         record = self.item_record(item)
         return record['metadata'], record['visibility']
 
-    def item_record(self, item, *, owner=True, catalog=False):
+    def item_record(self, item, *, owner=True, catalog=False, legacy_target=None):
         identity = c.c_uint64(item)
         handle = self.call('ISteamUGC_CreateQueryUGCDetailsRequest', self.ugc, c.byref(identity), 1)
         if handle == 2**64-1: raise RuntimeError('Steam could not create the item query.')
@@ -286,6 +289,8 @@ class Steam:
                 raise RuntimeError('Steam cannot query fresh item metadata.')
             if catalog and not self.call('ISteamUGC_SetReturnChildren', self.ugc, handle, True):
                 raise RuntimeError('Steam cannot query Workshop dependencies.')
+            if legacy_target and not self.call('ISteamUGC_SetReturnKeyValueTags', self.ugc, handle, True):
+                raise RuntimeError('Steam cannot query the Workshop content binding.')
             result = self.wait(self.call('ISteamUGC_SendQueryUGCRequest', self.ugc, handle), QueryResult, 3401)
             if result.handle != handle or result.returned != 1: raise RuntimeError('Workshop item is unavailable to this Steam account.')
             details = ItemDetails()
@@ -306,13 +311,35 @@ class Steam:
                 if children and not self.call('ISteamUGC_GetQueryUGCChildren', self.ugc, handle, 0, children, len(children)):
                     raise RuntimeError('Steam could not read all existing dependencies.')
                 record.update(tags=tags, dependencies={str(value) for value in children})
-            if not self.call('ISteamUGC_GetQueryUGCMetadata', self.ugc, handle, 0, buffer, len(buffer)) or not buffer.value:
-                return record
+            buffer.value = b''
+            if not self.call('ISteamUGC_GetQueryUGCMetadata', self.ugc, handle, 0, buffer, len(buffer)):
+                raise RuntimeError('Steam could not read Workshop metadata. Retry before updating this item.')
+            raw = buffer.value
             try:
-                record['metadata'] = json.loads(buffer.value.decode('utf-8'))
+                metadata = json.loads(raw.decode('utf-8-sig')) if raw else None
+            except ValueError as error:
+                if not legacy_target:
+                    raise ValueError('This Workshop item has non-Atlas metadata. Use Update Existing Release in the wizard to review migration.') from error
+                metadata = None
+            if not legacy_target or (isinstance(metadata, dict) and 'content_id' in metadata):
+                record['metadata'] = metadata
                 return record
-            except (ValueError, UnicodeError) as error:
-                raise ValueError('This Workshop item has non-Atlas metadata. Select your own matching mod item or create a new private item; no update was made.') from error
+            # Only a normal, owned Workshop page without an Atlas release can be adopted.
+            # A damaged Atlas blob must never bypass version or platform checks.
+            if not owner or details.file_type != 0 or details.banned or result.cached:
+                raise ValueError('Migration requires a fresh, unrestricted Workshop item owned by this account.')
+            if re.search(rb'"(?:atlas_content_id|content_?id|ams_[^"]*)"\s*:', raw, re.I):
+                raise ValueError('Incomplete Atlas release metadata. Check the original Workshop binding before updating.')
+            key, value = c.create_string_buffer(5000), c.create_string_buffer(5000)
+            for index in range(self.call('ISteamUGC_GetQueryUGCNumKeyValueTags', self.ugc, handle, 0)):
+                if not self.call('ISteamUGC_GetQueryUGCKeyValueTag', self.ugc, handle, 0, index,
+                                 key, len(key), value, len(value)):
+                    raise RuntimeError('Steam could not verify the Workshop content binding.')
+                if key.value.lower() == b'atlas_content_id' and value.value != legacy_target.encode('utf-8'):
+                    raise ValueError('This Workshop item is already bound to another content ID.')
+            record.update(legacy=True, title=details.title.decode('utf-8', errors='replace'),
+                          updated=details.updated, metadata_hash=hashlib.sha256(raw).hexdigest())
+            return record
         finally: self.call('ISteamUGC_ReleaseQueryUGCRequest', self.ugc, handle)
 
     def create(self):
@@ -377,7 +404,7 @@ def verified_dependencies(client, data, platform):
     return dependencies
 
 
-def publish_metadata(client, item, expected, data, payload, dependencies):
+def publish_metadata(client, item, expected, data, payload, dependencies, *, before=None):
     desired, skipped = tag_selection(data.get('CreatorTags', []), data.get('CatalogTags', []))
     if not (desired or dependencies or 'ams_managed_tags' in expected or 'ams_managed_dependencies' in expected):
         if payload:
@@ -385,7 +412,8 @@ def publish_metadata(client, item, expected, data, payload, dependencies):
         else:
             client.update(item, expected)
         return skipped
-    before = client.item_record(item, catalog=True)
+    if before is None:
+        before = client.item_record(item, catalog=True)
     if (before['metadata'] or {}).get('content_id', data['ContentId']) != data['ContentId']:
         raise ValueError('Workshop item binding changed before upload.')
     added, removed, owned = managed_change(before['tags'], desired, expected, 'ams_managed_tags')
@@ -451,7 +479,7 @@ def finalize(client, item, content_id, version, check_only=False, platform='wind
                 GameplayAcceptance='requires-fresh-download-and-playtest')
 
 
-def upload(client, bundle, data):
+def upload(client, bundle, data, *, confirm_legacy=None):
     if data.get('Provider') != 'SteamWorkshop': raise ValueError('This is not a Workshop bundle.')
     platform = workshop_platform(data)
     dependencies = verified_dependencies(client, data, platform)
@@ -489,9 +517,18 @@ def upload(client, bundle, data):
         target.write_text(json.dumps(dict(ContentId=data['ContentId'],PublishedFileId=str(item)))+'\n',encoding='utf-8')
         pending.unlink()
         if created.agreement: raise RuntimeError('Workshop item '+str(item)+' was created. Accept the Workshop agreement on its page, then retry this same bundle.')
-    metadata, visibility = client.inspect_item(item)
+    legacy = None
+    if preserve and confirm_legacy is not None:
+        record = client.item_record(item, catalog=True, legacy_target=data['ContentId'])
+        metadata, visibility = record['metadata'], record['visibility']
+        if record.get('legacy'):
+            if not confirm_legacy(item, record['title'], data['Title'], data['ContentId'], platform):
+                raise ValueError('Workshop migration cancelled. No update was made.')
+            legacy = record
+    else:
+        metadata, visibility = client.inspect_item(item)
     if metadata is None:
-        if not created_here:
+        if not created_here and legacy is None:
             raise ValueError('The existing Workshop item has no Atlas ContentId binding.')
     elif not isinstance(metadata, dict) or metadata.get('content_id') != data['ContentId']:
         raise ValueError('The Workshop item belongs to another content ID.')
@@ -504,7 +541,11 @@ def upload(client, bundle, data):
     expected['ams_platform'] = platform
     check_release_bytes(bundle, data, item, metadata, expected)
     payload=dict(data,SetPrivate=new_now,Package=str(package),PreviewPath=str(package/data['Preview']) if data.get('Preview') else '')
-    skipped = publish_metadata(client, item, expected, data, payload, dependencies)
+    if legacy is not None:
+        fresh = client.item_record(item, catalog=True, legacy_target=data['ContentId'])
+        if fresh != legacy:
+            raise ValueError('Workshop item changed during confirmation. Review the current item and retry.')
+    skipped = publish_metadata(client, item, expected, data, payload, dependencies, before=legacy)
     record = client.item_record(item)
     actual, final_visibility = record['metadata'], record['visibility']
     if actual != expected or final_visibility != (visibility if preserve else 2):
