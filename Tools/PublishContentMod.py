@@ -207,6 +207,7 @@ if (-not $UseSteamCmdFallback) {
     return
 }
 if ($Metadata.Visibility -eq 'Preserve') { throw 'Use the native uploader to preserve visibility when updating a release.' }
+if ($Metadata.Gallery) { Write-Warning 'SteamCMD only uploads the cover. Use the default Steam uploader to update gallery images.' }
 & $Python $MetadataTool --bundle $Bundle --item-id $ItemId --check --require-private
 if ($LASTEXITCODE -ne 0) { throw 'Steam client/account/metadata preflight failed. No content upload was started.' }
 function EscapeVdf([string]$Value) { return $Value.Replace('\', '\\').Replace('"', '\"').Replace("`r", '').Replace("`n", '\n') }
@@ -440,8 +441,29 @@ def check_published_pins(project, manifest, pins, *, enforce=True):
     return {target: pins[target] if pins.get(target) in values else sorted(values)[0] for target, values in published.items()}
 
 
+def workshop_images(package, card):
+    """Keep Icon as the first choice, skipping the transparent PNGs from EnsureDefaultMediaFiles."""
+    def available(relative):
+        if not relative:
+            return False
+        path = contained(package, relative)
+        if path.suffix.lower() == ".png":
+            with path.open("rb") as stream:
+                header = stream.read(24)
+            if header.startswith(b"\x89PNG\r\n\x1a\n") and header[16:24] == bytes.fromhex("00000001 00000001"):
+                return False
+        return True
+
+    gallery = list(dict.fromkeys(filter(available, card.get("previewImagePaths", []))))
+    images = [("Icon", card.get("iconPath")), ("Banner", card.get("bannerPath"))]
+    covers = {f"{label} — {path}": path for label, path in images if available(path)}
+    covers.update({f"Gallery {i} — {path}": path for i, path in enumerate(gallery, 1)})
+    return covers, gallery
+
+
 def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, create_modio=False,
-            update_release=False, dependency_roots=(), archived=False, game_executable=""):
+            update_release=False, dependency_roots=(), archived=False, game_executable="",
+            workshop_cover=None, upload_gallery=True):
     if provider not in ("SteamWorkshop", "ModIo", "Manual"):
         raise ValueError("Choose Steam Workshop, mod.io or Manual.")
     workflow = load_workflow()
@@ -502,7 +524,13 @@ def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, 
     preview = card.get("iconPath", "")
     if provider == "ModIo":
         preview = card.get("bannerPath", "") or preview
-    if provider != "Manual" and not preview:
+    if provider == "SteamWorkshop":
+        choices, gallery = workshop_images(source, card)
+        covers = choices.values()
+        preview = next(iter(covers), "") if workshop_cover is None else workshop_cover
+        if preview and preview not in covers:
+            raise ValueError("The chosen Workshop cover is no longer in the cooked mod. Reopen the publisher.")
+    if provider != "Manual" and not preview and not (provider == "SteamWorkshop" and existing):
         raise ValueError("Add a store preview image in the Wizard and cook again before publication.")
     steam = {}
     if provider == "SteamWorkshop":
@@ -512,7 +540,11 @@ def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, 
         if len(libraries) != 1 or not python.is_file():
             raise ValueError('The selected game must include Steamworks 1.64 and the selected Unreal installation must include Python. They finalize Workshop release metadata; prepare this bundle again after installing them.')
         library = libraries.pop()
-        steam = dict(SteamApiLibrary=str(library), SteamApiSha256=digest(library), PythonRuntime=str(python))
+        if not upload_gallery:
+            gallery = []
+        _metadata.workshop_media(source, files, preview, gallery)
+        steam = dict(SteamApiLibrary=str(library), SteamApiSha256=digest(library), PythonRuntime=str(python),
+                     Gallery=gallery)
     # Never share a project-wide default item ID across unrelated mods.
     records = Path(job["Project"]) / "Saved/AtlasAuthoring/Publishing"
     for path in records.glob("*/publish.json"):
@@ -578,7 +610,8 @@ def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, 
 <li>The helper checks the Steam client before uploading, then writes and reads back <code>content_id</code> and <code>ams_version</code>. Keep the item Private if this fails; retry this same folder. SteamCMD completion alone is not a successful Atlas publication.</li>
 <li>Open the item URL recorded in <code>upload-result.json</code>. Confirm the upload, accept any Workshop agreement yourself and inspect visibility. The helper creates new items privately. Update Existing Release retains the visibility of an existing page.</li>
 <li>Retain <code>workshop-target.json</code> and <code>upload-result.json</code>; use the recorded item ID when preparing future versions.</li>
-<li>Advanced fallback: <code>-UseSteamCmdFallback -SteamCmdPath "path/to/steamcmd.exe"</code> uses SteamCMD. A new item needs two transfers to bind its returned ID; retain its VDF. The normal route above binds the ID before its first content upload.</li></ol>'''
+<li>The default uploader updates the Workshop cover and matching gallery image slots in order. It keeps existing videos and any extra images. Review Preview and Gallery in publish.json before uploading.</li>
+<li>Advanced fallback: <code>-UseSteamCmdFallback -SteamCmdPath "path/to/steamcmd.exe"</code> uses SteamCMD and uploads only the cover for store media. A new item needs two transfers to bind its returned ID; retain its VDF. The normal route above binds the ID before its first content upload.</li></ol>'''
         store = "https://steamcommunity.com/app/" + game_id + "/workshop/"
     elif provider == "ModIo":
         store = settings["ModIo"]["CreatorUrl"]

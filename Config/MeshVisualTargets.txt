@@ -12226,6 +12226,7 @@ Texture	/ElevatorCore/ThirdParty/game-iconsnet/gloves.gloves
 Texture	/ElevatorCore/ThirdParty/game-iconsnet/helm.helm
 Texture	/ElevatorCore/ThirdParty/game-iconsnet/pants.pants
 Texture	/ElevatorCore/ThirdParty/game-iconsnet/shirt.shirt
+Texture	/ElevatorCore/UI/Common/Icons/Perks/T_Icon_Perk_ManAtArms.T_Icon_Perk_ManAtArms
 Texture	/ElevatorCore/UI/Common/VirtualKeyboard/Visuals/Textures/T_Arrow_D_Right_128.T_Arrow_D_Right_128
 Texture	/ElevatorCore/UI/Common/VirtualKeyboard/Visuals/Textures/T_Button_Circle_B_128.T_Button_Circle_B_128
 Texture	/ElevatorCore/UI/Common/VirtualKeyboard/Visuals/Textures/T_Button_Circle_H_Fill_128.T_Button_Circle_H_Fill_128

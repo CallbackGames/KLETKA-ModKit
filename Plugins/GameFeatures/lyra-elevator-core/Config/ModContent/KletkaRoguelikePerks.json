@@ -216,6 +216,13 @@
 			"ownerMount": "GastronomCore"
 		},
 		{
+			"id": "RoguelikePerk:perk_FBFFB14F4FD9076463900EA13DDEE599",
+			"displayName": "Illegal transport of weapons from the 407th Garrison through abuse of office.",
+			"description": "Man-at-arms",
+			"role": "Perk.Pool.Sentence",
+			"ownerMount": "ElevatorCore"
+		},
+		{
 			"id": "RoguelikePerk:Psychotic",
 			"displayName": "Escaping from a mental hospital while under the influence of sedatives.",
 			"description": "Sometimes you see objects through walls. But sometimes the world descends into utter darkness.",

@@ -12,6 +12,78 @@
       "ru": {
         "title": "Добро пожаловать в Гастроном!",
         "body": "В новом биоме вас ждут необычные враги, оружие и инструменты. Берите с собой друзей! Достаточно, чтобы дополнение было у хоста.\n\nЧтобы сразу попасть в Гастроном, при создании сессии выберите его в качестве первого биома. Если оставить стандартные настройки, Гастроном может выпасть случайно."
+      },
+      "ar": {
+        "title": "مرحبًا بكم في Gastronom!",
+        "body": "في هذه المنطقة الجديدة ستواجهون أعداء غريبي الأطوار وتجدون أسلحة وأدوات جديدة. اصطحبوا أصدقاءكم! يكفي أن يمتلك المضيف الإضافة.\n\nلدخول Gastronom مباشرةً، اختاروها كأول منطقة عند إنشاء جلسة اللعب. مع الإعدادات الافتراضية، قد تبدأون فيها عشوائيًا."
+      },
+      "es": {
+        "title": "¡Te damos la bienvenida a Gastronom!",
+        "body": "En este nuevo bioma te esperan enemigos de lo más extraños, armas y herramientas. ¡Trae a tus amigos! Basta con que el anfitrión tenga la expansión.\n\nPara entrar directamente en Gastronom, elígelo como primer bioma al crear la partida. Si dejas los ajustes predeterminados, puede tocarte al azar."
+      },
+      "es-419": {
+        "title": "¡Te damos la bienvenida a Gastronom!",
+        "body": "En este nuevo bioma te esperan enemigos muy extraños, armas y herramientas. ¡Invita a tus amigos! Solo el anfitrión necesita la expansión.\n\nPara entrar directamente a Gastronom, selecciónalo como primer bioma al crear la partida. Si dejas la configuración predeterminada, puede tocarte al azar."
+      },
+      "fr": {
+        "title": "Bienvenue à Gastronom !",
+        "body": "Des ennemis étranges, des armes et des outils vous attendent dans ce nouveau biome. Invitez vos amis ! Seul l’hôte a besoin de l’extension.\n\nPour accéder directement à Gastronom, choisissez-le comme premier biome à la création de la partie. Avec les paramètres par défaut, vous avez une chance d’y commencer au hasard."
+      },
+      "it": {
+        "title": "Benvenuti a Gastronom!",
+        "body": "In questo nuovo bioma vi aspettano strani nemici, armi e attrezzi. Portate i vostri amici! Basta che chi ospita la partita abbia l’espansione.\n\nPer entrare subito a Gastronom, sceglietelo come primo bioma quando create la partita. Con le impostazioni predefinite, potreste iniziare qui per caso."
+      },
+      "ja": {
+        "title": "深淵のショッピングモールへようこそ！",
+        "body": "新たなバイオームでは、奇妙な敵や新しい武器、道具が待っています。ぜひフレンドもご一緒に！ 拡張コンテンツを持っているのはホストだけで大丈夫です。\n\nすぐに深淵のショッピングモールに行くには、セッション作成時に最初のバイオームとして選択してください。初期設定のままでも、ランダムで深淵のショッピングモールから始まることがあります。"
+      },
+      "pl": {
+        "title": "Witamy w Gastronomie!",
+        "body": "W nowym biomie czekają na ciebie dziwni wrogowie, broń i narzędzia. Zabierz ze sobą znajomych! Wystarczy, że dodatek ma gospodarz sesji.\n\nAby od razu trafić do Gastronomu, wybierz go jako pierwszy biom podczas tworzenia sesji. Przy domyślnych ustawieniach możesz go wylosować na start."
+      },
+      "pt-BR": {
+        "title": "Boas-vindas ao Gastronomo!",
+        "body": "Inimigos estranhos, armas e ferramentas esperam por você neste novo bioma. Chame os amigos! Basta que o anfitrião tenha a expansão.\n\nPara entrar direto no Gastronomo, escolha-o como primeiro bioma ao criar a sessão. Com as configurações padrão, ele pode ser sorteado como bioma inicial."
+      },
+      "tr": {
+        "title": "Gastronom’a hoş geldiniz!",
+        "body": "Yeni biyomda sizi tuhaf düşmanlar, silahlar ve aletler bekliyor. Arkadaşlarınızı da getirin! Genişleme paketinin yalnızca oturumu kuran kişide olması yeterli.\n\nDoğrudan Gastronom’a gitmek için oturumu oluştururken ilk biyom olarak Gastronom’u seçin. Varsayılan ayarlarda da rastgele burada başlayabilirsiniz."
+      },
+      "zh-Hans": {
+        "title": "欢迎光临深渊供销社！",
+        "body": "全新区域里有奇怪的敌人，还有各式武器和工具等着你。叫上朋友一起来吧！只需房主拥有扩展内容即可。\n\n想直接进入深渊供销社，请在创建房间时将其选为起始区域。使用默认设置也有机会随机从这里开始。"
+      },
+      "ko": {
+        "title": "심연의 가스트로놈에 오신 것을 환영합니다!",
+        "body": "새로운 생물 군계에 기묘한 적과 무기, 도구가 기다리고 있습니다. 친구들과 함께 오세요! 호스트만 확장팩을 가지고 있으면 됩니다.\n\n심연의 가스트로놈으로 바로 가려면 세션을 만들 때 첫 번째 생물 군계로 심연의 가스트로놈을 선택하세요. 기본 설정을 유지해도 무작위로 이곳에서 시작할 수 있습니다."
+      },
+      "de": {
+        "title": "Willkommen im Gastronom!",
+        "body": "In diesem neuen Biom erwarten dich seltsame Gegner, Waffen und Werkzeuge. Bring deine Freunde mit! Nur der Host braucht die Erweiterung.\n\nUm direkt im Gastronom zu starten, wähle es beim Erstellen der Sitzung als erstes Biom aus. Mit den Standardeinstellungen kannst du auch zufällig dort starten."
+      },
+      "uk": {
+        "title": "Ласкаво просимо до Гастроному!",
+        "body": "У новому біомі на вас чекають незвичайні вороги, зброя та інструменти. Беріть із собою друзів! Достатньо, щоб доповнення мав хост.\n\nЩоб одразу потрапити до Гастроному, під час створення сесії виберіть його першим біомом. За стандартних налаштувань Гастроном може випасти випадково."
+      },
+      "zh-Hant": {
+        "title": "歡迎光臨深淵供銷社！",
+        "body": "全新區域裡有奇怪的敵人，還有各式武器和工具等著你。叫上好友一起來吧！只要房主擁有擴充內容即可。\n\n想直接進入深淵供銷社，請在建立房間時將它選為起始區域。使用預設設定也有機會隨機從這裡開始。"
+      },
+      "cs": {
+        "title": "Vítejte v Gastronomu!",
+        "body": "V novém biomu na vás čekají podivní nepřátelé, zbraně a nástroje. Přiveďte i přátele! Stačí, když má rozšíření hostitel.\n\nChcete-li začít přímo v Gastronomu, vyberte ho při vytváření hry jako první biom. S výchozím nastavením vám může padnout i náhodně."
+      },
+      "tl": {
+        "title": "Maligayang pagdating sa Gastronom!",
+        "body": "Mga kakaibang kalaban, armas at kagamitan ang naghihintay sa inyo sa bagong biome. Isama ang mga kaibigan ninyo! Ang host lang ang kailangang may expansion.\n\nPara makapasok agad sa Gastronom, piliin ito bilang unang biome kapag gumagawa ng session. Sa mga default na setting, puwede rin itong mapili nang random bilang panimulang biome."
+      },
+      "ro": {
+        "title": "Bun venit la Gastronom!",
+        "body": "În noul biom te așteaptă inamici ciudați, arme și unelte. Adu-ți și prietenii! E suficient ca gazda să aibă extensia.\n\nCa să intri direct în Gastronom, alege-l ca prim biom când creezi sesiunea. Cu setările implicite, poți ajunge aici și prin tragere la sorți."
+      },
+      "ca": {
+        "title": "Et donem la benvinguda a Gastronom!",
+        "body": "En aquest nou bioma t’esperen enemics ben estranys, armes i eines. Convida-hi els amics! Només cal que l’amfitrió tingui l’expansió.\n\nPer entrar directament a Gastronom, tria’l com a primer bioma en crear la partida. Amb la configuració predeterminada, et pot tocar a l’atzar."
       }
     },
     "card": {

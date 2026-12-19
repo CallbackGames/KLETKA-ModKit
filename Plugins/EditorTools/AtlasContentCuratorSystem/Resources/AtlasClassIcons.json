@@ -487,6 +487,7 @@
     "AtlasPlayerSpawningManagerComponent": "pin",
     "AtlasPlayerStart": "flag",
     "AtlasPresentationViewComponent": "screen",
+    "AtlasPropRestReplicationComponent": "circuit",
     "AtlasSaveParticipant": "save-interface",
     "AtlasVortexForceComponent": "spinner",
     "AtlasWorldProgressPolicy": "lock-interface"

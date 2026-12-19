@@ -63,7 +63,8 @@ def modio_session(config, game, agreed, notify, email_login):
 
 
 def publish(job_path, provider, existing="", confirmed=False, agreed=False, notify=lambda text: None,
-            email_login=None, *, update_release=False, dependency_folder=None, game_executable="", confirm_legacy=None):
+            email_login=None, *, update_release=False, dependency_folder=None, game_executable="", confirm_legacy=None,
+            workshop_cover=None, upload_gallery=True):
     job_path = Path(job_path).resolve(strict=True)
     job = packages.read(job_path)
     project = Path(job["Project"])
@@ -98,7 +99,7 @@ def publish(job_path, provider, existing="", confirmed=False, agreed=False, noti
         notify("Checking the saved sources, game build and cooked files...")
         record = packages.prepare(job_path, provider, existing or item, confirmed or bool(item), create_modio=True,
                                   update_release=update_release, dependency_roots=[dependency_folder] if dependency_folder else (),
-                                  game_executable=game_executable)
+                                  game_executable=game_executable, workshop_cover=workshop_cover, upload_gallery=upload_gallery)
         bundle = Path(record["Bundle"])
         # Keep the creation receipt across preparing a fresh bundle if the first transfer was interrupted.
         if provider == "SteamWorkshop" and previous and (previous / "workshop-target.json").is_file():
@@ -115,7 +116,7 @@ def publish(job_path, provider, existing="", confirmed=False, agreed=False, noti
                 if packages.digest(library) != record["SteamApiSha256"]:
                     raise ValueError("Steamworks changed since verification.")
                 client = workshop.Steam(library, int(record["GameId"]))
-                notify("Uploading Workshop item and verifying its release metadata...")
+                notify("Uploading Workshop files and checking the listing and images...")
                 result = workshop.upload(client, bundle, packages.read(bundle / "publish.json"),
                                          confirm_legacy=confirm_legacy if update_release else None)
             else:
@@ -164,6 +165,31 @@ def dialog(args):
                   wraplength=600, justify="left").pack(anchor="w", pady=6)
         ttk.Label(frame, text=("Keep current store visibility. " if args.update_release else "Visibility: Private. ") + ("Update item " + args.item if args.item else "Create or resume this mod's store item.")).pack(anchor="w", pady=5)
         status = tk.StringVar(value="Ready to publish.")
+    covers = {}
+    cover = tk.StringVar()
+    gallery = tk.BooleanVar(value=True)
+    if args.provider == "SteamWorkshop" and not args.check_target:
+        package = Path(job["Package"])
+        try:
+            card = packages.read(package / "ams_manifest.json")["profile"]["card"]
+            covers, screenshots = packages.workshop_images(package, card)
+        except (OSError, KeyError, ValueError) as error:
+            messagebox.showerror("Workshop media unavailable", f"{error}\nCheck the mod images and cook again.", parent=root)
+            root.destroy()
+            return
+        if args.item:
+            covers["Keep current Workshop cover"] = ""
+        if covers:
+            cover.set(next(iter(covers)))
+            row = ttk.Frame(frame)
+            row.pack(fill="x", pady=4)
+            ttk.Label(row, text="Workshop cover").pack(side="left", padx=(0, 8))
+            ttk.Combobox(row, textvariable=cover, values=list(covers), state="readonly").pack(side="left", fill="x", expand=True)
+        if screenshots:
+            ttk.Checkbutton(frame, variable=gallery,
+                            text=f"Upload gallery in order ({len(screenshots)}) · Under 1 MB per image").pack(anchor="w")
+            if args.item:
+                ttk.Label(frame, text="Replaces image slots from the start. Extra images and videos stay.").pack(anchor="w")
     terms = tk.BooleanVar(value=False)
     method = tk.StringVar(value="Steam")
     if args.provider == "ModIo":
@@ -184,6 +210,7 @@ def dialog(args):
         use_email = args.provider == "ModIo" and method.get() == "Email"
         address = simpledialog.askstring("mod.io sign-in", "Email address", parent=root) if use_email else None
         agreed = terms.get()
+        selected_cover, upload_gallery = covers.get(cover.get()), gallery.get()
         if use_email and not address:
             return
         if use_email and not agreed:
@@ -217,7 +244,8 @@ def dialog(args):
                 result = publish(args.job, args.provider, args.item, args.confirm_existing, agreed,
                                  lambda update: messages.put(("status", update)), email_login if use_email else None,
                                  update_release=args.update_release, dependency_folder=args.dependency_folder,
-                                 game_executable=args.game, confirm_legacy=confirm_legacy)
+                                 game_executable=args.game, confirm_legacy=confirm_legacy,
+                                 workshop_cover=selected_cover, upload_gallery=upload_gallery)
                 messages.put(("success", result))
             except Exception as error:
                 messages.put(("error", str(error)))
@@ -246,6 +274,7 @@ def dialog(args):
             elif kind == "success":
                 running = False
                 lines = [f"Item {value['PublishedFileId']} · {value['Visibility']}", value["ProviderStatus"]]
+                lines.extend(value.get("MediaStatus", []))
                 if value.get("SkippedTags"):
                     lines.append("Tags unavailable in this store: " + ", ".join(value["SkippedTags"]))
                 lines.extend(value.get("DependencyWarnings", []))

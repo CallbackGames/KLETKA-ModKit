@@ -1,0 +1,31 @@
+Connect a Blueprint mod to a WebSocket server
+
+1. Use an Actor or Actor Component Blueprint in your active Game Feature. Run the
+   connection on the local player's machine, once, in response to a player action.
+   Avoid starting a connection on every replicated actor or on Tick.
+2. Call Connect Mod WebSocket. Use wss://host:port/path for a remote server or
+   ws://127.0.0.1:38281 for a local test server. Paths and ports are optional.
+   Use an ASCII host name or IPv4 address. Credentials, queries and fragments
+   are rejected. Keep passwords and tokens out of URLs, logs and mod assets.
+3. Keep the Connection output. The player approves one connection to this origin.
+   On Connected, call Send WebSocket Text with your application's handshake.
+   For an echo test send [{"cmd":"Echo","text":"Hello"}] to a local echo server.
+4. On Message, read Text as a complete UTF-8 message. Check the schema, command,
+   size and values before using them. Never execute commands provided by a server.
+   In multiplayer, let the game's authority validate any change to gameplay.
+5. On Error or On Closed, clear your reference and display the reason to the
+   player. Let the player choose when to retry. Call Close Mod WebSocket on End
+   Play or disconnect. A reconnect always requires a new approval.
+
+Limits
+
+Desktop game clients and PIE only. One connection per feature per world.
+Text only. Up to 4 MiB per message, 8 MiB and 128 messages per second in each
+direction. Check the send result. An over-budget send returns false. An
+over-budget incoming message ends the connection. Pending prompts time out
+after 90 seconds and connection attempts time out after 25 seconds.
+
+The connection provides transport only. For Archipelago, wait for RoomInfo
+before sending Connect. Track the item index per slot and handle repeated
+ReceivedItems messages across reconnects. A server requiring compression may
+reject a client that does not negotiate permessage-deflate.

@@ -317,6 +317,14 @@
 					"baseCost": 11,
 					"weight": 0,
 					"conditional": false
+				},
+				{
+					"offerId": "ID_Gigabooze",
+					"itemId": "InventoryItem:item_EA34CA224D40F72E63C0C0828CDD77D2",
+					"displayName": "Gigabooze",
+					"baseCost": 40,
+					"weight": 0,
+					"conditional": false
 				}
 			]
 		}

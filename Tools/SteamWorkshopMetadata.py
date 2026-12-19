@@ -39,6 +39,25 @@ def set_managed(metadata, key, values):
         metadata.pop(key, None)
 
 
+def workshop_media(package, files, cover, gallery):
+    """Only allow images from the checked package, even when reusing a saved publish.json."""
+    def checked(relative, additional=False):
+        if (not isinstance(relative, str) or relative not in files or not relative.startswith('Media/')
+                or Path(relative).suffix.lower() not in ('.png', '.jpg', '.jpeg', '.gif', '.webp')):
+            raise ValueError(f'Invalid Workshop image in the prepared package: {relative}')
+        path = (package / relative).resolve(strict=True)
+        if not path.is_relative_to(package.resolve()) or not path.is_file() or path.stat().st_size == 0:
+            raise ValueError(f'Empty or invalid Workshop image: {relative}')
+        if additional and path.stat().st_size >= 1024 * 1024:
+            raise ValueError(f'{relative} must be under 1 MB for the Workshop gallery. Compress it and cook again, '
+                             'or uncheck Upload gallery to keep existing images.')
+        return str(path)
+
+    if not isinstance(gallery, list):
+        raise ValueError('Invalid Workshop gallery in the prepared package.')
+    return checked(cover) if cover else '', [checked(path, True) for path in gallery]
+
+
 def bind_manifest(manifest, provider, item):
     """Bind delivery metadata without changing cooked containers or their receipt hash."""
     result = copy.deepcopy(manifest)
@@ -200,6 +219,12 @@ class Steam:
         bind('SteamAPI_ISteamUGC_CreateItem', u64, ptr, u32, c.c_int)
         for field in ('Title','Description','Content','Preview'):
             bind('SteamAPI_ISteamUGC_SetItem'+field, flag, ptr, u64, c.c_char_p)
+        bind('SteamAPI_ISteamUGC_SetReturnAdditionalPreviews', flag, ptr, u64, flag)
+        bind('SteamAPI_ISteamUGC_GetQueryUGCNumAdditionalPreviews', u32, ptr, u64, u32)
+        bind('SteamAPI_ISteamUGC_GetQueryUGCAdditionalPreview', flag, ptr, u64, u32, u32,
+             ptr, u32, ptr, u32, c.POINTER(c.c_int))
+        bind('SteamAPI_ISteamUGC_UpdateItemPreviewFile', flag, ptr, u64, u32, c.c_char_p)
+        bind('SteamAPI_ISteamUGC_AddItemPreviewFile', flag, ptr, u64, c.c_char_p, c.c_int)
         bind('SteamAPI_ISteamUGC_SetItemVisibility', flag, ptr, u64, c.c_int)
         bind('SteamAPI_ISteamUGC_SetItemMetadata', flag, ptr, u64, c.c_char_p)
         bind('SteamAPI_ISteamUGC_RemoveItemKeyValueTags', flag, ptr, u64, c.c_char_p)
@@ -280,7 +305,7 @@ class Steam:
         record = self.item_record(item)
         return record['metadata'], record['visibility']
 
-    def item_record(self, item, *, owner=True, catalog=False, legacy_target=None):
+    def item_record(self, item, *, owner=True, catalog=False, legacy_target=None, gallery=False):
         identity = c.c_uint64(item)
         handle = self.call('ISteamUGC_CreateQueryUGCDetailsRequest', self.ugc, c.byref(identity), 1)
         if handle == 2**64-1: raise RuntimeError('Steam could not create the item query.')
@@ -289,6 +314,8 @@ class Steam:
                 raise RuntimeError('Steam cannot query fresh item metadata.')
             if catalog and not self.call('ISteamUGC_SetReturnChildren', self.ugc, handle, True):
                 raise RuntimeError('Steam cannot query Workshop dependencies.')
+            if gallery and not self.call('ISteamUGC_SetReturnAdditionalPreviews', self.ugc, handle, True):
+                raise RuntimeError('Steam cannot query Workshop gallery images.')
             if legacy_target and not self.call('ISteamUGC_SetReturnKeyValueTags', self.ugc, handle, True):
                 raise RuntimeError('Steam cannot query the Workshop content binding.')
             result = self.wait(self.call('ISteamUGC_SendQueryUGCRequest', self.ugc, handle), QueryResult, 3401)
@@ -300,7 +327,21 @@ class Steam:
                     or (owner and details.owner != self.user_id)):
                 raise ValueError('The selected Workshop item must belong to this game and the signed-in owner.')
             buffer = c.create_string_buffer(5000)
-            record = dict(metadata=None, visibility=details.visibility, banned=bool(details.banned))
+            record = dict(metadata=None, visibility=details.visibility, banned=bool(details.banned),
+                          preview_file=details.preview_file, preview_size=details.preview_size)
+            if gallery:
+                if result.cached:
+                    raise ValueError('Steam returned a cached gallery. Retry with a fresh Workshop connection.')
+                images = {}
+                filename, kind = c.create_string_buffer(1024), c.c_int()
+                for index in range(self.call('ISteamUGC_GetQueryUGCNumAdditionalPreviews', self.ugc, handle, 0)):
+                    if not self.call('ISteamUGC_GetQueryUGCAdditionalPreview', self.ugc, handle, 0, index,
+                                     buffer, len(buffer), filename, len(filename), c.byref(kind)):
+                        raise RuntimeError('Steam could not read all existing Workshop images. Retry the same item.')
+                    # Preserve absolute indices since videos and other media share this list.
+                    if kind.value == 0:  # k_EItemPreviewType_Image
+                        images[index] = (filename.value, buffer.value)
+                record['images'] = images
             if catalog:
                 tags = set()
                 for index in range(self.call('ISteamUGC_GetQueryUGCNumTags', self.ugc, handle, 0)):
@@ -372,6 +413,15 @@ class Steam:
             for field,value in fields.items():
                 if not self.call('ISteamUGC_SetItem'+field,self.ugc,handle,str(value).encode('utf-8')):
                     raise RuntimeError('Steam rejected the item '+field.lower()+'.')
+            slots = payload.get('ImageSlots', [])
+            for index, path in enumerate(payload.get('GalleryPaths', [])):
+                encoded = path.encode('utf-8')
+                if index < len(slots):
+                    ok = self.call('ISteamUGC_UpdateItemPreviewFile', self.ugc, handle, slots[index], encoded)
+                else:
+                    ok = self.call('ISteamUGC_AddItemPreviewFile', self.ugc, handle, encoded, 0)
+                if not ok:
+                    raise RuntimeError(f'Steam rejected gallery image {index + 1} ({Path(path).name}). Nothing was submitted.')
             if payload.get('SetPrivate') and not self.call('ISteamUGC_SetItemVisibility',self.ugc,handle,2):
                 raise RuntimeError('Steam could not set Private visibility. Nothing was submitted.')
         notes = (payload.get('Changelog') if payload else None) or 'Atlas release metadata'
@@ -479,6 +529,29 @@ def finalize(client, item, content_id, version, check_only=False, platform='wind
                 GameplayAcceptance='requires-fresh-download-and-playtest')
 
 
+def media_status(before, after, cover, gallery):
+    # Steam exposes a cover handle/size and gallery names/URLs, not hashes of the images.
+    lines = []
+    if cover:
+        handle, size = after.get('preview_file'), after.get('preview_size')
+        name = Path(cover).name
+        if not handle or handle == 2**64 - 1 or size != Path(cover).stat().st_size:
+            lines.append(f'Cover {name} was submitted but Steam has not confirmed the expected size. Check the item page.')
+        elif handle == before.get('preview_file'):
+            lines.append(f'Steam reports the same cover handle after uploading {name}. Check the item page.')
+        else:
+            lines.append(f'Steam reports a new cover matching the size of {name}.')
+    if gallery:
+        old, new = list(before['images'].values()), list(after['images'].values())
+        if len(new) != max(len(old), len(gallery)):
+            lines.append('Workshop gallery count differs after upload. Check the item page before retrying.')
+        elif any(previous == current for previous, current, _ in zip(old, new, gallery)):
+            lines.append('Steam reports unchanged gallery entries. Check the images on the item page.')
+        else:
+            lines.append(f'Steam reports {len(new)} gallery images after submitting {len(gallery)}.')
+    return lines
+
+
 def upload(client, bundle, data, *, confirm_legacy=None):
     if data.get('Provider') != 'SteamWorkshop': raise ValueError('This is not a Workshop bundle.')
     platform = workshop_platform(data)
@@ -495,6 +568,7 @@ def upload(client, bundle, data, *, confirm_legacy=None):
             for block in iter(lambda:stream.read(1024*1024),b''):digest.update(block)
         if digest.hexdigest()!=expected:
             raise ValueError('Upload file changed: '+relative)
+    cover, gallery = workshop_media(package, data['Files'], data.get('Preview'), data.get('Gallery', []))
     target=bundle/'workshop-target.json';pending=bundle/'.steam-create-pending'
     item=int(data.get('ExistingItemId') or 0)
     preserve = data.get('Visibility') == 'Preserve'
@@ -518,15 +592,15 @@ def upload(client, bundle, data, *, confirm_legacy=None):
         pending.unlink()
         if created.agreement: raise RuntimeError('Workshop item '+str(item)+' was created. Accept the Workshop agreement on its page, then retry this same bundle.')
     legacy = None
+    query = dict(gallery=True) if gallery else {}
     if preserve and confirm_legacy is not None:
-        record = client.item_record(item, catalog=True, legacy_target=data['ContentId'])
-        metadata, visibility = record['metadata'], record['visibility']
-        if record.get('legacy'):
-            if not confirm_legacy(item, record['title'], data['Title'], data['ContentId'], platform):
-                raise ValueError('Workshop migration cancelled. No update was made.')
-            legacy = record
-    else:
-        metadata, visibility = client.inspect_item(item)
+        query.update(catalog=True, legacy_target=data['ContentId'])
+    before = client.item_record(item, **query)
+    metadata, visibility = before['metadata'], before['visibility']
+    if before.get('legacy'):
+        if confirm_legacy is None or not confirm_legacy(item, before['title'], data['Title'], data['ContentId'], platform):
+            raise ValueError('Workshop migration cancelled. No update was made.')
+        legacy = before
     if metadata is None:
         if not created_here and legacy is None:
             raise ValueError('The existing Workshop item has no Atlas ContentId binding.')
@@ -540,19 +614,21 @@ def upload(client, bundle, data, *, confirm_legacy=None):
     expected=dict(metadata or {}, content_id=data['ContentId'],ams_version=data['Version'])
     expected['ams_platform'] = platform
     check_release_bytes(bundle, data, item, metadata, expected)
-    payload=dict(data,SetPrivate=new_now,Package=str(package),PreviewPath=str(package/data['Preview']) if data.get('Preview') else '')
+    payload = dict(data, SetPrivate=new_now, Package=str(package), PreviewPath=cover,
+                   GalleryPaths=gallery, ImageSlots=list(before.get('images', {})))
     if legacy is not None:
-        fresh = client.item_record(item, catalog=True, legacy_target=data['ContentId'])
+        fresh = client.item_record(item, **query)
         if fresh != legacy:
             raise ValueError('Workshop item changed during confirmation. Review the current item and retry.')
     skipped = publish_metadata(client, item, expected, data, payload, dependencies, before=legacy)
-    record = client.item_record(item)
+    record = client.item_record(item, gallery=True) if gallery else client.item_record(item)
     actual, final_visibility = record['metadata'], record['visibility']
     if actual != expected or final_visibility != (visibility if preserve else 2):
         raise RuntimeError('Workshop release metadata or visibility differs after upload. Inspect the existing item before retrying.')
     result=dict(Status='upload-metadata-verified',ContentId=data['ContentId'],PublishedFileId=str(item),
                 Url='https://steamcommunity.com/sharedfiles/filedetails/?id='+str(item),Visibility={0:'Public',1:'FriendsOnly',2:'Private',3:'Unlisted'}.get(final_visibility,str(final_visibility)),
                 SkippedTags=skipped, DependencyWarnings=data.get('DependencyWarnings', []),
+                MediaStatus=media_status(before, record, cover, gallery),
                 ProviderStatus=('Workshop reports this item is banned' if record['banned']
                                 else 'Workshop metadata and file submission confirmed'),
                 GameplayAcceptance='requires-fresh-download-and-playtest')

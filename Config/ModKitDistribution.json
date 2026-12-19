@@ -1,6 +1,6 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.61",
+  "ReleaseVersion": "0.1.0-rc.62",
   "PublicPerkAbilityTags": [
     "Ability.Perk.Acrobat",
     "Ability.Perk.BankRobber",
@@ -39,7 +39,7 @@
   ],
   "CookingBases": {
     "Channel": "beta-test",
-    "DefaultReleases": ["shipping-20261219-cl7517-2ec5a3da-win64", "shipping-20261219-cl7517-1a08f7b9-linux"]
+    "DefaultReleases": ["shipping-20261219-cl7566-f6d75ca2-win64", "shipping-20261219-cl7566-4f4d94eb-linux"]
   },
   "PublicApiVersion": "0.8.0",
   "Engine": {
@@ -274,6 +274,7 @@
     "ToolMenus",
     "UMG",
     "UnrealEd",
+    "WebSockets",
     "XmlParser",
     "ChaosVehicles",
     "Chaos",
@@ -695,6 +696,7 @@
         "Source/AtlasModdingSystemRuntime/ContentContributions/AtlasModExtensionTypes.h",
         "Source/AtlasModdingSystemRuntime/ContentModel/AtlasContentProfile.h",
         "Source/AtlasModdingSystemRuntime/ContentModel/AtlasContentTypes.h",
+        "Source/AtlasModdingSystemRuntime/RuntimeContracts/AtlasModWebSocket.h",
         "Source/AtlasModdingSystemRuntime/RuntimeContracts/AtlasRuntimeContractRegistry.h"
       ],
       "DescriptorModulesExcluded": [
@@ -715,6 +717,7 @@
         "Source/AtlasModdingSystemEditor",
         "Resources",
         "Docs/Examples/ams_manifest.example.json",
+        "Docs/Examples/ModWebSocket.txt",
         "Docs/GameplayTags/Contracts.json"
       ]
     },
