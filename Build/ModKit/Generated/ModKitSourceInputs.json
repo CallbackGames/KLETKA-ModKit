@@ -545,6 +545,16 @@
     "Build/ModKit/CookingBase/shipping-20261219-cl7503-f47a35ea-win64/Windows/ModCompatibility.json": "977c5f66c9f8d6b97fe6137bdc4704a2d1063b72d7ee9e47fd46af1cde195190",
     "Build/ModKit/CookingBase/shipping-20261219-cl7503-f47a35ea-win64/Windows/NativeContracts.json": "9b3aa9623568786c12169db28728acc18a9dfd18cb196869cf792a6efd3a0ab8",
     "Build/ModKit/CookingBase/shipping-20261219-cl7503-f47a35ea-win64/cooking-base.json": "b4f99475c4d3b12ccc37c041653b882ea0592403a2590e171933651f0f5e109e",
+    "Build/ModKit/CookingBase/shipping-20261219-cl7510-d6b93487-linux/Linux/AssetRegistry.bin": "d52eb220c3621063c25262c89241efac4135f93d1fe5de3939c7c97e3396f80c",
+    "Build/ModKit/CookingBase/shipping-20261219-cl7510-d6b93487-linux/Linux/Metadata/DevelopmentAssetRegistry.bin": "94ca0977803ee42524bbcc26d0091ed1ea9fa2ab1dce78bb70a7f35501b70e2c",
+    "Build/ModKit/CookingBase/shipping-20261219-cl7510-d6b93487-linux/Linux/ModCompatibility.json": "79d4713701610bebeb1af6125f07da21b06608d0f3f20a7151ea947958cb68b1",
+    "Build/ModKit/CookingBase/shipping-20261219-cl7510-d6b93487-linux/Linux/NativeContracts.json": "96bd851d417a181b36aa3bd1712a04ff04bbb96246d70e034be4201d58c07834",
+    "Build/ModKit/CookingBase/shipping-20261219-cl7510-d6b93487-linux/cooking-base.json": "ef6e944d3ad0a7d4d9fa89b89246a01e42afcc8b09cd9411e4e8be14825e2dfc",
+    "Build/ModKit/CookingBase/shipping-20261219-cl7510-f47a35ea-win64/Windows/AssetRegistry.bin": "d52eb220c3621063c25262c89241efac4135f93d1fe5de3939c7c97e3396f80c",
+    "Build/ModKit/CookingBase/shipping-20261219-cl7510-f47a35ea-win64/Windows/Metadata/DevelopmentAssetRegistry.bin": "4543205505bd55fa110559f4f9b2459b28fb5a7518f0228b287dde8bcd44d3da",
+    "Build/ModKit/CookingBase/shipping-20261219-cl7510-f47a35ea-win64/Windows/ModCompatibility.json": "f030c5c0f6c5bae9fa29268a8a93ff4a13520a2b308467eaf1bae19fbc6764f2",
+    "Build/ModKit/CookingBase/shipping-20261219-cl7510-f47a35ea-win64/Windows/NativeContracts.json": "6acbe2061984fcf97b7fa23716cff3cf11164225752eea13628f2b6ada97be49",
+    "Build/ModKit/CookingBase/shipping-20261219-cl7510-f47a35ea-win64/cooking-base.json": "2747293a2d6bba327799dc8d201e41b1a7fdede4eb8067a88ca88da580b1b0c8",
     "Build/ModKit/CookingBase/win64-modkit-068bdeacf72c/Windows/AssetRegistry.bin": "acc00b61bb6c61b5c78d2e0b751eca847d48916994d75ae003b80942bdf3d2df",
     "Build/ModKit/CookingBase/win64-modkit-068bdeacf72c/Windows/Metadata/DevelopmentAssetRegistry.bin": "b572977e166ade8fa79b4ef83b0247017d9a7babf0def3bef501312d80d04671",
     "Build/ModKit/CookingBase/win64-modkit-068bdeacf72c/Windows/ModCompatibility.json": "6f4a8f412b6aae7b627fde50f943e64fbb3da76a35338eb412565b358857a708",
@@ -673,9 +683,9 @@
     "Config/DefaultEngine.ini:selected:ModKitSettings": "784dfe74ad7d3a9bf4f220385c67d97769db643dadbb4b67dd58ea355dfc1d25",
     "Config/DefaultGame.ini:selected:ModKitSettings": "ae56602814377242ee3de3a8225806c4c3735c09e6b9a0182a3f71f2b16c4adb",
     "Config/DefaultInput.ini:selected:ModKitSettings": "721ed8f47f3d61990e18e803df94795953c218d9f9887e9b0a4a405e9e58eedb",
-    "Config/ModKitDistribution.json": "3a365e0ea868926bc610238cea48060c159241311db10f7879f24e6a3410c945",
+    "Config/ModKitDistribution.json": "5115a3786118913578442124913afdf85619156d9a0af5f937f61962b59fe311",
     "Config/ModKitPresentationAssets.json": "a98f6967853a02a924763d4b660770f9f385d81101ed9297d43b798e88c97565",
-    "Config/ModKitPublicAssets.json": "b88b7f1a8cf8d75de726fee6f7fd6cdbf2323f5bfcb771f517cc5d4f2fb5ba86",
+    "Config/ModKitPublicAssets.json": "8c68c0232ff5cdf007bc8674f0da62171e61f86635bdfa93ba5eda2844cbbdac",
     "Config/ModKitPublishing.json:SteamWorkshop.CatalogTags": "046aa3f1dbd255f6eb82b565e121062f55b3a2eb2bb324673e39fa071ff82fc7",
     "Config/Tags/AtlasCombatSystemTags.ini": "ada456dade74bd66d40938dc8d571aa7d131fe9a74399763d3e5fb98dd15f894",
     "Config/Tags/AtlasEquipmentSystemTags.ini": "673a1f9f1864d1310e149138bc52a9b7ea03e0fdfc25eed8e8d59cc68cbbd183",
@@ -4431,5 +4441,5 @@
     "Engine/Build/Build.version": "80a6af0f427f373b43a1c373082acf2b3de07305d215a67c27f18272e6dff24f",
     "Engine/Binaries/Win64/UnrealEditor.modules": "bbe466e4330f3fddea1120a9070a7402f5a9655404223f55c9e0d1d322568747"
   },
-  "Fingerprint": "c0006336027464dcaa276f5cc96cf2c99fc8ff9e64e5cde4518207cab9b9f0e5"
+  "Fingerprint": "a7e538352cb5a5ccc4c173fbecf3839b2be0bfd972fdb05feffee3561e3cdab1"
 }

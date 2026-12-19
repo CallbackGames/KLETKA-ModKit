@@ -1,24 +1,24 @@
 {
   "SchemaVersion": 1,
-  "Release": "shipping-20261219-cl7503-f47a35ea-win64",
+  "Release": "shipping-20261219-cl7510-f47a35ea-win64",
   "Engine": "5.8",
   "Platform": "Win64",
   "Files": [
     {
       "Path": "Windows/AssetRegistry.bin",
-      "Sha256": "7d83d120a4ca63e14ed0910b42560a9982b1979cdfa775e4a0f9790ec4b7d524"
+      "Sha256": "d52eb220c3621063c25262c89241efac4135f93d1fe5de3939c7c97e3396f80c"
     },
     {
       "Path": "Windows/Metadata/DevelopmentAssetRegistry.bin",
-      "Sha256": "852b13f90ab60ad64b4086d7b433231e501affd8c46edbdc81c9cacadfc34cca"
+      "Sha256": "4543205505bd55fa110559f4f9b2459b28fb5a7518f0228b287dde8bcd44d3da"
     },
     {
       "Path": "Windows/ModCompatibility.json",
-      "Sha256": "977c5f66c9f8d6b97fe6137bdc4704a2d1063b72d7ee9e47fd46af1cde195190"
+      "Sha256": "f030c5c0f6c5bae9fa29268a8a93ff4a13520a2b308467eaf1bae19fbc6764f2"
     },
     {
       "Path": "Windows/NativeContracts.json",
-      "Sha256": "9b3aa9623568786c12169db28728acc18a9dfd18cb196869cf792a6efd3a0ab8"
+      "Sha256": "6acbe2061984fcf97b7fa23716cff3cf11164225752eea13628f2b6ada97be49"
     }
   ],
   "GameExecutables": [
