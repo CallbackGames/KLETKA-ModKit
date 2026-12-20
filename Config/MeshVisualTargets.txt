@@ -3113,6 +3113,8 @@ Mesh	/ElevatorCore/World/Pranks/Airdrop/CrashedPlane/Visuals/StaticMeshes/SM_Pla
 Mesh	/ElevatorCore/World/Pranks/Airdrop/CrashedPlane/Visuals/StaticMeshes/SM_Planefragment5.SM_Planefragment5
 Mesh	/ElevatorCore/World/Pranks/Airdrop/CrashedPlane/Visuals/StaticMeshes/SM_Planefragment6.SM_Planefragment6
 Mesh	/ElevatorCore/World/Pranks/Airdrop/CrashedPlane/Visuals/StaticMeshes/SM_Planefragment7.SM_Planefragment7
+Mesh	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_Spiderling.SM_Spiderling
+Mesh	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebNest.SM_WebNest
 Mesh	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/Visuals/Skeletal/SKM_Kopeyka.SKM_Kopeyka
 Mesh	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/Visuals/StaticMeshes/pzhiguli_body.pzhiguli_body
 Mesh	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/Visuals/StaticMeshes/pzhiguli_body_dam.pzhiguli_body_dam
@@ -6390,6 +6392,10 @@ Slot	/ElevatorCore/World/Pranks/Airdrop/CrashedPlane/Visuals/StaticMeshes/SM_Pla
 Slot	/ElevatorCore/World/Pranks/Airdrop/CrashedPlane/Visuals/StaticMeshes/SM_Planefragment5.SM_Planefragment5	M_rustmetal_Inst2	/Game/Materials/Surfaces/M_rustmetal_Inst2.M_rustmetal_Inst2
 Slot	/ElevatorCore/World/Pranks/Airdrop/CrashedPlane/Visuals/StaticMeshes/SM_Planefragment6.SM_Planefragment6	M_rustmetal_Inst2	/Game/Materials/Surfaces/M_rustmetal_Inst2.M_rustmetal_Inst2
 Slot	/ElevatorCore/World/Pranks/Airdrop/CrashedPlane/Visuals/StaticMeshes/SM_Planefragment7.SM_Planefragment7	M_rustmetal_Inst2	/Game/Materials/Surfaces/M_rustmetal_Inst2.M_rustmetal_Inst2
+Slot	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_Spiderling.SM_Spiderling	MaterialSlot	/ElevatorCore/Characters/Shared/Locomotion/Spider/Visuals/Materials/MI_SpiderPurple.MI_SpiderPurple
+Slot	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_Spiderling.SM_Spiderling	MaterialSlot_1	/ElevatorCore/Characters/Shared/Locomotion/Spider/Visuals/Materials/MI_SpiderPurple.MI_SpiderPurple
+Slot	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_Spiderling.SM_Spiderling	Material_0	/ElevatorCore/Characters/Shared/Locomotion/Spider/Visuals/Materials/MI_SpiderPurple.MI_SpiderPurple
+Slot	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebNest.SM_WebNest	Material_0	/ElevatorCore/Characters/Shared/Locomotion/Spider/Visuals/Materials/M_Web.M_Web
 Slot	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/Visuals/Skeletal/SKM_Kopeyka.SKM_Kopeyka	m_zhiguli2	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/Visuals/Materials/MI_Kopeyka_Body.MI_Kopeyka_Body
 Slot	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/Visuals/Skeletal/SKM_Kopeyka.SKM_Kopeyka	m_zhiguli_alphas2	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/Visuals/Materials/MI_Kopeyka_Glass.MI_Kopeyka_Glass
 Slot	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/Visuals/StaticMeshes/pzhiguli_body.pzhiguli_body	m_zhiguli	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/BodyPanels/Visuals/Materials/m_zhiguli.m_zhiguli
@@ -9933,6 +9939,8 @@ TargetKind	/ElevatorCore/World/Pranks/Airdrop/CrashedPlane/Visuals/StaticMeshes/
 TargetKind	/ElevatorCore/World/Pranks/Airdrop/CrashedPlane/Visuals/StaticMeshes/SM_Planefragment5.SM_Planefragment5	StaticMesh
 TargetKind	/ElevatorCore/World/Pranks/Airdrop/CrashedPlane/Visuals/StaticMeshes/SM_Planefragment6.SM_Planefragment6	StaticMesh
 TargetKind	/ElevatorCore/World/Pranks/Airdrop/CrashedPlane/Visuals/StaticMeshes/SM_Planefragment7.SM_Planefragment7	StaticMesh
+TargetKind	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_Spiderling.SM_Spiderling	StaticMesh
+TargetKind	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebNest.SM_WebNest	StaticMesh
 TargetKind	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/Visuals/Skeletal/SKM_Kopeyka.SKM_Kopeyka	SkeletalMesh
 TargetKind	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/Visuals/StaticMeshes/pzhiguli_body.pzhiguli_body	StaticMesh
 TargetKind	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/Visuals/StaticMeshes/pzhiguli_body_dam.pzhiguli_body_dam	StaticMesh
@@ -16650,6 +16658,8 @@ Texture	/Game/UI/Common/Icons/T_Icon_Sausage.T_Icon_Sausage
 Texture	/Game/UI/Common/Icons/T_Icon_Save.T_Icon_Save
 Texture	/Game/UI/Common/Icons/T_Icon_Screaming.T_Icon_Screaming
 Texture	/Game/UI/Common/Icons/T_Icon_SemiClosedEye.T_Icon_SemiClosedEye
+Texture	/Game/UI/Common/Icons/T_Icon_SessionChallenge.T_Icon_SessionChallenge
+Texture	/Game/UI/Common/Icons/T_Icon_SessionEvents.T_Icon_SessionEvents
 Texture	/Game/UI/Common/Icons/T_Icon_ShotgunAmmo.T_Icon_ShotgunAmmo
 Texture	/Game/UI/Common/Icons/T_Icon_SkeletonInside.T_Icon_SkeletonInside
 Texture	/Game/UI/Common/Icons/T_Icon_SocialMode.T_Icon_SocialMode

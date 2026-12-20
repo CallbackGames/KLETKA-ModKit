@@ -254,12 +254,45 @@ def read_enemy_form(form, mount, enemies):
         form.set_editor_property(field, value)
 
 
-def refresh_workflow(form):
+def store_history(project, feature, state, platform):
+    """Local receipt hints for the Store page. Uploads revalidate the cook and target independently."""
+    name = feature.get_path_name().split("/")[1]
+    root = Path(unreal.Paths.convert_relative_path_to_full(unreal.PluginBlueprintLibrary.get_plugin_base_dir(name)))
+    tool = project / "Tools/PublishContentMod.py"
+    if not tool.is_file() or not (root / "ams_manifest.json").is_file():
+        return
+    try:
+        publishing = runpy.run_path(str(tool))
+        if "release_panel" not in publishing:
+            return
+        read = publishing["read"]
+        manifest = read(root / "ams_manifest.json")
+        pin = ""
+        if state.get("package"):
+            package = Path(read(state["job"])["Package"])
+            cooked = read(package / "ams_manifest.json")
+            if (manifest["contentId"] == cooked["contentId"]
+                    and manifest["release"]["version"] == cooked["release"]["version"]):
+                pin = publishing["digest"](package / "ams_cooked.json")
+        panel = publishing["release_panel"](project, manifest, platform, pin)
+        lines = [f'Release {panel["Version"]}   ·   {platform}   ·   Last verified uploads on this computer']
+        for provider, row in panel["Stores"].items():
+            label = publishing["STORE_LABELS"][provider]
+            state["item_" + provider] = row["Item"]
+            lines.append(f'{label}   ·   {row["Version"] or "—"}   ·   {row["Status"]}')
+        state["store_history"] = "\n".join(lines)
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        state["store_history"] = f"Cannot read local store history. {error}"
+
+
+def refresh_workflow(form, include_stores=False):
     feature = prop(form, "game_feature")
     project = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()))
     try:
         state = inspect_workflow(project, feature.get_path_name(), prop(form, "name"),
                                  prop(prop(form, "game_executable"), "file_path"), prop(prop(form, "linux_cooking_base"), "file_path")) if feature else {}
+        if include_stores and state.get("packaged"):
+            store_history(project, feature, state, "Linux" if prop(prop(form, "linux_cooking_base"), "file_path") else "Win64")
         recipes = addition_recipes()
         form.set_editor_property("available_additions", sorted(recipes))
         state["addition_ids"] = [recipes[label][1]["Id"] for label in sorted(recipes)]
@@ -1557,16 +1590,24 @@ class Authoring:
             raise ValueError("Test this Linux package in a Linux installation. Clear Linux Cooking Base to run a Windows test here.")
         if operation == "test_in_game" and not executable:
             raise ValueError("Select the installed game executable in Packaged Game before choosing Test in Game.")
-        if operation == "check_modio_target":
+        if operation in ("check_modio_target", "workshop_listing"):
             item = self.request.get("published_item_id", "").strip()
             if not re.fullmatch(r"[1-9][0-9]*", item):
-                raise ValueError("Enter the existing mod.io item ID to check.")
+                raise ValueError("Enter a numeric store item ID.")
             engine = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.engine_dir()))
             python = engine / "Binaries/ThirdParty/Python3/Win64/python.exe"
-            command = [str(python), "-I", str(self.project / "Tools/WizardStoreUpload.py"),
-                       str(plugin), "ModIo", item, "--check-target", "--game", self.request.get("game_executable", "")]
+            command = [str(python), "-I", str(self.project / "Tools/WizardStoreUpload.py"), str(plugin)]
+            if operation == "workshop_listing":
+                if self.request.get("publish_provider") != "SteamWorkshop" or not self.request.get("confirm_publish_target"):
+                    raise ValueError("Select Steam Workshop and confirm the existing item ID.")
+                command.extend(["SteamWorkshop", item, "--confirm-existing", "--listing-only",
+                                "--listing-platform", "Linux" if linux_receipt else "Win64", "--game", executable])
+                summary = "Review the Workshop listing before sending changes. The playable files stay unchanged."
+            else:
+                command.extend(["ModIo", item, "--check-target", "--game", executable])
+                summary = "Sign in to check the mod.io item and its ContentId before cooking."
             subprocess.Popen(command, cwd=self.project, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-            self.result.update(success=True, summary="Sign in to check the mod.io item and its ContentId before cooking.")
+            self.result.update(success=True, summary=summary)
             return
         dependency_folder = self.request.get("test_dependency_folder", "")
         roots = [self.project / dependency_folder] if dependency_folder else []
@@ -1610,7 +1651,7 @@ class Authoring:
                 summary["Steam Workshop"] = "Select the Windows game executable for Workshop metadata."
             self.result.update(success=True, summary="\n".join(f"{k}: {v}" for k, v in summary.items()), release=summary)
             return
-        if operation in ("cook_mod", "cook_desktop", "test_in_game", "prepare_publish", "publish_mod", "update_release", "select_release"):
+        if operation in ("cook_mod", "cook_desktop", "test_in_game", "prepare_publish", "publish_mod", "publish_all", "update_release", "select_release"):
             if operation == "test_in_game":
                 for entry in unreal.AssetRegistryHelpers.get_asset_registry().get_assets_by_path("/" + name, recursive=True):
                     asset = entry.get_asset()
@@ -1674,13 +1715,15 @@ class Authoring:
             message = tools["select_release"](job_path, exclude=operation == "exclude_release")
             self.result.update(success=True, summary=message)
             return
-        if operation in ("publish_mod", "update_release"):
+        if operation in ("publish_mod", "publish_all", "update_release"):
             provider = self.request.get("publish_provider", "SteamWorkshop")
             if provider not in ("SteamWorkshop", "ModIo"):
                 raise ValueError("Choose Steam Workshop or mod.io for direct publishing. Use Export Bundle for manual delivery.")
             python = Path(job["Engine"]) / "Engine/Binaries/ThirdParty/Python3/Win64/python.exe"
             command = [str(python), "-I", str(self.project / "Tools/WizardStoreUpload.py"),
-                       str(job_path), provider, self.request.get("published_item_id", "")]
+                       str(job_path), "All" if operation == "publish_all" else provider, self.request.get("published_item_id", "")]
+            if operation == "publish_all":
+                command.extend(["--selected-store", provider])
             if roots:
                 command.extend(["--dependency-folder", str(roots[0])])
             if executable:
@@ -1875,7 +1918,7 @@ class Authoring:
                 self.measure_shot()
             elif operation in ("capture_setting", "compare_setting"):
                 self.profile_setting(operation == "capture_setting")
-            elif operation in ("export_source", "export_saved", "select_release", "exclude_release", "check_modio_target", "release_summary", "cook_mod", "test_in_game", "cook_status", "install_mod", "launch_mod", "playtest_pass", "playtest_fail", "prepare_publish", "publish_mod", "update_release",
+            elif operation in ("export_source", "export_saved", "select_release", "exclude_release", "check_modio_target", "workshop_listing", "release_summary", "cook_mod", "test_in_game", "cook_status", "install_mod", "launch_mod", "playtest_pass", "playtest_fail", "prepare_publish", "publish_mod", "publish_all", "update_release",
                                "cook_desktop", "test_report", "launch_guest", "compare_profile", "export_profile", "compare_download"):
                 self.packaged()
             elif operation in ("create", "resume", "validate", "play", "preview_mod", "test_enemy_client"):

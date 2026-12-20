@@ -1,0 +1,36 @@
+Required mods
+
+In the Mod Wizard, open Compatibility and enter the required Content IDs
+in Dependencies, separated by commas. Use the same ID on each store.
+Keep this ID stable across releases. Leave the field empty for a standalone
+mod. To integrate with another mod only when present, check its contract
+status and provide a fallback instead of declaring a required dependency.
+
+Example
+
+    studio.shared_assets, studio.rules@1.2.0
+
+The first entry accepts any installed release. The second requires exactly
+1.2.0. Use a pin only when necessary. A store may only list the latest
+release. Do not enter Workshop numbers, URLs or version ranges here.
+
+Testing installation
+
+1. On a test profile, install the parent in the game browser. Check the
+   download prompt for each required mod, version, store and listing ID.
+   A newly installed dependency can reveal additional requirements.
+2. Decline a batch. Verify that the parent is still installed. Enable the
+   parent again to retry. Check Installed for disabled dependencies.
+3. If both stores offer a missing release, the browser prefers the newest
+   compatible listing. A pin can use the other store while keeping an
+   existing subscription. Conflicting pins, cycles and ambiguous listings
+   require review. Check Installed for the version actually selected.
+
+Testing a saved run
+
+Open the save review and wait for the store checks. Sync mods downloads
+available entries in sequence. Review the result and choose Load save
+separately. You can continue with an optional mod missing if the review
+allows loading. A required reader must be available before loading.
+Test upgrades with synthetic samples as described in SaveMigrations.txt
+under AtlasSaveGameFramework/Docs.

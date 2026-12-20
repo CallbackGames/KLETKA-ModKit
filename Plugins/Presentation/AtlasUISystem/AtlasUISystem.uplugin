@@ -74,6 +74,7 @@
     "Templates": [
       {
         "Id": "AtlasUISystem.ScreenReplacement",
+        "Intent": "Modify",
         "Category": "UI & presentation",
         "Label": "Main menu screen",
         "Description": "Creates an editable CommonUI screen and Replace UI Screens action for the published main-menu role. The game retains its standard-menu recovery control.",

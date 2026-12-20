@@ -23,6 +23,10 @@
   ],
   "Plugins": [
     {
+      "Name": "AtlasGameplayMessagesFramework",
+      "Enabled": true
+    },
+    {
       "Name": "AtlasVariantDataFramework",
       "Enabled": true
     }

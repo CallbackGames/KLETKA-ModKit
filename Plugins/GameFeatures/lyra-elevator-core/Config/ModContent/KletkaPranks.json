@@ -723,6 +723,14 @@
 			"ownerMount": "GastronomCore"
 		},
 		{
+			"id": "Prank:prank_B48668274871F340A3E8EE833358ED74",
+			"displayName": "Arachnidosis",
+			"assetName": "DAP_Arachnidosis",
+			"description": "The cleaners took the day off. The spiders covered the whole floor in silk. If the little ones scatter, listen for heavier footsteps. The Fleshweaver might be home.",
+			"role": "Curse",
+			"ownerMount": "ElevatorCore"
+		},
+		{
 			"id": "Prank:prank_D3621B9F46752A98A86CE6891E8F3197",
 			"displayName": "DAP_Samosbor_Gastronom",
 			"assetName": "DAP_Samosbor_Gastronom",
@@ -744,6 +752,14 @@
 			"assetName": "DAP_SalesConsultant",
 			"description": "Afraid of talking to clerks? In this grocery store, this fear is finally justified. Keep your distance. The 'service' here is, shall we say, exceptionally intrusive, and the work shift never ends.",
 			"role": "Enemies",
+			"ownerMount": "GastronomCore"
+		},
+		{
+			"id": "Prank:prank_EBF8E1224547B06874C006B59353CA1E",
+			"displayName": "Overgrowth",
+			"assetName": "DAP_Overgrowth",
+			"description": "Someone watered the produce after closing time. Now the vines own the aisles. They catch your boots and slow you down until you pull free.",
+			"role": "Curse",
 			"ownerMount": "GastronomCore"
 		},
 		{

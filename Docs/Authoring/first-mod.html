@@ -11,7 +11,7 @@ and extract it into a new folder. If you cloned the repository, enable Git LFS a
 <code>git lfs pull</code> inside the clone. Check the restored DLL against the manifest before opening the editor.
 Keep your own mod plugin when moving to the fresh SDK.</p>
 <section id="en" lang="en"><h2>Turn a cube into a sphere</h2><ol>
-<li>Open <strong>Tools → Atlas: Mod Wizard</strong>. Choose <strong>World objects &amp; vehicles → World actor and test placement</strong>.
+<li>Open <strong>Tools → Atlas: Mod Wizard</strong>. Choose <strong>Examples → World objects &amp; vehicles → World actor and test placement</strong>.
 Choose a unique Content Id (e.g. <code>yourname.firstsphere</code>) and Mod Folder Name (e.g. <code>FirstSphere</code>). Click <strong>Create Mod</strong>.</li>
 <li>Click <strong>Open Generated Assets</strong>. In your mod’s <code>EntityExample</code> folder open <code>B_ExampleWorldActor</code>.
 Select <strong>ExampleBody</strong> in Components. In Details → Static Mesh replace Cube with <strong>Sphere</strong> from <code>/Engine/BasicShapes</code>.
@@ -21,11 +21,12 @@ It points to your Blueprint. The floor creates this placement during gameplay.</
 <li>Fill in the mod card and version. Open <strong>Release → Cook &amp; Publish...</strong>, select the matching installed KLETKA executable under <strong>Packaged Game</strong>,
 then choose <strong>Cook &amp; Test → Test in Game</strong>. Enable the mod, include it in the session and visit its example floor. Look for the sphere at the layout anchor.</li>
 <li>After cooking, open <strong>Store &amp; Export</strong>, choose a store, leave the item ID empty and choose <strong>Publish Privately...</strong>. Open the returned page.
-For your next release save a new version, cook again, enter and confirm that store’s item ID and choose <strong>Update Existing Release...</strong>.</li>
+For your next release save a new version, cook again, enter and confirm that store’s item ID and choose <strong>Update Existing Release...</strong>.
+For both stores, choose <strong>Publish to all...</strong> and review each destination using the same cooked build.</li>
 </ol></section>
 <figure><img width="300" src="../../Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/FirstModCube.png" alt="ExampleBody: Cube"> <img width="300" src="../../Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/FirstModSphere.png" alt="ExampleBody: Sphere"><figcaption>ExampleBody in Unreal · Cube → Sphere</figcaption></figure>
 <section id="ru" lang="ru"><h2>Первый мод — заменяем куб на сферу</h2><ol>
-<li>Открой <strong>Tools → Atlas: Mod Wizard</strong>. Выбери <strong>World objects &amp; vehicles → World actor and test placement</strong>.
+<li>Открой <strong>Tools → Atlas: Mod Wizard</strong>. Выбери <strong>Examples → World objects &amp; vehicles → World actor and test placement</strong>.
 Введи свой Content Id (например, <code>yourname.firstsphere</code>) и имя папки (например, <code>FirstSphere</code>). Нажми <strong>Create Mod</strong>.</li>
 <li>Нажми <strong>Open Generated Assets</strong>. В папке мода <code>EntityExample</code> открой <code>B_ExampleWorldActor</code>. В Components выбери <strong>ExampleBody</strong>.
 В Details → Static Mesh выбери <strong>Sphere</strong> из <code>/Engine/BasicShapes</code>. Если меши движка скрыты, включи <strong>Show Engine Content</strong> в настройках списка ассетов.
@@ -36,7 +37,8 @@ For your next release save a new version, cook again, enter and confirm that sto
 В <strong>Cook &amp; Test → Packaged Game</strong> укажи установленную KLETKA подходящей версии и нажми <strong>Test in Game</strong>.
 Включи мод в игре и при создании сессии. На тестовом этаже проверь сферу у точки размещения.</li>
 <li>После cook открой <strong>Store &amp; Export</strong>, выбери площадку, оставь ID пустым и нажми <strong>Publish Privately...</strong>. Открой страницу из результата.
-При обновлении сохрани новую версию, повтори cook, введи и подтверди ID этой страницы и выбери <strong>Update Existing Release...</strong>. Видимость страницы сохранится.</li>
+При обновлении сохрани новую версию, повтори cook, введи и подтверди ID этой страницы и выбери <strong>Update Existing Release...</strong>. Видимость страницы сохранится.
+Чтобы отправить одну сборку в оба магазина, нажми <strong>Publish to all...</strong> и проверь каждую площадку перед отправкой.</li>
 </ol></section><p><a href="packaging.html">Package and install</a></p>
 <section lang="en"><h2>Make a guard hit harder</h2><p>Create an Enemy template. Open
 <b>EntityExample/NPC/GA_ExampleGuardAttack → Apply Combat Damage</b>. Change Damage from 10 to 15,

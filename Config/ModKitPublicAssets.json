@@ -127,6 +127,11 @@
       "Description": "Original room map package names for soundtrack selection."
     },
     {
+      "Source": "Build/ModKit/Catalogs/MeshVisualLabels.txt",
+      "Destination": "Config/MeshVisualLabels.txt",
+      "Description": "Optional game-facing names and search terms for the mesh picker."
+    },
+    {
       "Source": "Build/ModKit/Catalogs/MeshVisualTargets.txt",
       "Destination": "Config/MeshVisualTargets.txt",
       "Description": "Visual replacement metadata: original meshes, slots, materials, texture parameters and their effective texture paths. Contains identifiers only."
@@ -3189,6 +3194,36 @@
       "Source": "Build/ModKit/CookingBase/shipping-20261219-cl7566-4f4d94eb-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
       "Destination": "Releases/shipping-20261219-cl7566-4f4d94eb-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
       "Description": "Verified Linux Shipping cooking base for KLETKA CL 7566."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261220-cl7633-2a4d12ba-win64/cooking-base.json",
+      "Destination": "Releases/shipping-20261220-cl7633-2a4d12ba-win64/cooking-base.json",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 7633."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261220-cl7633-2a4d12ba-win64/Windows/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261220-cl7633-2a4d12ba-win64/Windows/AssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 7633."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261220-cl7633-2a4d12ba-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261220-cl7633-2a4d12ba-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 7633."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261220-cl7633-bef351d7-linux/cooking-base.json",
+      "Destination": "Releases/shipping-20261220-cl7633-bef351d7-linux/cooking-base.json",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 7633."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261220-cl7633-bef351d7-linux/Linux/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261220-cl7633-bef351d7-linux/Linux/AssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 7633."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261220-cl7633-bef351d7-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261220-cl7633-bef351d7-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 7633."
     }
   ]
 }

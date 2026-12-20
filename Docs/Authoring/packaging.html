@@ -52,8 +52,8 @@ and update the earlier store files so their hosts can offer the new build to joi
 set <strong>Test Dependency Folder</strong> to its installed or extracted package, or put the packages in
 <code>Saved/AtlasAuthoring/Dependencies</code>. Test in Game checks the version, files and game compatibility before installing.
 Editing assets that reference another mod's assets still requires its authoring files.</p>
-<p>Delivered cooking bases:</p><ul><li><a href="../../Releases/shipping-20261219-cl7566-4f4d94eb-linux/cooking-base.json">shipping-20261219-cl7566-4f4d94eb-linux (Linux)</a></li>
-<li><a href="../../Releases/shipping-20261219-cl7566-f6d75ca2-win64/cooking-base.json">shipping-20261219-cl7566-f6d75ca2-win64 (Win64)</a></li></ul>
+<p>Delivered cooking bases:</p><ul><li><a href="../../Releases/shipping-20261220-cl7633-2a4d12ba-win64/cooking-base.json">shipping-20261220-cl7633-2a4d12ba-win64 (Win64)</a></li>
+<li><a href="../../Releases/shipping-20261220-cl7633-bef351d7-linux/cooking-base.json">shipping-20261220-cl7633-bef351d7-linux (Linux)</a></li></ul>
 <p>For a dependency-based receipt, the game checks the cook format and the released assets and native
 contracts that the mod uses. A different game build can accept the package when these checks pass.
 An exact-base receipt requires its recorded base. Check <strong>Release Summary</strong> for the receipt
@@ -71,7 +71,10 @@ The wizard remembers each store's item ID for this mod on this machine.</li>
 Steam Workshop uses the signed-in Steam client. For mod.io choose Steam or email. The email sign-in prompts for the code inside the upload window.</li>
 <li>When the upload completes, use <strong>Open store item</strong> to inspect the private page.
 Download the mod on a test installation and check activation, hosting, joining and save recovery before changing its visibility.</li>
-<li>For a new version, keep the ContentId, increment Version, save and cook again. Enter the existing ID for this store, confirm the target and choose <strong>Update Existing Release...</strong>. Verify the same ID, version and page visibility. Repeat with the other store’s own ID if you maintain both.</li>
+<li>For a new gameplay build, keep the ContentId, increment Version, save and cook again. Confirm the ID for this store and choose <strong>Update Existing Release...</strong>. Verify the same ID, version and page visibility.</li>
+<li>For Steam Workshop and mod.io, choose <strong>Publish to all...</strong>. Review both item IDs and confirm each upload separately. New items start private. Existing items keep their visibility. Both receive the same version and cooked files for the selected platform.</li>
+<li>After an interruption, reopen <strong>Publish to all...</strong>. Stores with a matching verified upload on this computer start unchecked. Compare the local receipts with the actual item pages to check live visibility and moderation.</li>
+<li>To change the Steam description or images without cooking, confirm the existing Workshop item ID and choose <strong>Workshop listing...</strong>.</li>
 <li>For offline distribution, choose Manual and <strong>Export Bundle</strong> to produce a ZIP for the selected cook target.</li></ol>
 <p>Keep the same canonical ContentId on both services. Store IDs differ; publishing to Workshop does
 not make a mod available on mod.io or consoles. Only platforms actually built and tested may be selected.

@@ -5,6 +5,7 @@ No SDK DLL or credentials are distributed. Steam must already be running and sig
 Flat API signatures/callback layouts match Steamworks 1.64 shipped with UE 5.8.
 """
 import argparse
+from contextlib import contextmanager
 import ctypes as c
 import copy
 import hashlib
@@ -12,6 +13,8 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
+import tempfile
 import time
 
 
@@ -40,22 +43,139 @@ def set_managed(metadata, key, values):
 
 
 def workshop_media(package, files, cover, gallery):
-    """Only allow images from the checked package, even when reusing a saved publish.json."""
-    def checked(relative, additional=False):
+    """Only allow selected local media, even when reusing a saved publish.json."""
+    def checked(relative):
         if (not isinstance(relative, str) or relative not in files or not relative.startswith('Media/')
+                or ':' in relative or '\\' in relative or '..' in Path(relative).parts
                 or Path(relative).suffix.lower() not in ('.png', '.jpg', '.jpeg', '.gif', '.webp')):
             raise ValueError(f'Invalid Workshop image in the prepared package: {relative}')
         path = (package / relative).resolve(strict=True)
-        if not path.is_relative_to(package.resolve()) or not path.is_file() or path.stat().st_size == 0:
+        if not path.is_relative_to(package.resolve() / 'Media') or not path.is_file() or path.stat().st_size == 0:
             raise ValueError(f'Empty or invalid Workshop image: {relative}')
-        if additional and path.stat().st_size >= 1024 * 1024:
-            raise ValueError(f'{relative} must be under 1 MB for the Workshop gallery. Compress it and cook again, '
-                             'or uncheck Upload gallery to keep existing images.')
         return str(path)
 
     if not isinstance(gallery, list):
         raise ValueError('Invalid Workshop gallery in the prepared package.')
-    return checked(cover) if cover else '', [checked(path, True) for path in gallery]
+    return checked(cover) if cover else '', [checked(path) for path in gallery]
+
+
+# The bundled Unreal Python has no Pillow. Use Windows' image codecs, one hidden
+# process per batch. Only JSON goes over stdin, never splice filenames into code.
+_IMAGE_ENCODER = r"""
+$ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+Add-Type -AssemblyName PresentationCore
+$request = ConvertFrom-Json -InputObject ([Console]::In.ReadToEnd())
+function Write-ImageCopy($source, $scale, $path, $jpeg) {
+    $image = $source
+    if ($scale -lt 1) {
+        $transform = [Windows.Media.ScaleTransform]::new($scale, $scale)
+        $image = [Windows.Media.Imaging.TransformedBitmap]::new($source, $transform)
+    }
+    if ($jpeg) {
+        $encoder = [Windows.Media.Imaging.JpegBitmapEncoder]::new()
+        $encoder.QualityLevel = 90
+    } else {
+        $encoder = [Windows.Media.Imaging.PngBitmapEncoder]::new()
+    }
+    $encoder.Frames.Add([Windows.Media.Imaging.BitmapFrame]::Create($image))
+    $output = [IO.File]::Create($path)
+    try { $encoder.Save($output) } finally { $output.Dispose() }
+    return $image
+}
+foreach ($job in $request.jobs) {
+    $stream = $null
+    try {
+        $stream = [IO.File]::OpenRead($job.source)
+        $decoder = [Windows.Media.Imaging.BitmapDecoder]::Create($stream, 'PreservePixelFormat', 'OnDemand')
+        $original = $decoder.Frames[0]
+        if ([long]$original.PixelWidth * $original.PixelHeight -gt 67108864) { throw 'Image exceeds 64 megapixels.' }
+        $image = $original
+        if ($job.convert) {
+            if ($decoder.Frames.Count -gt 1) { throw 'Compress the animation below 1 MB or use a still image.' }
+            $scale = [Math]::Min(1.0, 4096.0 / [Math]::Max($original.PixelWidth, $original.PixelHeight))
+            do {
+                $image = Write-ImageCopy $original $scale $job.copy $job.jpeg
+                $scale *= 0.75
+                if ($scale -lt 0.001) { throw 'Could not fit this image under 1 MB.' }
+            } while ([IO.FileInfo]::new($job.copy).Length -ge $request.limit)
+        }
+        if ($job.thumb) {
+            $scale = [Math]::Min(112.0 / $image.PixelWidth, 68.0 / $image.PixelHeight)
+            $null = Write-ImageCopy $image $scale $job.thumb $false
+        }
+        [Console]::WriteLine("$($image.PixelWidth)x$($image.PixelHeight)")
+    } catch {
+        [Console]::WriteLine('Error ' + ($_.Exception.Message -replace '[\r\n]+',' '))
+    } finally {
+        if ($stream) { $stream.Dispose() }
+    }
+}
+"""
+
+
+@contextmanager
+def prepared_images(paths, *, thumbnails=False):
+    """Keep transient upload copies alive through Steam submission and readback only."""
+    limit = 1_000_000  # Stay below both 1 MB and 1 MiB.
+    with tempfile.TemporaryDirectory(prefix='AtlasWorkshop-') as scratch:
+        records, jobs = {}, []
+        for index, name in enumerate(dict.fromkeys(paths)):
+            path = Path(name)
+            size = path.stat().st_size
+            convert = size >= limit or path.suffix.lower() == '.webp'
+            target = path
+            jpeg = path.suffix.lower() in ('.jpg', '.jpeg')
+            if convert:
+                target = Path(scratch) / str(index) / (path.stem + ('.jpg' if jpeg else '.png'))
+                target.parent.mkdir()
+            records[name] = dict(path=str(target), size=size, original_size=size)
+            if thumbnails or convert:
+                thumb = str(Path(scratch) / f'{index}.png') if thumbnails else ''
+                jobs.append(dict(source=name, copy=str(target), jpeg=jpeg, convert=convert, thumb=thumb))
+        if jobs:
+            if os.name != 'nt':
+                raise ValueError('Prepare Workshop images on Windows, or provide PNG or JPEG files under 1 MB.')
+            shell = Path(os.environ['SystemRoot']) / 'System32/WindowsPowerShell/v1.0/powershell.exe'
+            try:
+                result = subprocess.run([str(shell), '-NoProfile', '-NonInteractive', '-Command', _IMAGE_ENCODER],
+                                        input=json.dumps(dict(jobs=jobs, limit=limit)).encode('ascii'),
+                                        capture_output=True, timeout=120, creationflags=subprocess.CREATE_NO_WINDOW)
+            except subprocess.TimeoutExpired as error:
+                raise RuntimeError('Workshop image preparation timed out. Try smaller images.') from error
+            lines = result.stdout.decode('utf-8', errors='replace').splitlines()
+            if result.returncode or len(lines) != len(jobs):
+                raise RuntimeError('Workshop image preparation failed. Check Windows PowerShell and image codecs.')
+            for job, line in zip(jobs, lines):
+                row = records[job['source']]
+                if not re.fullmatch(r'\d+x\d+', line):
+                    row['error'] = f"{Path(job['source']).name} could not be prepared. Use PNG or JPEG under 1 MB. {line}"
+                    if not thumbnails:
+                        raise ValueError(row['error'])
+                    continue
+                row.update(dimensions=line, size=Path(row['path']).stat().st_size)
+                if not 0 < row['size'] < limit:
+                    raise ValueError(f"{Path(job['source']).name} must be under 1 MB for Workshop.")
+                if thumbnails:
+                    row['thumbnail'] = Path(job['thumb']).read_bytes()
+        yield records
+
+
+def write_json_atomic(path, value):
+    path = Path(path)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False, suffix=".tmp") as pending:
+        temp = Path(pending.name)
+    try:
+        temp.write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        temp.replace(path)
+    finally:
+        temp.unlink(missing_ok=True)
+
+
+def matches_target(ref, platform, *, package_level):
+    # Historical top-level Workshop references predate Linux support.
+    target = ref.get("platformKey", "Win64" if package_level else platform)
+    return target in ("", platform)
 
 
 def bind_manifest(manifest, provider, item):
@@ -71,9 +191,9 @@ def bind_manifest(manifest, provider, item):
     for owner in (package, artifact):
         references = owner.get('providerReferences', [])
         for old in references:
-            if str(old.get('provider','')).strip().casefold() in aliases and old.get('platformKey','Win64') in ('',platform) and str(old.get('providerId','')) != str(item):
+            if str(old.get('provider','')).strip().casefold() in aliases and matches_target(old, platform, package_level=owner is package) and str(old.get('providerId','')) != str(item):
                 raise ValueError('This manifest already points to another item for the same provider.')
-        owner['providerReferences'] = [r for r in references if not (str(r.get('provider','')).strip().casefold() in aliases and r.get('platformKey','Win64') in ('',platform))] + [reference]
+        owner['providerReferences'] = [r for r in references if not (str(r.get('provider','')).strip().casefold() in aliases and matches_target(r, platform, package_level=owner is package))] + [reference]
     artifact.update(provider=provider, providerId=str(item))
     return result
 
@@ -220,6 +340,7 @@ class Steam:
         for field in ('Title','Description','Content','Preview'):
             bind('SteamAPI_ISteamUGC_SetItem'+field, flag, ptr, u64, c.c_char_p)
         bind('SteamAPI_ISteamUGC_SetReturnAdditionalPreviews', flag, ptr, u64, flag)
+        bind('SteamAPI_ISteamUGC_SetReturnLongDescription', flag, ptr, u64, flag)
         bind('SteamAPI_ISteamUGC_GetQueryUGCNumAdditionalPreviews', u32, ptr, u64, u32)
         bind('SteamAPI_ISteamUGC_GetQueryUGCAdditionalPreview', flag, ptr, u64, u32, u32,
              ptr, u32, ptr, u32, c.POINTER(c.c_int))
@@ -277,7 +398,10 @@ class Steam:
             else: os.environ[key] = value
 
     def wait(self, call, cls, callback, timeout=120, progress=None):
-        if not call: raise RuntimeError('Steam rejected the asynchronous request.')
+        operation = {3401: 'read Workshop item', 3403: 'create Workshop item', 3404: 'submit Workshop update',
+                     3412: 'add Workshop dependency', 3413: 'remove Workshop dependency'}.get(callback, 'Workshop request')
+        if not call:
+            raise RuntimeError(f'Steam could not start the operation ({operation}).')
         deadline = time.monotonic() + timeout; failed = c.c_bool()
         last_progress = (0, 0)
         while time.monotonic() < deadline:
@@ -285,8 +409,15 @@ class Steam:
             if self.call('ISteamUtils_IsAPICallCompleted', self.utils, call, c.byref(failed)):
                 value = cls()
                 if failed.value or not self.call('ISteamUtils_GetAPICallResult', self.utils, call, c.byref(value), c.sizeof(value), callback, c.byref(failed)) or failed.value:
-                    raise RuntimeError('Steam could not complete the metadata request.')
-                if value.result != 1: raise RuntimeError('Steam metadata operation failed: EResult=' + str(value.result))
+                    raise RuntimeError(f'Steam did not return a result ({operation}). Check the item before retrying.')
+                if value.result != 1:
+                    reason = {2: 'Steam gave no specific cause.', 3: 'Check the Steam connection.',
+                              8: 'Steam rejected a parameter.', 9: 'Check the item and its local files.',
+                              10: 'Steam is busy. Retry later.', 15: 'Check the Steam account and game license.',
+                              16: 'Steam timed out.', 20: 'Steam is unavailable.',
+                              25: 'Check preview sizes and Steam Cloud quota.',
+                              33: 'Steam could not lock the item. Retry later.'}.get(value.result, '')
+                    raise RuntimeError(f'Steam could not {operation} (EResult={value.result}). {reason}'.rstrip())
                 return value
             if progress is not None:
                 position = progress()
@@ -296,7 +427,7 @@ class Steam:
             time.sleep(.05)
         if progress is not None:
             raise TimeoutError(f'Workshop upload stalled for {timeout}s at stage {last_progress[0]}, {last_progress[1]} bytes. Retry the same item.')
-        raise TimeoutError('Steam metadata operation timed out; keep this bundle and retry the same item.')
+        raise TimeoutError(f'Steam timed out ({operation}). Check the same item before retrying.')
 
     def query(self, item):
         return self.inspect_item(item)[0]
@@ -305,7 +436,7 @@ class Steam:
         record = self.item_record(item)
         return record['metadata'], record['visibility']
 
-    def item_record(self, item, *, owner=True, catalog=False, legacy_target=None, gallery=False):
+    def item_record(self, item, *, owner=True, catalog=False, legacy_target=None, gallery=False, listing=False):
         identity = c.c_uint64(item)
         handle = self.call('ISteamUGC_CreateQueryUGCDetailsRequest', self.ugc, c.byref(identity), 1)
         if handle == 2**64-1: raise RuntimeError('Steam could not create the item query.')
@@ -316,6 +447,8 @@ class Steam:
                 raise RuntimeError('Steam cannot query Workshop dependencies.')
             if gallery and not self.call('ISteamUGC_SetReturnAdditionalPreviews', self.ugc, handle, True):
                 raise RuntimeError('Steam cannot query Workshop gallery images.')
+            if listing and not self.call('ISteamUGC_SetReturnLongDescription', self.ugc, handle, True):
+                raise RuntimeError('Steam cannot read the full Workshop description.')
             if legacy_target and not self.call('ISteamUGC_SetReturnKeyValueTags', self.ugc, handle, True):
                 raise RuntimeError('Steam cannot query the Workshop content binding.')
             result = self.wait(self.call('ISteamUGC_SendQueryUGCRequest', self.ugc, handle), QueryResult, 3401)
@@ -329,6 +462,10 @@ class Steam:
             buffer = c.create_string_buffer(5000)
             record = dict(metadata=None, visibility=details.visibility, banned=bool(details.banned),
                           preview_file=details.preview_file, preview_size=details.preview_size)
+            if listing:
+                if result.cached or details.banned or details.file_type != 0:
+                    raise ValueError('Listing updates require a fresh, unrestricted Workshop item.')
+                record['description'] = details.description.decode('utf-8', errors='replace')
             if gallery:
                 if result.cached:
                     raise ValueError('Steam returned a cached gallery. Retry with a fresh Workshop connection.')
@@ -394,12 +531,18 @@ class Steam:
 
     def update(self, item, metadata, payload=None):
         handle = self.call('ISteamUGC_StartItemUpdate', self.ugc, self.app_id, item)
-        if handle == 2**64-1 or not self.call('ISteamUGC_SetItemMetadata', self.ugc, handle, json.dumps(metadata, separators=(',', ':')).encode('utf-8')):
-            raise RuntimeError('Steam rejected the Atlas metadata update.')
-        content_id = metadata.get('content_id')
-        if not content_id or not self.call('ISteamUGC_RemoveItemKeyValueTags', self.ugc, handle, b'atlas_content_id') or not self.call(
-                'ISteamUGC_AddItemKeyValueTag', self.ugc, handle, b'atlas_content_id', content_id.encode('utf-8')):
-            raise RuntimeError('Steam rejected the searchable cross-store content identity. Nothing was submitted.')
+        if handle == 2**64-1:
+            raise RuntimeError(f'Steam could not start updating Workshop item #{item}.')
+        if metadata is None:
+            if not payload or set(payload) - {'Description', 'PreviewPath', 'GalleryPaths', 'ImageSlots'}:
+                raise ValueError('A listing update may only change the description and images.')
+        else:
+            if not self.call('ISteamUGC_SetItemMetadata', self.ugc, handle, json.dumps(metadata, separators=(',', ':')).encode('utf-8')):
+                raise RuntimeError('Steam rejected the Atlas metadata update.')
+            content_id = metadata.get('content_id')
+            if not content_id or not self.call('ISteamUGC_RemoveItemKeyValueTags', self.ugc, handle, b'atlas_content_id') or not self.call(
+                    'ISteamUGC_AddItemKeyValueTag', self.ugc, handle, b'atlas_content_id', content_id.encode('utf-8')):
+                raise RuntimeError('Steam rejected the searchable cross-store content identity. Nothing was submitted.')
         if payload:
             if 'StoreTags' in payload:
                 encoded = [tag.encode('utf-8') for tag in payload['StoreTags']]
@@ -412,6 +555,8 @@ class Steam:
             if payload.get('PreviewPath'): fields['Preview']=payload['PreviewPath']
             for field,value in fields.items():
                 if not self.call('ISteamUGC_SetItem'+field,self.ugc,handle,str(value).encode('utf-8')):
+                    if field == 'Preview':
+                        raise RuntimeError(f'Steam rejected the cover ({Path(value).name}). Nothing was submitted.')
                     raise RuntimeError('Steam rejected the item '+field.lower()+'.')
             slots = payload.get('ImageSlots', [])
             for index, path in enumerate(payload.get('GalleryPaths', [])):
@@ -424,12 +569,23 @@ class Steam:
                     raise RuntimeError(f'Steam rejected gallery image {index + 1} ({Path(path).name}). Nothing was submitted.')
             if payload.get('SetPrivate') and not self.call('ISteamUGC_SetItemVisibility',self.ugc,handle,2):
                 raise RuntimeError('Steam could not set Private visibility. Nothing was submitted.')
-        notes = (payload.get('Changelog') if payload else None) or 'Atlas release metadata'
+        notes = 'Workshop listing' if metadata is None else (payload or {}).get('Changelog') or 'Atlas release metadata'
         def progress():
             processed, total = c.c_uint64(), c.c_uint64()
             stage = self.call('ISteamUGC_GetItemUpdateProgress', self.ugc, handle, c.byref(processed), c.byref(total))
             return stage, processed.value
-        result = self.wait(self.call('ISteamUGC_SubmitItemUpdate', self.ugc, handle, notes.encode('utf-8')), UpdateResult, 3404, progress=progress)
+        try:
+            result = self.wait(self.call('ISteamUGC_SubmitItemUpdate', self.ugc, handle, notes.encode('utf-8')), UpdateResult, 3404, progress=progress)
+        except (RuntimeError, TimeoutError) as error:
+            media = (payload or {}).get('GalleryPaths', [])
+            cover = (payload or {}).get('PreviewPath')
+            summary = [f'Workshop #{item}', 'release files' if payload and 'Package' in payload else 'page only' if metadata is None else 'release metadata']
+            if cover:
+                summary.append(f'cover {Path(cover).name}')
+            if media:
+                summary.append(f'{len(media)} gallery images')
+            advice = 'Check the item, then retry without the gallery and update the images separately.' if media else 'Check the item before retrying.'
+            raise type(error)(f"{error}\n{' · '.join(summary)}\n{advice}") from error
         if result.item != item: raise RuntimeError('Steam returned a different Workshop item.')
         if result.agreement: raise RuntimeError('Accept the Steam Workshop agreement on the item page, then retry this same bundle.')
 
@@ -552,6 +708,39 @@ def media_status(before, after, cover, gallery):
     return lines
 
 
+def update_listing(client, item, content_id, platform, description, cover, gallery):
+    """Edit a verified page without preparing a build or altering its release metadata."""
+    if not item or not content_id or platform not in ('windows', 'linux'):
+        raise ValueError('Choose an existing Workshop item, mod and platform.')
+    if description is not None and (not description.strip() or '\0' in description or len(description.encode('utf-8')) >= 8000):
+        raise ValueError('Use a nonempty Workshop description under 8000 UTF-8 bytes.')
+    if not (description or cover or gallery):
+        raise ValueError('Select a new cover, gallery or description to update.')
+    with prepared_images([path for path in [cover, *gallery] if path]) as media:
+        cover = media[cover]['path'] if cover else ''
+        gallery = [media[path]['path'] for path in gallery]
+        before = client.item_record(item, listing=True, gallery=bool(gallery))
+        metadata = before['metadata']
+        if not isinstance(metadata, dict) or metadata.get('content_id') != content_id:
+            raise ValueError('The Workshop item is not bound to this mod. Check its ID or migrate it with Update Existing Release.')
+        if metadata.get('ams_platform', 'windows') != platform:
+            raise ValueError('The Workshop item is for another platform.')
+        payload = dict(PreviewPath=cover, GalleryPaths=gallery, ImageSlots=list(before.get('images', {})))
+        if description is not None:
+            payload['Description'] = description
+        client.update(item, None, payload)
+        record = client.item_record(item, listing=True, gallery=bool(gallery))
+        if record['metadata'] != metadata or record['visibility'] != before['visibility']:
+            raise RuntimeError('Workshop metadata or visibility changed during the page update. Check the item.')
+        if description is not None and record['description'].splitlines() != description.splitlines():
+            raise RuntimeError('Steam has not confirmed the new description. Check the page before retrying.')
+        return dict(Status='workshop-listing-updated', ContentId=content_id, PublishedFileId=str(item),
+                    Url='https://steamcommunity.com/sharedfiles/filedetails/?id=' + str(item),
+                    Visibility={0: 'Public', 1: 'FriendsOnly', 2: 'Private', 3: 'Unlisted'}.get(record['visibility'], str(record['visibility'])),
+                    MediaStatus=media_status(before, record, cover, gallery),
+                    ProviderStatus='Steam accepted the page update. Release files and version were left unchanged.')
+
+
 def upload(client, bundle, data, *, confirm_legacy=None):
     if data.get('Provider') != 'SteamWorkshop': raise ValueError('This is not a Workshop bundle.')
     platform = workshop_platform(data)
@@ -569,6 +758,12 @@ def upload(client, bundle, data, *, confirm_legacy=None):
         if digest.hexdigest()!=expected:
             raise ValueError('Upload file changed: '+relative)
     cover, gallery = workshop_media(package, data['Files'], data.get('Preview'), data.get('Gallery', []))
+    with prepared_images([path for path in [cover, *gallery] if path]) as media:
+        return _upload_verified(client, bundle, data, platform, dependencies, package,
+                                media[cover]['path'] if cover else '', [media[path]['path'] for path in gallery], confirm_legacy)
+
+
+def _upload_verified(client, bundle, data, platform, dependencies, package, cover, gallery, confirm_legacy):
     target=bundle/'workshop-target.json';pending=bundle/'.steam-create-pending'
     item=int(data.get('ExistingItemId') or 0)
     preserve = data.get('Visibility') == 'Preserve'
@@ -588,7 +783,7 @@ def upload(client, bundle, data, *, confirm_legacy=None):
         created_here = True
         new_now = True
         if not item: raise RuntimeError('Steam created no identifiable item. Inspect your Workshop items before retrying.')
-        target.write_text(json.dumps(dict(ContentId=data['ContentId'],PublishedFileId=str(item)))+'\n',encoding='utf-8')
+        write_json_atomic(target, dict(ContentId=data['ContentId'],PublishedFileId=str(item)))
         pending.unlink()
         if created.agreement: raise RuntimeError('Workshop item '+str(item)+' was created. Accept the Workshop agreement on its page, then retry this same bundle.')
     legacy = None
@@ -632,7 +827,7 @@ def upload(client, bundle, data, *, confirm_legacy=None):
                 ProviderStatus=('Workshop reports this item is banned' if record['banned']
                                 else 'Workshop metadata and file submission confirmed'),
                 GameplayAcceptance='requires-fresh-download-and-playtest')
-    (bundle/'upload-result.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+    write_json_atomic(bundle/'upload-result.json', result)
     return result
 
 

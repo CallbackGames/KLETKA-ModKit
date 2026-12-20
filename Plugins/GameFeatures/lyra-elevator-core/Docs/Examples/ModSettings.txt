@@ -1,0 +1,57 @@
+Automatic mod settings
+
+Use one Atlas Session Settings Source and the Add Game Settings Definitions
+action on your Game Feature Data. The game builds the controls and groups
+them under your mod's name. You do not need a widget or a separate settings
+screen. Leave the existing Sections list empty for this simple workflow.
+
+Create the schema
+
+1. Create a Data Asset of type Atlas Session Settings Source in your mod.
+   Set Set Id to a stable, unique name such as studio.example.
+   Enter a localized Mod Display Name such as Example.
+2. Create an Atlas Bool Setting Definition. Use studio.example.ShowHints
+   as Setting Id, Show hints as Display Name and add a short Description.
+   Keep Product Profile as an allowed storage scope and leave Allow in
+   Configuration Bundles off. Add it to Local Preferences on the source.
+3. For a gameplay rule, create an Atlas Integer Setting Definition named
+   studio.example.WaveCount. Set Display Name, minimum 1, maximum 10,
+   default 3 and step 1. Enable Allow in Configuration Bundles and keep
+   Value Handling at Stored Only. Add the definition to Host Rules.
+4. On your Game Feature Data, add Add Game Settings Definitions once and
+   select your source. Save and validate the assets. Do not also register
+   these rows in Sections or Add Atlas Settings Presentation.
+
+Use only step 2 for a local mod. Host rules affect the shared game, so
+ensure each required peer loads their definitions. Do not mark a mod with
+shared gameplay rules as cosmetic only. Applies to Launches limits host
+rows to the chosen game modes. Local preferences remain available for the
+registered lifetime of the feature.
+
+Read the values in Blueprint
+
+Settings > Mods > Example shows Show hints on each player's own profile.
+Get the Atlas Local Player Subsystem for the owning local player, call
+Get Effective Value with studio.example.ShowHints and check Found.
+
+Session setup > Mods > Example shows Wave count to the host. Read the
+Game State's Session Rules component. Wait for Are Session Rules Ready,
+or listen to On Session Rules Changed and check for Ready. Pass Get
+Session Rules to Find Bundle Value with studio.example.WaveCount and
+an empty Context Id. Check success. Only the server should execute the
+gameplay change. Clients read the replicated result. A local override
+cannot publish a session rule.
+
+Boolean definitions become toggles. Integer and Scalar definitions use
+numeric controls. For a list use an Enum, Gameplay Tag or choice source.
+The automatic lists do not accept free text or key bindings.
+
+Keep old saves usable
+
+Keep Set Id and Setting Id stable when editing player-facing labels.
+When renaming a setting, add its previous ID to Previous Setting Ids.
+When changing a value contract, increment Schema Version and define
+Value Migrations for retired choices. Never assign one old ID to more
+than one definition. Test an earlier save and a late join with the new
+version. For an existing run, keep Editable When Continuing a Save off
+unless the rule can safely change during that run.

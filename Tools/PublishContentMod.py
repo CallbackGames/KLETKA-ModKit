@@ -11,6 +11,7 @@ import runpy
 import shutil
 import uuid
 import zipfile
+import warnings
 
 _metadata_spec = importlib.util.spec_from_file_location('steam_workshop_metadata', Path(__file__).with_name('SteamWorkshopMetadata.py'))
 _metadata = importlib.util.module_from_spec(_metadata_spec); _metadata_spec.loader.exec_module(_metadata)
@@ -20,6 +21,8 @@ MEDIA_SUFFIXES = runpy.run_path(str(Path(__file__).with_name("ExportContentModSo
 STORE_PLATFORMS = {"Win64": "windows", "Linux": "linux", "PS4": "ps4", "PS5": "ps5", "XB1": "xboxone",
                    "XSX": "xboxseriesx", "Switch": "switch", "Switch2": "switch2"}
 STORE_ALIASES = {"ModIo": {"mod.io", "modio", "mod_io", "mod-io"}, "SteamWorkshop": {"steamworkshop", "steam", "workshop"}}
+STORE_LABELS = {"SteamWorkshop": "Steam Workshop", "ModIo": "mod.io"}
+VERIFIED_UPLOADS = {"SteamWorkshop": {"upload-metadata-verified"}, "ModIo": {"file-verified", "private-file-verified"}}
 
 
 def read(path):
@@ -34,8 +37,38 @@ def digest(path):
     return value.hexdigest()
 
 
-def write(path, value):
-    Path(path).write_text(json.dumps(value, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+write = _metadata.write_json_atomic
+
+
+def history_json(path, *, required=False):
+    try:
+        data = read(path)
+        if not isinstance(data, dict):
+            raise ValueError("expected an object")
+        return data
+    except (OSError, ValueError) as error:
+        message = f"Unreadable publication record {path}. Check the store page before retrying. {error}"
+        if required:
+            raise ValueError(message) from error
+        warnings.warn(message, RuntimeWarning)
+        return {}
+
+
+def publication_records(records, content):
+    for path in sorted(records.glob("*/upload-result.json")):
+        meta_path = path.with_name("publish.json")
+        if not meta_path.is_file():
+            continue
+        meta = history_json(meta_path)
+        if not meta:
+            if str(history_json(path).get("ContentId", "")).casefold() == content.casefold():
+                raise ValueError(f"Repair the publication record for {content} in {meta_path} before retrying.")
+            continue
+        if str(meta.get("ContentId", "")).casefold() != content.casefold():
+            continue
+        result = history_json(path, required=True)
+        if str(result.get("ContentId", "")).casefold() == content.casefold():
+            yield path, meta, result
 
 
 def contained(root, relative):
@@ -237,7 +270,15 @@ if ($Binding.Changed) {
 if ($LASTEXITCODE -ne 0) { throw "Content upload completed for $PublishedId, but Atlas metadata is unconfirmed. Keep the item Private and this VDF; use the same Steam account in Steam and SteamCMD, then retry this bundle." }
 $Verified = Get-Content -LiteralPath (Join-Path $Bundle 'steam-metadata-result.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 if ($Verified.ContentId -ne $Metadata.ContentId -or $Verified.PublishedFileId -ne $PublishedId -or $Verified.Status -ne 'upload-metadata-verified') { throw 'Workshop readback does not match the submitted item.' }
-$Verified | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath (Join-Path $Bundle 'upload-result.json') -Encoding UTF8
+$ResultPath = Join-Path $Bundle 'upload-result.json'
+$Pending = "$ResultPath.$([Guid]::NewGuid()).tmp"
+try {
+    $Verified | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $Pending -Encoding UTF8 -ErrorAction Stop
+    if ([IO.File]::Exists($ResultPath)) { [IO.File]::Replace($Pending, $ResultPath, [System.Management.Automation.Language.NullString]::Value) }
+    else { [IO.File]::Move($Pending, $ResultPath) }
+} finally {
+    if ([IO.File]::Exists($Pending)) { [IO.File]::Delete($Pending) }
+}
 Write-Host "Uploaded item $PublishedId and verified Atlas metadata. Open its page, inspect Private visibility and test a fresh download. Keep this VDF for retries; enter this ID when preparing future updates."
 '''
 
@@ -261,15 +302,8 @@ def store_dependencies(workflow, cooker, job, manifest, provider, aliases, platf
             if resolver.cached and identity in resolver.cached:
                 warnings.append(f"{identity}: {error}")
         artifact = package.get("artifacts", {}).get(platform, {})
-        refs = [*package.get("providerReferences", []), *artifact.get("providerReferences", []), artifact]
-        ids = {numeric_id(r["providerId"], f"{identity} {provider} ID") for r in refs
-               if str(r.get("provider", "")).strip().casefold() in aliases and r.get("providerId")
-               and (provider == "ModIo" or (r.get("platformKey") or "Win64") == platform or r is artifact)}
-        for path in records.glob("*/upload-result.json"):
-            record = read(path)
-            if str(record.get("ContentId", "")).casefold() != identity:
-                continue
-            prepared = read(path.with_name("publish.json"))
+        ids = store_bindings({"package": package}, platform, provider)
+        for path, prepared, record in publication_records(records, identity):
             if prepared.get("Provider") != provider or str(prepared.get("ContentId", "")).casefold() != identity:
                 continue
             if provider == "SteamWorkshop" and prepared.get("Platforms", ["windows"]) != [{"Win64": "windows", "Linux": "linux"}[platform]]:
@@ -289,23 +323,14 @@ def add_release_sources(delivery, pins, records, settings, provider, item):
     package = delivery["package"]
     package["releaseArtifactHashes"] = pins
     own = next(iter(package["artifacts"]))
-    accepted = {"SteamWorkshop": {"upload-metadata-verified"}, "ModIo": {"file-verified", "private-file-verified"}}
     by_wire = {STORE_PLATFORMS[target]: target for target in pins if target in STORE_PLATFORMS}
     candidates = {}
     shared = {item} if provider == "ModIo" and item else set()
-    artifact = package["artifacts"][own]
-    for ref in [*package.get("providerReferences", []), *artifact.get("providerReferences", []), artifact]:
-        if (str(ref.get("provider", "")).casefold() in STORE_ALIASES["ModIo"] and ref.get("providerId")
-                and (ref is artifact or (ref.get("platformKey") or "Win64") == own)):
-            shared.add(numeric_id(ref["providerId"], "Release mod.io item"))
-    for path in sorted(records.glob("*/upload-result.json")):
-        result = read(path)
-        if result.get("ContentId") != delivery["contentId"] or not path.with_name("publish.json").is_file():
-            continue
-        prepared = read(path.with_name("publish.json"))
+    shared.update(store_bindings(delivery, own, "ModIo"))
+    for path, prepared, result in publication_records(records, delivery["contentId"]):
         store = prepared.get("Provider")
         platforms = prepared.get("Platforms", [])
-        if (store not in accepted or result.get("Status") not in accepted[store] or prepared.get("GameId") != settings[store]["GameId"]
+        if (result.get("Status") not in VERIFIED_UPLOADS.get(store, ()) or prepared.get("GameId") != settings[store]["GameId"]
                 or prepared.get("ContentId") != delivery["contentId"] or prepared.get("Version") != delivery["release"]["version"]
                 or len(platforms) != 1 or platforms[0] not in by_wire):
             continue
@@ -328,7 +353,8 @@ def add_release_sources(delivery, pins, records, settings, provider, item):
         for store, aliases in STORE_ALIASES.items():
             choices = shared if store == "ModIo" else candidates.get((target, store), set())
             existing = {str(ref.get("providerId", "")) for ref in authored
-                        if str(ref.get("provider", "")).casefold() in aliases and (ref.get("platformKey") or "Win64") == target}
+                        if str(ref.get("provider", "")).strip().casefold() in aliases and ref.get("providerId")
+                        and _metadata.matches_target(ref, target, package_level=True)}
             if len(choices | existing) > 1:
                 raise ValueError(f"Conflicting {store} item IDs for {target}. Existing bindings were preserved.")
             if existing:
@@ -413,27 +439,104 @@ def prepare_studio(job_path, modio_id, output):
     return result
 
 
-def check_published_pins(project, manifest, pins, *, enforce=True):
-    """Only completed store uploads of this version are evidence for immutable release pins."""
+def store_target_path(project, settings, provider, content, platform):
+    # Keep the original StoreTargets keys. mod.io shares a page across platforms.
+    namespace = provider + ":" + settings[provider]["GameId"] + ":" + content
+    if provider == "SteamWorkshop" and platform != "Win64":
+        namespace += ":" + platform
+    key = hashlib.sha256(namespace.encode()).hexdigest()
+    return Path(project) / "Saved/AtlasAuthoring/StoreTargets" / (key + ".json")
+
+
+def store_target(path, provider, content):
+    """Include a page created just before a previous transfer was interrupted."""
+    state = read(path) if path.is_file() else {}
+    item = numeric_id(state.get("Item", ""), provider, optional=True)
+    previous = Path(state["Bundle"]) if state.get("Bundle") else None
+    if previous:
+        filename, field = ("workshop-target.json", "PublishedFileId") if provider == "SteamWorkshop" else ("modio-target.json", "Id")
+        if (previous / filename).is_file():
+            saved = read(previous / filename)
+            recorded = numeric_id(saved[field], provider)
+            if saved.get("ContentId") != content or (item and recorded != item):
+                raise ValueError(f"{provider} item disagrees with its creation receipt. Check {previous}.")
+            item = recorded
+    return item, previous
+
+
+def verified_publications(project, settings, content):
+    """Local delivery evidence only. A page edit or a prepared bundle is not a published file."""
     records = Path(project) / "Saved/AtlasAuthoring/Publishing"
-    settings = read(Path(project) / "Config/ModKitPublishing.json")
-    accepted = {"SteamWorkshop": {"upload-metadata-verified"}, "ModIo": {"file-verified", "private-file-verified"}}
-    published = {}
     wire = {v: k for k, v in STORE_PLATFORMS.items()}
-    for path in records.glob("*/upload-result.json"):
-        result = read(path)
-        if result.get("ContentId") != manifest["contentId"] or not path.with_name("publish.json").is_file():
-            continue
-        meta = read(path.with_name("publish.json"))
+    for path, meta, result in publication_records(records, content):
         store = meta.get("Provider")
         platforms = meta.get("Platforms", [])
-        if (result.get("Status") not in accepted.get(store, ()) or not result.get("PublishedFileId")
+        if (result.get("Status") not in VERIFIED_UPLOADS.get(store, ()) or not result.get("PublishedFileId")
                 or meta.get("GameId") != settings[store]["GameId"] or len(platforms) != 1
-                or meta.get("Version") != manifest["release"]["version"] or meta.get("ContentId") != manifest["contentId"]):
+                or not meta.get("Version") or meta.get("ContentId") != content):
             continue
         target = wire.get(platforms[0])
         value = meta.get("Files", {}).get("ams_cooked.json")
         if target and value:
+            yield path, store, target, meta, str(result["PublishedFileId"]), value
+
+
+def store_bindings(manifest, platform, provider):
+    package = manifest["package"]
+    artifact = package.get("artifacts", {}).get(platform, {})
+    groups = ((True, package.get("providerReferences", [])), (False, [*artifact.get("providerReferences", []), artifact]))
+    return {numeric_id(ref["providerId"], "Manifest store item ID") for top, references in groups for ref in references
+            if str(ref.get("provider", "")).strip().casefold() in STORE_ALIASES.get(provider, ()) and ref.get("providerId")
+            and (provider == "ModIo" or _metadata.matches_target(ref, platform, package_level=top))}
+
+
+def release_panel(project, manifest, platform, pin=""):
+    """Last verified upload per store, scoped to this mod, game and selected cook target."""
+    settings = read(Path(project) / "Config/ModKitPublishing.json")
+    content, version = manifest["contentId"], manifest["release"]["version"]
+    latest = {}
+    for path, store, target, meta, item, value in verified_publications(project, settings, content):
+        if platform != target:
+            continue
+        if meta.get("ExistingItemId") and str(meta["ExistingItemId"]) != item:
+            raise ValueError(f"{store} receipt disagrees with its item ID in {path.parent}.")
+        # Show the most recent upload, including a deliberate rollback to a previous version.
+        stamp = (path.stat().st_mtime_ns, path.parent.name)
+        if store not in latest or stamp > latest[store][0]:
+            latest[store] = stamp, numeric_id(item, store), meta["Version"], value
+    rows = {}
+    for store, label in STORE_LABELS.items():
+        _, uploaded_item, previous, previous_pin = latest.get(store, (None, "", "", ""))
+        path = store_target_path(project, settings, store, content, platform)
+        saved, _ = store_target(path, store, content)
+        bindings = store_bindings(manifest, platform, store)
+        if saved:
+            bindings.add(saved)
+        if uploaded_item:
+            bindings.add(uploaded_item)
+        conflict = len(bindings) > 1
+        item = "" if conflict else next(iter(bindings), "")
+        current = bool(previous and previous == version and pin and pin == previous_pin and not conflict)
+        if conflict:
+            status = "Check conflicting item IDs"
+        elif not previous:
+            status = "No local upload receipt"
+        elif current:
+            status = "This build uploaded"
+        elif previous != version:
+            status = "Different version"
+        else:
+            status = "Different build, increase version" if pin else "Version matches, cook unverified"
+        rows[store] = dict(Item=item, Version=previous, Current=current, Status=status, Conflict=conflict)
+    return dict(ContentId=content, Version=version, Platform=platform, Receipt=pin, Stores=rows)
+
+
+def check_published_pins(project, manifest, pins, *, enforce=True):
+    """Only completed store uploads of this version are evidence for immutable release pins."""
+    settings = read(Path(project) / "Config/ModKitPublishing.json")
+    published = {}
+    for _, _, target, meta, _, value in verified_publications(project, settings, manifest["contentId"]):
+        if meta.get("Version") == manifest["release"]["version"]:
             published.setdefault(target, set()).add(value)
     for target, pin in pins.items():
         if enforce and target in published and pin not in published[target]:
@@ -501,13 +604,9 @@ def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, 
     existing = numeric_id(existing_item_id, "Existing item ID", optional=True)
     if update_release and (not existing or not confirm_existing or provider == "Manual"):
         raise ValueError("Updating a release requires a confirmed existing store item.")
-    artifact = manifest["package"]["artifacts"][platform]
-    references = manifest["package"].get("providerReferences", []) + artifact.get("providerReferences", []) + [artifact]
     # Match the spellings accepted by the runtime providers, including older manifests.
     aliases = STORE_ALIASES.get(provider, set())
-    bound = {numeric_id(ref["providerId"], "Manifest store item ID") for ref in references
-             if str(ref.get("provider", "")).strip().casefold() in aliases and ref.get("providerId")
-             and (provider == "ModIo" or ref.get("platformKey", platform) in ("", platform))}
+    bound = store_bindings(manifest, platform, provider)
     if len(bound) > 1 or (existing and bound and existing not in bound):
         raise ValueError("The chosen store item differs from this mod's existing provider reference.")
     if bound and not existing:
@@ -547,13 +646,15 @@ def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, 
                      Gallery=gallery)
     # Never share a project-wide default item ID across unrelated mods.
     records = Path(job["Project"]) / "Saved/AtlasAuthoring/Publishing"
-    for path in records.glob("*/publish.json"):
-        prior = read(path)
+    for path in records.glob("*/publish.json") if existing else ():
+        prior = history_json(path)
+        if prior.get("Provider") != provider or prior.get("ContentId") == manifest["contentId"]:
+            continue
         prior_ids = {prior.get("ExistingItemId")}
         upload_result = path.with_name("upload-result.json")
         if upload_result.is_file():
-            prior_ids.add(read(upload_result).get("PublishedFileId"))
-        if existing and prior.get("Provider") == provider and existing in prior_ids and prior.get("ContentId") != manifest["contentId"]:
+            prior_ids.add(history_json(upload_result).get("PublishedFileId"))
+        if existing in prior_ids:
             raise ValueError("This store item ID is already bound to another mod in this ModKit.")
     bundle = records / (manifest["package"]["pluginName"] + "-" + uuid.uuid4().hex)
     bundle.mkdir(parents=True)

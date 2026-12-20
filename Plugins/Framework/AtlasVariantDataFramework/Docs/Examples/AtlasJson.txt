@@ -1,0 +1,64 @@
+Atlas JSON
+
+Use Atlas > JSON in a Blueprint. The same nodes run in the editor and game.
+An Atlas JSON Value is a temporary snapshot. Store or transmit JSON as text.
+Assignments share unchanged data. Set JSON Field, Remove JSON Field and Add
+JSON Array Element edit the supplied variable without altering earlier copies.
+
+Read a WebSocket batch
+
+Pass On Message's Text to Parse JSON. On failure, handle Error and skip the
+packet. Check Get JSON Type for Array, then connect Get JSON Array Elements
+to For Each Loop. On each object, use Get JSON Field with key "cmd", then
+Get JSON String. Check the success pin before dispatching a known command.
+
+[{"cmd":"RoomInfo","tags":[]},{"cmd":"Connected","slot":1}]
+
+Get JSON Array Element uses zero-based indexes. Absent keys and out-of-range
+indexes return Invalid. Explicit null returns Null. Keys are case-sensitive.
+Use Has JSON Field or Get JSON Field Names for optional fields. Duplicate
+keys, including two names differing only in case, reject the entire object.
+
+Send a command
+
+Promote Make JSON Object and Make JSON Array to separate local variables.
+Use Set JSON Field on the object with key "cmd" and Make JSON String "Sync".
+Add the object to the array with Add JSON Array Element. Check both results.
+Pass the array to To JSON String and send the resulting text on success.
+
+[{"cmd":"Sync"}]
+
+Struct to JSON and JSON to Struct use authored property names. Use plain
+structs containing strings, booleans, numbers, arrays and nested data structs.
+Supply every field when reading. Extra JSON fields are ignored. Object and
+asset references are unsupported. Prefer field access for optional keys.
+
+Lua
+
+local j = atlas.json
+local batch, err = j.decode(text)
+if batch == nil then return state end
+if type(batch) == "table" then
+    for _, message in ipairs(batch) do
+        if type(message) == "table" and message.cmd == "RoomInfo" then
+            state.seenRoom = true
+        end
+    end
+end
+local request, encodeError = j.encode({{cmd = "Sync"}})
+
+Lua arrays start at 1. Use j.array() to create an empty array, {} for an
+object and j.null for explicit null. A decoded false is a valid result.
+Conversion errors return nil and an explanation. Keep j.null out of saved
+state. Use a string to persist the whole packet if needed. The Lua API
+provides data conversion only. The owning Blueprint handles transport.
+
+Limits
+
+Use strings for large IDs. Numbers must be finite with absolute value at
+most 9007199254740991. Embedded NUL is unsupported. Blueprint messages
+allow up to 4194304 characters, 64 levels and 65536 values. Lua conversion
+allows 65536 UTF-8 bytes, 2048 values, depth 16 and 64 encode/decode calls
+per invocation. Existing event input and signal limits still apply. For
+large packets, select the required fields in Blueprint before calling Lua.
+Check incoming data and keep gameplay decisions on the server.

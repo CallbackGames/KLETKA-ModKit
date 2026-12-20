@@ -244,6 +244,7 @@
       },
       {
         "Id": "ElevatorCore.BiomeSoundtrack",
+        "Intent": "Modify",
         "BaseTemplate": "CosmeticPack",
         "NextSteps": [
           "Choose the destination Biome ID in DA_BiomeSoundtrack and replace the example sound with your tracks.",
@@ -281,6 +282,7 @@
       },
       {
         "Id": "ElevatorCore.RoomSoundtrack",
+        "Intent": "Modify",
         "BaseTemplate": "CosmeticPack",
         "NextSteps": [
           "Choose the room map in DA_RoomSoundtrack and replace the example sound with your tracks.",
@@ -408,6 +410,9 @@
       },
       {
         "Id": "ElevatorCore.CageSkin",
+        "Intent": "Modify",
+        "PresetOf": "AtlasCosmeticsSystem.MeshVisualPatch",
+        "PresetLabel": "Cabin surfaces (always on)",
         "SearchKeywords": [
           "lift",
           "cage",
@@ -462,6 +467,9 @@
       },
       {
         "Id": "ElevatorCore.NoteVisualPatch",
+        "Intent": "Modify",
+        "PresetOf": "AtlasCosmeticsSystem.MeshVisualPatch",
+        "PresetLabel": "Notes and clipboards",
         "SearchKeywords": [
           "job application",
           "paper",
@@ -598,6 +606,7 @@
       },
       {
         "Id": "ElevatorCore.ArenaMode",
+        "Intent": "Gameplay",
         "Category": "Game modes",
         "Label": "Playable game mode with procedural level",
         "SearchKeywords": [
@@ -851,6 +860,7 @@
       },
       {
         "Id": "ElevatorCore.WorldActor",
+        "Intent": "Example",
         "Category": "World objects & vehicles",
         "Label": "World actor and test placement",
         "Description": "A visible replicated actor and an authored, saved placement on a playable test floor.",
@@ -926,6 +936,7 @@
       },
       {
         "Id": "ElevatorCore.ShopAssortment",
+        "Intent": "Modify",
         "Category": "Items & crafting",
         "Label": "Item in existing shops",
         "Description": "Creates an inventory item and adds its offer to the existing KLETKA shops through Add Shop Content. No shop Blueprint is copied.",
@@ -1019,6 +1030,7 @@
       },
       {
         "Id": "ElevatorCore.Progression",
+        "Intent": "Example",
         "Category": "Quests & progression",
         "Label": "Saved progression training station",
         "SortOrder": 155,
@@ -1047,6 +1059,7 @@
       },
       {
         "Id": "ElevatorCore.RespawnRules",
+        "Intent": "Gameplay",
         "Category": "Run rules",
         "Label": "Respawn purchase rules",
         "SortOrder": 156,
@@ -1152,6 +1165,7 @@
       },
       {
         "Id": "ElevatorCore.Subtitles",
+        "Intent": "Example",
         "Category": "UI & presentation",
         "Label": "Spatial subtitles",
         "SortOrder": 175,

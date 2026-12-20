@@ -1,0 +1,71 @@
+Atlas mod contracts
+
+Use a query when one mod needs an immediate answer from another active mod
+in the same server or standalone world. No network request is sent. Clients
+receive gameplay outcomes through the normal replication of the owner.
+Use local gameplay messages for notifications with multiple listeners.
+
+Provide a contract in Blueprint
+
+1. Make a Blueprint child of AtlasModContractComponent. Set Contract to a
+   stable name such as studio.weather.current and Contract Version to 1.
+2. Override Answer Mod Query. Read Request, set Reply and return true.
+   For a simple test, accept "today" and return "sunny". Return false on
+   other input. Keep the query synchronous and free of side effects.
+3. Use your Game Feature's Add Components action to attach this class to
+   one server actor such as the Game State. Avoid adding it once per player.
+   The component registers at Begin Play. Deactivation hides it, and
+   removal or world shutdown releases its registration.
+
+Consume a contract in Blueprint
+
+1. Get Atlas Mod Contract Subsystem on the server. Optionally check Get
+   Mod Contract Status to decide whether to offer an integration.
+2. Call Mod Contract with studio.weather.current, version 1 and "today".
+3. Switch on the returned result. Only Success carries a reply. Always
+   handle failure, even after a successful status check. For an optional
+   mod, fall back to your own weather or skip this feature. Early Begin
+   Play may precede the provider. Retry on the next relevant gameplay
+   event. Do not retry every tick or abort loading a save.
+
+Missing means no active provider. VersionMismatch means another version
+exists. Ambiguous means two active providers claim the same name and
+version. Disable a duplicate or fix the component placement. Rejected
+means the provider declined the request. InvalidContract, InvalidPayload,
+InvalidWorld, NotAuthority, RecursiveCall and CallLimit indicate invalid
+input, unavailable execution context or exceeded call limits.
+
+Consume a contract in Lua
+
+In the calling Lua Behavior component, add studio.weather.current with
+value 1 to Allowed Mod Queries. Only grant data-only providers. The call
+uses the configured version. Scripts receive text and never an actor or a
+function reference. Presentation scripts, preview and components without
+grants have no atlas.query function. Both Lua API versions support this.
+
+return function(event, number, text, state)
+    if not atlas.query then return state end
+    local weather, err = atlas.query("studio.weather.current", "today")
+    if err then return state end
+    state.weather = weather
+    return state
+end
+
+Unlisted queries return nil and "NotAllowed". Provider failures return
+nil and the result name. The ninth call in one Lua event fails the event.
+No new Lua state or signals are committed on error. Queries must not
+perform actions, as other components' changes cannot be rolled back.
+
+Compatibility and limits
+
+Use at least two nonempty segments separated by dots. Lower-case ASCII
+letters, digits, underscores and hyphens are allowed, up to 96 characters
+including the dots. Versions are positive integers independent of the mod
+release number. Keep old versions available alongside incompatible updates
+by registering separate components. Do not store provider references.
+
+Each request and reply is plain text up to 4096 UTF-8 bytes with no NUL.
+For structured data, encode JSON and validate decoded fields on both sides.
+Do not treat names as proof of provider identity. Never interpret messages
+as commands or object paths. A query may call other names, up to eight
+nested calls and 32 calls total per chain. A cycle fails immediately.

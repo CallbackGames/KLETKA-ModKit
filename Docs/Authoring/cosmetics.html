@@ -3,7 +3,7 @@
 <title>Cosmetic mod · Косметический мод | KLETKA ModKit</title><link rel="stylesheet" href="style.css"></head>
 <body><nav aria-label="ModKit guide"><a href="../../START_HERE.html">Create your first mod</a> <a href="first-mod.html">First mod · Первый мод</a> <a href="recipes.html">Authoring recipes</a> <a href="packaging.html">Package and install</a> <a href="compatibility.html">Compatibility and multiplayer</a> <a href="modules.html">Module reference</a></nav><main><h1>Cosmetic mod · Косметический мод</h1>
 <p><a href="#en">English</a> · <a href="#ru" lang="ru">Русский</a></p>
-<section id="en" lang="en"><h2>Make a hat or outfit</h2><h3>Rigged outfits and item materials</h3><p>Choose <b>Cosmetics → ElevatorCore → Body outfit</b> for clothing.
+<section id="en" lang="en"><h2>Make a hat or outfit</h2><h3>Rigged outfits and item materials</h3><p>Choose <b>Create new content → Cosmetics → ElevatorCore → Body outfit</b> for clothing.
 In the Content Browser, enable <b>Settings → Show Plugin Content</b> and select <b>All</b>.
 Search for <code>SKMP_Hero_00_Body</code> to inspect the stock outfit. Its mesh uses <code>SK_Mannequin</code>, <code>PA_Manny_Elevator</code> and <code>MI_Hero_00</code>.
 Use <code>SKMP_Hero_00_Head</code> to fit hats and masks. To check a weighted outfit, open its mesh in the Skeletal Mesh Editor and preview <code>MM_Unarmed_Idle_Ready</code>, <code>MM_Unarmed_Walk_Fwd</code> and <code>MM_Rifle_Crouch_Entry</code>. For first-person hands, preview <code>A_Flashlight_FP_Idle</code> on your first-person mesh.
@@ -29,10 +29,10 @@ For multiple meshes or custom materials per view you can still edit the cosmetic
 Set its <b>Parent</b> to <code>M_OpaqueMaterial_Base</code> or <code>M_OpaqueTriplanarMaterial_Base</code>
 from <code>Content/Materials/Surfaces/MainMaterial</code>. The frozen effect uses a generated mask for its editor preview.
 The installed game supplies its original mask.</p>
-<p>For a pickup, choose <b>Items &amp; crafting → ElevatorCore → Item and material</b>. Assign your mesh under World Presentation on the item
+<p>For a pickup, choose <b>Create new content → Items &amp; crafting → ElevatorCore → Item and material</b>. Assign your mesh under World Presentation on the item
 definition and set layer zero's <b>Tex</b> on <code>MI_Item</code>. The craftable product uses the same material on the two meshes in <code>B_HeldItem</code>.
 Place <code>B_IngredientPickup</code> to test the pickup action. Both public parents carry the game's effect layer stack and world state collection.</p><h3>Static hats and accessories</h3><ol>
-<li>Open <strong>Tools → Atlas: Mod Wizard → Cosmetics &amp; UI → Mod cosmetic</strong>.
+<li>Open <strong>Tools → Atlas: Mod Wizard → Create new content → Cosmetics → Mod cosmetic</strong>.
 Name your mod and click <strong>Create Mod → Open Generated Assets</strong>.
 The wizard creates a cosmetic Blueprint and definition and adds the <strong>Add Mod Cosmetics</strong> action.</li>
 <li>Import your mesh and materials into the mod folder. Open <code>Characters/Cosmetics/ExampleOutfit/Visuals/B_ExampleCosmetic</code> and replace
@@ -44,7 +44,7 @@ and leave collision disabled. Compile and save.</li>
 then choose <strong>Cook &amp; Test → Test in Game</strong>. Enable the mod and select the cosmetic in the matching wardrobe tab.</li>
 </ol><p>Cosmetics use the Cosmetic Definition and the Game Feature action. Item Definitions, crafting recipes and the
 <strong>Items &amp; crafting</strong> template are optional for other kinds of mods. Check <a href="packaging.html">Package and install</a> for release steps.</p></section>
-<section id="ru" lang="ru"><h2>Как сделать головной убор или одежду</h2><h3>Одежда со скелетом и материалы предметов</h3><p>Для одежды выбери <b>Cosmetics → ElevatorCore → Body outfit</b>.
+<section id="ru" lang="ru"><h2>Как сделать головной убор или одежду</h2><h3>Одежда со скелетом и материалы предметов</h3><p>Для одежды выбери <b>Create new content → Cosmetics → ElevatorCore → Body outfit</b>.
 В Content Browser включи <b>Settings → Show Plugin Content</b> и выбери <b>All</b>.
 Найди <code>SKMP_Hero_00_Body</code>. Штатный костюм использует скелет <code>SK_Mannequin</code>, физический ассет <code>PA_Manny_Elevator</code> и материал <code>MI_Hero_00</code>.
 Для подгонки головных уборов и масок используй <code>SKMP_Hero_00_Head</code>. Чтобы проверить веса костюма, открой свой меш в Skeletal Mesh Editor и проиграй <code>MM_Unarmed_Idle_Ready</code>, <code>MM_Unarmed_Walk_Fwd</code> и <code>MM_Rifle_Crouch_Entry</code>. На меше для первого лица проверь хват по клипу <code>A_Flashlight_FP_Idle</code>.
@@ -72,10 +72,10 @@ then choose <strong>Cook &amp; Test → Test in Game</strong>. Enable the mod an
 В поле <b>Parent</b> выбери <code>M_OpaqueMaterial_Base</code> или <code>M_OpaqueTriplanarMaterial_Base</code>
 из <code>Content/Materials/Surfaces/MainMaterial</code>. Для предпросмотра заморозки редактор использует сгенерированную маску.
 В установленной игре применяется оригинальная маска.</p>
-<p>Для подбираемого предмета выбери <b>Items &amp; crafting → ElevatorCore → Item and material</b>. Назначь меш в World Presentation описания
+<p>Для подбираемого предмета выбери <b>Create new content → Items &amp; crafting → ElevatorCore → Item and material</b>. Назначь меш в World Presentation описания
 предмета и задай <b>Tex</b> в нулевом слое <code>MI_Item</code>. Оба меша экипированного предмета в <code>B_HeldItem</code> используют тот же материал. Размести <code>B_IngredientPickup</code> для проверки подбора.
 Оба публичных материала содержат слои эффектов и используют игровую коллекцию параметров мира.</p><h3>Статические головные уборы и аксессуары</h3><ol>
-<li>Выбери <strong>Tools → Atlas: Mod Wizard → Cosmetics &amp; UI → Mod cosmetic</strong>.
+<li>Выбери <strong>Tools → Atlas: Mod Wizard → Create new content → Cosmetics → Mod cosmetic</strong>.
 Назови мод и нажми <strong>Create Mod → Open Generated Assets</strong>. Шаблон создаст Blueprint и описание косметики
 и подключит действие <strong>Add Mod Cosmetics</strong>.</li>
 <li>Импортируй меш и материалы в папку мода. В <code>Characters/Cosmetics/ExampleOutfit/Visuals/B_ExampleCosmetic</code> замени меш

@@ -60,6 +60,8 @@
     "Templates": [
       {
         "Id": "AtlasCosmeticsSystem.MeshVisualPatch",
+        "Intent": "Modify",
+        "PresetLabel": "Choose any object",
         "SearchKeywords": [
           "retexture",
           "reskin",
@@ -79,8 +81,9 @@
           }
         },
         "BaseTemplate": "CosmeticPack",
-        "Category": "Cosmetics",
-        "Label": "Replace existing mesh visuals",
+        "Category": "World & characters",
+        "Label": "Replace existing visuals",
+        "LegacyLabel": "Replace existing mesh visuals",
         "Description": "Change a texture, a material slot or the visible model of existing props and characters. Search by original mesh name, even if its asset is absent from the SDK.",
         "Recipe": "Documentation/Examples/CreateMeshVisualPatch.py",
         "RequiredPlugins": [

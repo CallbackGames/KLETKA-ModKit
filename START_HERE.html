@@ -37,13 +37,14 @@ Use the supplied <code>Ability.Perk.*</code> tags to check existing perks. Do no
 For external Game Feature source, review the source and destination paths in <strong>Import existing mod?</strong>
 and confirm to copy the editable files into this project's <code>Plugins/GameFeatures</code>.</li>
 <li>Choose <strong>Add content to this mod...</strong>. For an outfit or a material replacement, choose
-<strong>Add content from a template</strong> under <strong>Recipe</strong>. Under <strong>Content to add</strong>,
-under <strong>Cosmetics → ElevatorCore</strong>, choose <strong>Body outfit</strong> or <strong>Retexture notes and clipboards</strong>.
+<strong>Add content from a template</strong> under <strong>Recipe</strong>. Open <strong>Choose content...</strong> and search for
+<strong>Body outfit</strong> or <strong>Replace existing visuals</strong>. The search works like the new mod picker.
 For a craftable item, select <strong>Item and crafting recipe</strong> under <strong>Recipe</strong> and fill in <strong>Ingredient</strong> and <strong>Station Tag</strong>.</li>
 <li>Give the addition a unique <strong>Name</strong>, click <strong>Preview</strong> to review the paths,
 then click <strong>Create Linked Assets</strong>.</li></ol>
 <h2>Choose what you want to make</h2>
-<p>Open <strong>Tools → Atlas: Mod Wizard</strong>. Search for the template name below.
+<p>Open <strong>Tools → Atlas: Mod Wizard</strong>. Browse <strong>Create new content</strong>, <strong>Modify existing content</strong>,
+<strong>Gameplay &amp; logic</strong> or <strong>Examples</strong>. Search also finds individual presets.
 After creation, <strong>Open Generated Assets</strong> takes you to the files in your own mod.</p>
 <ul><li><b>Floor and biome</b> — pick run modes and tiers, or add your floor to an existing bundle pool. Edit the map and its floor quest.</li>
 <li><b>Playable game mode with procedural level</b> — open the generated entry map and press Play. Fly through the barriers to the beacon. Edit B_ModeLayout for generation and B_ModeRules for the objective.</li>
@@ -52,6 +53,11 @@ After creation, <strong>Open Generated Assets</strong> takes you to the files in
 <li><b>Perk and ability</b> — edit the displayed name and effect in the generated perk and ability. The Wizard registers it in the sentence perk pool.</li>
 <li><b>Lua behavior (Game Feature)</b> — edit <code>System/Scripts/DA_LuaBehavior</code>, attach a Lua Behavior component to your actor and call Run Lua Event. The <a href="Docs/Authoring/recipes.html">Authoring recipes</a> page includes a saved door example.</li>
 <li><b>Readable note</b> — open the note definition and write its title and text. Enable random selection to include it in the floor note pool.</li>
+<li><b>Modify existing content → Replace existing visuals</b> — choose any object, or start with a collection.
+Search for <b>Job Application</b> to open <b>Notes and clipboards</b>. In <code>DA_VisualReplacements</code>,
+assign your artwork to the paper and board separately. Delete any row you want to leave unchanged.
+These changes affect matching surfaces wherever those meshes appear. For the elevator, <b>Cabin surfaces (always on)</b>
+offers metal, wood and brick. To add an optional skin to the storage menu, choose <b>Selectable cabin skin</b> instead.</li>
 <li><b>Playable cassette</b> — replace the three-tone sample with your recording, set the title and artist, then try the cassette in the elevator tape deck.</li>
 <li><b>Biome soundtrack</b> or <b>Room soundtrack</b> — select the biome or room and replace the example sound with your playlist.</li></ul>
 <p>For a variant based on an existing Experience, search for <strong>Game mode / challenge...</strong>.</p>

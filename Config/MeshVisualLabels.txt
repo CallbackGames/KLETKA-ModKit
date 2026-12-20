@@ -1,0 +1,3 @@
+/ElevatorCore/World/Environment/Notes/Visuals/StaticMeshes/Paper_00.Paper_00	Paper note	Job Application sheet readable notes
+/ElevatorCore/World/Environment/Notes/Visuals/StaticMeshes/SM_Clipboard.SM_Clipboard	Clipboard	Job Application patient sheet notes
+/ElevatorCore/Characters/Enemies/Fungus/Visuals/Skeletal/SKM_Fungus_00.SKM_Fungus_00	Fungus	Mushroom enemy

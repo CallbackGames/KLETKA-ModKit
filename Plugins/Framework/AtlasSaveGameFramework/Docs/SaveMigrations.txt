@@ -1,0 +1,47 @@
+Check a mod save update
+
+Use the Content Browser context menu on a compiled Atlas Save Fragment Blueprint.
+The tools only use synthetic samples. They never open a player slot or apply
+gameplay. Use trusted samples from your own mod source.
+
+Before releasing version 1
+
+Give the fragment a permanent id such as Mods.author.example.Progress.
+Set Schema Version to 1. Mark the variables you need with SaveGame.
+Compile the Blueprint and choose Capture Save Sample. The tool uses a fresh
+instance with the class defaults. Use meaningful test defaults to exercise
+nonzero values, then restore your intended defaults and compile again.
+
+Keep Tests/SaveMigrations with your mod source. One sample per schema is
+created without replacing existing samples. Do not upload these test files.
+The sample contains the reflected field types and the original saved bytes.
+Keep the class path and Fragment Id stable so the test stays linked.
+
+When updating
+
+Increment Schema Version for a saved field change. For strictly additive
+changes choose Allow Additive Changes. For other upgrades keep the old
+variables readable, choose Require Migration Event and implement Migrate
+Save State. Cast Candidate State to the fragment class. For example, when
+going from 1 to 2, copy OldScore into Score, clear OldScore on the candidate
+and return true. Never mutate the live opening or gameplay from a migration.
+Reject unexpected transitions and set Out Error. Keep earlier steps in
+later releases. A v1 sample on v3 exercises both steps.
+
+Implement Validate Save State to check game-specific invariants. Compile,
+then select Check Save Migrations. Every recorded sample must migrate,
+validate, restore and survive another save and reopen on temporary objects.
+See the Output Log for rejected steps. The check uses the project maximum
+bytes per mod. Verify each smaller contribution quota in the game as well.
+Capture a new sample after the check passes. If you have no v1 sample,
+capture it using v1 of the original mod before checking v2.
+
+Editor console
+
+Atlas.Save.Migration Capture /Example/BP_Progress.BP_Progress
+Atlas.Save.Migration Check /Example/BP_Progress.BP_Progress
+
+These commands perform the same checks as the context menu. Existing
+Atlas.Save.Schema.Capture baselines remain separate and are also checked.
+Treat a successful replay as evidence for those samples only. Test a real
+upgrade on an isolated development profile before release.

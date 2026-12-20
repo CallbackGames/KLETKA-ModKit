@@ -36,8 +36,8 @@
 !/Plugins/Product/
 !/References/Body/
 !/References/Enemy/
-!/Releases/shipping-20261219-cl7566-4f4d94eb-linux/
-!/Releases/shipping-20261219-cl7566-f6d75ca2-win64/
+!/Releases/shipping-20261220-cl7633-2a4d12ba-win64/
+!/Releases/shipping-20261220-cl7633-bef351d7-linux/
 !/Source/AtlasGame/
 !/Build/ModKit/Generated/
 !/Content/AtlasExamples/Authoring/
@@ -99,8 +99,8 @@
 !/Plugins/Presentation/AtlasUISystem/
 !/Plugins/Presentation/AtlasWorldIndicatorSystem/
 !/Plugins/Product/ElevatorCoreDungeonArchitect/
-!/Releases/shipping-20261219-cl7566-4f4d94eb-linux/Linux/
-!/Releases/shipping-20261219-cl7566-f6d75ca2-win64/Windows/
+!/Releases/shipping-20261220-cl7633-2a4d12ba-win64/Windows/
+!/Releases/shipping-20261220-cl7633-bef351d7-linux/Linux/
 !/Source/AtlasGame/Framework/
 !/Source/AtlasGame/Gameplay/
 !/Content/Characters/Player/Mannequin/
@@ -129,6 +129,7 @@
 !/Plugins/Framework/AtlasGameplayExperienceFramework/Resources/
 !/Plugins/Framework/AtlasGameplayMessagesFramework/Binaries/
 !/Plugins/Framework/AtlasGameplayMessagesFramework/Config/
+!/Plugins/Framework/AtlasGameplayMessagesFramework/Docs/
 !/Plugins/Framework/AtlasGameplayPhaseFramework/Binaries/
 !/Plugins/Framework/AtlasGameplayPhaseFramework/Config/
 !/Plugins/Framework/AtlasGameplayPhaseFramework/Docs/
@@ -144,6 +145,7 @@
 !/Plugins/Framework/AtlasSaveGameFramework/Resources/
 !/Plugins/Framework/AtlasSettingsFramework/Binaries/
 !/Plugins/Framework/AtlasVariantDataFramework/Binaries/
+!/Plugins/Framework/AtlasVariantDataFramework/Docs/
 !/Plugins/GameFeatures/AtlasFloorExample/Content/
 !/Plugins/GameFeatures/AtlasFloorExample/Media/
 !/Plugins/GameFeatures/AtlasFoundationExample/Content/
@@ -229,8 +231,8 @@
 !/Plugins/Presentation/AtlasWorldIndicatorSystem/Resources/
 !/Plugins/Product/ElevatorCoreDungeonArchitect/Binaries/
 !/Plugins/Product/ElevatorCoreDungeonArchitect/Docs/
-!/Releases/shipping-20261219-cl7566-4f4d94eb-linux/Linux/Metadata/
-!/Releases/shipping-20261219-cl7566-f6d75ca2-win64/Windows/Metadata/
+!/Releases/shipping-20261220-cl7633-2a4d12ba-win64/Windows/Metadata/
+!/Releases/shipping-20261220-cl7633-bef351d7-linux/Linux/Metadata/
 !/Source/AtlasGame/Framework/AtlasContent/
 !/Source/AtlasGame/Framework/AtlasSettings/
 !/Source/AtlasGame/Gameplay/AtlasCombat/
@@ -255,6 +257,7 @@
 !/Plugins/Framework/AtlasGameplayExperienceFramework/Resources/DataAssetIcons/
 !/Plugins/Framework/AtlasGameplayMessagesFramework/Binaries/Win64/
 !/Plugins/Framework/AtlasGameplayMessagesFramework/Config/Tags/
+!/Plugins/Framework/AtlasGameplayMessagesFramework/Docs/Examples/
 !/Plugins/Framework/AtlasGameplayPhaseFramework/Binaries/Win64/
 !/Plugins/Framework/AtlasGameplayPhaseFramework/Docs/Examples/
 !/Plugins/Framework/AtlasInputFramework/Binaries/Win64/
@@ -267,6 +270,7 @@
 !/Plugins/Framework/AtlasSaveGameFramework/Resources/DataAssetIcons/
 !/Plugins/Framework/AtlasSettingsFramework/Binaries/Win64/
 !/Plugins/Framework/AtlasVariantDataFramework/Binaries/Win64/
+!/Plugins/Framework/AtlasVariantDataFramework/Docs/Examples/
 !/Plugins/GameFeatures/AtlasFloorExample/Content/FloorExample/
 !/Plugins/GameFeatures/AtlasFoundationExample/Content/Foundation/
 !/Plugins/GameFeatures/AtlasInventoryExample/Content/InventoryExample/
@@ -446,6 +450,7 @@
 !/Config/DefaultGame.ini
 !/Config/DefaultInput.ini
 !/Config/KletkaSessionGateCatalog.ini
+!/Config/MeshVisualLabels.txt
 !/Config/MeshVisualTargets.txt
 !/Config/ModKitBundledContent/GastronomCore.json
 !/Config/ModKitCookingBases.json
@@ -632,6 +637,7 @@
 !/Plugins/Framework/AtlasGameplayMessagesFramework/Config/DefaultEngine.ini
 !/Plugins/Framework/AtlasGameplayMessagesFramework/Config/FilterPlugin.ini
 !/Plugins/Framework/AtlasGameplayMessagesFramework/Config/Tags/AtlasGameplayMessagesFrameworkTestTags.ini
+!/Plugins/Framework/AtlasGameplayMessagesFramework/Docs/Examples/ModContracts.txt
 !/Plugins/Framework/AtlasGameplayPhaseFramework/AtlasGameplayPhaseFramework.uplugin
 !/Plugins/Framework/AtlasGameplayPhaseFramework/Binaries/Win64/UnrealEditor-AtlasGameplayPhaseFrameworkRuntime.dll
 !/Plugins/Framework/AtlasGameplayPhaseFramework/Binaries/Win64/UnrealEditor.modules
@@ -667,6 +673,7 @@
 !/Plugins/Framework/AtlasSaveGameFramework/Config/DefaultEngine.ini
 !/Plugins/Framework/AtlasSaveGameFramework/Config/FilterPlugin.ini
 !/Plugins/Framework/AtlasSaveGameFramework/Docs/SaveContentCompatibility.html
+!/Plugins/Framework/AtlasSaveGameFramework/Docs/SaveMigrations.txt
 !/Plugins/Framework/AtlasSaveGameFramework/Resources/DataAssetIcons/AtlasSaveProfile.png
 !/Plugins/Framework/AtlasSaveGameFramework/Resources/DataAssetIcons/AtlasSaveProfile.svg
 !/Plugins/Framework/AtlasSettingsFramework/AtlasSettingsFramework.uplugin
@@ -675,6 +682,7 @@
 !/Plugins/Framework/AtlasVariantDataFramework/AtlasVariantDataFramework.uplugin
 !/Plugins/Framework/AtlasVariantDataFramework/Binaries/Win64/UnrealEditor-AtlasVariantDataFrameworkRuntime.dll
 !/Plugins/Framework/AtlasVariantDataFramework/Binaries/Win64/UnrealEditor.modules
+!/Plugins/Framework/AtlasVariantDataFramework/Docs/Examples/AtlasJson.txt
 !/Plugins/GameFeatures/AtlasFloorExample/AtlasFloorExample.uplugin
 !/Plugins/GameFeatures/AtlasFloorExample/Content/AtlasFloorExample.uasset
 !/Plugins/GameFeatures/AtlasFloorExample/Content/FloorExample/BP_FloorLayout.uasset
@@ -820,6 +828,7 @@
 !/Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/FirstModSphere.png
 !/Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/GastronomMannequins.html
 !/Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/ModKitSampleAudio.py
+!/Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/ModSettings.txt
 !/Plugins/GameFeatures/lyra-elevator-core/Docs/Examples/TestEnemyOnClient.py
 !/Plugins/GameFeatures/lyra-elevator-core/Docs/PublicApiAuthoring.html
 !/Plugins/GameFeatures/lyra-elevator-core/Docs/ShopAssortments.html
@@ -1132,6 +1141,7 @@
 !/Plugins/Modding/AtlasModdingSystem/Config/DefaultAtlasModdingSystem.ini
 !/Plugins/Modding/AtlasModdingSystem/Config/DefaultEngine.ini
 !/Plugins/Modding/AtlasModdingSystem/Config/FilterPlugin.ini
+!/Plugins/Modding/AtlasModdingSystem/Docs/Examples/ModDependencies.txt
 !/Plugins/Modding/AtlasModdingSystem/Docs/Examples/ModWebSocket.txt
 !/Plugins/Modding/AtlasModdingSystem/Docs/Examples/ams_manifest.example.json
 !/Plugins/Modding/AtlasModdingSystem/Docs/GameplayTags/Contracts.json
@@ -1206,16 +1216,16 @@
 !/References/Enemy/SKM_DemoCrawler.fbx
 !/References/MeshVisualPreviews.bin
 !/References/ReferenceGuide.txt
-!/Releases/shipping-20261219-cl7566-4f4d94eb-linux/Linux/AssetRegistry.bin
-!/Releases/shipping-20261219-cl7566-4f4d94eb-linux/Linux/Metadata/DevelopmentAssetRegistry.bin
-!/Releases/shipping-20261219-cl7566-4f4d94eb-linux/Linux/ModCompatibility.json
-!/Releases/shipping-20261219-cl7566-4f4d94eb-linux/Linux/NativeContracts.json
-!/Releases/shipping-20261219-cl7566-4f4d94eb-linux/cooking-base.json
-!/Releases/shipping-20261219-cl7566-f6d75ca2-win64/Windows/AssetRegistry.bin
-!/Releases/shipping-20261219-cl7566-f6d75ca2-win64/Windows/Metadata/DevelopmentAssetRegistry.bin
-!/Releases/shipping-20261219-cl7566-f6d75ca2-win64/Windows/ModCompatibility.json
-!/Releases/shipping-20261219-cl7566-f6d75ca2-win64/Windows/NativeContracts.json
-!/Releases/shipping-20261219-cl7566-f6d75ca2-win64/cooking-base.json
+!/Releases/shipping-20261220-cl7633-2a4d12ba-win64/Windows/AssetRegistry.bin
+!/Releases/shipping-20261220-cl7633-2a4d12ba-win64/Windows/Metadata/DevelopmentAssetRegistry.bin
+!/Releases/shipping-20261220-cl7633-2a4d12ba-win64/Windows/ModCompatibility.json
+!/Releases/shipping-20261220-cl7633-2a4d12ba-win64/Windows/NativeContracts.json
+!/Releases/shipping-20261220-cl7633-2a4d12ba-win64/cooking-base.json
+!/Releases/shipping-20261220-cl7633-bef351d7-linux/Linux/AssetRegistry.bin
+!/Releases/shipping-20261220-cl7633-bef351d7-linux/Linux/Metadata/DevelopmentAssetRegistry.bin
+!/Releases/shipping-20261220-cl7633-bef351d7-linux/Linux/ModCompatibility.json
+!/Releases/shipping-20261220-cl7633-bef351d7-linux/Linux/NativeContracts.json
+!/Releases/shipping-20261220-cl7633-bef351d7-linux/cooking-base.json
 !/START_HERE.html
 !/Source/AtlasGame/Framework/AtlasContent/AtlasContentEditor/Resources/atlas_authoring.py
 !/Source/AtlasGame/Framework/AtlasSettings/AtlasSettingsEditor/Resources/DataAssetIcons/AtlasAudioOutputOptionSource.png

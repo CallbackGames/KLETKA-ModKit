@@ -1,6 +1,6 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.62",
+  "ReleaseVersion": "0.1.0-rc.63",
   "PublicPerkAbilityTags": [
     "Ability.Perk.Acrobat",
     "Ability.Perk.BankRobber",
@@ -39,7 +39,7 @@
   ],
   "CookingBases": {
     "Channel": "beta-test",
-    "DefaultReleases": ["shipping-20261219-cl7566-f6d75ca2-win64", "shipping-20261219-cl7566-4f4d94eb-linux"]
+    "DefaultReleases": ["shipping-20261220-cl7633-2a4d12ba-win64", "shipping-20261220-cl7633-bef351d7-linux"]
   },
   "PublicApiVersion": "0.8.0",
   "Engine": {
@@ -442,6 +442,7 @@
         "AtlasVariantDataFrameworkRuntime"
       ],
       "NativeSdkHeaders": [
+        "Source/AtlasVariantDataFrameworkRuntime/Blueprint/AtlasJsonLibrary.h",
         "Source/AtlasVariantDataFrameworkRuntime/Blueprint/VariantStoreLibrary.h",
         "Source/AtlasVariantDataFrameworkRuntime/Blueprint/VariantValueLibrary.h",
         "Source/AtlasVariantDataFrameworkRuntime/Types/VariantDataTypes.h",
@@ -452,6 +453,7 @@
       ],
       "IncludeRoots": [
         "AtlasVariantDataFramework.uplugin",
+        "Docs/Examples/AtlasJson.txt",
         "Source/AtlasVariantDataFrameworkRuntime"
       ]
     },
@@ -559,6 +561,7 @@
       ],
       "IncludeRoots": [
         "AtlasGameplayMessagesFramework.uplugin",
+        "Docs/Examples/ModContracts.txt",
         "Config",
         "Source/AtlasGameplayMessagesFrameworkRuntime",
         "Source/AtlasGameplayMessagesFrameworkNodes"
@@ -717,6 +720,7 @@
         "Source/AtlasModdingSystemEditor",
         "Resources",
         "Docs/Examples/ams_manifest.example.json",
+        "Docs/Examples/ModDependencies.txt",
         "Docs/Examples/ModWebSocket.txt",
         "Docs/GameplayTags/Contracts.json"
       ]
@@ -1076,6 +1080,7 @@
         "Source/AtlasSaveGameFrameworkRuntime",
         "Source/AtlasSaveGameFrameworkEditor",
         "Docs/SaveContentCompatibility.html",
+        "Docs/SaveMigrations.txt",
         "Resources"
       ]
     },
@@ -1545,6 +1550,7 @@
         "Docs/Examples/CreateEquipmentModExample.py",
         "Docs/Examples/CreatePlayerVehicleModExample.py",
         "Docs/Examples/CreateSettingsScreenModExample.py",
+        "Docs/Examples/ModSettings.txt",
         "Docs/Examples/CreateSubtitleModExample.py"
       ]
     },
