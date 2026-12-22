@@ -53,28 +53,45 @@
         "Id": "AtlasInventory.ItemRecipe",
         "Category": "Items & crafting",
         "Label": "Item and recipe",
-        "Description": "Craft an item from a glowing ingredient. Edit its short reveal light in the item definition and the timing in a Blueprint component. Includes a pickup, a registered content set, an access policy and a server-side workbench interaction.",
+        "Description": "Create an item, its ingredient and a registered crafting recipe. Add a custom station or pickup only if needed.",
         "Recipe": "Docs/Examples/CreateInventoryModExample.py",
         "AddToExisting": {
-          "Registers": "an ingredient, item and recipe with a workbench and pickup"
+          "Registers": "an ingredient, product and crafting recipe"
         },
         "RequiredPlugins": [
           "AtlasInventorySystem"
         ],
+        "StarterOptions": [
+          {
+            "Id": "Workbench",
+            "Label": "Custom workbench",
+            "Default": false,
+            "Description": "Create a station, access policy and crafting interaction for placement on your map."
+          },
+          {
+            "Id": "Pickup",
+            "Label": "Ingredient pickup",
+            "Default": false,
+            "Description": "Place the ingredient on your map with its own pickup interaction."
+          },
+          {
+            "Id": "IngredientGlow",
+            "Label": "Ingredient glow",
+            "Default": false,
+            "Description": "Attach a brief light effect to the ingredient."
+          }
+        ],
+        "PrimaryAsset": "Inventory/Items/ExampleItem/Crafting/DA_ExampleRecipe",
         "AssetPaths": [
-          "Inventory/Crafting/ExampleItem/DA_Ingredient",
-          "Inventory/Crafting/ExampleItem/DA_ExampleItem",
-          "Inventory/Crafting/ExampleItem/DA_ExampleRecipe",
-          "Inventory/Crafting/ExampleItem/DA_InventoryContent",
-          "Inventory/Crafting/ExampleItem/B_ExampleStation",
-          "Inventory/Crafting/ExampleItem/B_IngredientPickup",
-          "Inventory/Crafting/ExampleItem/BPC_IngredientGlow"
+          "Inventory/Items/ExampleItem/DA_ExampleItem",
+          "Inventory/Items/ExampleItem/DA_InventoryContent",
+          "Inventory/Items/ExampleItem/Crafting/DA_Ingredient",
+          "Inventory/Items/ExampleItem/Crafting/DA_ExampleRecipe"
         ],
         "NextSteps": [
-          "Place B_ExampleStation and B_IngredientPickup in your test host. Interact with the workbench while carrying the ingredient. Edit BP_WorkbenchPolicy to change access and GA_WorkbenchCraft to change the exchange.",
-          "Pick up one DA_Ingredient on the PIE host. In Content, Cook & Publish choose PIE gameplay checks > Measure crafting exchange, use the station once, then measure again. The default recipe should show ingredient -1 and product +1. Verify the inventory on a joining client as well.",
-          "In DA_Ingredient open World Presentation and expand BPC_IngredientGlow. Change Attenuation Radius and check the first 1.5 seconds of play. Change Delay in BPC_IngredientGlow to adjust the timing for every item using it.",
-          "Edit DA_Ingredient, DA_ExampleItem and DA_ExampleRecipe, then repeat the exchange before cooking. Add Inventory Content already registers both item definitions. See AtlasInventorySystem/Docs/Examples/WorldItemBehaviors.txt for component events."
+          "Edit DA_ExampleRecipe and DA_Ingredient in Crafting. DA_InventoryContent registers the recipe and both items.",
+          "For the full crafting example, enable all three options. Place B_ExampleStation and B_IngredientPickup on your map.",
+          "Check the ingredient and product counts before and after crafting. Edit the access policy and exchange in Workbench."
         ]
       }
     ]

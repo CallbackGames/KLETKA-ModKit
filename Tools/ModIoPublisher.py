@@ -8,6 +8,7 @@ import json
 import mimetypes
 from pathlib import Path
 import shutil
+import time
 from urllib.parse import urlencode
 import uuid
 import zipfile
@@ -17,6 +18,10 @@ from SteamWorkshopMetadata import delivery_manifest, hint_ids, managed_change, r
 
 PART_SIZE = 50 * 1024 * 1024
 DIRECT_UPLOAD_LIMIT = 100 * 1024 * 1024
+
+
+class UnconfirmedResponse(RuntimeError):
+    """The provider may have accepted a write even though its reply was lost."""
 
 
 class StoreError(RuntimeError):
@@ -43,6 +48,22 @@ class ModIo:
         self.token = None
 
     def request(self, method, path, fields=None, file=None, raw=None, headers=None, *, multipart=False):
+        operation = f"{method} {path.partition('?')[0]}"
+        # Only replay reads. A timed-out POST may already have created a page or file.
+        for delay in ((0, 1, 3) if method == "GET" else (0,)):
+            if delay:
+                time.sleep(delay)
+            try:
+                return self._request(method, path, fields, file, raw, headers, multipart=multipart)
+            except UnconfirmedResponse as error:
+                reason = str(error)
+            except (TimeoutError, ConnectionResetError, http.client.RemoteDisconnected, http.client.IncompleteRead):
+                reason = "connection interrupted"
+        raise UnconfirmedResponse(f"mod.io {reason} [{operation}]. " + (
+            "Could not verify the current state. Try again later." if method == "GET" else
+            "Update not confirmed. Check the listing before retrying."))
+
+    def _request(self, method, path, fields, file, raw, headers, *, multipart):
         headers = dict(headers or {})
         headers.update({"Accept": "application/json", "User-Agent": "KLETKA ModKit"})
         if self.token:
@@ -83,6 +104,8 @@ class ModIo:
                 else:
                     connection.send(part)
             response = connection.getresponse()
+            if response.status in (502, 503, 504):
+                raise UnconfirmedResponse(f"HTTP {response.status}")
             content = response.read()
             try:
                 result = json.loads(content) if content else {}
@@ -314,12 +337,16 @@ def publish(client, bundle, data, multipart_state):
     with archive.open("rb") as stream:
         md5 = hashlib.file_digest(stream, "md5").hexdigest()
     files = page + "/files"
-    matches = records(client, files, version=data["Version"])
-    matches = [f for f in matches if f.get("version") == data["Version"]]
     def platforms(record):
         return {entry["platform"] for entry in record.get("platforms", [])}
-    matches = sorted((f for f in matches if platform in platforms(f) or (platform == "windows" and not platforms(f))),
-                     key=lambda f: f["id"], reverse=True)
+
+    def matching_files():
+        return sorted((f for f in records(client, files, version=data["Version"])
+                       if f.get("version") == data["Version"]
+                       and (platform in platforms(f) or (platform == "windows" and not platforms(f)))),
+                      key=lambda f: f["id"], reverse=True)
+
+    matches = matching_files()
     exact = [f for f in matches if f["filehash"]["md5"].lower() == md5]
     key = "ams_file_" + platform
     invariant = release_fingerprint(bundle, data, "ModIo", item)
@@ -346,12 +373,23 @@ def publish(client, bundle, data, multipart_state):
         fields = {"version": data["Version"], "active": "true", "filehash": md5, "platforms[]": platform}
         if data["Changelog"]:
             fields["changelog"] = data["Changelog"]
-        if archive.stat().st_size > DIRECT_UPLOAD_LIMIT:
+        large = archive.stat().st_size > DIRECT_UPLOAD_LIMIT
+        if large:
             fields["upload_id"] = large_upload(client, files, archive, multipart_state)
-            uploaded = client.request("POST", files, fields, multipart=True)
-        else:
-            uploaded = client.request("POST", files, fields, ("filedata", archive))
-        file_id = uploaded["id"]
+        try:
+            uploaded = (client.request("POST", files, fields, multipart=True) if large else
+                        client.request("POST", files, fields, ("filedata", archive)))
+            file_id = uploaded["id"]
+        except UnconfirmedResponse:
+            # The files index may lag the write. Still require the individual file readback below.
+            for delay in (1, 3, 5):
+                time.sleep(delay)
+                found = next((f for f in matching_files() if f["filehash"]["md5"].lower() == md5), None)
+                if found:
+                    file_id = found["id"]
+                    break
+            else:
+                raise
     details = client.request("GET", files + "/" + str(file_id))
     if (details["mod_id"] != int(item) or details["version"] != data["Version"] or
             (platform not in platforms(details) and (platform != "windows" or platforms(details))) or
@@ -362,9 +400,19 @@ def publish(client, bundle, data, multipart_state):
     metadata[key] = dict(id=file_id, md5=md5, content=invariant, version=data["Version"], hints=hints)
     skipped = sync_catalog(client, page, data, remote, metadata)
     profile["metadata_blob"] = json.dumps(metadata, separators=(",", ":"))
-    client.request("POST", page, profile, multipart=True)
+    try:
+        client.request("POST", page, profile, multipart=True)
+    except UnconfirmedResponse:
+        observed = client.request("GET", page)
+        if (int(observed["visible"]) != initial_visibility or json.loads(observed["metadata_blob"]) != metadata
+                or any(observed.get(k) != profile[k] for k in ("name", "summary", "description"))):
+            raise
+    media_warning = None
     if not created_now:
-        client.request("POST", page + "/media", file=("logo", logo))
+        try:
+            client.request("POST", page + "/media", file=("logo", logo))
+        except UnconfirmedResponse as error:
+            media_warning = f"Logo update unconfirmed. Check the preview on mod.io. {error}"
     remote = client.request("GET", page)
     if int(remote["visible"]) != initial_visibility or json.loads(remote["metadata_blob"]) != metadata:
         raise ValueError("mod.io visibility or release metadata did not match after upload.")
@@ -387,5 +435,7 @@ def publish(client, bundle, data, multipart_state):
     if details.get("virus_positive"):
         statuses.append("file flagged by mod.io")
     receipt["ProviderStatus"] = ", ".join(statuses)
+    if media_warning:
+        receipt["MediaStatus"] = [media_warning]
     write(bundle / "upload-result.json", receipt)
     return receipt

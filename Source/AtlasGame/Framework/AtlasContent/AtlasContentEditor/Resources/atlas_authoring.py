@@ -160,7 +160,8 @@ def addition_recipe(label, template_id=""):
         choice = recipes.get(label)  # Requests from earlier tools use the owner-qualified label.
         if not choice:
             legacy = [(owner, recipe) for owner, recipe in recipes.values()
-                      if recipe.get("LegacyLabel") and label == f"{recipe['LegacyLabel']} ({owner.stem})"]
+                      if any(alias and label == f"{alias} ({owner.stem})"
+                             for alias in [recipe.get("LegacyLabel"), *recipe.get("LegacyLabels", [])])]
             if len(legacy) == 1:
                 choice = legacy[0]
     if not choice:
@@ -181,6 +182,30 @@ def preset_args(template, preset, callback):
         raise ValueError(f"Unknown preset {preset} for {template['Id']}. Choose a current preset.")
     import inspect
     return {"preset": preset} if "preset" in inspect.signature(callback).parameters else {}
+
+
+def option_args(template, selected):
+    # Missing means an older caller. An explicit empty list requests the minimal starter.
+    if selected is None:
+        return {}
+    choices = {entry["Id"]: entry for entry in template.get("StarterOptions", [])}
+    if (not choices or not isinstance(selected, list) or
+            any(not isinstance(key, str) or key not in choices for key in selected) or
+            len(set(selected)) != len(selected)):
+        raise ValueError(f"Unknown or duplicate starter option for {template['Id']}. Choose current options.")
+    for key in selected:
+        missing = [required for required in choices[key].get("Requires", []) if required not in selected]
+        if missing:
+            raise ValueError(f"{key} requires {', '.join(missing)}.")
+    return {"options": [key for key in choices if key in selected]}
+
+
+def addition_primary(template, plugin, name, assets):
+    # Only focus a freshly created object. Never open external paths or a map on behalf of a recipe.
+    hint = template["AddToExisting"].get("PrimaryAsset", template.get("PrimaryAsset", ""))
+    leaf = hint.rsplit("/", 1)[-1].replace("{name}", name).replace("{plugin}", plugin)
+    paths = [asset.get_path_name() for asset in assets if not isinstance(asset, unreal.World)]
+    return next((path for path in paths if path.rsplit(".", 1)[-1] == leaf), paths[0] if paths else "")
 
 
 def enemy_types():
@@ -364,6 +389,7 @@ class Authoring:
                 raise ValueError("Select the existing Game Feature that will receive this content.")
             provider, template, self.owner = addition_recipe(r.get("addition", ""), r.get("addition_id", ""))
             self.template_id = template["Id"]
+            self.addition_template = template
             self.preset = r.get("addition_preset", "")
             self.draft_args = preset_args(template, self.preset, self.owner["draft_addition"])
             if self.preset:
@@ -372,6 +398,8 @@ class Authoring:
                     raise ValueError(f"{template['Label']} cannot apply this preset to existing mods.")
                 self.message("Preset: " + next(p if isinstance(p, str) else p["Label"]
                              for p in template["StarterPresets"] if (p if isinstance(p, str) else p["Id"]) == self.preset))
+            selection = option_args(template, r.get("addition_options"))
+            self.draft_args.update(selection)
             addition = template["AddToExisting"]
             self.gameplay_addition = template.get("BaseTemplate") not in ("CosmeticPack", "UIExtension")
             self.addition_action = addition.get("Action")
@@ -379,7 +407,7 @@ class Authoring:
             if "Registers" in addition:
                 # Owners with multiple destinations or structured actions supply one
                 # deterministic plan to preview, collision checks and draft creation.
-                self.addition_plan = self.owner["plan_addition"](self.feature_name, self.name)
+                self.addition_plan = self.owner["plan_addition"](self.feature_name, self.name, **selection)
                 self.names = self.addition_plan["assets"]
                 folders[self.recipe] = ""
                 root = self.descriptor_paths[self.feature_name].parent.resolve()
@@ -501,12 +529,18 @@ class Authoring:
                     raise ValueError("This mod declares Cosmetic Only. Change its network policy to gameplay in the Mod Wizard before adding gameplay content.")
         if self.feature and unreal.AtlasContentAuthoringOptions.is_asset_dirty(self.feature):
             raise ValueError("Save the selected Game Feature before creating linked content. Existing unsaved changes are not part of this operation.")
-        for name in self.names:
+        # A previous layout can own the same logical item at a different package path.
+        # Reject the collision during preview, before changing dependencies or writing a journal.
+        conflicts = self.addition_plan.get("conflicts", []) if self.recipe == "OwnerAddition" and self.addition_plan else []
+        for name in [*self.names, *conflicts]:
+            if name in conflicts and not re.fullmatch(r"[A-Za-z0-9_]+(/[A-Za-z0-9_]+)*", name):
+                raise ValueError(f"Invalid alternate package path: {name}")
             path = self.folder + "/" + name
             if self.feature and (self.disk_path(path).is_file() or unreal.EditorAssetLibrary.does_asset_exist(path) or
                                  unreal.find_object(None, path + "." + path.rsplit("/", 1)[-1])):
                 raise ValueError(f"Destination exists: {path}. Edit it or choose a different name, for example {self.name}2.")
-            self.message("Will create " + path)
+            if name not in conflicts:
+                self.message("Will create " + path)
         if self.recipe == "OwnerAddition" and "check_addition" in self.owner:
             self.owner["check_addition"](self.feature)
         if self.recipe == "InteractiveObject":
@@ -625,6 +659,10 @@ class Authoring:
             if template["Id"] != links["id"]:
                 raise ValueError("Template provider changed since creation. Select the original provider before Resume Save.")
             arguments = preset_args(template, links.get("preset", ""), owner["addition_actions"])
+            if "options" in links:
+                import inspect
+                if "options" in inspect.signature(owner["addition_actions"]).parameters:
+                    arguments.update(option_args(template, links["options"]))
             actions.extend(owner["addition_actions"](self.feature, self.assets, links["namespace"], **arguments))
         self.feature.set_editor_property("actions", actions)
         entries = [entry.copy() for entry in prop(self.feature, "primary_asset_types_to_scan")]
@@ -714,6 +752,8 @@ class Authoring:
         self.journal["phase"] = "complete"
         self.journal["feature_after"] = self.disk_hash(self.feature.get_path_name())
         self.write_journal()
+        if self.journal.get("primary_asset") in self.journal["assets"]:
+            self.result["primary_asset"] = self.journal["primary_asset"]
         self.result.update(success=True, summary="Linked assets saved. Validate Feature with a test Experience before play.")
 
     def resume(self):
@@ -767,6 +807,8 @@ class Authoring:
                 by_path = dict(zip(actual, self.assets))
                 self.assets = [by_path[path] for path in expected]
                 self.result["assets"] = [asset.get_path_name() for asset in self.assets]
+            self.journal["primary_asset"] = addition_primary(
+                self.addition_template, self.feature_name, self.name, self.assets)
             if self.addition_action:
                 self.journal["owner_action"] = dict(self.addition_action, asset=self.assets[-1].get_path_name())
             if self.addition_plan:
@@ -779,6 +821,8 @@ class Authoring:
                 if "addition_actions" in self.owner:
                     self.journal["owner_links"] = dict(label=self.request.get("addition", ""), id=self.template_id,
                                                        preset=self.preset, namespace=self.namespace)
+                    if "options" in self.draft_args:
+                        self.journal["owner_links"]["options"] = self.draft_args["options"]
         elif self.recipe == "ItemRecipe":
             created = unreal.AtlasInventoryModAuthoringLibrary.create_inventory_mod_example(
                 self.folder, unreal.Name(self.namespace), self.source, self.station)
@@ -1568,6 +1612,30 @@ class Authoring:
         process = subprocess.Popen(args, cwd=self.project, env=dict(os.environ, ATLAS_ENEMY_TEST_REQUEST=str(request)))
         self.result.update(success=True, summary="Remote-player test started. Result: " + str(output / "result.json"), pid=process.pid)
 
+    def check_mod(self, plugin):
+        # Keep editor validation and on-disk diagnostics independent. Never repair or save here.
+        checks = []
+        try:
+            self.validate(allow_repair=False)
+        except Exception as error:
+            if not any(row["severity"] == "error" for row in self.result["messages"]):
+                self.message(error, severity="error")
+        for row in self.result["messages"]:
+            level = {"error": "fail", "warning": "warning"}.get(row["severity"], "info")
+            checks.append(dict(stage="Editor", status=level, message=(row["asset"] + " " + row["message"]).strip()))
+        if not any(row["status"] == "fail" for row in checks):
+            checks.append(dict(stage="Feature", status="ok", message="Asset validation completed."))
+        registry = unreal.AssetRegistryHelpers.get_asset_registry()
+        for entry in registry.get_assets_by_path("/" + plugin.stem, recursive=True):
+            asset = entry.get_asset()
+            if not asset or unreal.AtlasContentAuthoringOptions.is_asset_dirty(asset):
+                checks.append(dict(stage="Saved assets", status="fail", message=str(entry.package_name),
+                                   action="Resolve missing or unsaved assets before cooking."))
+        runner = runpy.run_path(str(self.project / "Tools/PrepublishChecks.py"))
+        report = runner["check"](self.project, plugin, self.request, checks,
+                                 unreal.AMSManifestValidationBlueprintLibrary.validate_manifest_file)
+        self.result.update(report, success=report["status"] != "fail")
+
     def packaged(self):
         tool_path = self.project / "Tools/ContentModWorkflow.py"
         if not tool_path.is_file():
@@ -1583,6 +1651,9 @@ class Authoring:
             raise ValueError("Cook & Test only accepts a Game Feature in this ModKit.")
         self.result["feature"] = feature.get_path_name()
         operation = self.request["operation"]
+        if operation in ("mod_doctor", "check_release"):
+            self.check_mod(plugin)
+            return
         linux_receipt = self.request.get("linux_base", "")
         executable = self.request.get("game_executable", "")
         expected_job = self.request.get("expected_job")
@@ -1919,7 +1990,7 @@ class Authoring:
             elif operation in ("capture_setting", "compare_setting"):
                 self.profile_setting(operation == "capture_setting")
             elif operation in ("export_source", "export_saved", "select_release", "exclude_release", "check_modio_target", "workshop_listing", "release_summary", "cook_mod", "test_in_game", "cook_status", "install_mod", "launch_mod", "playtest_pass", "playtest_fail", "prepare_publish", "publish_mod", "publish_all", "update_release",
-                               "cook_desktop", "test_report", "launch_guest", "compare_profile", "export_profile", "compare_download"):
+                               "mod_doctor", "check_release", "cook_desktop", "test_report", "launch_guest", "compare_profile", "export_profile", "compare_download"):
                 self.packaged()
             elif operation in ("create", "resume", "validate", "play", "preview_mod", "test_enemy_client"):
                 getattr(self, operation)()

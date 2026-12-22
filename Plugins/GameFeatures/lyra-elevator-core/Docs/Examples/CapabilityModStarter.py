@@ -39,9 +39,9 @@ def finish(result, assets):
     return result
 
 
-def base(plugin_name, content_id):
+def base(plugin_name, content_id, options=None):
     recipe = owner_recipe()
-    result = recipe.populate_entity(plugin_name, content_id, 'WorldActor')
+    result = recipe.populate_entity(plugin_name, content_id, 'WorldActor', options=options)
     actor = unreal.load_asset('/' + plugin_name + '/World/Environment/Props/ExampleActor/B_ExampleWorldActor')
     feature = unreal.load_asset('/' + plugin_name + '/' + plugin_name)
     return recipe, result, actor, feature
@@ -141,8 +141,8 @@ def configure_progression(recipe, actor, folder, content_id):
     return schema
 
 
-def populate_progression(plugin_name, content_id):
-    recipe, result, actor, feature = base(plugin_name, content_id)
+def populate_progression(plugin_name, content_id, *, options=None):
+    recipe, result, actor, feature = base(plugin_name, content_id, options)
     schema = configure_progression(recipe, actor, '/' + plugin_name + '/Progression/ExampleProgression', content_id)
     scan = unreal.PrimaryAssetTypeInfo()
     scan.set_editor_property('primary_asset_type', 'AtlasProgressionSchema')
@@ -229,17 +229,17 @@ def subtitle_action(feature, widget):
     return action
 
 
-def populate_subtitles(plugin_name, content_id):
-    recipe, result, actor, feature = base(plugin_name, content_id)
-    options, widget = configure_subtitles(recipe, actor, '/' + plugin_name + '/UI/HUD/Subtitles', content_id)
+def populate_subtitles(plugin_name, content_id, *, options=None):
+    recipe, result, actor, feature = base(plugin_name, content_id, options)
+    style, widget = configure_subtitles(recipe, actor, '/' + plugin_name + '/UI/HUD/Subtitles', content_id)
     action = subtitle_action(feature, widget)
     feature.set_editor_property('actions', list(feature.get_editor_property('actions')) + [action])
-    return finish(result, [actor, options, widget, feature])
+    return finish(result, [actor, style, widget, feature])
 
 
 
-def capability_plan(plugin_name, name, kind):
-    plan = owner_recipe().entity_plan(plugin_name, name, "WorldActor")
+def capability_plan(plugin_name, name, kind, *, options=None):
+    plan = owner_recipe().entity_plan(plugin_name, name, "WorldActor", options=options)
     if kind == "progression":
         plan["scans"] = [(len(plan["assets"]), "AtlasProgressionSchema")]
         plan["assets"].append(f"Progression/{name}/DA_ExampleProgression")
@@ -248,9 +248,9 @@ def capability_plan(plugin_name, name, kind):
     return plan
 
 
-def draft_capability(plugin_name, name, content_id, kind):
+def draft_capability(plugin_name, name, content_id, kind, *, options=None):
     recipe = owner_recipe()
-    assets = recipe.draft_entity(plugin_name, content_id, "WorldActor", name=name)
+    assets = recipe.draft_entity(plugin_name, content_id, "WorldActor", name=name, options=options)
     actor = assets[0]
     if kind == "progression":
         assets.append(configure_progression(recipe, actor, f"/{plugin_name}/Progression/{name}", content_id))
@@ -260,7 +260,9 @@ def draft_capability(plugin_name, name, content_id, kind):
 
 
 def capability_actions(feature, assets, content_id, kind):
-    actions = owner_recipe().entity_actions(feature, assets[:7], content_id, "WorldActor")
+    # Strip the trailing style/widget pair or progression schema, keeping any placement floor.
+    entity_assets = assets[:-2] if kind == "subtitles" else assets[:-1]
+    actions = owner_recipe().entity_actions(feature, entity_assets, content_id, "WorldActor")
     if kind == "subtitles":
         actions.append(subtitle_action(feature, assets[-1]))
     return actions

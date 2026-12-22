@@ -16,23 +16,28 @@ def register_curse(action, curse):
     action.set_editor_property("content_blocks", list(action.get_editor_property("content_blocks")) + [events])
 
 
-def plan_addition(plugin_name, name):
+def plan_addition(plugin_name, name, *, options=None):
     folder = "World/Pranks/Curses/" + name + "/"
     paths = [folder + asset for asset in ['GA_ExampleCurse', 'GE_ExampleCurseDamage', 'DA_ExampleCurse']]
-    return dict(assets=paths + floor_template().plan_addition(plugin_name, name)["assets"],
-                scans=[(2, 'Prank', 'LeFloorPrankDataAssetBase')])
-
-
-def draft_addition(plugin_name, name, content_id):
     recipe = floor_template()
-    drafts = recipe.draft_addition(plugin_name, name, content_id, preset="endless")
+    if recipe.wants_test_floor(options):
+        paths.extend(recipe.plan_addition(plugin_name, name, options=options)["assets"])
+    return dict(assets=paths, scans=[(2, 'Prank', 'LeFloorPrankDataAssetBase')])
+
+
+def draft_addition(plugin_name, name, content_id, *, options=None):
+    recipe = floor_template()
+    drafts = recipe.test_floor_drafts(plugin_name, name, content_id, options)
     folder = "/" + plugin_name + "/World/Pranks/Curses/" + name
-    return [*create_content(recipe, folder, drafts[2]), *drafts]
+    return [*create_content(recipe, folder, drafts[-4] if drafts else None), *drafts]
 
 
 def addition_actions(feature, assets, content_id):
     recipe = floor_template()
-    action = recipe.floor_action(feature, assets[-6:], recipe.placement("endless"), content_id + ".floor")
+    if len(assets) == 3:
+        action = recipe.new_floor_action(feature)
+    else:
+        action = recipe.floor_action(feature, assets[3:], recipe.placement("endless"), content_id + ".floor")
     register_curse(action, assets[2])
     return [action]
 
@@ -87,6 +92,8 @@ def create_content(recipe, folder, floor):
     config.set_editor_property("spawn_chance", 100.0)
     config.set_editor_property("max_spawn_chance", 100.0)
     curse.set_editor_property("spawn_config", config)
+    if floor is None:
+        return assets
     fragment = unreal.new_object(unreal.LeFloorCursePrankFragment, outer=floor)
     fragment.set_editor_property("activation_chance", 100.0)
     fragment.set_editor_property("maximum_activation_chance", 100.0)
@@ -100,16 +107,20 @@ def create_content(recipe, folder, floor):
     return assets
 
 
-def populate_template(plugin_name, content_id):
+def populate_template(plugin_name, content_id, *, options=None):
     recipe = floor_template()
-    result = recipe.populate_template(plugin_name, content_id)
     folder = "/" + plugin_name + "/World/Pranks/Curses/ExampleCurse"
     if unreal.EditorAssetLibrary.does_directory_exist(folder):
         raise RuntimeError("Starter destination already exists.")
-    floor = unreal.load_asset("/" + plugin_name + "/World/Floors/Regular/ExampleFloor/DA_Floor")
     feature = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
+    if not feature or list(feature.get_editor_property("actions")):
+        raise RuntimeError("Choose a new Game Feature for the curse.")
+    result, floor = recipe.populate_test_floor(plugin_name, content_id, options)
     assets = create_content(recipe, folder, floor)
-    register_curse(list(feature.get_editor_property("actions"))[0], assets[2])
+    if floor is None:
+        feature.set_editor_property("actions", addition_actions(feature, assets, content_id))
+    else:
+        register_curse(list(feature.get_editor_property("actions"))[0], assets[2])
     curse = assets[2]
     scan = unreal.PrimaryAssetTypeInfo()
     scan.set_editor_property("primary_asset_type", "Prank")
@@ -117,11 +128,11 @@ def populate_template(plugin_name, content_id):
     scan.set_editor_property("specific_assets", [unreal.SoftObjectPath(curse.get_path_name())])
     feature.set_editor_property("primary_asset_types_to_scan", list(feature.get_editor_property("primary_asset_types_to_scan")) + [scan])
 
-    for asset in assets + [floor, feature]:
+    for asset in assets + ([floor] if floor is not None else []) + [feature]:
         if not unreal.EditorAssetLibrary.save_loaded_asset(asset, only_if_is_dirty=False):
             raise RuntimeError("Could not save " + asset.get_path_name())
     result["content_assets"] = [a.get_path_name() for a in assets]
-    result["assets"] = list(dict.fromkeys(result["assets"] + result["content_assets"]))
+    result["assets"] = list(dict.fromkeys(result["assets"] + result["content_assets"] + [feature.get_path_name()]))
     return result
 
 

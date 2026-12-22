@@ -82,7 +82,8 @@
             "Class": "/Script/AtlasCosmeticsSystemRuntime.AtlasGameFeatureAction_PatchMeshVisuals",
             "Property": "replacements",
             "Array": false
-          }
+          },
+          "PrimaryAsset": "DA_{name}"
         },
         "BaseTemplate": "CosmeticPack",
         "Category": "World & characters",
@@ -93,6 +94,7 @@
         "RequiredPlugins": [
           "AtlasCosmeticsSystem"
         ],
+        "PrimaryAsset": "World/Environment/VisualReplacements/Definitions/DA_VisualReplacements",
         "AssetPaths": [
           "World/Environment/VisualReplacements/Definitions/DA_VisualReplacements"
         ],
@@ -121,7 +123,8 @@
             "Class": "/Script/AtlasCosmeticsSystemRuntime.AtlasGameFeatureAction_AddModCosmetics",
             "Property": "cosmetics",
             "Array": true
-          }
+          },
+          "PrimaryAsset": "DA_{name}"
         },
         "BaseTemplate": "CosmeticPack",
         "Category": "Cosmetics",
@@ -131,6 +134,7 @@
         "RequiredPlugins": [
           "AtlasCosmeticsSystem"
         ],
+        "PrimaryAsset": "Characters/Cosmetics/ExampleOutfit/Definitions/DA_ExampleCosmetic",
         "AssetPaths": [
           "Characters/Cosmetics/ExampleOutfit/Visuals/B_ExampleCosmetic",
           "Characters/Cosmetics/ExampleOutfit/Definitions/DA_ExampleCosmetic"

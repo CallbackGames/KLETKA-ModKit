@@ -1,27 +1,28 @@
 # Copyright Callback LLP. All Rights Reserved.
-"""Create a selectable cassette, its recording, a placeable pickup and a shop offer."""
+"""Create a selectable cassette with a shop offer and an optional placeable pickup."""
 from pathlib import Path
 import runpy
 
 import unreal
 
 
-def plan_addition(plugin_name, name):
+def plan_addition(plugin_name, name, *, options=None):
     key = f"{plugin_name}_{name}" if name else plugin_name
     item = name or "ExampleCassette"
     folder = "Inventory/Upgrades/" + item + "/"
     recording = "S_" + key if name else "S_ExampleRecording"
-    return dict(assets=["Audio/Music/Cassettes/" + recording, f"Audio/Music/Radio/DA_{key}_Track",
-                        folder + "ID_" + item, folder + "B_CassettePickup",
-                        folder + f"IO_{key}_PickupItem", folder + f"IP_{key}_ItemPickup",
-                        folder + "DA_CassetteInventory"],
-                scans=[(1, "RoRadioTrackDataAsset")], inventory=[6],
+    assets = ["Audio/Music/Cassettes/" + recording, f"Audio/Music/Radio/DA_{key}_Track", folder + "ID_" + item]
+    if options is None or "Pickup" in options:
+        target = folder if options is None else folder + "Pickup/"
+        assets.extend([target + "B_CassettePickup", target + f"IO_{key}_PickupItem", target + f"IP_{key}_ItemPickup"])
+    assets.append(folder + "DA_CassetteInventory")
+    return dict(assets=assets, scans=[(1, "RoRadioTrackDataAsset")], inventory=[len(assets) - 1],
                 source_files=[f"SourceArt/Audio/{recording}.wav"])
 
 
-def draft_addition(plugin_name, name, content_id):
+def draft_addition(plugin_name, name, content_id, *, options=None):
     root = "/" + plugin_name + "/"
-    paths = plan_addition(plugin_name, name)["assets"]
+    paths = plan_addition(plugin_name, name, options=options)["assets"]
     folder = root + paths[2].rsplit("/", 1)[0]
     tools = unreal.AssetToolsHelpers.get_asset_tools()
     assets = []
@@ -61,18 +62,18 @@ def draft_addition(plugin_name, name, content_id):
     presentation.set_editor_property("pickup_display_name", "Three tones cassette")
     item.set_editor_property("fragments", [exact, presentation])
 
-    bp_factory = unreal.BlueprintFactory()
-    bp_factory.set_editor_property("parent_class", unreal.AtlasInteractiveWorldCollectable)
-    pickup = tools.create_asset("B_CassettePickup", folder, unreal.Blueprint, bp_factory)
-    if pickup is None:
-        raise RuntimeError("Could not create the cassette pickup.")
-    plugins = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_plugins_dir()))
-    inventory_recipe = runpy.run_path(str(plugins / "Gameplay/AtlasInventorySystem/Docs/Examples/CreateInventoryModExample.py"))
-    pickup_assets = inventory_recipe["configure_pickup"](pickup, f"{plugin_name}_{name}" if name else plugin_name, folder, item)
-    for asset in pickup_assets:
-        if isinstance(asset, unreal.AtlasInteractionOption):
-            asset.set_editor_property("default_display_text", "Pick up cassette")
-    assets.extend([pickup, *pickup_assets])
+    if options is None or "Pickup" in options:
+        target = root + paths[3].rsplit("/", 1)[0]
+        bp_factory = unreal.BlueprintFactory()
+        bp_factory.set_editor_property("parent_class", unreal.AtlasInteractiveWorldCollectable)
+        pickup = tools.create_asset("B_CassettePickup", target, unreal.Blueprint, bp_factory)
+        if pickup is None:
+            raise RuntimeError("Could not create the cassette pickup.")
+        plugins = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_plugins_dir()))
+        inventory_recipe = runpy.run_path(str(plugins / "Gameplay/AtlasInventorySystem/Docs/Examples/CreateInventoryModExample.py"))
+        key = f"{plugin_name}_{name}" if name else plugin_name
+        assets.append(pickup)
+        assets.extend(inventory_recipe["configure_pickup"](pickup, key, target, item, label="Pick up cassette"))
 
     content = create("DA_CassetteInventory", folder, unreal.AtlasInventoryContentSet)
     content.set_editor_property("content_id", content_id + ".inventory")
@@ -97,13 +98,13 @@ def addition_actions(feature, assets, content_id):
     return [shop]
 
 
-def populate_template(plugin_name, content_id):
+def populate_template(plugin_name, content_id, *, options=None):
     root = "/" + plugin_name
     feature = unreal.load_asset(root + "/" + plugin_name)
     if not feature or any(unreal.EditorAssetLibrary.does_asset_exist(root + "/" + path)
-                          for path in plan_addition(plugin_name, "")["assets"]):
+                          for path in plan_addition(plugin_name, "", options=options)["assets"]):
         raise RuntimeError("Choose a new Game Feature for the cassette.")
-    assets = draft_addition(plugin_name, "", content_id)
+    assets = draft_addition(plugin_name, "", content_id, options=options)
     shared = runpy.run_path(str(Path(__file__).with_name("CreateReadableNoteExample.py")))
     shared["register_collectible"](feature, assets[1], unreal.RoRadioTrackDataAsset, "RoRadioTrackDataAsset")
     inventory = unreal.new_object(unreal.AtlasGameFeatureAction_AddInventoryContent, outer=feature)

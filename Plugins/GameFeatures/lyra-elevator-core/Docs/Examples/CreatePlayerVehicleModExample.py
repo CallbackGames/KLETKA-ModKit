@@ -5,7 +5,9 @@ import unreal
 
 def plan_addition(plugin_name, name):
     folder = 'World/Vehicles/' + name + '/'
-    return dict(assets=[folder + value for value in ['SK_Chassis', 'SKM_Chassis', 'DA_RoadCar', 'PA_Chassis', 'IO_VehicleSeat', 'IP_Vehicle', 'B_PlayerCar']])
+    return dict(assets=[folder + value for value in [
+        'Visuals/SK_Chassis', 'Visuals/SKM_Chassis', 'DA_RoadCar', 'Physics/PA_Chassis',
+        'Interaction/IO_VehicleSeat', 'Interaction/IP_Vehicle', 'B_PlayerCar']])
 
 
 def check_addition(feature):
@@ -29,8 +31,8 @@ def draft_addition(plugin_name, name, content_id):
     tools = unreal.AssetToolsHelpers.get_asset_tools()
     # The editor's skeletal cube is absent from the game's cooked release. Own both
     # packages so the DLC can cook and mount on an unmodified player installation.
-    skeleton = tools.duplicate_asset('SK_Chassis', folder, prototype.get_editor_property('skeleton'))
-    mesh = tools.duplicate_asset('SKM_Chassis', folder, prototype)
+    skeleton = tools.duplicate_asset('SK_Chassis', folder + '/Visuals', prototype.get_editor_property('skeleton'))
+    mesh = tools.duplicate_asset('SKM_Chassis', folder + '/Visuals', prototype)
     if not skeleton or not mesh:
         raise RuntimeError('Could not create the starter chassis mesh and skeleton.')
     mesh.call_method('SetSkeleton', args=(skeleton,))
@@ -40,7 +42,7 @@ def draft_addition(plugin_name, name, content_id):
     if not tuning or not unreal.AtlasVehicleAuthoringLibrary.apply_vehicle_preset(tuning, unreal.AtlasVehiclePreset.ROAD_CAR):
         raise RuntimeError('Could not create the road-car tuning.')
     tuning.set_editor_property('use_network_physics', False)
-    physics = unreal.AtlasVehicleAuthoringLibrary.create_box_chassis(folder + '/PA_Chassis', mesh, unreal.Vector(200, 100, 40))
+    physics = unreal.AtlasVehicleAuthoringLibrary.create_box_chassis(folder + '/Physics/PA_Chassis', mesh, unreal.Vector(200, 100, 40))
     if not physics:
         raise RuntimeError('Could not build the mod-owned chassis collision.')
     factory = unreal.BlueprintFactory()
@@ -63,7 +65,7 @@ def draft_addition(plugin_name, name, content_id):
     defaults.set_editor_property('seats', [driver])
     option_factory = unreal.DataAssetFactory()
     option_factory.set_editor_property('data_asset_class', unreal.AtlasInteractionOption)
-    option = tools.create_asset('IO_VehicleSeat', folder, unreal.AtlasInteractionOption, option_factory)
+    option = tools.create_asset('IO_VehicleSeat', folder + '/Interaction', unreal.AtlasInteractionOption, option_factory)
     option.set_editor_property('default_display_text', 'Enter / exit vehicle')
     defaults.set_editor_property('seat_interaction_option_id', option.get_effective_option_id())
     defaults.set_editor_property('enter_vehicle_text', 'Enter vehicle')
@@ -74,7 +76,7 @@ def draft_addition(plugin_name, name, content_id):
     option.set_editor_property('execution', execution)
     profile_factory = unreal.DataAssetFactory()
     profile_factory.set_editor_property('data_asset_class', unreal.AtlasInteractionProfile)
-    profile = tools.create_asset('IP_Vehicle', folder, unreal.AtlasInteractionProfile, profile_factory)
+    profile = tools.create_asset('IP_Vehicle', folder + '/Interaction', unreal.AtlasInteractionProfile, profile_factory)
     profile.set_editor_property('options', [option])
     defaults.get_component_by_class(unreal.AtlasInteractionTargetComponent).set_editor_property('interaction_profile', profile)
     chassis = defaults.get_component_by_class(unreal.SkeletalMeshComponent)

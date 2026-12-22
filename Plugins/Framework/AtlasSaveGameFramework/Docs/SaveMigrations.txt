@@ -1,6 +1,7 @@
 Check a mod save update
 
-Use the Content Browser context menu on a compiled Atlas Save Fragment Blueprint.
+Open Tools > Save Migration Wizard and select a compiled Atlas Save Fragment
+Blueprint. You can also right-click the Blueprint in the Content Browser.
 The tools only use synthetic samples. They never open a player slot or apply
 gameplay. Use trusted samples from your own mod source.
 
@@ -36,12 +37,40 @@ bytes per mod. Verify each smaller contribution quota in the game as well.
 Capture a new sample after the check passes. If you have no v1 sample,
 capture it using v1 of the original mod before checking v2.
 
+Renaming saved IDs
+
+Use the wizard for renamed values such as Items.Cog becoming Items.Gear.
+Keep the mod ID, Fragment Id and class path unchanged. Before editing, capture
+a release sample with the old value.
+
+1. Add one pair per rename. Use unique source and target IDs. Names ignore
+   case. Separate chains into individual version steps. For a merge or split,
+   write explicit migration logic and verify how you preserve progress.
+2. Click Copy Blueprint Map. Create a Map with Name keys and Name values in
+   the fragment Blueprint. Leave SaveGame off for this table. Compile and
+   paste the copied value into the map default. The wizard never edits assets.
+3. Increase Schema Version. In Migrate Save State, handle the matching
+   From Version step. Look up the saved value in the map with Find. Assign
+   the result on Candidate State only when found. Keep unknown IDs intact.
+   Return success for supported steps and compile.
+4. Choose the old version and a top-level Name variable marked SaveGame.
+   Test ID changes runs the actual migration for each pair on fresh current
+   defaults seeded with the previous ID. The reopened value must equal the
+   new ID. The map in the wizard describes what you expect to see.
+5. Also run Check recorded samples to test the original field layouts.
+   Use recorded samples for arrays, structs and other saved types. Keep
+   earlier version rules in the Blueprint when adding another transition.
+
 Editor console
 
 Atlas.Save.Migration Capture /Example/BP_Progress.BP_Progress
 Atlas.Save.Migration Check /Example/BP_Progress.BP_Progress
+Atlas.Save.Migration Wizard
+Atlas.Save.Migration CheckMap Items.Cog Items.Gear
 
-These commands perform the same checks as the context menu. Existing
+Capture and Check perform the same checks as the context menu. Wizard
+opens the tab. CheckMap validates one pair and prints a Blueprint Map
+literal without accessing an asset or the system clipboard. Existing
 Atlas.Save.Schema.Capture baselines remain separate and are also checked.
 Treat a successful replay as evidence for those samples only. Test a real
 upgrade on an isolated development profile before release.

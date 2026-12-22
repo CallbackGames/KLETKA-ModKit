@@ -187,7 +187,8 @@
         "Description": "Write a new collectible note for the game's readable paper actors and journal.",
         "Recipe": "Docs/Examples/CreateReadableNoteExample.py",
         "AddToExisting": {
-          "Registers": "a readable note in the journal and random paper pool"
+          "Registers": "a readable note in the journal and random paper pool",
+          "PrimaryAsset": "NDA_{plugin}_{name}"
         },
         "SearchKeywords": [
           "text",
@@ -199,6 +200,7 @@
           "ElevatorCore",
           "RoguelikeCore"
         ],
+        "PrimaryAsset": "Progression/Journal/Gameplay/Notes/NDA_{plugin}_Note",
         "AssetPaths": [
           "Progression/Journal/Gameplay/Notes"
         ],
@@ -212,10 +214,11 @@
         "Subcategory": "RoguelikeCore",
         "Category": "Items & crafting",
         "Label": "Playable cassette",
-        "Description": "Record a new tape for the elevator tape deck, with a collectible item and a shop offer.",
+        "Description": "Register a recording and a cassette item for the elevator tape deck. Players can buy it from the default shop.",
         "Recipe": "Docs/Examples/CreatePlayableCassetteExample.py",
         "AddToExisting": {
-          "Registers": "a radio track, cassette item and shop offer"
+          "Registers": "a radio track, cassette item and shop offer",
+          "PrimaryAsset": "DA_{plugin}_{name}_Track"
         },
         "SearchKeywords": [
           "cassette",
@@ -230,16 +233,25 @@
           "AtlasInventorySystem",
           "AtlasLootSystem"
         ],
+        "StarterOptions": [
+          {
+            "Id": "Pickup",
+            "Label": "Placeable pickup",
+            "Default": false,
+            "Description": "Add a pickup Blueprint with a custom interaction for a floor. The shop already sells the cassette."
+          }
+        ],
+        "PrimaryAsset": "Audio/Music/Radio/DA_{plugin}_Track",
         "AssetPaths": [
+          "Inventory/Upgrades/ExampleCassette/ID_ExampleCassette",
           "Audio/Music/Radio",
           "Audio/Music/Cassettes/S_ExampleRecording",
-          "Inventory/Upgrades/ExampleCassette/ID_ExampleCassette",
-          "Inventory/Upgrades/ExampleCassette/B_CassettePickup"
+          "Inventory/Upgrades/ExampleCassette/DA_CassetteInventory"
         ],
         "NextSteps": [
-          "Open DA_<plugin>_Track under Audio/Music/Radio. Set the title and artist, then assign your Sound Wave or Sound Cue. A three-tone recording is already linked.",
-          "Place B_CassettePickup on a floor or get the item from the default shop. Select the cassette in the quick bar, insert it into the elevator tape deck, select the track and turn on playback.",
-          "Adjust the cassette's shop offer in Game Feature Data > Add Shop Content."
+          "Open DA_<plugin>_Track under Audio/Music/Radio to edit the title, artist and sound. Replace the three-tone recording.",
+          "Edit Add Shop Content on Game Feature Data. If you enabled Placeable pickup, drag B_CassettePickup from Pickup onto your floor.",
+          "Buy or collect a cassette, insert it into the tape deck and play it."
         ]
       },
       {
@@ -263,6 +275,7 @@
         "RequiredPlugins": [
           "ElevatorCore"
         ],
+        "PrimaryAsset": "Audio/Music/Biome/DA_BiomeSoundtrack",
         "AssetPaths": [
           "Audio/Music/Biome/DA_BiomeSoundtrack",
           "Audio/Music/Biome/S_BiomeSoundtrack"
@@ -277,7 +290,8 @@
             "Class": "/Script/ElevatorCoreContent.LeGameFeatureAction_AddSoundtracks",
             "Property": "soundtracks",
             "Array": true
-          }
+          },
+          "PrimaryAsset": "DA_{name}"
         }
       },
       {
@@ -301,6 +315,7 @@
         "RequiredPlugins": [
           "ElevatorCore"
         ],
+        "PrimaryAsset": "Audio/Music/Room/DA_RoomSoundtrack",
         "AssetPaths": [
           "Audio/Music/Room/DA_RoomSoundtrack",
           "Audio/Music/Room/S_RoomSoundtrack"
@@ -315,7 +330,8 @@
             "Class": "/Script/ElevatorCoreContent.LeGameFeatureAction_AddSoundtracks",
             "Property": "soundtracks",
             "Array": true
-          }
+          },
+          "PrimaryAsset": "DA_{name}"
         }
       },
       {
@@ -336,6 +352,7 @@
           "ElevatorCore"
         ],
         "Recipe": "Docs/Examples/CreateSelectableCabinSkin.py",
+        "PrimaryAsset": "World/Environment/CabinFinish/Definitions/DA_CabinFinish",
         "AssetPaths": [
           "World/Environment/CabinFinish/Definitions/DA_CabinFinish"
         ],
@@ -348,7 +365,8 @@
             "Class": "/Script/ElevatorCoreContent.LeGameFeatureAction_AddCageOption",
             "Property": "definition",
             "Array": false
-          }
+          },
+          "PrimaryAsset": "DA_{name}"
         },
         "NextSteps": [
           "Open DA_CabinFinish. Set Display Name and replace the sample Metal material. Wood and Brick are optional.",
@@ -388,6 +406,7 @@
             "Label": "Scanner range"
           }
         ],
+        "PrimaryAsset": "World/Environment/CabinUpgrade/Definitions/DA_CabinUpgrade",
         "AssetPaths": [
           "World/Environment/CabinUpgrade/Definitions/DA_CabinUpgrade"
         ],
@@ -400,7 +419,8 @@
             "Class": "/Script/ElevatorCoreContent.LeGameFeatureAction_AddCageOption",
             "Property": "definition",
             "Array": false
-          }
+          },
+          "PrimaryAsset": "DA_{name}"
         },
         "NextSteps": [
           "Open DA_CabinUpgrade. Edit the display name, description, attribute and ranks. Each bonus adds to earlier ranks.",
@@ -430,7 +450,8 @@
             "Class": "/Script/AtlasCosmeticsSystemRuntime.AtlasGameFeatureAction_PatchMeshVisuals",
             "Property": "replacements",
             "Array": false
-          }
+          },
+          "PrimaryAsset": "DA_{name}"
         },
         "BaseTemplate": "CosmeticPack",
         "Category": "Cabin & upgrades",
@@ -456,6 +477,7 @@
           "ElevatorCore",
           "AtlasCosmeticsSystem"
         ],
+        "PrimaryAsset": "World/Environment/VisualReplacements/Definitions/DA_VisualReplacements",
         "AssetPaths": [
           "World/Environment/VisualReplacements/Definitions/DA_VisualReplacements"
         ],
@@ -485,7 +507,8 @@
             "Class": "/Script/AtlasCosmeticsSystemRuntime.AtlasGameFeatureAction_PatchMeshVisuals",
             "Property": "replacements",
             "Array": false
-          }
+          },
+          "PrimaryAsset": "DA_{name}"
         },
         "BaseTemplate": "CosmeticPack",
         "Category": "Cosmetics",
@@ -496,6 +519,7 @@
           "ElevatorCore",
           "AtlasCosmeticsSystem"
         ],
+        "PrimaryAsset": "World/Environment/VisualReplacements/Definitions/DA_VisualReplacements",
         "AssetPaths": [
           "World/Environment/VisualReplacements/Definitions/DA_VisualReplacements"
         ],
@@ -525,7 +549,8 @@
             "Class": "/Script/AtlasCosmeticsSystemRuntime.AtlasGameFeatureAction_AddModCosmetics",
             "Property": "cosmetics",
             "Array": true
-          }
+          },
+          "PrimaryAsset": "DA_{name}"
         },
         "BaseTemplate": "CosmeticPack",
         "Category": "Cosmetics",
@@ -537,6 +562,7 @@
           "ElevatorCore",
           "AtlasCosmeticsSystem"
         ],
+        "PrimaryAsset": "Characters/Cosmetics/ExampleOutfit/Definitions/DA_ExampleCosmetic",
         "AssetPaths": [
           "Characters/Cosmetics/ExampleOutfit/Definitions/DA_ExampleCosmetic",
           "Characters/Cosmetics/ExampleOutfit/Visuals/B_ExampleCosmetic"
@@ -550,26 +576,88 @@
       {
         "Id": "ElevatorCore.ItemSurface",
         "Category": "Items & crafting",
-        "Label": "Item and material",
-        "LegacyLabel": "KLETKA item and material",
-        "Description": "Creates registered ingredient and product definitions, a recipe, and an editable item material for world presentation.",
+        "Label": "New item",
+        "LegacyLabel": "Item and material",
+        "Description": "Create an inventory item. Choose how players can obtain, hold and use it.",
         "Recipe": "Docs/Examples/CreateItemSurfaceModExample.py",
         "AddToExisting": {
-          "Registers": "a craftable item, its held model and material"
+          "Registers": "an inventory item with the selected features"
         },
         "RequiredPlugins": [
           "ElevatorCore",
           "AtlasInventorySystem"
         ],
+        "LegacyLabels": [
+          "KLETKA item and material"
+        ],
+        "SearchKeywords": [
+          "KLETKA item and material",
+          "throwable",
+          "throwing",
+          "pickup",
+          "equippable",
+          "crafting",
+          "shop",
+          "material"
+        ],
+        "StarterOptions": [
+          {
+            "Id": "Visuals",
+            "Label": "Editable material",
+            "Default": true,
+            "Description": "Create MI_Item in Visuals to customize the item surface."
+          },
+          {
+            "Id": "Equippable",
+            "Label": "Equippable",
+            "Default": true,
+            "Description": "Add a held model and equipment definition. Required for throwing."
+          },
+          {
+            "Id": "Throwable",
+            "Label": "Throwable",
+            "Default": false,
+            "Description": "Throw a projectile and spend one item from the stack. Also enables Equippable.",
+            "Requires": [
+              "Equippable"
+            ]
+          },
+          {
+            "Id": "Pickup",
+            "Label": "Placeable pickup",
+            "Default": false,
+            "Description": "Add a pickup Blueprint with a custom interaction for your map."
+          },
+          {
+            "Id": "Crafting",
+            "Label": "Crafting recipe",
+            "Default": false,
+            "Description": "Make the item at a workbench using Scrap."
+          },
+          {
+            "Id": "Workbench",
+            "Label": "Custom workbench",
+            "Default": false,
+            "Description": "Create a station, access policy and crafting interaction for placement on your map.",
+            "Requires": [
+              "Crafting"
+            ]
+          },
+          {
+            "Id": "Shop",
+            "Label": "Sell in shops",
+            "Default": false,
+            "Description": "Register an offer in the existing shop. Adjust it in Add Shop Content."
+          }
+        ],
+        "PrimaryAsset": "Inventory/Items/ExampleItem/DA_ExampleItem",
         "AssetPaths": [
-          "Inventory/Crafting/ExampleItem/DA_ExampleItem",
-          "Inventory/Crafting/ExampleItem/DA_Ingredient",
-          "Inventory/Crafting/ExampleItem/MI_Item",
-          "Inventory/Crafting/ExampleItem/DA_ExampleRecipe"
+          "Inventory/Items/ExampleItem/DA_ExampleItem",
+          "Inventory/Items/ExampleItem/DA_InventoryContent"
         ],
         "NextSteps": [
-          "Assign your mesh in World Presentation and override base-layer Tex in MI_Item.",
-          "Configure the station interaction, then test pickup, crafting and dropping on the host and a joining client."
+          "Edit DA_ExampleItem for the item name, icon and world mesh. If generated, edit MI_Item in Visuals and B_HeldItem in Equipment.",
+          "For a throwing item, set up B_ThrownItem under Throwing. To put the item in the game, choose a pickup, recipe or shop offer, or grant it through your own gameplay."
         ]
       },
       {
@@ -582,33 +670,43 @@
         ],
         "Category": "Floors & biomes",
         "Label": "Floor and biome",
-        "Description": "Creates a public Le floor layout, starter map with navigation bounds, quest, floor bundle and biome. Choose which run modes, slot tiers or existing bundle pool can select the floor.",
+        "Description": "Build a floor, map, bundle and biome. Choose which run modes, slot tiers or existing bundle pool can select the floor.",
         "Recipe": "Docs/Examples/CreateFloorModExample.py",
         "AddToExisting": {
-          "Registers": "a biome and floor in regular tiers and Endless"
+          "Registers": "a floor, bundle and biome for the selected slots"
         },
         "RequiredPlugins": [
           "ElevatorCore",
           "AtlasQuestSystem"
         ],
+        "StarterOptions": [
+          {
+            "Id": "Quest",
+            "Label": "Example quest",
+            "Default": false,
+            "Description": "Add a Quest Flow Blueprint to the floor. It completes on activation until you add objectives."
+          }
+        ],
+        "PrimaryAsset": "World/Floors/Regular/ExampleFloor/DA_Floor",
         "AssetPaths": [
+          "World/Floors/Regular/ExampleFloor/DA_Floor",
           "World/Floors/Regular/ExampleFloor/L_ExampleFloor",
           "World/Floors/Regular/ExampleFloor/B_FloorLayout",
-          "World/Floors/Regular/ExampleFloor/DA_Floor",
           "World/Floors/Regular/ExampleFloor/DA_Bundle",
           "World/Floors/Regular/ExampleFloor/DA_Biome"
         ],
         "NextSteps": [
-          "Open L_ExampleFloor. Keep exactly one Le Floor Layout root and cover walkable geometry with navigation bounds.",
-          "Extend the mod-namespaced FloorQuest Blueprint in Quest Flow; the starter completes immediately. Preserve its published class name after release because it supplies the quest identity.",
-          "Open Add Floor Content to edit the generated placements. Set Target Profile ID on a slot to limit it to one run profile. Test selecting the biome, quest completion and a joining client before Cook & Publish."
+          "Edit DA_Floor and open L_ExampleFloor. Keep one Le Floor Layout root and cover walkable geometry with navigation bounds.",
+          "Set placements in Add Floor Content. Use Target Profile ID to restrict a slot to one run profile.",
+          "If you enabled Example quest, add objectives in Quest Flow. Keep the published Blueprint class name for saved quest identity.",
+          "Test biome selection and a joining player before Cook & Publish."
         ]
       },
       {
         "Id": "ElevatorCore.ArenaMode",
         "Intent": "Gameplay",
         "Category": "Game modes",
-        "Label": "Playable game mode with procedural level",
+        "Label": "Playable game mode",
         "SearchKeywords": [
           "mode",
           "challenge",
@@ -617,22 +715,33 @@
           "generator",
           "arena"
         ],
-        "Description": "Create a standalone flight course with a launch card, entry map, seeded obstacles and an editable goal. Choose another pawn in the generated Experience to change how players move.",
+        "Description": "Create a playable mode with an entry map, flying pawn, launch card and goal. Optionally add a seeded obstacle course.",
         "Recipe": "Docs/Examples/CreateArenaMode.py",
         "AddToExisting": {
-          "Registers": "a playable mode with a pawn, rules, generated arena and launch card"
+          "Registers": "a playable mode with a pawn, rules, entry map and launch card"
         },
         "RequiredPlugins": [
           "AtlasGameplayExperienceFramework"
         ],
+        "StarterOptions": [
+          {
+            "Id": "Obstacles",
+            "Label": "Procedural obstacles",
+            "Default": false,
+            "Description": "Add a layout Blueprint that generates a seeded flight course between the start and the goal."
+          }
+        ],
+        "PrimaryAsset": "Experiences/Modes/Arena/Gameplay/B_ModeRules",
+        "LegacyLabel": "Playable game mode with procedural level",
         "AssetPaths": [
-          "Experiences/Modes/Arena/B_ModeRules",
-          "Experiences/Modes/Arena/B_ModeLayout"
+          "Experiences/Modes/Arena/Gameplay/B_ModeRules",
+          "Experiences/Modes/Arena/Gameplay/B_ModePilot",
+          "Experiences/Modes/Arena/Gameplay/B_ArenaGameMode"
         ],
         "NextSteps": [
-          "Open your generated L_ entry map and press Play. Fly through the barriers to reach the finish beacon.",
-          "Edit B_ModeRules to change what happens when a player reaches the goal. Edit B_ModeLayout or the placed actor’s Layout Seed to change generation.",
-          "Edit the Launch_ asset to name the mode, then cook and select its launch card in the game's session setup."
+          "Open your generated L_ entry map and press Play. Fly to the finish beacon.",
+          "Edit Gameplay/B_ModeRules to change the goal. If you enabled Procedural obstacles, tune B_ModeLayout and its Layout Seed.",
+          "Name the mode in Launch_, cook it and select the launch card in session setup."
         ]
       },
       {
@@ -651,13 +760,15 @@
         "Description": "Create a sentence perk that grants 15 extra maximum health while active. Its ability applies and removes the bonus automatically.",
         "Recipe": "Docs/Examples/CreatePerkModExample.py",
         "AddToExisting": {
-          "Registers": "a perk in the Sentence pool"
+          "Registers": "a perk in the Sentence pool",
+          "PrimaryAsset": "DA_{name}"
         },
         "RequiredPlugins": [
           "ElevatorCore",
           "RoguelikeCore",
           "AtlasAbilitiesSystem"
         ],
+        "PrimaryAsset": "Progression/Perks/Sentence/ExamplePerk/DA_ExamplePerk",
         "AssetPaths": [
           "Progression/Perks/Sentence/ExamplePerk/GA_ExamplePerk",
           "Progression/Perks/Sentence/ExamplePerk/GE_ExamplePerk",
@@ -691,6 +802,15 @@
           "DungeonArchitect",
           "AtlasQuestSystem"
         ],
+        "StarterOptions": [
+          {
+            "Id": "Quest",
+            "Label": "Example quest",
+            "Default": false,
+            "Description": "Add a Quest Flow Blueprint to the floor. It completes on activation until you add objectives."
+          }
+        ],
+        "PrimaryAsset": "World/Floors/Regular/ExampleFloor/DA_Floor",
         "AssetPaths": [
           "World/Floors/Regular/ExampleFloor/DA_Floor",
           "World/Floors/Regular/ExampleFloor/DA_Biome",
@@ -736,7 +856,7 @@
         "SortOrder": 130,
         "Recipe": "Docs/Examples/CreateEnemyModExample.py",
         "AddToExisting": {
-          "Registers": "a ground enemy, rig and loot. Edit movement in Enemy Setup"
+          "Registers": "an enemy with a rig and behavior. Edit movement in Enemy Setup"
         },
         "RequiredPlugins": [
           "ElevatorCore",
@@ -747,17 +867,25 @@
           "AtlasLootSystem",
           "AtlasSaveGameFramework"
         ],
+        "StarterOptions": [
+          {
+            "Id": "BonusLoot",
+            "Label": "Example loot drop",
+            "Default": false,
+            "Description": "Add an inventory item and a loot component. The server drops the item once on death."
+          }
+        ],
+        "PrimaryAsset": "Characters/Enemies/ExampleEnemy/DA_ExampleEnemy",
         "AssetPaths": [
-          "Characters/Enemies/ExampleEnemy/B_ExampleEnemy",
           "Characters/Enemies/ExampleEnemy/DA_ExampleEnemy",
+          "Characters/Enemies/ExampleEnemy/B_ExampleEnemy",
           "Characters/Enemies/ExampleEnemy/Visuals/ABP_Creature",
           "Characters/Enemies/ExampleEnemy/Behavior"
         ],
         "NextSteps": [
           "Open Enemy Setup to edit the creature and try it in the Playground. The editable strike montage contains its hit marker.",
-          "Tune DeathLoot and DA_ExampleDrop. DropLoot consumes only confirmed units; never use Ignore Remaining Amount or force a new roll to retry. The example registers its inventory content.",
-          "The enemy has an Add Enemy Content identity.",
-          "Test pursuit, impact and death in the Playground. Check health, appearance and loot in multiplayer before publishing."
+          "If you enabled Example loot drop, edit DeathLoot and Behavior/Loot/DA_ExampleDrop. DropLoot consumes only confirmed units. Keep Ignore Remaining Amount off when retrying.",
+          "Test pursuit, impact and death in the Playground. Check health, appearance and any drops in multiplayer."
         ]
       },
       {
@@ -769,12 +897,12 @@
           "ally"
         ],
         "Category": "Companions",
-        "Label": "Familiar capability and test floor",
+        "Label": "Familiar",
         "Description": "A replicated familiar claims the first overlapping player on the server and follows that PlayerState's current pawn.",
         "SortOrder": 131,
         "Recipe": "Docs/Examples/CreateFamiliarModExample.py",
         "AddToExisting": {
-          "Registers": "a familiar on a new Endless floor"
+          "Registers": "a replicated familiar with a claim trigger"
         },
         "RequiredPlugins": [
           "ElevatorCore",
@@ -782,12 +910,21 @@
           "AtlasGameplayActorsFramework",
           "RoguelikeCore"
         ],
+        "StarterOptions": [
+          {
+            "Id": "TestFloor",
+            "Label": "Playable test floor",
+            "Default": true,
+            "Description": "Add an Endless floor with this content already connected. When off, place B_ExampleFamiliar on your own floor."
+          }
+        ],
+        "PrimaryAsset": "Characters/Familiars/ExampleFamiliar/B_ExampleFamiliar",
+        "LegacyLabel": "Familiar capability and test floor",
         "AssetPaths": [
-          "Characters/Familiars/ExampleFamiliar/B_ExampleFamiliar",
-          "World/Floors/Regular/ExampleFloor/L_ExampleFloor",
-          "World/Floors/Regular/ExampleFloor/DA_Biome"
+          "Characters/Familiars/ExampleFamiliar/B_ExampleFamiliar"
         ],
         "NextSteps": [
+          "Without a test floor, place B_ExampleFamiliar on your own floor.",
           "Enter ClaimRange with a player pawn. Authority assigns Familiar.Set Owning Player once; later overlapping players cannot steal it.",
           "The server interpolates toward Get Location To Stick Around Pawn and replicates movement. The owner is a PlayerState, so a replacement pawn can be followed after respawn.",
           "Tune ClaimRange, mesh, follow settings and movement. For production acquisition use an item/perk and test owner respawn, reconnect, save restoration and late join."
@@ -832,7 +969,7 @@
         "SortOrder": 132,
         "Recipe": "Docs/Examples/CreateBossModExample.py",
         "AddToExisting": {
-          "Registers": "a boss encounter, loot and arena in all boss tiers"
+          "Registers": "a boss, encounter and arena in the selected boss tiers"
         },
         "RequiredPlugins": [
           "ElevatorCore",
@@ -845,42 +982,61 @@
           "AtlasLootSystem",
           "AtlasSaveGameFramework"
         ],
+        "StarterOptions": [
+          {
+            "Id": "BonusLoot",
+            "Label": "Example loot drop",
+            "Default": false,
+            "Description": "Add an inventory item and a loot component. The server drops the item once on death."
+          }
+        ],
+        "PrimaryAsset": "Characters/Bosses/ExampleBoss/B_ExampleBoss",
         "AssetPaths": [
           "Characters/Bosses/ExampleBoss/B_ExampleBoss",
+          "Characters/Bosses/ExampleBoss/DA_ExampleBossEncounter",
           "World/Floors/Regular/ExampleFloor/L_ExampleFloor",
           "World/Floors/Regular/ExampleFloor/DA_Biome",
           "Characters/Bosses/ExampleBoss/Behavior"
         ],
         "NextSteps": [
           "Open your generated NPC definition in Characters/Bosses/ExampleBoss/Behavior to tune range and cooldown, and GA_ExampleGuardAttack to tune Apply Combat Damage and knockback. Test Enemy on Client runs the attack against a remote player.",
-          "Tune DeathLoot and DA_ExampleDrop. DropLoot consumes only confirmed units; never use Ignore Remaining Amount or force a new roll to retry. The example registers its inventory content.",
-          "Encounter starts only from NotStarted, enters phase Two at half health and finishes on server NPC death. A successful live finish requests the cached trophy drop; restored/replicated state cannot grant it.",
-          "Test the example floor in game, persistent identity, health/AI restore, loot and pickup state, repeated callbacks, failed placement and late join before publishing."
+          "Edit DA_ExampleBossEncounter to change the two phases. Defeating the boss completes the arena objective.",
+          "If you enabled Example loot drop, edit DeathLoot and Behavior/Loot/DA_ExampleDrop. DropLoot consumes only confirmed units. Keep Ignore Remaining Amount off when retrying.",
+          "Test the victory objective, save and restore, and a joining client."
         ]
       },
       {
         "Id": "ElevatorCore.WorldActor",
         "Intent": "Example",
         "Category": "World objects & vehicles",
-        "Label": "World actor and test placement",
-        "Description": "A visible replicated actor and an authored, saved placement on a playable test floor.",
+        "Label": "World actor",
+        "Description": "Create a replicated actor to place in your own level or on a playable test floor.",
         "SortOrder": 133,
         "Recipe": "Docs/Examples/CreateWorldActorModExample.py",
         "AddToExisting": {
-          "Registers": "an actor on a new Endless floor"
+          "Registers": "a replicated world actor"
         },
         "RequiredPlugins": [
           "ElevatorCore",
           "AtlasQuestSystem",
           "AtlasGameplayActorsFramework"
         ],
+        "StarterOptions": [
+          {
+            "Id": "TestFloor",
+            "Label": "Playable test floor",
+            "Default": true,
+            "Description": "Add an Endless floor with this content already connected. When off, place B_ExampleWorldActor via an Actor Placement component on your floor."
+          }
+        ],
+        "PrimaryAsset": "World/Environment/Props/ExampleActor/B_ExampleWorldActor",
+        "LegacyLabel": "World actor and test placement",
         "AssetPaths": [
-          "World/Environment/Props/ExampleActor/B_ExampleWorldActor",
-          "World/Floors/Regular/ExampleFloor/L_ExampleFloor",
-          "World/Floors/Regular/ExampleFloor/DA_Biome"
+          "World/Environment/Props/ExampleActor/B_ExampleWorldActor"
         ],
         "NextSteps": [
-          "Replace ExampleBody and add public gameplay components to B_ExampleWorldActor. The floor owns an Actor Placement component, so the accepted class is preserved in saves.",
+          "Without a test floor, place B_ExampleWorldActor via an Actor Placement component on your floor.",
+          "Replace ExampleBody and add gameplay components. The optional test floor uses Actor Placement so the accepted class is preserved in saves.",
           "Use Add World Actor Rules to target a published placement key or semantic tag. Use Replace/Remove/Add explicitly; equal-priority changes to one target are conflicts.",
           "Test an unchanged base, replacement, removal, reactivation and an old saved scene. Existing saved selections must not be silently resolved again."
         ]
@@ -888,50 +1044,67 @@
       {
         "Id": "ElevatorCore.Curse",
         "Category": "Perks & curses",
-        "Label": "Curse and test floor",
-        "Description": "A registered server-only curse deals 10 GAS damage once to each current player pawn, then ends; the example floor selects it.",
+        "Label": "Floor curse",
+        "Description": "Register a floor curse that deals 10 damage once to each player's pawn on the server.",
         "Recipe": "Docs/Examples/CreateCurseModExample.py",
         "AddToExisting": {
-          "Registers": "a curse and an Endless test floor"
+          "Registers": "a registered floor curse"
         },
         "RequiredPlugins": [
           "ElevatorCore",
           "AtlasQuestSystem",
           "AtlasAbilitiesSystem"
         ],
+        "StarterOptions": [
+          {
+            "Id": "TestFloor",
+            "Label": "Playable test floor",
+            "Default": true,
+            "Description": "Add an Endless floor with this content already connected. When off, add the curse to a floor through Add Floor Content > Prank Pools."
+          }
+        ],
+        "PrimaryAsset": "World/Pranks/Curses/ExampleCurse/DA_ExampleCurse",
+        "LegacyLabel": "Curse and test floor",
         "AssetPaths": [
-          "World/Pranks/Curses/ExampleCurse",
-          "World/Floors/Regular/ExampleFloor/L_ExampleFloor",
-          "World/Floors/Regular/ExampleFloor/DA_Biome"
+          "World/Pranks/Curses/ExampleCurse/DA_ExampleCurse"
         ],
         "NextSteps": [
+          "Without a test floor, add the curse to a floor through Add Floor Content > Prank Pools.",
           "Edit GE_ExampleCurseDamage and GA_ExampleCurse. PlayerState iteration skips unpossessed/no-ASC players and ends after the loop. Keep authority and explicit end/cleanup paths.",
-          "The example floor has a Curse Pranks fragment with 100 percent activation. For another floor, use Add Floor Content > Prank Pools and choose a published Floor ID; Replace retains the target ID.",
-          "Test the example biome, repeated floor visits, save/load and joining while the curse is active. Increment Gameplay Revision for incompatible behavior changes."
+          "The optional test floor activates the curse on every visit. Check repeat visits, save/load and a joining client. Increment Gameplay Revision for incompatible changes."
         ]
       },
       {
         "Id": "ElevatorCore.Resource",
         "Category": "Items & crafting",
-        "Label": "Resource pack and test floor",
-        "Description": "One visible actor resource, a bounded generation processor and a resource pack connected to a test floor.",
+        "Label": "Resource pack",
+        "Description": "Create an actor resource and a resource pack with a configurable spawn processor.",
         "Recipe": "Docs/Examples/CreateResourceModExample.py",
         "AddToExisting": {
-          "Registers": "a resource and an Endless test floor"
+          "Registers": "a resource and a resource pack"
         },
         "RequiredPlugins": [
           "ElevatorCore",
           "AtlasQuestSystem"
         ],
+        "StarterOptions": [
+          {
+            "Id": "TestFloor",
+            "Label": "Playable test floor",
+            "Default": true,
+            "Description": "Add an Endless floor with this content already connected. When off, assign the new pack to your floor's Loot fragment."
+          }
+        ],
+        "PrimaryAsset": "Inventory/Collectibles/ExampleResource/DA_ExampleResourcePack",
+        "LegacyLabel": "Resource pack and test floor",
         "AssetPaths": [
-          "Inventory/Collectibles/ExampleResource",
-          "World/Floors/Regular/ExampleFloor/L_ExampleFloor",
-          "World/Floors/Regular/ExampleFloor/DA_Biome"
+          "Inventory/Collectibles/ExampleResource/DA_ExampleResourcePack"
         ],
         "NextSteps": [
+          "Without a test floor, assign the new pack to your floor's Loot fragment.",
           "Replace B_ExampleResource with your actor, or select Inventory Item Definition in DA_ExampleResource and choose a public item identity.",
           "DA_ExampleResourcePack guarantees one resource for the demo. Author chance, trial count and stock policy deliberately; Item Units and legacy object counts are different.",
-          "The floor Loot fragment selects this pack. Use Add Loot Contributions for addressed changes to an existing pack; test placement failure, quantities and restored delivery without rerolls."
+          "Use Add Loot Contributions to modify an existing pack. Test placement failure, quantities and restored delivery without rerolls."
         ]
       },
       {
@@ -949,6 +1122,7 @@
           "AtlasInventorySystem",
           "AtlasLootSystem"
         ],
+        "PrimaryAsset": "World/Environment/Shops/ExampleShop/DA_ShopItem",
         "AssetPaths": [
           "World/Environment/Shops/ExampleShop/DA_ShopItem",
           "World/Environment/Shops/ExampleShop/DA_InventoryContent"
@@ -1018,6 +1192,7 @@
           "AtlasGameplayActorsFramework",
           "AtlasSaveGameFramework"
         ],
+        "PrimaryAsset": "World/Environment/Props/ExampleActor/B_ExampleWorldActor",
         "AssetPaths": [
           "World/Environment/Props/ExampleActor/B_ExampleWorldActor"
         ],
@@ -1037,7 +1212,7 @@
         "Description": "A persistent subject starts with 10 points once. Overlap buys a Training rank for 3 points, up to rank 3, using an authoritative revision-checked transaction.",
         "Recipe": "Docs/Examples/CreateProgressionModExample.py",
         "AddToExisting": {
-          "Registers": "a progression station, schema and an Endless test floor"
+          "Registers": "a progression station and schema"
         },
         "RequiredPlugins": [
           "ElevatorCore",
@@ -1046,12 +1221,21 @@
           "AtlasSaveGameFramework",
           "AtlasProgressionSystem"
         ],
+        "StarterOptions": [
+          {
+            "Id": "TestFloor",
+            "Label": "Playable test floor",
+            "Default": true,
+            "Description": "Add an Endless floor with this content already connected. When off, place the station Blueprint B_ExampleWorldActor on your own floor."
+          }
+        ],
+        "PrimaryAsset": "Progression/ExampleProgression/DA_ExampleProgression",
         "AssetPaths": [
           "Progression/ExampleProgression/DA_ExampleProgression",
-          "World/Environment/Props/ExampleActor/B_ExampleWorldActor",
-          "World/Floors/Regular/ExampleFloor/L_ExampleFloor"
+          "World/Environment/Props/ExampleActor/B_ExampleWorldActor"
         ],
         "NextSteps": [
+          "Without a test floor, place the station Blueprint B_ExampleWorldActor on your own floor.",
           "Edit schema nodes and costs. Preserve schema ID/version and the saved subject identity; migrate incompatible records explicitly.",
           "Progression Save State persists the public component through Save State. Restore precedes BeginPlay and must not refill points.",
           "This station owns its own instance progression. It does not grant platform achievements or change the player account ledger."
@@ -1071,6 +1255,7 @@
         "RequiredPlugins": [
           "ElevatorCore"
         ],
+        "PrimaryAsset": "Experiences/MatchEnd/Respawn/DA_RespawnPrice",
         "AssetPaths": [
           "Experiences/MatchEnd/Respawn/DA_RespawnPrice",
           "Experiences/MatchEnd/Respawn/BP_RespawnCostPolicy"
@@ -1099,20 +1284,58 @@
         "Description": "Creates an equippable mod item with first- and third-person visuals, fire and reload actions, and a magazine using the published Boltspitter ammunition ID.",
         "Recipe": "Docs/Examples/CreateEquipmentModExample.py",
         "AddToExisting": {
-          "Registers": "an equipment item and crafting recipe"
+          "Registers": "a firearm with fire and reload actions",
+          "PrimaryAsset": "DA_ItemEquipment"
         },
         "RequiredPlugins": [
           "ElevatorCore",
           "AtlasInventorySystem"
         ],
+        "StarterOptions": [
+          {
+            "Id": "Visuals",
+            "Label": "Editable material",
+            "Default": true,
+            "Description": "Create MI_Item in Visuals to customize the item surface."
+          },
+          {
+            "Id": "Pickup",
+            "Label": "Placeable pickup",
+            "Default": false,
+            "Description": "Add a pickup Blueprint with a custom interaction for your map."
+          },
+          {
+            "Id": "Crafting",
+            "Label": "Crafting recipe",
+            "Default": false,
+            "Description": "Make the item at a workbench using Scrap."
+          },
+          {
+            "Id": "Workbench",
+            "Label": "Custom workbench",
+            "Default": false,
+            "Description": "Create a station, access policy and crafting interaction for placement on your map.",
+            "Requires": [
+              "Crafting"
+            ]
+          },
+          {
+            "Id": "Shop",
+            "Label": "Sell in shops",
+            "Default": false,
+            "Description": "Register an offer in the existing shop. Adjust it in Add Shop Content."
+          }
+        ],
+        "PrimaryAsset": "Inventory/Items/ExampleItem/Equipment/DA_ItemEquipment",
         "AssetPaths": [
-          "Inventory/Crafting/ExampleItem/DA_ItemEquipment",
-          "Inventory/Crafting/ExampleItem/B_HeldItem",
-          "Inventory/Crafting/ExampleItem/DA_ExampleItem"
+          "Inventory/Items/ExampleItem/DA_ExampleItem",
+          "Inventory/Items/ExampleItem/DA_InventoryContent",
+          "Inventory/Items/ExampleItem/Equipment/B_HeldItem",
+          "Inventory/Items/ExampleItem/Equipment/DA_ItemEquipment"
         ],
         "NextSteps": [
-          "Craft the item using one Scrap at a Workbench. Edit the held mesh in B_HeldItem and the magazine in DA_ExampleItem.",
-          "Equip the item in game. The Rifle presentation style plays the host's grip, fire and reload animations in both views."
+          "Edit DA_ItemEquipment and B_HeldItem under Equipment. Set the magazine on DA_ExampleItem.",
+          "Use a pickup, shop, recipe or your own gameplay to grant the weapon. Check firing and reloading in both views."
         ]
       },
       {
@@ -1130,10 +1353,15 @@
           "AtlasVehicleSystem",
           "AtlasGameplayActorsFramework"
         ],
+        "PrimaryAsset": "World/Vehicles/ExampleVehicle/B_PlayerCar",
         "AssetPaths": [
           "World/Vehicles/ExampleVehicle/B_PlayerCar",
           "World/Vehicles/ExampleVehicle/DA_RoadCar",
-          "World/Vehicles/ExampleVehicle/PA_Chassis"
+          "World/Vehicles/ExampleVehicle/Visuals/SK_Chassis",
+          "World/Vehicles/ExampleVehicle/Visuals/SKM_Chassis",
+          "World/Vehicles/ExampleVehicle/Physics/PA_Chassis",
+          "World/Vehicles/ExampleVehicle/Interaction/IO_VehicleSeat",
+          "World/Vehicles/ExampleVehicle/Interaction/IP_Vehicle"
         ],
         "NextSteps": [
           "Open B_PlayerCar and adjust its chassis or DA_RoadCar tuning.",
@@ -1154,6 +1382,7 @@
           "ElevatorCore",
           "AtlasUISystem"
         ],
+        "PrimaryAsset": "UI/Settings/ExampleSettings/W_Settings",
         "AssetPaths": [
           "UI/Settings/ExampleSettings/W_Settings",
           "UI/Settings/ExampleSettings/W_ActionButton"
@@ -1172,7 +1401,7 @@
         "Description": "A local overlap emits a four-second spatial caption; an owning-player display contributes to the game HUD mode-status slot.",
         "Recipe": "Docs/Examples/CreateSubtitleModExample.py",
         "AddToExisting": {
-          "Registers": "a subtitle emitter, widget and an Endless test floor"
+          "Registers": "a subtitle emitter and HUD widget"
         },
         "RequiredPlugins": [
           "ElevatorCore",
@@ -1183,12 +1412,21 @@
           "AtlasSubtitleUI",
           "AtlasUISystem"
         ],
+        "StarterOptions": [
+          {
+            "Id": "TestFloor",
+            "Label": "Playable test floor",
+            "Default": true,
+            "Description": "Add an Endless floor with this content already connected. When off, place the emitter Blueprint B_ExampleWorldActor on your own floor."
+          }
+        ],
+        "PrimaryAsset": "UI/HUD/Subtitles/W_ExampleSubtitles",
         "AssetPaths": [
-          "World/Environment/Props/ExampleActor/B_ExampleWorldActor",
           "UI/HUD/Subtitles/W_ExampleSubtitles",
-          "World/Floors/Regular/ExampleFloor/L_ExampleFloor"
+          "World/Environment/Props/ExampleActor/B_ExampleWorldActor"
         ],
         "NextSteps": [
+          "Without a test floor, place the emitter Blueprint B_ExampleWorldActor on your own floor.",
           "Edit the caption, duration and widget style. The actor changes presentation only; gameplay remains authoritative.",
           "Add Widgets owns the local-player HUD contribution and removes it on deactivation. A host without HUD.Slot.ModeStatus needs an explicit slot binding.",
           "The example uses scoped display; it does not migrate existing legacy subtitle or media producers. Test local players and world teardown."

@@ -29,9 +29,9 @@ For multiple meshes or custom materials per view you can still edit the cosmetic
 Set its <b>Parent</b> to <code>M_OpaqueMaterial_Base</code> or <code>M_OpaqueTriplanarMaterial_Base</code>
 from <code>Content/Materials/Surfaces/MainMaterial</code>. The frozen effect uses a generated mask for its editor preview.
 The installed game supplies its original mask.</p>
-<p>For a pickup, choose <b>Create new content → Items &amp; crafting → ElevatorCore → Item and material</b>. Assign your mesh under World Presentation on the item
-definition and set layer zero's <b>Tex</b> on <code>MI_Item</code>. The craftable product uses the same material on the two meshes in <code>B_HeldItem</code>.
-Place <code>B_IngredientPickup</code> to test the pickup action. Both public parents carry the game's effect layer stack and world state collection.</p><h3>Static hats and accessories</h3><ol>
+<p>Choose <b>Create new content → Items &amp; crafting → ElevatorCore → New item</b>. Edit World Presentation on <code>DA_ExampleItem</code>.
+By default, edit the held mesh in <code>Equipment/B_HeldItem</code> and layer zero's <b>Tex</b> in <code>Visuals/MI_Item</code>.
+Select <b>Throwable</b> for a projectile. Enable <b>Placeable pickup</b> to place <code>B_ItemPickup</code> on your map, or add a shop offer or recipe.</p><h3>Static hats and accessories</h3><ol>
 <li>Open <strong>Tools → Atlas: Mod Wizard → Create new content → Cosmetics → Mod cosmetic</strong>.
 Name your mod and click <strong>Create Mod → Open Generated Assets</strong>.
 The wizard creates a cosmetic Blueprint and definition and adds the <strong>Add Mod Cosmetics</strong> action.</li>
@@ -72,9 +72,9 @@ then choose <strong>Cook &amp; Test → Test in Game</strong>. Enable the mod an
 В поле <b>Parent</b> выбери <code>M_OpaqueMaterial_Base</code> или <code>M_OpaqueTriplanarMaterial_Base</code>
 из <code>Content/Materials/Surfaces/MainMaterial</code>. Для предпросмотра заморозки редактор использует сгенерированную маску.
 В установленной игре применяется оригинальная маска.</p>
-<p>Для подбираемого предмета выбери <b>Create new content → Items &amp; crafting → ElevatorCore → Item and material</b>. Назначь меш в World Presentation описания
-предмета и задай <b>Tex</b> в нулевом слое <code>MI_Item</code>. Оба меша экипированного предмета в <code>B_HeldItem</code> используют тот же материал. Размести <code>B_IngredientPickup</code> для проверки подбора.
-Оба публичных материала содержат слои эффектов и используют игровую коллекцию параметров мира.</p><h3>Статические головные уборы и аксессуары</h3><ol>
+<p>Выбери <b>Create new content → Items &amp; crafting → ElevatorCore → New item</b>. Назначь меш в World Presentation у <code>DA_ExampleItem</code>.
+По умолчанию модель в руках задаётся в <code>Equipment/B_HeldItem</code>, а текстура <b>Tex</b> в нулевом слое <code>Visuals/MI_Item</code>.
+Для метательного предмета включи <b>Throwable</b>. Чтобы разместить предмет на карте, выбери <b>Placeable pickup</b> и добавь <code>B_ItemPickup</code>. Можно также добавить товар в магазин или задать рецепт.</p><h3>Статические головные уборы и аксессуары</h3><ol>
 <li>Выбери <strong>Tools → Atlas: Mod Wizard → Create new content → Cosmetics → Mod cosmetic</strong>.
 Назови мод и нажми <strong>Create Mod → Open Generated Assets</strong>. Шаблон создаст Blueprint и описание косметики
 и подключит действие <strong>Add Mod Cosmetics</strong>.</li>

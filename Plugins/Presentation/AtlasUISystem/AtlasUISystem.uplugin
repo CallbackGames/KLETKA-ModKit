@@ -85,6 +85,7 @@
         "RequiredPlugins": [
           "AtlasUISystem"
         ],
+        "PrimaryAsset": "UI/FrontEnd/ExampleScreen/W_ExampleMainScreen",
         "AssetPaths": [
           "UI/FrontEnd/ExampleScreen/W_ExampleMainScreen"
         ],
@@ -108,6 +109,7 @@
         "RequiredPlugins": [
           "AtlasUISystem"
         ],
+        "PrimaryAsset": "UI/Loading/ExampleScreen/W_ExampleLoadingScreen",
         "AssetPaths": [
           "UI/Loading/ExampleScreen/W_ExampleLoadingScreen",
           "UI/Loading/ExampleScreen/DA_ExampleLoadingScreen"

@@ -9,17 +9,17 @@ def owner():
     return recipe
 
 
-def plan_addition(plugin_name, name):
-    return owner().entity_plan(plugin_name, name, "Familiar")
+def plan_addition(plugin_name, name, *, options=None):
+    return owner().entity_plan(plugin_name, name, "Familiar", options=options)
 
 
-def draft_addition(plugin_name, name, content_id):
-    return owner().draft_entity(plugin_name, content_id, "Familiar", name=name)
+def draft_addition(plugin_name, name, content_id, *, options=None):
+    return owner().draft_entity(plugin_name, content_id, "Familiar", name=name, options=options)
 
 
 def addition_actions(feature, assets, content_id):
     return owner().entity_actions(feature, assets, content_id, "Familiar")
 
 
-def populate_template(plugin_name, content_id):
-    return owner().populate_entity(plugin_name, content_id, "Familiar")
+def populate_template(plugin_name, content_id, *, options=None):
+    return owner().populate_entity(plugin_name, content_id, "Familiar", options=options)

@@ -10,17 +10,17 @@ def owner():
     return module
 
 
-def plan_addition(plugin_name, name):
-    return owner().capability_plan(plugin_name, name, "subtitles")
+def plan_addition(plugin_name, name, *, options=None):
+    return owner().capability_plan(plugin_name, name, "subtitles", options=options)
 
 
-def draft_addition(plugin_name, name, content_id):
-    return owner().draft_capability(plugin_name, name, content_id, "subtitles")
+def draft_addition(plugin_name, name, content_id, *, options=None):
+    return owner().draft_capability(plugin_name, name, content_id, "subtitles", options=options)
 
 
 def addition_actions(feature, assets, content_id):
     return owner().capability_actions(feature, assets, content_id, "subtitles")
 
 
-def populate_template(plugin_name, content_id):
-    return owner().populate_subtitles(plugin_name, content_id)
+def populate_template(plugin_name, content_id, *, options=None):
+    return owner().populate_subtitles(plugin_name, content_id, options=options)

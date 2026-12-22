@@ -566,14 +566,15 @@ def workshop_images(package, card):
 
 def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, create_modio=False,
             update_release=False, dependency_roots=(), archived=False, game_executable="",
-            workshop_cover=None, upload_gallery=True):
+            workshop_cover=None, upload_gallery=True, check_only=False):
+    """Run the same local publication rules for a verified Doctor job without staging or refreshing it."""
     if provider not in ("SteamWorkshop", "ModIo", "Manual"):
         raise ValueError("Choose Steam Workshop, mod.io or Manual.")
     workflow = load_workflow()
     job_path = Path(job_path).resolve(strict=True)
     if archived and provider != "Manual":
         raise ValueError("Saved builds can only be exported offline.")
-    job = workflow.check_ready(job_path, archived=archived)
+    job = read(job_path) if check_only else workflow.check_ready(job_path, archived=archived)
     source = Path(job["Package"])
     manifest, receipt, files = validate_package(source)
     author_manifest = read(Path(job["Plugin"]).parent / "ams_manifest.json")
@@ -656,6 +657,16 @@ def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, 
             prior_ids.add(history_json(upload_result).get("PublishedFileId"))
         if existing in prior_ids:
             raise ValueError("This store item ID is already bound to another mod in this ModKit.")
+    delivery = bind_manifest(manifest, provider, existing) if existing and aliases else manifest
+    release_sources = add_release_sources(delivery, verified, records, settings, provider, existing)
+    if provider != "Manual":
+        tags = card.get("tags", [])
+        if not isinstance(tags, list) or not all(isinstance(value, str) for value in tags):
+            raise ValueError("Creator tags must be a list of strings.")
+        dependencies, warnings = store_dependencies(workflow, cooker, job, manifest, provider, aliases, platform, records, dependency_roots=dependency_roots)
+    if check_only:
+        return dict(Platform=platform, ReleaseSummary=summary, DependencyWarnings=warnings if provider != "Manual" else [],
+                    Receipt=files["ams_cooked.json"], Provider=provider, ContentId=manifest["contentId"])
     bundle = records / (manifest["package"]["pluginName"] + "-" + uuid.uuid4().hex)
     bundle.mkdir(parents=True)
     marker = bundle / ".ams-publish-incomplete"
@@ -666,8 +677,6 @@ def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, 
         shutil.copy2(contained(source, relative), destination)
         if digest(destination) != expected:
             raise ValueError("Package changed while preparing publication: " + relative)
-    delivery = bind_manifest(manifest, provider, existing) if existing and aliases else manifest
-    release_sources = add_release_sources(delivery, verified, records, settings, provider, existing)
     if verified or (existing and aliases):
         write(target/'ams_manifest.json', delivery)
         files['ams_manifest.json']=digest(target/'ams_manifest.json')
@@ -681,11 +690,7 @@ def prepare(job_path, provider, existing_item_id="", confirm_existing=False, *, 
                     SourceJob=str(job_path), GameplayAcceptance="not-certified-by-preparation",
                     ReleaseSummary=summary, OfflineArchive=archived, **steam, **release_sources)
     if provider != "Manual":
-        tags = card.get("tags", [])
-        if not isinstance(tags, list) or not all(isinstance(value, str) for value in tags):
-            raise ValueError("Creator tags must be a list of strings.")
         metadata["CreatorTags"] = sorted({value.strip() for value in tags if value.strip()})
-        dependencies, warnings = store_dependencies(workflow, cooker, job, manifest, provider, aliases, platform, records, dependency_roots=dependency_roots)
         metadata.update(StoreDependencies=dependencies, DependencyWarnings=warnings)
         if provider == "SteamWorkshop":
             metadata["CatalogTags"] = settings[provider].get("CatalogTags", [])

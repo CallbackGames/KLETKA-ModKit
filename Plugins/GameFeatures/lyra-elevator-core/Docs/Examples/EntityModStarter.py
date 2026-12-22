@@ -116,7 +116,7 @@ def author_familiar(blueprint):
     g.compile()
 
 
-def author_boss(blueprint, quest_id, victory_event):
+def author_boss(blueprint, quest_id, victory_event, *, with_loot=True):
     """Two health-driven phases; death closes the encounter once on authority."""
     g = ExampleGraph(blueprint)
     encounter = g.member("Encounter")
@@ -162,11 +162,13 @@ def author_boss(blueprint, quest_id, victory_event):
     g.link(death_gate, "then", finish, "execute")
     g.link(encounter, "Encounter", finish, "self")
     g.value(finish, "Result", "Completed")
-    drop = connect_loot_drop(g, g.branch(finish, finish))
+    completed = g.branch(finish, finish)
+    if with_loot:
+        completed = connect_loot_drop(g, completed)
     game_state = g.call("/Script/Engine.GameplayStatics:GetGameState")
     manager = g.call("/Script/AtlasQuestSystemRuntime.AtlasQuestBlueprintLibrary:FindQuestManagerOnActor")
     g.link(game_state, "ReturnValue", manager, "QuestOwner")
-    ready = g.valid(drop, manager)
+    ready = g.valid(completed, manager)
     progress = g.action("MakeAtlasProgressEvent")
     g.value(progress, "EventTag", victory_event.export_text())
     g.value(progress, "TargetAssetId", quest_id.export_text())
@@ -175,7 +177,11 @@ def author_boss(blueprint, quest_id, victory_event):
     g.link(ready, "then", submit, "execute")
     g.link(manager, "ReturnValue", submit, "self")
     g.link(progress, "AtlasProgressEvent", submit, "ProgressEvent")
-    g.graph.add_comment_node("DA_ExampleBossEncounter owns the health threshold and destination phase. This graph supplies health samples and applies the boss's movement behavior, including after restore. Actual server NPC death closes the encounter once, then requests the loot owner's cached remainder. Restore/replication never requests a drop. Persist encounter, loot ledger and pickup state together.", unreal.Vector2D(-40, -110), unreal.Vector2D(1800, 100))
+    description = ("DA_ExampleBossEncounter sets the phase threshold. Update movement from the encounter state after restore. "
+                   "Server NPC death closes the encounter once and advances the victory objective.")
+    if with_loot:
+        description += " Drop only the cached remainder on a live finish. Persist the loot ledger and pickup state together."
+    g.graph.add_comment_node(description, unreal.Vector2D(-40, -110), unreal.Vector2D(1800, 100))
     g.compile()
 
 
@@ -284,7 +290,11 @@ def entity_folder(kind, name):
     return folder.rsplit("/", 1)[0] + "/" + name if name else folder
 
 
-def entity_plan(plugin_name, name, kind):
+def loot_folder(folder, options):
+    return folder if options is None else folder + "/Behavior/Loot"
+
+
+def entity_plan(plugin_name, name, kind, *, options=None):
     folder = entity_folder(kind, name) + "/"
     paths = []
     if kind == "Enemy":
@@ -299,15 +309,22 @@ def entity_plan(plugin_name, name, kind):
         paths.extend(folder + "Behavior/" + asset for asset in
                      ("GA_ExampleGuardAttack", "B_" + guard, "NPC_" + guard, "ST_" + guard))
     paths.append(folder + "B_Example" + kind)
+    inventory = []
     if kind in ("Enemy", "Boss"):
-        paths.extend(folder + asset for asset in ("DA_ExampleDrop", "DA_EntityInventoryContent"))
+        if options is None or "BonusLoot" in options:
+            target = loot_folder(folder.rstrip("/"), options)
+            paths.extend(target + "/" + asset for asset in ("DA_ExampleDrop", "DA_EntityInventoryContent"))
+            inventory.append(len(paths) - 1)
         if kind == "Enemy":
             paths.append(folder + "DA_ExampleEnemy")
-            return dict(assets=paths, inventory=[len(paths) - 2],
+            return dict(assets=paths, inventory=inventory,
                         source_files=[f"SourceArt/{name}/SKM_TrainingCreature.glb"])
         paths.append(folder + "DA_ExampleBossEncounter")
-    paths.extend(floor_template().plan_addition(plugin_name, name)["assets"])
-    return dict(assets=paths, inventory=[6] if kind == "Boss" else [])
+    floor = floor_template()
+    if kind == "Boss" or floor.wants_test_floor(options):
+        # A boss always needs its victory quest. Ordinary test floors need no quest.
+        paths.extend(floor.plan_addition(plugin_name, name, options=None if kind == "Boss" else options)["assets"])
+    return dict(assets=paths, inventory=inventory)
 
 
 def entity_actions(feature, assets, content_id, kind, preset=None):
@@ -317,12 +334,14 @@ def entity_actions(feature, assets, content_id, kind, preset=None):
         entry.set_editor_property("definition", assets[-1])
         action.set_editor_property("entries", [entry])
         return [action]
+    if len(assets) == 1:
+        return []  # Standalone actor, ready to place on the modder's own floor.
     floor = floor_template()
     placement = floor.placement((preset or "all_boss_tiers") if kind == "Boss" else "endless")
-    return [floor.floor_action(feature, assets[-6:], placement, content_id + ".floor")]
+    return [floor.floor_action(feature, assets, placement, content_id + ".floor")]
 
 
-def draft_entity(plugin_name, content_id, kind, preset=None, name=""):
+def draft_entity(plugin_name, content_id, kind, preset=None, name="", *, options=None):
     if kind not in ("Enemy", "Familiar", "Boss", "WorldActor"):
         raise RuntimeError("Unknown entity starter: " + kind)
     if preset is None:
@@ -383,10 +402,12 @@ def draft_entity(plugin_name, content_id, kind, preset=None, name=""):
         marker.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
     definition = None
     inventory_content = None
-    if kind in ("Enemy", "Boss"):
+    with_loot = kind in ("Enemy", "Boss") and (options is None or "BonusLoot" in options)
+    if with_loot:
         item_factory = unreal.DataAssetFactory()
         item_factory.set_editor_property("data_asset_class", unreal.AtlasInventoryItemDefinition)
-        item = tools.create_asset("DA_ExampleDrop", folder, unreal.AtlasInventoryItemDefinition, item_factory)
+        target = loot_folder(folder, options)
+        item = tools.create_asset("DA_ExampleDrop", target, unreal.AtlasInventoryItemDefinition, item_factory)
         if not item:
             raise RuntimeError("Could not create the mod-owned drop item.")
         item.set_editor_property("display_name", "Example boss trophy" if kind == "Boss" else "Example enemy drop")
@@ -395,7 +416,7 @@ def draft_entity(plugin_name, content_id, kind, preset=None, name=""):
         world_fragment.set_editor_property("pickup_display_name", item.get_editor_property("display_name"))
         item.set_editor_property("fragments", [world_fragment])
         item_factory.set_editor_property("data_asset_class", unreal.AtlasInventoryContentSet)
-        inventory_content = tools.create_asset("DA_EntityInventoryContent", folder, unreal.AtlasInventoryContentSet, item_factory)
+        inventory_content = tools.create_asset("DA_EntityInventoryContent", target, unreal.AtlasInventoryContentSet, item_factory)
         inventory_content.set_editor_property("content_id", content_id + ".drops")
         inventory_content.set_editor_property("items", [item])
         assets.extend([item, inventory_content])
@@ -407,6 +428,7 @@ def draft_entity(plugin_name, content_id, kind, preset=None, name=""):
         table.set_editor_property("children", [rule])
         loot.set_editor_property("inline_root_rule", table)
         loot.set_editor_property("spawn_definition_class", unreal.AtlasInventoryWorldCollectable)
+    if kind in ("Enemy", "Boss"):
         _, save = component(actor, unreal.AtlasSavableComponent, "SaveState")
         save.set_editor_property("persistence_group", "KLETKA.Run.World")
         # Existing combat owner restores living health without damage/death events;
@@ -455,7 +477,7 @@ def draft_entity(plugin_name, content_id, kind, preset=None, name=""):
         raise RuntimeError("Entity Blueprint does not compile.")
     if kind == "Familiar":
         author_familiar(actor)
-    elif kind == "Enemy":
+    elif kind == "Enemy" and with_loot:
         author_enemy_drop(actor)
     defaults = unreal.get_default_object(actor.generated_class())
     defaults.set_editor_property("replicates", True)
@@ -483,13 +505,17 @@ def draft_entity(plugin_name, content_id, kind, preset=None, name=""):
         return unreal.LeFloorModAuthoringLibrary.create_example_floor_map(path, anchor.generated_class())
 
     floor_preset = preset if kind == "Boss" else "endless"
-    if name and kind == "Enemy":
-        return assets
+    if kind == "Enemy" or (kind != "Boss" and not floor_recipe.wants_test_floor(options)):
+        if name:
+            return assets
+        return assets, {"assets": []}, inventory_content, definition
+    floor_options = None if kind == "Boss" else options
     if name:
-        drafts = floor_recipe.draft_addition(plugin_name, name, content_id, create_map, floor_preset)
-        quest = drafts[1]
+        drafts = floor_recipe.draft_addition(plugin_name, name, content_id, create_map, floor_preset, options=floor_options)
+        if kind == "Boss":
+            quest = drafts[1]
     else:
-        result = {"assets": []} if kind == "Enemy" else floor_recipe.populate_template(plugin_name, content_id, floor_preset, _create_map=create_map)
+        result = floor_recipe.populate_template(plugin_name, content_id, floor_preset, _create_map=create_map, options=floor_options)
         if kind == "Boss":
             quest_name = floor_recipe.quest_asset_name(plugin_name)
             quest = unreal.load_asset("/" + plugin_name + "/World/Floors/Regular/ExampleFloor/" + quest_name)
@@ -512,7 +538,7 @@ def draft_entity(plugin_name, content_id, kind, preset=None, name=""):
         quest_id = unreal.PrimaryAssetId()
         if not quest_id.import_text("AtlasQuestDefinition:" + quest.get_name()):
             raise RuntimeError("Invalid boss arena quest identity.")
-        author_boss(actor, quest_id, victory_event)
+        author_boss(actor, quest_id, victory_event, with_loot=with_loot)
         if not name:
             assets.append(quest)
     if name:
@@ -520,8 +546,8 @@ def draft_entity(plugin_name, content_id, kind, preset=None, name=""):
     return assets, result, inventory_content, definition
 
 
-def populate_entity(plugin_name, content_id, kind, preset=None):
-    assets, result, inventory_content, definition = draft_entity(plugin_name, content_id, kind, preset)
+def populate_entity(plugin_name, content_id, kind, preset=None, *, options=None):
+    assets, result, inventory_content, definition = draft_entity(plugin_name, content_id, kind, preset, options=options)
     feature = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
     if not feature and kind == "Enemy":
         factory = unreal.DataAssetFactory()

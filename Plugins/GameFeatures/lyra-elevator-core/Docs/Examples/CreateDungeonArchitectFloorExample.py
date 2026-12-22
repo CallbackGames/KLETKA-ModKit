@@ -18,23 +18,23 @@ def create_map(package_name, unused_layout_class):
     return unreal.LeDungeonArchitectAuthoringLibrary.create_example_map(package_name)
 
 
-def plan_addition(plugin_name, name):
-    plan = floor_recipe().plan_addition(plugin_name, name)
+def plan_addition(plugin_name, name, *, options=None):
+    plan = floor_recipe().plan_addition(plugin_name, name, options=options)
     folder = f"World/Floors/Regular/{name}/Rooms/"
     plan["assets"].extend(folder + asset for asset in ("DB_StarterRooms", "Flow_StarterRoom", "L_SquareRoom", "L_LongRoom"))
     return plan
 
 
-def draft_addition(plugin_name, name, content_id, preset="endless"):
-    assets = floor_recipe().draft_addition(plugin_name, name, content_id, create_map, preset)
+def draft_addition(plugin_name, name, content_id, preset="endless", *, options=None):
+    assets = floor_recipe().draft_addition(plugin_name, name, content_id, create_map, preset, options=options)
     folder = f"/{plugin_name}/World/Floors/Regular/{name}/Rooms"
-    database, flow = create_rooms(assets[2], folder)
+    database, flow = create_rooms(assets[-4], folder)
     return [*assets, database, flow, unreal.load_asset(folder + "/L_SquareRoom"), unreal.load_asset(folder + "/L_LongRoom")]
 
 
 def addition_actions(feature, assets, content_id, preset="endless"):
     recipe = floor_recipe()
-    return [recipe.floor_action(feature, assets[:6], recipe.placement(preset), content_id + ".floor")]
+    return [recipe.floor_action(feature, assets[:-4], recipe.placement(preset), content_id + ".floor")]
 
 
 def create_rooms(floor, folder):
@@ -57,9 +57,9 @@ def create_rooms(floor, folder):
     return database, flow
 
 
-def populate_template(plugin_name, content_id, preset="endless"):
+def populate_template(plugin_name, content_id, preset="endless", *, options=None):
     module = floor_recipe()
-    result = module.populate_template(plugin_name, content_id, preset, _create_map=create_map)
+    result = module.populate_template(plugin_name, content_id, preset, _create_map=create_map, options=options)
     floor = unreal.load_asset('/' + plugin_name + '/World/Floors/Regular/ExampleFloor/DA_Floor')
     folder = '/' + plugin_name + '/World/Floors/Regular/ExampleFloor/Rooms'
     create_rooms(floor, folder)

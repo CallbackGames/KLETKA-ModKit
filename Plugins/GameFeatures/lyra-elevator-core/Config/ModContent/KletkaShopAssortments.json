@@ -8,7 +8,7 @@
 			"description": "Existing shop assortment; Add Shop Content edits stable offer IDs.",
 			"role": "Shop",
 			"ownerMount": "ElevatorCore",
-			"selectionCount": 3,
+			"selectionCount": 5,
 			"requiredOfferId": "",
 			"offers": [
 				{

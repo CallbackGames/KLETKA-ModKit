@@ -1027,6 +1027,16 @@
       "Description": "Selected gameplay asset checks in the authoring playground."
     },
     {
+      "Source": "Scripts/ModKit/ModDoctor.py",
+      "Destination": "Tools/ModDoctor.py",
+      "Description": "Read-only diagnostics for saved files, dependencies, cook, installation and observed activation."
+    },
+    {
+      "Source": "Scripts/ModKit/PrepublishChecks.py",
+      "Destination": "Tools/PrepublishChecks.py",
+      "Description": "Offline release and compatibility checks for the selected mod and store."
+    },
+    {
       "Source": "Scripts/ModKit/PlaytestTools.py",
       "Destination": "Tools/PlaytestTools.py",
       "Description": "Isolated local multiplayer, save migration, profiles, diagnostics and desktop cook queue."
@@ -3314,6 +3324,36 @@
       "Source": "Build/ModKit/CookingBase/shipping-20261221-cl7675-bef0c160-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
       "Destination": "Releases/shipping-20261221-cl7675-bef0c160-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
       "Description": "Verified Linux Shipping cooking base for KLETKA CL 7675."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261222-cl7785-0c93cf76-win64/cooking-base.json",
+      "Destination": "Releases/shipping-20261222-cl7785-0c93cf76-win64/cooking-base.json",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 7785."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261222-cl7785-0c93cf76-win64/Windows/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261222-cl7785-0c93cf76-win64/Windows/AssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 7785."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261222-cl7785-0c93cf76-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261222-cl7785-0c93cf76-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 7785."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261222-cl7785-1bf2ab0b-linux/cooking-base.json",
+      "Destination": "Releases/shipping-20261222-cl7785-1bf2ab0b-linux/cooking-base.json",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 7785."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261222-cl7785-1bf2ab0b-linux/Linux/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261222-cl7785-1bf2ab0b-linux/Linux/AssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 7785."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261222-cl7785-1bf2ab0b-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261222-cl7785-1bf2ab0b-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 7785."
     }
   ]
 }

@@ -554,9 +554,9 @@
         "AtlasInventorySystemUI"
       ],
       "Workflow": [
-        "In Mod Wizard, choose Items & crafting → Item and recipe. The Inventory owner supplies this template. It registers both item definitions and a recipe; add game visuals and authorized crafting interaction before testing.",
-        "Create an Item Definition, Crafting Recipe and Inventory Content Set in the mod folder. The linked example also creates station and ingredient-pickup Blueprints.",
-        "Register the content set with Add Inventory Content on GameFeatureData. Place the example actors in a test map; add game visuals and interaction routing.",
+        "For one item, choose Items & crafting → ElevatorCore → New item. Equippable and Editable material start enabled. Select Throwable for a projectile, or choose a pickup, shop offer or recipe.",
+        "For a custom ingredient, choose Item and recipe. Edit DA_ExampleRecipe in Crafting. Enable Custom workbench, Ingredient pickup and Ingredient glow for the full interactive example.",
+        "Add Inventory Content registers the set on GameFeatureData. If you generated a station and pickup, place both actors in a test map.",
         "On authority, route an authorized interaction to the station Submit Craft with the player source/output containers. Preview is not a reservation.",
         "Check one ingredient is consumed and one product is delivered. Repeat with missing ingredients, full output, cancellation and feature removal."
       ],

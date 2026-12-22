@@ -91,13 +91,13 @@ def differences(expected, actual):
     return changes
 
 
-def resolve(tools, project, job, request, *, exporting=False):
+def resolve(tools, project, job, request, *, exporting=False, admission=True):
     """Treat an imported set as pins. File locations always come from local options."""
     folder = request.get("test_dependency_folder")
     roots = [project / folder] if folder else []
     root = Path(job["Package"])
     plan = read_profile(tools, project / request["test_profile"]) if request.get("test_profile") and not exporting else None
-    packages = tools["test_packages"](project, root, dependency_roots=roots, job=job)
+    packages = tools["test_packages"](project, root, dependency_roots=roots, job=job, admission=admission)
     if plan or (exporting and roots):
         index = tools["binary_dependency_index"](roots)
         local = project / "Saved"
@@ -112,8 +112,8 @@ def resolve(tools, project, job, request, *, exporting=False):
         for identity in sorted(requested.keys() - known):
             if identity not in index:
                 continue
-            path, _ = tools["binary_dependency"](index[identity], requested[identity], identity, target, job)
-            for entry in tools["test_packages"](project, path, dependency_roots=roots, job=job):
+            path, _ = tools["binary_dependency"](index[identity], requested[identity], identity, target, job if admission else None)
+            for entry in tools["test_packages"](project, path, dependency_roots=roots, job=job, admission=admission):
                 record = package_info(tools, entry)
                 i = key(record)
                 if i in known:
@@ -158,7 +158,7 @@ def verify_download(tools, job, folder):
     return "Downloaded package verified against this cook.\n" + describe(actual)
 
 
-def upgrade_saves(tools, project, previous, current, user):
+def upgrade_saves(tools, project, previous, current, user, *, inspect_only=False):
     if not previous:
         raise ValueError("Select launch.json from the earlier isolated test.")
     source = (project / previous).resolve(strict=True)
@@ -178,12 +178,13 @@ def upgrade_saves(tools, project, previous, current, user):
     for item in saved.rglob("*.sav"):
         if not item.is_file() or item.resolve() != item.absolute():
             raise ValueError("Only ordinary files in the original isolated save folder can be copied.")
-        destination = user / "Saved/SaveGames" / item.relative_to(saved)
-        destination.parent.mkdir(parents=True, exist_ok=True)
         before = tools["digest"](item)
-        shutil.copyfile(item, destination)
-        if tools["digest"](destination) != before:
-            raise ValueError("A save changed while copying. Close the earlier test and try again.")
+        if not inspect_only:
+            destination = user / "Saved/SaveGames" / item.relative_to(saved)
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(item, destination)
+            if tools["digest"](destination) != before:
+                raise ValueError("A save changed while copying. Close the earlier test and try again.")
         paths[item.relative_to(saved).as_posix()] = before
     if not paths:
         raise ValueError("No .sav files found. First play the old version until it saves at a floor stop.")

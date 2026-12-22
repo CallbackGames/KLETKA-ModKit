@@ -116,29 +116,35 @@ def build_rules(folder, graph_writer):
     return bp
 
 
-def plan_addition(plugin_name, name):
+def plan_addition(plugin_name, name, *, options=None):
     key = f"{plugin_name}_{name}"
     folder = f"Experiences/Modes/{name}/"
-    names = ["B_ModePilot", "DA_" + key, "PACK_" + key, "L_" + key, "Launch_" + key,
-             "B_ArenaGameMode", "B_ModeLayout", "B_ModeRules"]
+    gameplay = "" if options is None else "Gameplay/"
+    names = [gameplay + "B_ModePilot", "DA_" + key, "PACK_" + key, "L_" + key, "Launch_" + key,
+             gameplay + "B_ArenaGameMode"]
+    if options is None or "Obstacles" in options:
+        names.append(gameplay + "B_ModeLayout")
+    names.append(gameplay + "B_ModeRules")
     return dict(assets=[folder + value for value in names], preload=[0],
                 scans=[(1, "AtlasGameplayExperience", "AtlasGameplayExperienceDefinition"),
                        (2, "AtlasGameplayExperiencePack"),
                        (4, "AtlasGameplayExperienceLaunch", "AtlasGameplayExperienceLaunchDefinition")])
 
 
-def draft_addition(plugin_name, name, content_id):
-    return build_mode(plugin_name, content_id, name)
+def draft_addition(plugin_name, name, content_id, *, options=None):
+    return build_mode(plugin_name, content_id, name, options=options)
 
 
-def populate_template(plugin_name, content_id):
-    return build_mode(plugin_name, content_id, "")
+def populate_template(plugin_name, content_id, *, options=None):
+    return build_mode(plugin_name, content_id, "", options=options)
 
 
-def build_mode(plugin_name, content_id, addition):
+def build_mode(plugin_name, content_id, addition, *, options=None):
     name = addition or "Arena"
     project = Path(u.Paths.convert_relative_path_to_full(u.Paths.project_dir()))
     folder = f"/{plugin_name}/Experiences/Modes/{name}"
+    if options is not None:
+        folder += "/Gameplay"
     pilot = new_blueprint(folder, "B_ModePilot", u.DefaultPawn)
     if not u.BlueprintEditorLibrary.compile_blueprint(pilot) or (not addition and not u.EditorAssetLibrary.save_loaded_asset(pilot, False)):
         raise RuntimeError("Could not save the mode's flying pawn")
@@ -174,8 +180,11 @@ def build_mode(plugin_name, content_id, addition):
     settings.set_editor_property("default_game_mode", game_mode.generated_class())
     settings.set_editor_property("default_experience_id", launch.get_editor_property("gameplay_experience_id"))
     graph_writer = runpy.run_path(str(Path(__file__).with_name("EntityModStarter.py")))["ExampleGraph"]
-    for bp, location in ((build_layout(folder, graph_writer), u.Vector(0, 0, 0)),
-                         (build_rules(folder, graph_writer), u.Vector(1320, 0, 75))):
+    actors = []
+    if options is None or "Obstacles" in options:
+        actors.append((build_layout(folder, graph_writer), u.Vector(0, 0, 0)))
+    actors.append((build_rules(folder, graph_writer), u.Vector(1320, 0, 75)))
+    for bp, location in actors:
         if not addition and not u.EditorAssetLibrary.save_loaded_asset(bp, False):
             raise RuntimeError("Could not save " + bp.get_path_name())
         if not u.AtlasContentAuthoringOptions.place_mode_actor(world, bp.generated_class(), location):

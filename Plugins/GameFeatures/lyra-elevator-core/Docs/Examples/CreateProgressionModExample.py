@@ -10,17 +10,17 @@ def owner():
     return module
 
 
-def plan_addition(plugin_name, name):
-    return owner().capability_plan(plugin_name, name, "progression")
+def plan_addition(plugin_name, name, *, options=None):
+    return owner().capability_plan(plugin_name, name, "progression", options=options)
 
 
-def draft_addition(plugin_name, name, content_id):
-    return owner().draft_capability(plugin_name, name, content_id, "progression")
+def draft_addition(plugin_name, name, content_id, *, options=None):
+    return owner().draft_capability(plugin_name, name, content_id, "progression", options=options)
 
 
 def addition_actions(feature, assets, content_id):
     return owner().capability_actions(feature, assets, content_id, "progression")
 
 
-def populate_template(plugin_name, content_id):
-    return owner().populate_progression(plugin_name, content_id)
+def populate_template(plugin_name, content_id, *, options=None):
+    return owner().populate_progression(plugin_name, content_id, options=options)

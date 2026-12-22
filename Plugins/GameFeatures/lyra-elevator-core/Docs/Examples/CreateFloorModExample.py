@@ -3,7 +3,7 @@
 
 Creates an isolated map without switching or saving the current editor world.
 The Wizard and command-line example share the same populate_template recipe.
-Destinations must be new. The starter quest completes immediately; extend its
+Destinations must be new. The optional quest completes immediately; extend its
 Quest Flow in the owner editor before designing a real objective.
 
 Open the saved floor definition and choose Test saved map to check navigation
@@ -110,17 +110,40 @@ def existing_floor_pool():
     raise RuntimeError("The published floor profile catalog contains no base-game tier-one pool.")
 
 
-def plan_addition(plugin_name, name):
+def wants_test_floor(options):
+    # Older recipes and automation provided no options and always included a quest.
+    return options is None or "TestFloor" in options
+
+
+def test_floor_drafts(plugin_name, name, content_id, options):
+    if not wants_test_floor(options):
+        return []
+    return draft_addition(plugin_name, name, content_id, preset="endless", options=options)
+
+
+def populate_test_floor(plugin_name, content_id, options):
+    if not wants_test_floor(options):
+        return {"plugin": plugin_name, "id": content_id, "assets": []}, None
+    result = populate_template(plugin_name, content_id, options=options)
+    floor = unreal.load_asset("/" + plugin_name + "/World/Floors/Regular/ExampleFloor/DA_Floor")
+    if floor is None:
+        raise RuntimeError("Could not reload the new test floor.")
+    return result, floor
+
+
+def plan_addition(plugin_name, name, *, options=None):
     key = f"{plugin_name}_{name}" if name else plugin_name
     folder = "World/Floors/Regular/" + (name or "ExampleFloor") + "/"
-    names = ("B_FloorLayout", quest_asset_name(key), "DA_Floor", "DA_Bundle", "DA_Biome",
-             "L_" + (name or "ExampleFloor"))
+    names = ["B_FloorLayout"]
+    if options is None or "Quest" in options:
+        names.append(quest_asset_name(key))
+    names.extend(("DA_Floor", "DA_Bundle", "DA_Biome", "L_" + (name or "ExampleFloor")))
     return dict(assets=[folder + asset for asset in names])
 
 
-def draft_addition(plugin_name, name, content_id, _create_map=None, preset="all_regular"):
+def draft_addition(plugin_name, name, content_id, _create_map=None, preset="all_regular", *, options=None):
     slots = placement_slots(preset)
-    paths = plan_addition(plugin_name, name)["assets"]
+    paths = plan_addition(plugin_name, name, options=options)["assets"]
     folder = "/" + plugin_name + "/" + paths[0].rsplit("/", 1)[0]
     names = [path.rsplit("/", 1)[1] for path in paths]
     if any(unreal.EditorAssetLibrary.does_asset_exist(folder + "/" + name) or
@@ -157,23 +180,28 @@ def draft_addition(plugin_name, name, content_id, _create_map=None, preset="all_
     if not unreal.BlueprintEditorLibrary.compile_blueprint(anchor_bp):
         raise RuntimeError("Public layout Blueprint does not compile.")
 
-    quest = create(names[1], unreal.AtlasQuestBlueprint, unreal.AtlasQuestDefinitionFactory())
-    quest_defaults = unreal.get_default_object(quest.generated_class())
-    quest_defaults.set_editor_property("display_name", "Visit the example floor")
-    quest_defaults.set_editor_property("description", "Starter flow: completes on activation. Add objectives in Quest Flow.")
-    quest_defaults.set_editor_property("requires_explicit_acceptance", False)
-    if not unreal.BlueprintEditorLibrary.compile_blueprint(quest):
-        raise RuntimeError("Owner-created quest does not compile.")
+    quest = None
+    if options is None or "Quest" in options:
+        quest = create(names[1], unreal.AtlasQuestBlueprint, unreal.AtlasQuestDefinitionFactory())
+        quest_defaults = unreal.get_default_object(quest.generated_class())
+        quest_defaults.set_editor_property("display_name", "Visit the example floor")
+        quest_defaults.set_editor_property("description", "Starter flow: completes on activation. Add objectives in Quest Flow.")
+        quest_defaults.set_editor_property("requires_explicit_acceptance", False)
+        if not unreal.BlueprintEditorLibrary.compile_blueprint(quest):
+            raise RuntimeError("Owner-created quest does not compile.")
     floor = create("DA_Floor", unreal.LeFloorDataAsset)
     if slots and all(slot.startswith("Floor.Flow.Slot.Campaign.Boss.") for slot in slots):
         floor.set_editor_property("floor_type", unreal.LeFloorType.BOSS)
-    quests = unreal.new_object(unreal.LeFloorQuestFragment, outer=floor)
-    candidate = unreal.LeQuestFloorCandidate()
-    candidate.set_editor_property("quest_class", quest.generated_class())
-    quests.set_editor_property("quest_candidates", [candidate])
     title = unreal.new_object(unreal.LeFloorPresentationFragment, outer=floor)
     title.set_editor_property("display_name", "ModKit example floor")
-    floor.set_editor_property("fragments", [title, quests])
+    fragments = [title]
+    if quest is not None:
+        quests = unreal.new_object(unreal.LeFloorQuestFragment, outer=floor)
+        candidate = unreal.LeQuestFloorCandidate()
+        candidate.set_editor_property("quest_class", quest.generated_class())
+        quests.set_editor_property("quest_candidates", [candidate])
+        fragments.append(quests)
+    floor.set_editor_property("fragments", fragments)
     entry = unreal.LeBiomeFloorData()
     entry.set_editor_property("floor_data_asset", floor)
     bundle = create("DA_Bundle", unreal.LeFloorBundleDataAsset)
@@ -207,13 +235,18 @@ def placement(preset):
     return slots, profile_id, pool_id
 
 
-def floor_action(feature, assets, targets, entry_id):
-    _, _, floor, bundle, biome, _ = assets
-    slots, profile_id, pool_id = targets
+def new_floor_action(feature):
     action_class = unreal.load_class(None, "/Script/ElevatorCoreContent.LeGameFeatureAction_AddFloorContent")
     if feature is None or action_class is None:
         raise RuntimeError("Floor owner action or generated Game Feature Data is unavailable.")
-    action = unreal.new_object(action_class, outer=feature)
+    return unreal.new_object(action_class, outer=feature)
+
+
+def floor_action(feature, assets, targets, entry_id):
+    # The optional quest precedes these definitions in both new and legacy drafts.
+    floor, bundle, biome, _ = assets[-4:]
+    slots, profile_id, pool_id = targets
+    action = new_floor_action(feature)
     placements = []
     for slot_name in slots:
         tag = unreal.GameplayTag()
@@ -252,7 +285,7 @@ def addition_actions(feature, assets, content_id, preset="all_regular"):
     return [floor_action(feature, assets, placement(preset), content_id + ".floor")]
 
 
-def populate_template(plugin_name, content_id, preset="endless", _create_map=None):
+def populate_template(plugin_name, content_id, preset="endless", _create_map=None, *, options=None):
     """Populate a new mounted Game Feature; preserve every existing editor world."""
     if callable(preset) and _create_map is None:
         _create_map, preset = preset, "endless"
@@ -261,7 +294,7 @@ def populate_template(plugin_name, content_id, preset="endless", _create_map=Non
     feature = unreal.load_asset("/" + plugin_name + "/" + plugin_name)
     if feature is None or list(feature.get_editor_property("actions")):
         raise RuntimeError("Floor starter requires a new empty Game Feature Data.")
-    drafts = draft_addition(plugin_name, "", content_id, _create_map, preset)
+    drafts = draft_addition(plugin_name, "", content_id, _create_map, preset, options=options)
     action = floor_action(feature, drafts, targets, "ExampleEndlessFloor")
     feature.set_editor_property("actions", [action])
     assets = [*drafts[:-1], feature]
@@ -330,7 +363,7 @@ def inspect_open_floor():
     return report
 
 
-def verify_example(plugin_name, expected_quest_asset_name=None, expected_preset=None):
+def verify_example(plugin_name, expected_quest_asset_name=None, expected_preset=None, *, expect_quest=True):
     """Read back authored values and the public map; never saves or activates gameplay."""
     folder = "/" + plugin_name + "/World/Floors/Regular/ExampleFloor"
     if not unreal.EditorAssetLibrary.does_asset_exist(folder + "/DA_Floor"):
@@ -340,8 +373,9 @@ def verify_example(plugin_name, expected_quest_asset_name=None, expected_preset=
     bundle = unreal.load_asset(folder + "/DA_Bundle")
     biome = unreal.load_asset(folder + "/DA_Biome")
     # Published examples retain their original quest identity; new recipes namespace it.
-    quest = unreal.load_asset(folder + "/" + (expected_quest_asset_name or quest_asset_name(plugin_name)))
-    if any(asset is None for asset in (feature, floor, bundle, biome, quest)):
+    quest_path = folder + "/" + (expected_quest_asset_name or quest_asset_name(plugin_name))
+    quest = unreal.load_asset(quest_path) if expect_quest else None
+    if any(asset is None for asset in (feature, floor, bundle, biome)) or (expect_quest and quest is None):
         raise RuntimeError("Floor example is incomplete.")
     actions = list(feature.get_editor_property("actions"))
     if len(actions) != 1 or actions[0].get_class().get_path_name() != "/Script/ElevatorCoreContent.LeGameFeatureAction_AddFloorContent":
@@ -382,10 +416,13 @@ def verify_example(plugin_name, expected_quest_asset_name=None, expected_preset=
     fragments = list(floor.get_editor_property("fragments"))
     quests = [value for value in fragments if isinstance(value, unreal.LeFloorQuestFragment)]
     candidates = list(quests[0].get_editor_property("quest_candidates")) if len(quests) == 1 else []
-    if len(candidates) != 1 or candidates[0].get_editor_property("quest_class") != quest.generated_class():
-        raise RuntimeError("Floor quest composition was not persisted.")
-    if not unreal.BlueprintEditorLibrary.compile_blueprint(quest):
-        raise RuntimeError("Reloaded quest does not compile.")
+    if expect_quest:
+        if len(candidates) != 1 or candidates[0].get_editor_property("quest_class") != quest.generated_class():
+            raise RuntimeError("Floor quest composition was not persisted.")
+        if not unreal.BlueprintEditorLibrary.compile_blueprint(quest):
+            raise RuntimeError("Reloaded quest does not compile.")
+    elif quests or unreal.EditorAssetLibrary.does_asset_exist(quest_path):
+        raise RuntimeError("Unexpected quest in a floor-only starter.")
     map_path = folder + "/L_ExampleFloor"
     level = floor.get_editor_property("level")
     if level is None or level.get_path_name() != map_path + ".L_ExampleFloor":
@@ -415,7 +452,7 @@ def verify_example(plugin_name, expected_quest_asset_name=None, expected_preset=
     if min(extent.x, extent.y, extent.z) <= 0:
         raise RuntimeError("Reloaded navigation volume has no brush geometry.")
     return {"Plugin": plugin_name, "Map": map_path, "LayoutComponents": len(layouts),
-            "QuestClass": quest.generated_class().get_path_name(), "FloorSlotEntries": len(slots),
+            "QuestClass": quest.generated_class().get_path_name() if quest else "", "FloorSlotEntries": len(slots),
             "NavigationExtent": [extent.x, extent.y, extent.z], "FloorDiagnostics": inspect_open_floor(), "AssetsSaved": 0}
 
 

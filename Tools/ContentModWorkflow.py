@@ -588,7 +588,7 @@ class DependencyResolver:
         return directory / "ams_manifest.json", data, "selected package" if identity in self.explicit else "installed package"
 
 
-def test_packages(project, root, *, dependency_roots=(), job=None):
+def test_packages(project, root, *, dependency_roots=(), job=None, admission=True):
     """Resolve and verify all local providers before starting the native installation."""
     project, root = Path(project), Path(root)
     manifest = read(root / "ams_manifest.json")
@@ -614,7 +614,7 @@ def test_packages(project, root, *, dependency_roots=(), job=None):
                 if version and version != actual:
                     raise ValueError(f"{route} requires version {version}; another dependency selected {actual}.")
                 continue
-            path, provider, kind = resolver.find(identity, version, route, admission=True)
+            path, provider, kind = resolver.find(identity, version, route, admission=admission)
             if kind not in ("source", "bundled"):
                 visit(path.parent, provider, (*chain, key), path)
                 selected_binaries[identity] = provider["release"]["version"]

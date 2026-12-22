@@ -42,6 +42,9 @@ Material	/ElevatorCore/Characters/Cosmetics/Prisoner/Visuals/Materials/MI_Hero_P
 Material	/ElevatorCore/Characters/Cosmetics/Santa/Visuals/Materials/MI_Hero_Santa.MI_Hero_Santa
 Material	/ElevatorCore/Characters/Cosmetics/Tester/Visuals/Materials/MI_Hero_Tester.MI_Hero_Tester
 Material	/ElevatorCore/Characters/Cosmetics/Theorist/Visuals/Materials/MI_Hero_Theorist.MI_Hero_Theorist
+Material	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_Trench.MI_Hero_Trench
+Material	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_TrenchCoat.MI_Hero_TrenchCoat
+Material	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_TrenchLens.MI_Hero_TrenchLens
 Material	/ElevatorCore/Characters/Cosmetics/VDV/Visuals/Materials/MI_Hero_VDV.MI_Hero_VDV
 Material	/ElevatorCore/Characters/Cosmetics/Worker/Visuals/Materials/MI_Hero_Worker.MI_Hero_Worker
 Material	/ElevatorCore/Characters/Enemies/Anton/Visuals/Materials/MI_Attendant_Body_Anton.MI_Attendant_Body_Anton
@@ -67,6 +70,7 @@ Material	/ElevatorCore/Characters/Enemies/Fungus/Visuals/Materials/MI_Fungus_01.
 Material	/ElevatorCore/Characters/Enemies/Gasman/Visuals/Materials/MI_Gasman.MI_Gasman
 Material	/ElevatorCore/Characters/Enemies/Gasman/Visuals/Materials/MI_Gasman_Backpack.MI_Gasman_Backpack
 Material	/ElevatorCore/Characters/Enemies/Glooper/Visuals/Materials/MI_Glooper.MI_Glooper
+Material	/ElevatorCore/Characters/Enemies/Gomunculus/Visuals/Materials/MI_Gomunculus.MI_Gomunculus
 Material	/ElevatorCore/Characters/Enemies/Gretchin/Visuals/Materials/MI_Gretchin.MI_Gretchin
 Material	/ElevatorCore/Characters/Enemies/Inmate/Visuals/Materials/MI_Inmate.MI_Inmate
 Material	/ElevatorCore/Characters/Enemies/LivingCones/Visuals/Materials/MI_LivingCone_Body.MI_LivingCone_Body
@@ -1632,6 +1636,9 @@ Mesh	/ElevatorCore/Characters/Cosmetics/Tester/Visuals/Skeletal/SKMP_Hero_Tester
 Mesh	/ElevatorCore/Characters/Cosmetics/Tester/Visuals/Skeletal/SKMP_Hero_Tester_Body_FP.SKMP_Hero_Tester_Body_FP
 Mesh	/ElevatorCore/Characters/Cosmetics/Tester/Visuals/Skeletal/SKMP_Hero_Tester_Head.SKMP_Hero_Tester_Head
 Mesh	/ElevatorCore/Characters/Cosmetics/Theorist/Visuals/Skeletal/SKMP_Hero_Theorist_Head.SKMP_Hero_Theorist_Head
+Mesh	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Skeletal/SKMP_Hero_Trench_Body.SKMP_Hero_Trench_Body
+Mesh	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Skeletal/SKMP_Hero_Trench_Body_FP.SKMP_Hero_Trench_Body_FP
+Mesh	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Skeletal/SKMP_Hero_Trench_Head.SKMP_Hero_Trench_Head
 Mesh	/ElevatorCore/Characters/Cosmetics/VDV/Visuals/Skeletal/SKMP_Hero_VDV_Body.SKMP_Hero_VDV_Body
 Mesh	/ElevatorCore/Characters/Cosmetics/Worker/Visuals/Skeletal/SKMP_Hero_Worker_Body.SKMP_Hero_Worker_Body
 Mesh	/ElevatorCore/Characters/Cosmetics/Worker/Visuals/Skeletal/SKMP_Hero_Worker_Body_FP.SKMP_Hero_Worker_Body_FP
@@ -1661,6 +1668,7 @@ Mesh	/ElevatorCore/Characters/Enemies/Fungus/Visuals/Skeletal/SKM_Fungus_00.SKM_
 Mesh	/ElevatorCore/Characters/Enemies/Fungus/Visuals/Skeletal/SKM_Fungus_01.SKM_Fungus_01
 Mesh	/ElevatorCore/Characters/Enemies/Gasman/Visuals/Skeletal/SKM_Gasman.SKM_Gasman
 Mesh	/ElevatorCore/Characters/Enemies/Glooper/Visuals/Skeletal/SKM_Glooper.SKM_Glooper
+Mesh	/ElevatorCore/Characters/Enemies/Gomunculus/Visuals/Skeletal/SKM_Gomunculus.SKM_Gomunculus
 Mesh	/ElevatorCore/Characters/Enemies/Gretchin/Visuals/Skeletal/SKM_Gretchin.SKM_Gretchin
 Mesh	/ElevatorCore/Characters/Enemies/Inmate/Visuals/Skeletal/SKM_Inmate.SKM_Inmate
 Mesh	/ElevatorCore/Characters/Enemies/LivingCones/Visuals/Skeletal/SK_LivingCone.SK_LivingCone
@@ -4176,6 +4184,11 @@ Slot	/ElevatorCore/Characters/Cosmetics/Tester/Visuals/Skeletal/SKMP_Hero_Tester
 Slot	/ElevatorCore/Characters/Cosmetics/Tester/Visuals/Skeletal/SKMP_Hero_Tester_Head.SKMP_Hero_Tester_Head	MI_Hero_00_006	/ElevatorCore/Characters/Cosmetics/Tester/Visuals/Materials/MI_Hero_Tester.MI_Hero_Tester
 Slot	/ElevatorCore/Characters/Cosmetics/Theorist/Visuals/Skeletal/SKMP_Hero_Theorist_Head.SKMP_Hero_Theorist_Head	MI_Hero_01	/ElevatorCore/Characters/Player/Parts/Visuals/Materials/MI_Hero_00.MI_Hero_00
 Slot	/ElevatorCore/Characters/Cosmetics/Theorist/Visuals/Skeletal/SKMP_Hero_Theorist_Head.SKMP_Hero_Theorist_Head	Material_030	/ElevatorCore/Characters/Cosmetics/Theorist/Visuals/Materials/MI_Hero_Theorist.MI_Hero_Theorist
+Slot	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Skeletal/SKMP_Hero_Trench_Body.SKMP_Hero_Trench_Body	Mask	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_TrenchCoat.MI_Hero_TrenchCoat
+Slot	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Skeletal/SKMP_Hero_Trench_Body_FP.SKMP_Hero_Trench_Body_FP	Mask	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_TrenchCoat.MI_Hero_TrenchCoat
+Slot	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Skeletal/SKMP_Hero_Trench_Head.SKMP_Hero_Trench_Head	Helmet	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_Trench.MI_Hero_Trench
+Slot	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Skeletal/SKMP_Hero_Trench_Head.SKMP_Hero_Trench_Head	Lenses	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_TrenchLens.MI_Hero_TrenchLens
+Slot	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Skeletal/SKMP_Hero_Trench_Head.SKMP_Hero_Trench_Head	Mask	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_Trench.MI_Hero_Trench
 Slot	/ElevatorCore/Characters/Cosmetics/VDV/Visuals/Skeletal/SKMP_Hero_VDV_Body.SKMP_Hero_VDV_Body	MI_Hero_Naked	/ElevatorCore/Characters/Cosmetics/VDV/Visuals/Materials/MI_Hero_VDV.MI_Hero_VDV
 Slot	/ElevatorCore/Characters/Cosmetics/Worker/Visuals/Skeletal/SKMP_Hero_Worker_Body.SKMP_Hero_Worker_Body	MI_ElevatorHero_Body_002	/ElevatorCore/Characters/Cosmetics/Worker/Visuals/Materials/MI_Hero_Worker.MI_Hero_Worker
 Slot	/ElevatorCore/Characters/Cosmetics/Worker/Visuals/Skeletal/SKMP_Hero_Worker_Body_FP.SKMP_Hero_Worker_Body_FP	MI_ElevatorHero_Body_002	/ElevatorCore/Characters/Cosmetics/Worker/Visuals/Materials/MI_Hero_Worker.MI_Hero_Worker
@@ -4217,6 +4230,7 @@ Slot	/ElevatorCore/Characters/Enemies/Fungus/Visuals/Skeletal/SKM_Fungus_00.SKM_
 Slot	/ElevatorCore/Characters/Enemies/Fungus/Visuals/Skeletal/SKM_Fungus_01.SKM_Fungus_01	Material_002	/ElevatorCore/Characters/Enemies/Fungus/Visuals/Materials/MI_Fungus_01.MI_Fungus_01
 Slot	/ElevatorCore/Characters/Enemies/Gasman/Visuals/Skeletal/SKM_Gasman.SKM_Gasman	gasman_Mat_	/ElevatorCore/Characters/Enemies/Gasman/Visuals/Materials/MI_Gasman.MI_Gasman
 Slot	/ElevatorCore/Characters/Enemies/Glooper/Visuals/Skeletal/SKM_Glooper.SKM_Glooper	MI_Glooper	/ElevatorCore/Characters/Enemies/Glooper/Visuals/Materials/MI_Glooper.MI_Glooper
+Slot	/ElevatorCore/Characters/Enemies/Gomunculus/Visuals/Skeletal/SKM_Gomunculus.SKM_Gomunculus	Gomunculus	/ElevatorCore/Characters/Enemies/Gomunculus/Visuals/Materials/MI_Gomunculus.MI_Gomunculus
 Slot	/ElevatorCore/Characters/Enemies/Gretchin/Visuals/Skeletal/SKM_Gretchin.SKM_Gretchin	uv_checker_material_uv_grid_1024x1024	/ElevatorCore/Characters/Enemies/Gretchin/Visuals/Materials/MI_Gretchin.MI_Gretchin
 Slot	/ElevatorCore/Characters/Enemies/Inmate/Visuals/Skeletal/SKM_Inmate.SKM_Inmate	openPBR_shader1	/ElevatorCore/Characters/Enemies/Inmate/Visuals/Materials/MI_Inmate.MI_Inmate
 Slot	/ElevatorCore/Characters/Enemies/LivingCones/Visuals/Skeletal/SK_LivingCone.SK_LivingCone	lambert2	/ElevatorCore/Characters/Enemies/LivingCones/Visuals/Materials/MI_LivingCone_Body.MI_LivingCone_Body
@@ -8458,6 +8472,9 @@ TargetKind	/ElevatorCore/Characters/Cosmetics/Tester/Visuals/Skeletal/SKMP_Hero_
 TargetKind	/ElevatorCore/Characters/Cosmetics/Tester/Visuals/Skeletal/SKMP_Hero_Tester_Body_FP.SKMP_Hero_Tester_Body_FP	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Tester/Visuals/Skeletal/SKMP_Hero_Tester_Head.SKMP_Hero_Tester_Head	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Theorist/Visuals/Skeletal/SKMP_Hero_Theorist_Head.SKMP_Hero_Theorist_Head	SkeletalMesh
+TargetKind	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Skeletal/SKMP_Hero_Trench_Body.SKMP_Hero_Trench_Body	SkeletalMesh
+TargetKind	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Skeletal/SKMP_Hero_Trench_Body_FP.SKMP_Hero_Trench_Body_FP	SkeletalMesh
+TargetKind	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Skeletal/SKMP_Hero_Trench_Head.SKMP_Hero_Trench_Head	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/VDV/Visuals/Skeletal/SKMP_Hero_VDV_Body.SKMP_Hero_VDV_Body	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Worker/Visuals/Skeletal/SKMP_Hero_Worker_Body.SKMP_Hero_Worker_Body	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Worker/Visuals/Skeletal/SKMP_Hero_Worker_Body_FP.SKMP_Hero_Worker_Body_FP	SkeletalMesh
@@ -8487,6 +8504,7 @@ TargetKind	/ElevatorCore/Characters/Enemies/Fungus/Visuals/Skeletal/SKM_Fungus_0
 TargetKind	/ElevatorCore/Characters/Enemies/Fungus/Visuals/Skeletal/SKM_Fungus_01.SKM_Fungus_01	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Enemies/Gasman/Visuals/Skeletal/SKM_Gasman.SKM_Gasman	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Enemies/Glooper/Visuals/Skeletal/SKM_Glooper.SKM_Glooper	SkeletalMesh
+TargetKind	/ElevatorCore/Characters/Enemies/Gomunculus/Visuals/Skeletal/SKM_Gomunculus.SKM_Gomunculus	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Enemies/Gretchin/Visuals/Skeletal/SKM_Gretchin.SKM_Gretchin	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Enemies/Inmate/Visuals/Skeletal/SKM_Inmate.SKM_Inmate	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Enemies/LivingCones/Visuals/Skeletal/SK_LivingCone.SK_LivingCone	SkeletalMesh
@@ -10989,6 +11007,11 @@ Texture	/ElevatorCore/Characters/Cosmetics/Tester/Visuals/Textures/gg_HazardSuit
 Texture	/ElevatorCore/Characters/Cosmetics/Theorist/Visuals/Icons/T_SKMP_Hero_Theorist_Head-removebg-preview.T_SKMP_Hero_Theorist_Head-removebg-preview
 Texture	/ElevatorCore/Characters/Cosmetics/Theorist/Visuals/Icons/T_TheoristHat.T_TheoristHat
 Texture	/ElevatorCore/Characters/Cosmetics/Theorist/Visuals/Textures/t_foil.t_foil
+Texture	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Icons/T_TrenchHead.T_TrenchHead
+Texture	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Icons/T_TrenchSuit.T_TrenchSuit
+Texture	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Textures/T_TrenchCoat_D.T_TrenchCoat_D
+Texture	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Textures/T_Trench_D.T_Trench_D
+Texture	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Textures/T_Trench_Mask.T_Trench_Mask
 Texture	/ElevatorCore/Characters/Cosmetics/VDV/Visuals/Icons/T_SKMP_Hero_VDV_Body-removebg-preview.T_SKMP_Hero_VDV_Body-removebg-preview
 Texture	/ElevatorCore/Characters/Cosmetics/Worker/Visuals/Icons/T_SKMP_Hero_Worker_Body-removebg-preview.T_SKMP_Hero_Worker_Body-removebg-preview
 Texture	/ElevatorCore/Characters/Cosmetics/Worker/Visuals/Icons/T_WorkersSuit.T_WorkersSuit
@@ -11018,6 +11041,7 @@ Texture	/ElevatorCore/Characters/Enemies/Fungus/Visuals/Textures/T_Fungus_01.T_F
 Texture	/ElevatorCore/Characters/Enemies/Gasman/Visuals/Textures/Backpack_texutre.Backpack_texutre
 Texture	/ElevatorCore/Characters/Enemies/Gasman/Visuals/Textures/punisher_texrure.punisher_texrure
 Texture	/ElevatorCore/Characters/Enemies/Glooper/Visuals/Textures/Skin_Walker_DefaultMaterial_Diffuse.Skin_Walker_DefaultMaterial_Diffuse
+Texture	/ElevatorCore/Characters/Enemies/Gomunculus/Visuals/Textures/T_Gomunculus_D.T_Gomunculus_D
 Texture	/ElevatorCore/Characters/Enemies/Gretchin/Visuals/Textures/tatoo_test2.tatoo_test2
 Texture	/ElevatorCore/Characters/Enemies/Gretchin/Visuals/Textures/uv_checker_material_uv_grid_1024x1024_Diffuse.uv_checker_material_uv_grid_1024x1024_Diffuse
 Texture	/ElevatorCore/Characters/Enemies/Inmate/Visuals/Textures/Ghoul_DefaultMaterial_Diffuse.Ghoul_DefaultMaterial_Diffuse
@@ -17749,6 +17773,27 @@ TextureParameter	/ElevatorCore/Characters/Cosmetics/Theorist/Visuals/Materials/M
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Theorist/Visuals/Materials/MI_Hero_Theorist.MI_Hero_Theorist	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Theorist/Visuals/Materials/MI_Hero_Theorist.MI_Hero_Theorist	Unique Color Mask	/ElevatorCore/Characters/Player/Visuals/Textures/t_ggTextures_colorMap.t_ggTextures_colorMap
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Theorist/Visuals/Materials/MI_Hero_Theorist.MI_Hero_Theorist	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_Trench.MI_Hero_Trench	Diffuse Texture	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Textures/T_Trench_D.T_Trench_D
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_Trench.MI_Hero_Trench	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_Trench.MI_Hero_Trench	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_Trench.MI_Hero_Trench	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_Trench.MI_Hero_Trench	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_Trench.MI_Hero_Trench	Unique Color Mask	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Textures/T_Trench_Mask.T_Trench_Mask
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_Trench.MI_Hero_Trench	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_TrenchCoat.MI_Hero_TrenchCoat	Diffuse Texture	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Textures/T_TrenchCoat_D.T_TrenchCoat_D
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_TrenchCoat.MI_Hero_TrenchCoat	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_TrenchCoat.MI_Hero_TrenchCoat	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_TrenchCoat.MI_Hero_TrenchCoat	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_TrenchCoat.MI_Hero_TrenchCoat	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_TrenchCoat.MI_Hero_TrenchCoat	Unique Color Mask	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Textures/T_Trench_Mask.T_Trench_Mask
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_TrenchCoat.MI_Hero_TrenchCoat	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_TrenchLens.MI_Hero_TrenchLens	Diffuse Texture	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Textures/T_Trench_D.T_Trench_D
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_TrenchLens.MI_Hero_TrenchLens	Emissive Texture	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Textures/T_Trench_D.T_Trench_D
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_TrenchLens.MI_Hero_TrenchLens	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_TrenchLens.MI_Hero_TrenchLens	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_TrenchLens.MI_Hero_TrenchLens	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_TrenchLens.MI_Hero_TrenchLens	Unique Color Mask	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Textures/T_Trench_Mask.T_Trench_Mask
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Trench/Visuals/Materials/MI_Hero_TrenchLens.MI_Hero_TrenchLens	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
 TextureParameter	/ElevatorCore/Characters/Cosmetics/VDV/Visuals/Materials/MI_Hero_VDV.MI_Hero_VDV	Diffuse Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_ggTextures3.t_ggTextures3
 TextureParameter	/ElevatorCore/Characters/Cosmetics/VDV/Visuals/Materials/MI_Hero_VDV.MI_Hero_VDV	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
 TextureParameter	/ElevatorCore/Characters/Cosmetics/VDV/Visuals/Materials/MI_Hero_VDV.MI_Hero_VDV	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
@@ -17910,6 +17955,13 @@ TextureParameter	/ElevatorCore/Characters/Enemies/Glooper/Visuals/Materials/MI_G
 TextureParameter	/ElevatorCore/Characters/Enemies/Glooper/Visuals/Materials/MI_Glooper.MI_Glooper	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
 TextureParameter	/ElevatorCore/Characters/Enemies/Glooper/Visuals/Materials/MI_Glooper.MI_Glooper	Unique Color Mask	/ElevatorCore/Characters/Player/Visuals/Textures/t_ggTextures_colorMap.t_ggTextures_colorMap
 TextureParameter	/ElevatorCore/Characters/Enemies/Glooper/Visuals/Materials/MI_Glooper.MI_Glooper	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
+TextureParameter	/ElevatorCore/Characters/Enemies/Gomunculus/Visuals/Materials/MI_Gomunculus.MI_Gomunculus	Diffuse Texture	/ElevatorCore/Characters/Enemies/Gomunculus/Visuals/Textures/T_Gomunculus_D.T_Gomunculus_D
+TextureParameter	/ElevatorCore/Characters/Enemies/Gomunculus/Visuals/Materials/MI_Gomunculus.MI_Gomunculus	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Enemies/Gomunculus/Visuals/Materials/MI_Gomunculus.MI_Gomunculus	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Enemies/Gomunculus/Visuals/Materials/MI_Gomunculus.MI_Gomunculus	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/ElevatorCore/Characters/Enemies/Gomunculus/Visuals/Materials/MI_Gomunculus.MI_Gomunculus	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/ElevatorCore/Characters/Enemies/Gomunculus/Visuals/Materials/MI_Gomunculus.MI_Gomunculus	Unique Color Mask	/ElevatorCore/Characters/Player/Visuals/Textures/t_ggTextures_colorMap.t_ggTextures_colorMap
+TextureParameter	/ElevatorCore/Characters/Enemies/Gomunculus/Visuals/Materials/MI_Gomunculus.MI_Gomunculus	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
 TextureParameter	/ElevatorCore/Characters/Enemies/Gretchin/Visuals/Materials/MI_Gretchin.MI_Gretchin	Diffuse Texture	/ElevatorCore/Characters/Enemies/Gretchin/Visuals/Textures/tatoo_test2.tatoo_test2
 TextureParameter	/ElevatorCore/Characters/Enemies/Gretchin/Visuals/Materials/MI_Gretchin.MI_Gretchin	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
 TextureParameter	/ElevatorCore/Characters/Enemies/Gretchin/Visuals/Materials/MI_Gretchin.MI_Gretchin	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
