@@ -69,6 +69,28 @@
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
 		{
+			"id": "InventoryItem:item_0451EB164148E8795905A197B72385A9",
+			"displayName": "Gold Bullion",
+			"description": "The Gigastructure never had any gold mines. It did, however, have a lot more people with gold teeth.",
+			"role": "Inventory.Item.Category.Weapon",
+			"ownerMount": "GastronomCore",
+			"assetName": "ID_GoldBar",
+			"gameplayRevision": 1,
+			"editContract": "InventoryContent.ItemEdits.TargetId",
+			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
+		},
+		{
+			"id": "InventoryItem:item_04C8617543E3D71A8656B3B46C49731B",
+			"displayName": "Chainsaw",
+			"description": "Have you seen a single tree around here?",
+			"role": "Inventory.Item.Category.Weapon",
+			"ownerMount": "GastronomCore",
+			"assetName": "ID_ChainSaw",
+			"gameplayRevision": 1,
+			"editContract": "InventoryContent.ItemEdits.TargetId",
+			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
+		},
+		{
 			"id": "InventoryItem:item_054358EA498F28AAFB59E48B115FE3D3",
 			"displayName": "Meat Gas Can",
 			"description": "Refuel the Kletka’s tank.",
@@ -343,6 +365,17 @@
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
 		{
+			"id": "InventoryItem:item_35DA3E96465E4A55CCF6668CCA66FBF4",
+			"displayName": "Meat Mallet",
+			"description": "One side for tenderizing. The other side too.",
+			"role": "Inventory.Item.Category.Weapon",
+			"ownerMount": "GastronomCore",
+			"assetName": "ID_MeatHammer",
+			"gameplayRevision": 1,
+			"editContract": "InventoryContent.ItemEdits.TargetId",
+			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
+		},
+		{
 			"id": "InventoryItem:item_382CE8AE467A85D768F153A6DB64B13C",
 			"displayName": "Rolling Pin",
 			"description": "Rolls out dough. Works on other things, too.",
@@ -562,6 +595,17 @@
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
 		{
+			"id": "InventoryItem:item_51A064444C21D71A634505979B3BD181",
+			"displayName": "Dinner Fork",
+			"description": "Belonged to one prisoner. He could clean any toilet with it.",
+			"role": "Inventory.Item.Category.Weapon",
+			"ownerMount": "GastronomCore",
+			"assetName": "ID_Fork",
+			"gameplayRevision": 1,
+			"editContract": "InventoryContent.ItemEdits.TargetId",
+			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
+		},
+		{
 			"id": "InventoryItem:item_5316463B41DA47D7AE071D9826F4B321",
 			"displayName": "Hard Worker",
 			"description": "",
@@ -601,6 +645,17 @@
 			"role": "Inventory.Item.Category.Tool",
 			"ownerMount": "ElevatorCore",
 			"assetName": "ID_Handcuffs",
+			"gameplayRevision": 1,
+			"editContract": "InventoryContent.ItemEdits.TargetId",
+			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
+		},
+		{
+			"id": "InventoryItem:item_59AA5BC2415B52E4A9C647B7B1F7FE2F",
+			"displayName": "Chokovnyak",
+			"description": "A little chalky. Still sweet.",
+			"role": "Inventory.Item.Category.Resource",
+			"ownerMount": "GastronomCore",
+			"assetName": "ID_ShokoGovnyak",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."

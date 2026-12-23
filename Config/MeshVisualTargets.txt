@@ -1516,6 +1516,12 @@ Material	/GastronomCore/Characters/Enemies/Rover/Visuals/Materials/MI_RoverBase.
 Material	/GastronomCore/Characters/Enemies/Rover/Visuals/Materials/MI_RoverHead.MI_RoverHead
 Material	/GastronomCore/Characters/Enemies/SalesConsultant/Visuals/Materials/MI_SalesConsultant.MI_SalesConsultant
 Material	/GastronomCore/Characters/Enemies/ShopGuard/Visuals/Materials/MI_ShopGuard.MI_ShopGuard
+Material	/GastronomCore/Inventory/Consumables/ShokoGovnyak/Visuals/Materials/MI_ShokoGovnyak.MI_ShokoGovnyak
+Material	/GastronomCore/Inventory/Weapons/ChainSaw/Visuals/Materials/MI_ChainSaw.MI_ChainSaw
+Material	/GastronomCore/Inventory/Weapons/ChainSaw/Visuals/Materials/M_ChainSaw_Links.M_ChainSaw_Links
+Material	/GastronomCore/Inventory/Weapons/Fork/Visuals/Materials/MI_Fork.MI_Fork
+Material	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/Materials/MI_GoldBar.MI_GoldBar
+Material	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Materials/MI_MeatHammer.MI_MeatHammer
 Material	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Materials/MI_RAMik.MI_RAMik
 Material	/GastronomCore/Inventory/Weapons/Skalka/Visuals/Materials/MI_Skalka.MI_Skalka
 Material	/GastronomCore/Marketplace/DreamscapeSeries/DreamscapeMeadows/Materials/Water/MI_Water_Lake.MI_Water_Lake
@@ -3942,9 +3948,19 @@ Mesh	/GastronomCore/Characters/Enemies/Rover/Visuals/StaticMeshes/SM_Rover_Parts
 Mesh	/GastronomCore/Characters/Enemies/Rover/Visuals/StaticMeshes/SM_Rover_Parts_Wheels.SM_Rover_Parts_Wheels
 Mesh	/GastronomCore/Characters/Enemies/SalesConsultant/Visuals/Skeletal/SKM_SalesConsultant.SKM_SalesConsultant
 Mesh	/GastronomCore/Characters/Enemies/ShopGuard/Visuals/Skeletal/SKM_ShopGuard.SKM_ShopGuard
+Mesh	/GastronomCore/Inventory/Consumables/ShokoGovnyak/Visuals/Skeletal/SKM_ShokoGovnyak.SKM_ShokoGovnyak
+Mesh	/GastronomCore/Inventory/Consumables/ShokoGovnyak/Visuals/StaticMeshes/SM_ShokoGovnyak.SM_ShokoGovnyak
 Mesh	/GastronomCore/Inventory/Weapons/Bream/Visuals/StaticMeshes/SM_Bream.SM_Bream
+Mesh	/GastronomCore/Inventory/Weapons/ChainSaw/Visuals/Skeletal/SKM_ChainSaw.SKM_ChainSaw
+Mesh	/GastronomCore/Inventory/Weapons/ChainSaw/Visuals/StaticMeshes/SM_ChainSaw.SM_ChainSaw
 Mesh	/GastronomCore/Inventory/Weapons/Cleaver/Visuals/StaticMeshes/SM_Cleaver.SM_Cleaver
+Mesh	/GastronomCore/Inventory/Weapons/Fork/Visuals/Skeletal/SKM_Fork.SKM_Fork
+Mesh	/GastronomCore/Inventory/Weapons/Fork/Visuals/StaticMeshes/SM_Fork.SM_Fork
+Mesh	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/Skeletal/SKM_GoldBar.SKM_GoldBar
+Mesh	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/StaticMeshes/SM_GoldBar.SM_GoldBar
 Mesh	/GastronomCore/Inventory/Weapons/Hook/Visuals/Skeletal/SKM_Hook.SKM_Hook
+Mesh	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Skeletal/SKM_MeatHammer.SKM_MeatHammer
+Mesh	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/StaticMeshes/SM_MeatHammer.SM_MeatHammer
 Mesh	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Skeletal/SKM_RAMik.SKM_RAMik
 Mesh	/GastronomCore/Inventory/Weapons/RAMik/Visuals/StaticMeshes/SM_RAMik.SM_RAMik
 Mesh	/GastronomCore/Inventory/Weapons/Skalka/SKM_Skalka.SKM_Skalka
@@ -8195,9 +8211,20 @@ Slot	/GastronomCore/Characters/Enemies/Rover/Visuals/StaticMeshes/SM_Rover_Parts
 Slot	/GastronomCore/Characters/Enemies/Rover/Visuals/StaticMeshes/SM_Rover_Parts_Wheels.SM_Rover_Parts_Wheels	Base	/GastronomCore/Characters/Enemies/Rover/Visuals/Materials/MI_RoverBase.MI_RoverBase
 Slot	/GastronomCore/Characters/Enemies/SalesConsultant/Visuals/Skeletal/SKM_SalesConsultant.SKM_SalesConsultant	Material_2	/GastronomCore/Characters/Enemies/SalesConsultant/Visuals/Materials/MI_SalesConsultant.MI_SalesConsultant
 Slot	/GastronomCore/Characters/Enemies/ShopGuard/Visuals/Skeletal/SKM_ShopGuard.SKM_ShopGuard	Material_1	/GastronomCore/Characters/Enemies/ShopGuard/Visuals/Materials/MI_ShopGuard.MI_ShopGuard
+Slot	/GastronomCore/Inventory/Consumables/ShokoGovnyak/Visuals/Skeletal/SKM_ShokoGovnyak.SKM_ShokoGovnyak	Material_001	/GastronomCore/Inventory/Consumables/ShokoGovnyak/Visuals/Materials/MI_ShokoGovnyak.MI_ShokoGovnyak
+Slot	/GastronomCore/Inventory/Consumables/ShokoGovnyak/Visuals/StaticMeshes/SM_ShokoGovnyak.SM_ShokoGovnyak	Material_001	/GastronomCore/Inventory/Consumables/ShokoGovnyak/Visuals/Materials/MI_ShokoGovnyak.MI_ShokoGovnyak
 Slot	/GastronomCore/Inventory/Weapons/Bream/Visuals/StaticMeshes/SM_Bream.SM_Bream	MI_Flewfish_001	/GastronomCore/Characters/Enemies/Flewfish/Visuals/Materials/MI_Flewfish.MI_Flewfish
+Slot	/GastronomCore/Inventory/Weapons/ChainSaw/Visuals/Skeletal/SKM_ChainSaw.SKM_ChainSaw	Chain	/GastronomCore/Inventory/Weapons/ChainSaw/Visuals/Materials/M_ChainSaw_Links.M_ChainSaw_Links
+Slot	/GastronomCore/Inventory/Weapons/ChainSaw/Visuals/Skeletal/SKM_ChainSaw.SKM_ChainSaw	lambert1	/GastronomCore/Inventory/Weapons/ChainSaw/Visuals/Materials/MI_ChainSaw.MI_ChainSaw
+Slot	/GastronomCore/Inventory/Weapons/ChainSaw/Visuals/StaticMeshes/SM_ChainSaw.SM_ChainSaw	Material_0	/GastronomCore/Inventory/Weapons/ChainSaw/Visuals/Materials/MI_ChainSaw.MI_ChainSaw
 Slot	/GastronomCore/Inventory/Weapons/Cleaver/Visuals/StaticMeshes/SM_Cleaver.SM_Cleaver	butcher	/GastronomCore/Characters/Enemies/Butcher/Visuals/Materials/MI_Butcher.MI_Butcher
+Slot	/GastronomCore/Inventory/Weapons/Fork/Visuals/Skeletal/SKM_Fork.SKM_Fork	Fork	/GastronomCore/Inventory/Weapons/Fork/Visuals/Materials/MI_Fork.MI_Fork
+Slot	/GastronomCore/Inventory/Weapons/Fork/Visuals/StaticMeshes/SM_Fork.SM_Fork	Fork	/GastronomCore/Inventory/Weapons/Fork/Visuals/Materials/MI_Fork.MI_Fork
+Slot	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/Skeletal/SKM_GoldBar.SKM_GoldBar	Gold	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/Materials/MI_GoldBar.MI_GoldBar
+Slot	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/StaticMeshes/SM_GoldBar.SM_GoldBar	Gold	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/Materials/MI_GoldBar.MI_GoldBar
 Slot	/GastronomCore/Inventory/Weapons/Hook/Visuals/Skeletal/SKM_Hook.SKM_Hook	Material_014	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/Materials/MI_Chainbearer_MetalParts.MI_Chainbearer_MetalParts
+Slot	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Skeletal/SKM_MeatHammer.SKM_MeatHammer	MeatHammer	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Materials/MI_MeatHammer.MI_MeatHammer
+Slot	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/StaticMeshes/SM_MeatHammer.SM_MeatHammer	MeatHammer	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Materials/MI_MeatHammer.MI_MeatHammer
 Slot	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Skeletal/SKM_RAMik.SKM_RAMik	Ram	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Materials/MI_RAMik.MI_RAMik
 Slot	/GastronomCore/Inventory/Weapons/RAMik/Visuals/StaticMeshes/SM_RAMik.SM_RAMik	Ram	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Materials/MI_RAMik.MI_RAMik
 Slot	/GastronomCore/Inventory/Weapons/Skalka/SKM_Skalka.SKM_Skalka	MI_Skalka	/GastronomCore/Inventory/Weapons/Skalka/Visuals/Materials/MI_Skalka.MI_Skalka
@@ -10778,9 +10805,19 @@ TargetKind	/GastronomCore/Characters/Enemies/Rover/Visuals/StaticMeshes/SM_Rover
 TargetKind	/GastronomCore/Characters/Enemies/Rover/Visuals/StaticMeshes/SM_Rover_Parts_Wheels.SM_Rover_Parts_Wheels	StaticMesh
 TargetKind	/GastronomCore/Characters/Enemies/SalesConsultant/Visuals/Skeletal/SKM_SalesConsultant.SKM_SalesConsultant	SkeletalMesh
 TargetKind	/GastronomCore/Characters/Enemies/ShopGuard/Visuals/Skeletal/SKM_ShopGuard.SKM_ShopGuard	SkeletalMesh
+TargetKind	/GastronomCore/Inventory/Consumables/ShokoGovnyak/Visuals/Skeletal/SKM_ShokoGovnyak.SKM_ShokoGovnyak	SkeletalMesh
+TargetKind	/GastronomCore/Inventory/Consumables/ShokoGovnyak/Visuals/StaticMeshes/SM_ShokoGovnyak.SM_ShokoGovnyak	StaticMesh
 TargetKind	/GastronomCore/Inventory/Weapons/Bream/Visuals/StaticMeshes/SM_Bream.SM_Bream	StaticMesh
+TargetKind	/GastronomCore/Inventory/Weapons/ChainSaw/Visuals/Skeletal/SKM_ChainSaw.SKM_ChainSaw	SkeletalMesh
+TargetKind	/GastronomCore/Inventory/Weapons/ChainSaw/Visuals/StaticMeshes/SM_ChainSaw.SM_ChainSaw	StaticMesh
 TargetKind	/GastronomCore/Inventory/Weapons/Cleaver/Visuals/StaticMeshes/SM_Cleaver.SM_Cleaver	StaticMesh
+TargetKind	/GastronomCore/Inventory/Weapons/Fork/Visuals/Skeletal/SKM_Fork.SKM_Fork	SkeletalMesh
+TargetKind	/GastronomCore/Inventory/Weapons/Fork/Visuals/StaticMeshes/SM_Fork.SM_Fork	StaticMesh
+TargetKind	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/Skeletal/SKM_GoldBar.SKM_GoldBar	SkeletalMesh
+TargetKind	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/StaticMeshes/SM_GoldBar.SM_GoldBar	StaticMesh
 TargetKind	/GastronomCore/Inventory/Weapons/Hook/Visuals/Skeletal/SKM_Hook.SKM_Hook	SkeletalMesh
+TargetKind	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Skeletal/SKM_MeatHammer.SKM_MeatHammer	SkeletalMesh
+TargetKind	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/StaticMeshes/SM_MeatHammer.SM_MeatHammer	StaticMesh
 TargetKind	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Skeletal/SKM_RAMik.SKM_RAMik	SkeletalMesh
 TargetKind	/GastronomCore/Inventory/Weapons/RAMik/Visuals/StaticMeshes/SM_RAMik.SM_RAMik	StaticMesh
 TargetKind	/GastronomCore/Inventory/Weapons/Skalka/SKM_Skalka.SKM_Skalka	SkeletalMesh
@@ -12263,6 +12300,8 @@ Texture	/ElevatorCore/UI/Common/VirtualKeyboard/Visuals/Textures/T_Arrow_D_Right
 Texture	/ElevatorCore/UI/Common/VirtualKeyboard/Visuals/Textures/T_Button_Circle_B_128.T_Button_Circle_B_128
 Texture	/ElevatorCore/UI/Common/VirtualKeyboard/Visuals/Textures/T_Button_Circle_H_Fill_128.T_Button_Circle_H_Fill_128
 Texture	/ElevatorCore/UI/Common/VirtualKeyboard/Visuals/Textures/T_Gamepad_128.T_Gamepad_128
+Texture	/ElevatorCore/UI/FrontEnd/Startup/WeeklyDigest/T_News_Gastronom.T_News_Gastronom
+Texture	/ElevatorCore/UI/FrontEnd/Startup/WeeklyDigest/T_News_Publisher.T_News_Publisher
 Texture	/ElevatorCore/UI/HUD/Interact/Visuals/Textures/Input_E.Input_E
 Texture	/ElevatorCore/UI/HUD/Interact/Visuals/Textures/prompt_default.prompt_default
 Texture	/ElevatorCore/UI/HUD/TabMenu/Wardrobe/Visuals/Textures/1525t2ywyh.1525t2ywyh
@@ -17339,8 +17378,18 @@ Texture	/GastronomCore/Characters/Enemies/Rover/Visuals/Textures/T_Rover.T_Rover
 Texture	/GastronomCore/Characters/Enemies/Rover/Visuals/Textures/T_RoverHead.T_RoverHead
 Texture	/GastronomCore/Characters/Enemies/SalesConsultant/Visuals/Textures/t_consultant.t_consultant
 Texture	/GastronomCore/Characters/Enemies/ShopGuard/Visuals/Textures/t_guard.t_guard
+Texture	/GastronomCore/Inventory/Consumables/ShokoGovnyak/Visuals/Icons/T_Icon_ShokoGovnyak.T_Icon_ShokoGovnyak
+Texture	/GastronomCore/Inventory/Consumables/ShokoGovnyak/Visuals/Textures/T_ShokoGovnyak.T_ShokoGovnyak
 Texture	/GastronomCore/Inventory/Weapons/Bream/Visuals/Icons/T_Icon_Bream.T_Icon_Bream
+Texture	/GastronomCore/Inventory/Weapons/ChainSaw/Visuals/Icons/T_Icon_ChainSaw.T_Icon_ChainSaw
+Texture	/GastronomCore/Inventory/Weapons/ChainSaw/Visuals/Textures/T_ChainSaw.T_ChainSaw
+Texture	/GastronomCore/Inventory/Weapons/Fork/Visuals/Icons/T_Icon_Fork.T_Icon_Fork
+Texture	/GastronomCore/Inventory/Weapons/Fork/Visuals/Textures/t_fork.t_fork
+Texture	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/Icons/T_Icon_GoldBar.T_Icon_GoldBar
+Texture	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/Textures/T_GoldBar.T_GoldBar
 Texture	/GastronomCore/Inventory/Weapons/Hook/Visuals/Icons/T_Icon_Hook.T_Icon_Hook
+Texture	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Icons/T_Icon_MeatHammer.T_Icon_MeatHammer
+Texture	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Textures/t_MeatHammer.t_MeatHammer
 Texture	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Textures/T_Icon_RAMik.T_Icon_RAMik
 Texture	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Textures/T_RAMik.T_RAMik
 Texture	/GastronomCore/Inventory/Weapons/Skalka/Visuals/Icons/T_Icon_Skalka.T_Icon_Skalka
@@ -25439,6 +25488,36 @@ TextureParameter	/GastronomCore/Characters/Enemies/ShopGuard/Visuals/Materials/M
 TextureParameter	/GastronomCore/Characters/Enemies/ShopGuard/Visuals/Materials/MI_ShopGuard.MI_ShopGuard	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
 TextureParameter	/GastronomCore/Characters/Enemies/ShopGuard/Visuals/Materials/MI_ShopGuard.MI_ShopGuard	Unique Color Mask	/ElevatorCore/Characters/Player/Visuals/Textures/t_ggTextures_colorMap.t_ggTextures_colorMap
 TextureParameter	/GastronomCore/Characters/Enemies/ShopGuard/Visuals/Materials/MI_ShopGuard.MI_ShopGuard	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
+TextureParameter	/GastronomCore/Inventory/Consumables/ShokoGovnyak/Visuals/Materials/MI_ShokoGovnyak.MI_ShokoGovnyak	Emissive Texture	/Game/Materials/PostProcess/CelShader/Textures/flatwhite.flatwhite
+TextureParameter	/GastronomCore/Inventory/Consumables/ShokoGovnyak/Visuals/Materials/MI_ShokoGovnyak.MI_ShokoGovnyak	Roughness Texture	/Game/Materials/PostProcess/CelShader/Textures/flatwhite.flatwhite
+TextureParameter	/GastronomCore/Inventory/Consumables/ShokoGovnyak/Visuals/Materials/MI_ShokoGovnyak.MI_ShokoGovnyak	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/GastronomCore/Inventory/Consumables/ShokoGovnyak/Visuals/Materials/MI_ShokoGovnyak.MI_ShokoGovnyak	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/GastronomCore/Inventory/Consumables/ShokoGovnyak/Visuals/Materials/MI_ShokoGovnyak.MI_ShokoGovnyak	Tex	/GastronomCore/Inventory/Consumables/ShokoGovnyak/Visuals/Textures/T_ShokoGovnyak.T_ShokoGovnyak
+TextureParameter	/GastronomCore/Inventory/Consumables/ShokoGovnyak/Visuals/Materials/MI_ShokoGovnyak.MI_ShokoGovnyak	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
+TextureParameter	/GastronomCore/Inventory/Weapons/ChainSaw/Visuals/Materials/MI_ChainSaw.MI_ChainSaw	Emissive Texture	/Game/Materials/PostProcess/CelShader/Textures/flatwhite.flatwhite
+TextureParameter	/GastronomCore/Inventory/Weapons/ChainSaw/Visuals/Materials/MI_ChainSaw.MI_ChainSaw	Roughness Texture	/Game/Materials/PostProcess/CelShader/Textures/flatwhite.flatwhite
+TextureParameter	/GastronomCore/Inventory/Weapons/ChainSaw/Visuals/Materials/MI_ChainSaw.MI_ChainSaw	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/GastronomCore/Inventory/Weapons/ChainSaw/Visuals/Materials/MI_ChainSaw.MI_ChainSaw	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/GastronomCore/Inventory/Weapons/ChainSaw/Visuals/Materials/MI_ChainSaw.MI_ChainSaw	Tex	/GastronomCore/Inventory/Weapons/ChainSaw/Visuals/Textures/T_ChainSaw.T_ChainSaw
+TextureParameter	/GastronomCore/Inventory/Weapons/ChainSaw/Visuals/Materials/MI_ChainSaw.MI_ChainSaw	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
+TextureParameter	/GastronomCore/Inventory/Weapons/Fork/Visuals/Materials/MI_Fork.MI_Fork	Emissive Texture	/Game/Materials/PostProcess/CelShader/Textures/flatwhite.flatwhite
+TextureParameter	/GastronomCore/Inventory/Weapons/Fork/Visuals/Materials/MI_Fork.MI_Fork	Roughness Texture	/Game/Materials/PostProcess/CelShader/Textures/flatwhite.flatwhite
+TextureParameter	/GastronomCore/Inventory/Weapons/Fork/Visuals/Materials/MI_Fork.MI_Fork	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/GastronomCore/Inventory/Weapons/Fork/Visuals/Materials/MI_Fork.MI_Fork	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/GastronomCore/Inventory/Weapons/Fork/Visuals/Materials/MI_Fork.MI_Fork	Tex	/GastronomCore/Inventory/Weapons/Fork/Visuals/Textures/t_fork.t_fork
+TextureParameter	/GastronomCore/Inventory/Weapons/Fork/Visuals/Materials/MI_Fork.MI_Fork	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
+TextureParameter	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/Materials/MI_GoldBar.MI_GoldBar	Emissive Texture	/Game/Materials/PostProcess/CelShader/Textures/flatwhite.flatwhite
+TextureParameter	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/Materials/MI_GoldBar.MI_GoldBar	Roughness Texture	/Game/Materials/PostProcess/CelShader/Textures/flatwhite.flatwhite
+TextureParameter	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/Materials/MI_GoldBar.MI_GoldBar	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/Materials/MI_GoldBar.MI_GoldBar	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/Materials/MI_GoldBar.MI_GoldBar	Tex	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/Textures/T_GoldBar.T_GoldBar
+TextureParameter	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/Materials/MI_GoldBar.MI_GoldBar	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
+TextureParameter	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Materials/MI_MeatHammer.MI_MeatHammer	Emissive Texture	/Game/Materials/PostProcess/CelShader/Textures/flatwhite.flatwhite
+TextureParameter	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Materials/MI_MeatHammer.MI_MeatHammer	Roughness Texture	/Game/Materials/PostProcess/CelShader/Textures/flatwhite.flatwhite
+TextureParameter	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Materials/MI_MeatHammer.MI_MeatHammer	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Materials/MI_MeatHammer.MI_MeatHammer	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Materials/MI_MeatHammer.MI_MeatHammer	Tex	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Textures/t_MeatHammer.t_MeatHammer
+TextureParameter	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Materials/MI_MeatHammer.MI_MeatHammer	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
 TextureParameter	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Materials/MI_RAMik.MI_RAMik	Emissive Texture	/Game/Materials/PostProcess/CelShader/Textures/flatwhite.flatwhite
 TextureParameter	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Materials/MI_RAMik.MI_RAMik	Roughness Texture	/Game/Materials/PostProcess/CelShader/Textures/flatwhite.flatwhite
 TextureParameter	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Materials/MI_RAMik.MI_RAMik	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M

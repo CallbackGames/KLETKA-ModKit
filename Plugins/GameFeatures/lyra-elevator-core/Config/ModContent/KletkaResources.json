@@ -667,6 +667,22 @@
 			"rarity": "None"
 		},
 		{
+			"id": "Resource:resource_049791574D4CA1139E6A4BA9D79EB0EF",
+			"displayName": "DAR_ChainSaw",
+			"description": "",
+			"ownerMount": "GastronomCore",
+			"resourceType": "Resource.Type.Loot.Tool.Weapon",
+			"rarity": "None"
+		},
+		{
+			"id": "Resource:resource_1227E40E4FA69464876E7E9F4B6B3BAA",
+			"displayName": "DAR_ShokoGovnyak",
+			"description": "",
+			"ownerMount": "GastronomCore",
+			"resourceType": "Resource.Type.Loot.Extra.Medical",
+			"rarity": "Resource.Rarity.Common"
+		},
+		{
 			"id": "Resource:resource_45894B9A400219B214CC5CB83A7960C2",
 			"displayName": "DAR_Skalka",
 			"description": "",
@@ -688,6 +704,30 @@
 			"description": "",
 			"ownerMount": "GastronomCore",
 			"resourceType": "Resource.Type.Loot.Extra",
+			"rarity": "None"
+		},
+		{
+			"id": "Resource:resource_7787B56441F65BF3E78F599A448D21C6",
+			"displayName": "DAR_MeatHammer",
+			"description": "",
+			"ownerMount": "GastronomCore",
+			"resourceType": "Resource.Type.Loot.Tool.Weapon",
+			"rarity": "None"
+		},
+		{
+			"id": "Resource:resource_C506A82B4C3D8D1BD8C35AAB5E2EE01C",
+			"displayName": "DAR_GoldBar",
+			"description": "",
+			"ownerMount": "GastronomCore",
+			"resourceType": "Resource.Type.Loot.Tool.Weapon",
+			"rarity": "None"
+		},
+		{
+			"id": "Resource:resource_E7FFBBEA46D608C8ED56068A54812615",
+			"displayName": "DAR_Fork",
+			"description": "",
+			"ownerMount": "GastronomCore",
+			"resourceType": "Resource.Type.Loot.Tool.Weapon",
 			"rarity": "None"
 		}
 	]
