@@ -23,6 +23,7 @@ Material	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Materials/MI_Hero_Beb
 Material	/ElevatorCore/Characters/Cosmetics/Bitard/Visuals/Materials/MI_Hero_Bitard.MI_Hero_Bitard
 Material	/ElevatorCore/Characters/Cosmetics/Clown/Visuals/Materials/MI_Hero_Clown.MI_Hero_Clown
 Material	/ElevatorCore/Characters/Cosmetics/Commoner/Visuals/Materials/MI_Hero_Commoner_Head.MI_Hero_Commoner_Head
+Material	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Materials/MI_ConstructionHelmet.MI_ConstructionHelmet
 Material	/ElevatorCore/Characters/Cosmetics/Gaser/Visuals/Materials/MI_Hero_Gaser.MI_Hero_Gaser
 Material	/ElevatorCore/Characters/Cosmetics/Gentleman/Visuals/Materials/MI_Hero_Gentleman_Head_Black.MI_Hero_Gentleman_Head_Black
 Material	/ElevatorCore/Characters/Cosmetics/Gentleman/Visuals/Materials/MI_Hero_Gentleman_Head_Red.MI_Hero_Gentleman_Head_Red
@@ -1604,6 +1605,7 @@ Mesh	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Skeletal/SKMP_Hero_Bebber
 Mesh	/ElevatorCore/Characters/Cosmetics/Bitard/Visuals/Skeletal/SKMP_Bitard_Head.SKMP_Bitard_Head
 Mesh	/ElevatorCore/Characters/Cosmetics/Clown/Visuals/Skeletal/SKMP_Clown_Hat.SKMP_Clown_Hat
 Mesh	/ElevatorCore/Characters/Cosmetics/Commoner/Visuals/Skeletal/SKMP_Hero_Commoner_Head.SKMP_Hero_Commoner_Head
+Mesh	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Skeletal/SKMP_Hero_00_ConstructionHead.SKMP_Hero_00_ConstructionHead
 Mesh	/ElevatorCore/Characters/Cosmetics/Fungus/Visuals/Skeletal/SKMP_Hero_Fungus_Head.SKMP_Hero_Fungus_Head
 Mesh	/ElevatorCore/Characters/Cosmetics/Gaser/Visuals/Skeletal/SKMP_Hero_Gaser_Body.SKMP_Hero_Gaser_Body
 Mesh	/ElevatorCore/Characters/Cosmetics/Gaser/Visuals/Skeletal/SKMP_Hero_Gaser_Body_FP.SKMP_Hero_Gaser_Body_FP
@@ -4149,6 +4151,8 @@ Slot	/ElevatorCore/Characters/Cosmetics/Clown/Visuals/Skeletal/SKMP_Clown_Hat.SK
 Slot	/ElevatorCore/Characters/Cosmetics/Clown/Visuals/Skeletal/SKMP_Clown_Hat.SKMP_Clown_Hat	Material_028	/ElevatorCore/Characters/Cosmetics/Clown/Visuals/Materials/MI_Hero_Clown.MI_Hero_Clown
 Slot	/ElevatorCore/Characters/Cosmetics/Commoner/Visuals/Skeletal/SKMP_Hero_Commoner_Head.SKMP_Hero_Commoner_Head	MI_Hero_00_005	/ElevatorCore/Characters/Player/Parts/Visuals/Materials/MI_Hero_00.MI_Hero_00
 Slot	/ElevatorCore/Characters/Cosmetics/Commoner/Visuals/Skeletal/SKMP_Hero_Commoner_Head.SKMP_Hero_Commoner_Head	Ushanka	/ElevatorCore/Characters/Cosmetics/Commoner/Visuals/Materials/MI_Hero_Commoner_Head.MI_Hero_Commoner_Head
+Slot	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Skeletal/SKMP_Hero_00_ConstructionHead.SKMP_Hero_00_ConstructionHead	Helmet	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Materials/MI_ConstructionHelmet.MI_ConstructionHelmet
+Slot	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Skeletal/SKMP_Hero_00_ConstructionHead.SKMP_Hero_00_ConstructionHead	Mask	/ElevatorCore/Characters/Player/Parts/Visuals/Materials/MI_Hero_00.MI_Hero_00
 Slot	/ElevatorCore/Characters/Cosmetics/Fungus/Visuals/Skeletal/SKMP_Hero_Fungus_Head.SKMP_Hero_Fungus_Head	MI_Hero_00_008	/ElevatorCore/Characters/Player/Parts/Visuals/Materials/MI_Hero_00.MI_Hero_00
 Slot	/ElevatorCore/Characters/Cosmetics/Fungus/Visuals/Skeletal/SKMP_Hero_Fungus_Head.SKMP_Hero_Fungus_Head	Material_046	/ElevatorCore/Characters/Enemies/Fungus/Visuals/Materials/MI_Fungus_00.MI_Fungus_00
 Slot	/ElevatorCore/Characters/Cosmetics/Gaser/Visuals/Skeletal/SKMP_Hero_Gaser_Body.SKMP_Hero_Gaser_Body	Material_018	/ElevatorCore/Characters/Cosmetics/Gaser/Visuals/Materials/MI_Hero_Gaser.MI_Hero_Gaser
@@ -8461,6 +8465,7 @@ TargetKind	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Skeletal/SKMP_Hero_
 TargetKind	/ElevatorCore/Characters/Cosmetics/Bitard/Visuals/Skeletal/SKMP_Bitard_Head.SKMP_Bitard_Head	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Clown/Visuals/Skeletal/SKMP_Clown_Hat.SKMP_Clown_Hat	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Commoner/Visuals/Skeletal/SKMP_Hero_Commoner_Head.SKMP_Hero_Commoner_Head	SkeletalMesh
+TargetKind	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Skeletal/SKMP_Hero_00_ConstructionHead.SKMP_Hero_00_ConstructionHead	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Fungus/Visuals/Skeletal/SKMP_Hero_Fungus_Head.SKMP_Hero_Fungus_Head	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Gaser/Visuals/Skeletal/SKMP_Hero_Gaser_Body.SKMP_Hero_Gaser_Body	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Gaser/Visuals/Skeletal/SKMP_Hero_Gaser_Body_FP.SKMP_Hero_Gaser_Body_FP	SkeletalMesh
@@ -10983,6 +10988,9 @@ Texture	/ElevatorCore/Characters/Cosmetics/Clown/Visuals/Icons/T_SKMP_Clown_Hat-
 Texture	/ElevatorCore/Characters/Cosmetics/Commoner/Visuals/Icons/T_SKMP_Hero_Commoner_Head-removebg-preview.T_SKMP_Hero_Commoner_Head-removebg-preview
 Texture	/ElevatorCore/Characters/Cosmetics/Commoner/Visuals/Icons/T_Ushanka.T_Ushanka
 Texture	/ElevatorCore/Characters/Cosmetics/Commoner/Visuals/Textures/t_head_ushanka.t_head_ushanka
+Texture	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Icons/T_PrisonersHardHat.T_PrisonersHardHat
+Texture	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Textures/T_ConstructionHelmet_D.T_ConstructionHelmet_D
+Texture	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Textures/T_ConstructionHelmet_Mask.T_ConstructionHelmet_Mask
 Texture	/ElevatorCore/Characters/Cosmetics/Fungus/Visuals/Icons/T_FungusHat.T_FungusHat
 Texture	/ElevatorCore/Characters/Cosmetics/Fungus/Visuals/Icons/T_SKMP_Hero_Fungus_Head-removebg-preview.T_SKMP_Hero_Fungus_Head-removebg-preview
 Texture	/ElevatorCore/Characters/Cosmetics/Gaser/Visuals/Icons/T_GaserHead.T_GaserHead
@@ -17689,6 +17697,13 @@ TextureParameter	/ElevatorCore/Characters/Cosmetics/Commoner/Visuals/Materials/M
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Commoner/Visuals/Materials/MI_Hero_Commoner_Head.MI_Hero_Commoner_Head	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Commoner/Visuals/Materials/MI_Hero_Commoner_Head.MI_Hero_Commoner_Head	Unique Color Mask	/ElevatorCore/Characters/Player/Visuals/Textures/t_ggTextures_colorMap.t_ggTextures_colorMap
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Commoner/Visuals/Materials/MI_Hero_Commoner_Head.MI_Hero_Commoner_Head	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Materials/MI_ConstructionHelmet.MI_ConstructionHelmet	Diffuse Texture	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Textures/T_ConstructionHelmet_D.T_ConstructionHelmet_D
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Materials/MI_ConstructionHelmet.MI_ConstructionHelmet	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Materials/MI_ConstructionHelmet.MI_ConstructionHelmet	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Materials/MI_ConstructionHelmet.MI_ConstructionHelmet	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Materials/MI_ConstructionHelmet.MI_ConstructionHelmet	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Materials/MI_ConstructionHelmet.MI_ConstructionHelmet	Unique Color Mask	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Textures/T_ConstructionHelmet_Mask.T_ConstructionHelmet_Mask
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Materials/MI_ConstructionHelmet.MI_ConstructionHelmet	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Gaser/Visuals/Materials/MI_Hero_Gaser.MI_Hero_Gaser	Diffuse Texture	/ElevatorCore/Characters/Cosmetics/Gaser/Visuals/Textures/Gasmask_DefaultMaterial_Diffuse.Gasmask_DefaultMaterial_Diffuse
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Gaser/Visuals/Materials/MI_Hero_Gaser.MI_Hero_Gaser	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Gaser/Visuals/Materials/MI_Hero_Gaser.MI_Hero_Gaser	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
