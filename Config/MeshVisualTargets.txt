@@ -1523,6 +1523,9 @@ Material	/GastronomCore/Inventory/Weapons/ChainSaw/Visuals/Materials/M_ChainSaw_
 Material	/GastronomCore/Inventory/Weapons/Fork/Visuals/Materials/MI_Fork.MI_Fork
 Material	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/Materials/MI_GoldBar.MI_GoldBar
 Material	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Materials/MI_MeatHammer.MI_MeatHammer
+Material	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/MI_Molar.MI_Molar
+Material	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/MI_PPZ32.MI_PPZ32
+Material	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/M_Denture.M_Denture
 Material	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Materials/MI_RAMik.MI_RAMik
 Material	/GastronomCore/Inventory/Weapons/Skalka/Visuals/Materials/MI_Skalka.MI_Skalka
 Material	/GastronomCore/Marketplace/DreamscapeSeries/DreamscapeMeadows/Materials/Water/MI_Water_Lake.MI_Water_Lake
@@ -3963,6 +3966,10 @@ Mesh	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/StaticMeshes/SM_GoldBar.SM
 Mesh	/GastronomCore/Inventory/Weapons/Hook/Visuals/Skeletal/SKM_Hook.SKM_Hook
 Mesh	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Skeletal/SKM_MeatHammer.SKM_MeatHammer
 Mesh	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/StaticMeshes/SM_MeatHammer.SM_MeatHammer
+Mesh	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Skeletal/SKM_PPZ32.SKM_PPZ32
+Mesh	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/StaticMeshes/SM_Ammo_Denture.SM_Ammo_Denture
+Mesh	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/StaticMeshes/SM_Molar.SM_Molar
+Mesh	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/StaticMeshes/SM_PPZ32.SM_PPZ32
 Mesh	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Skeletal/SKM_RAMik.SKM_RAMik
 Mesh	/GastronomCore/Inventory/Weapons/RAMik/Visuals/StaticMeshes/SM_RAMik.SM_RAMik
 Mesh	/GastronomCore/Inventory/Weapons/Skalka/SKM_Skalka.SKM_Skalka
@@ -8229,6 +8236,10 @@ Slot	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/StaticMeshes/SM_GoldBar.SM
 Slot	/GastronomCore/Inventory/Weapons/Hook/Visuals/Skeletal/SKM_Hook.SKM_Hook	Material_014	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/Materials/MI_Chainbearer_MetalParts.MI_Chainbearer_MetalParts
 Slot	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Skeletal/SKM_MeatHammer.SKM_MeatHammer	MeatHammer	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Materials/MI_MeatHammer.MI_MeatHammer
 Slot	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/StaticMeshes/SM_MeatHammer.SM_MeatHammer	MeatHammer	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Materials/MI_MeatHammer.MI_MeatHammer
+Slot	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Skeletal/SKM_PPZ32.SKM_PPZ32	m_ppsh	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/MI_PPZ32.MI_PPZ32
+Slot	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/StaticMeshes/SM_Ammo_Denture.SM_Ammo_Denture	M_Denture	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/M_Denture.M_Denture
+Slot	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/StaticMeshes/SM_Molar.SM_Molar	M_Molar	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/MI_Molar.MI_Molar
+Slot	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/StaticMeshes/SM_PPZ32.SM_PPZ32	Material_0	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/MI_PPZ32.MI_PPZ32
 Slot	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Skeletal/SKM_RAMik.SKM_RAMik	Ram	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Materials/MI_RAMik.MI_RAMik
 Slot	/GastronomCore/Inventory/Weapons/RAMik/Visuals/StaticMeshes/SM_RAMik.SM_RAMik	Ram	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Materials/MI_RAMik.MI_RAMik
 Slot	/GastronomCore/Inventory/Weapons/Skalka/SKM_Skalka.SKM_Skalka	MI_Skalka	/GastronomCore/Inventory/Weapons/Skalka/Visuals/Materials/MI_Skalka.MI_Skalka
@@ -10823,6 +10834,10 @@ TargetKind	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/StaticMeshes/SM_Gold
 TargetKind	/GastronomCore/Inventory/Weapons/Hook/Visuals/Skeletal/SKM_Hook.SKM_Hook	SkeletalMesh
 TargetKind	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Skeletal/SKM_MeatHammer.SKM_MeatHammer	SkeletalMesh
 TargetKind	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/StaticMeshes/SM_MeatHammer.SM_MeatHammer	StaticMesh
+TargetKind	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Skeletal/SKM_PPZ32.SKM_PPZ32	SkeletalMesh
+TargetKind	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/StaticMeshes/SM_Ammo_Denture.SM_Ammo_Denture	StaticMesh
+TargetKind	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/StaticMeshes/SM_Molar.SM_Molar	StaticMesh
+TargetKind	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/StaticMeshes/SM_PPZ32.SM_PPZ32	StaticMesh
 TargetKind	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Skeletal/SKM_RAMik.SKM_RAMik	SkeletalMesh
 TargetKind	/GastronomCore/Inventory/Weapons/RAMik/Visuals/StaticMeshes/SM_RAMik.SM_RAMik	StaticMesh
 TargetKind	/GastronomCore/Inventory/Weapons/Skalka/SKM_Skalka.SKM_Skalka	SkeletalMesh
@@ -17398,6 +17413,11 @@ Texture	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/Textures/T_GoldBar.T_Go
 Texture	/GastronomCore/Inventory/Weapons/Hook/Visuals/Icons/T_Icon_Hook.T_Icon_Hook
 Texture	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Icons/T_Icon_MeatHammer.T_Icon_MeatHammer
 Texture	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Textures/t_MeatHammer.t_MeatHammer
+Texture	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Icons/T_Icon_Denture.T_Icon_Denture
+Texture	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Icons/T_Icon_PPZ32.T_Icon_PPZ32
+Texture	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Textures/T_Denture.T_Denture
+Texture	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Textures/T_Molar.T_Molar
+Texture	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Textures/T_PPZ32.T_PPZ32
 Texture	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Textures/T_Icon_RAMik.T_Icon_RAMik
 Texture	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Textures/T_RAMik.T_RAMik
 Texture	/GastronomCore/Inventory/Weapons/Skalka/Visuals/Icons/T_Icon_Skalka.T_Icon_Skalka
@@ -25533,6 +25553,18 @@ TextureParameter	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Materials/M
 TextureParameter	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Materials/MI_MeatHammer.MI_MeatHammer	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
 TextureParameter	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Materials/MI_MeatHammer.MI_MeatHammer	Tex	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Textures/t_MeatHammer.t_MeatHammer
 TextureParameter	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Materials/MI_MeatHammer.MI_MeatHammer	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
+TextureParameter	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/MI_Molar.MI_Molar	Emissive Texture	/Game/Materials/PostProcess/CelShader/Textures/flatwhite.flatwhite
+TextureParameter	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/MI_Molar.MI_Molar	Roughness Texture	/Game/Materials/PostProcess/CelShader/Textures/flatwhite.flatwhite
+TextureParameter	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/MI_Molar.MI_Molar	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/MI_Molar.MI_Molar	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/MI_Molar.MI_Molar	Tex	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Textures/T_Molar.T_Molar
+TextureParameter	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/MI_Molar.MI_Molar	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
+TextureParameter	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/MI_PPZ32.MI_PPZ32	Emissive Texture	/Game/Materials/PostProcess/CelShader/Textures/flatwhite.flatwhite
+TextureParameter	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/MI_PPZ32.MI_PPZ32	Roughness Texture	/Game/Materials/PostProcess/CelShader/Textures/flatwhite.flatwhite
+TextureParameter	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/MI_PPZ32.MI_PPZ32	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/MI_PPZ32.MI_PPZ32	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/MI_PPZ32.MI_PPZ32	Tex	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Textures/T_PPZ32.T_PPZ32
+TextureParameter	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/MI_PPZ32.MI_PPZ32	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
 TextureParameter	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Materials/MI_RAMik.MI_RAMik	Emissive Texture	/Game/Materials/PostProcess/CelShader/Textures/flatwhite.flatwhite
 TextureParameter	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Materials/MI_RAMik.MI_RAMik	Roughness Texture	/Game/Materials/PostProcess/CelShader/Textures/flatwhite.flatwhite
 TextureParameter	/GastronomCore/Inventory/Weapons/RAMik/Visuals/Materials/MI_RAMik.MI_RAMik	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M

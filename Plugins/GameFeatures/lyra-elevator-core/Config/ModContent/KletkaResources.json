@@ -707,6 +707,14 @@
 			"rarity": "None"
 		},
 		{
+			"id": "Resource:resource_757748B44E3D607318D4169165957EF5",
+			"displayName": "DAR_Dentures",
+			"description": "",
+			"ownerMount": "GastronomCore",
+			"resourceType": "Resource.Type.Loot.Extra.HeroEquipment",
+			"rarity": "None"
+		},
+		{
 			"id": "Resource:resource_7787B56441F65BF3E78F599A448D21C6",
 			"displayName": "DAR_MeatHammer",
 			"description": "",
@@ -729,6 +737,14 @@
 			"ownerMount": "GastronomCore",
 			"resourceType": "Resource.Type.Loot.Tool.Weapon",
 			"rarity": "None"
+		},
+		{
+			"id": "Resource:resource_F9A48E2D409AD324036F21BA7E68E3F8",
+			"displayName": "DAR_PPZ32",
+			"description": "",
+			"ownerMount": "GastronomCore",
+			"resourceType": "Resource.Type.Loot.Tool.Weapon",
+			"rarity": "Resource.Rarity.Rare"
 		}
 	]
 }

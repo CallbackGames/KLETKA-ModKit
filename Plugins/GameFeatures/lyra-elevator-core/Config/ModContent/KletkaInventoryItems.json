@@ -584,6 +584,17 @@
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
 		{
+			"id": "InventoryItem:item_4DD4D76143054452DE58C999EF1B59B6",
+			"displayName": "PPZ-32",
+			"description": "Designed by Comrade Zubov, a distinguished dentist and, by a quirk of fate, an armaments engineer.",
+			"role": "Inventory.Item.Category.Weapon",
+			"ownerMount": "GastronomCore",
+			"assetName": "ID_PPZ32",
+			"gameplayRevision": 1,
+			"editContract": "InventoryContent.ItemEdits.TargetId",
+			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
+		},
+		{
 			"id": "InventoryItem:item_4F0244D6444DFB597F11BBBF59B7DEAA",
 			"displayName": "Extinguisher",
 			"description": "",
@@ -733,6 +744,17 @@
 			"role": "Inventory.Item.Category.Ammo",
 			"ownerMount": "ElevatorCore",
 			"assetName": "ID_Ammo_Nailgun",
+			"gameplayRevision": 1,
+			"editContract": "InventoryContent.ItemEdits.TargetId",
+			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
+		},
+		{
+			"id": "InventoryItem:item_66FC428445FC9D849DBF98B9A469CD1B",
+			"displayName": "Dentures",
+			"description": "A worn set of spare teeth. Still tough enough for food concentrate.",
+			"role": "Inventory.Item.Category.Ammo",
+			"ownerMount": "GastronomCore",
+			"assetName": "ID_Dentures",
 			"gameplayRevision": 1,
 			"editContract": "InventoryContent.ItemEdits.TargetId",
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
