@@ -661,6 +661,69 @@
         ]
       },
       {
+        "Id": "ElevatorCore.ItemExamples",
+        "Category": "Items & crafting",
+        "Label": "Item examples",
+        "Description": "Use a stock model, icon and item stats. Choose a combat action, an ammunition stack, consumable data or a workbench recipe.",
+        "Recipe": "Docs/Examples/CreateStockItemExample.py",
+        "AddToExisting": {
+          "Registers": "an independent example item and a placeable pickup"
+        },
+        "RequiredPlugins": [
+          "ElevatorCore",
+          "AtlasInventorySystem"
+        ],
+        "SearchKeywords": [
+          "stock",
+          "example",
+          "reference",
+          "gun",
+          "throw",
+          "ammo",
+          "weapon",
+          "food",
+          "material",
+          "craft"
+        ],
+        "StarterPresets": [
+          {
+            "Id": "ID_Coggy",
+            "Label": "Throwable / Coggy"
+          },
+          {
+            "Id": "ID_Crowbar",
+            "Label": "Melee / Crowbar"
+          },
+          {
+            "Id": "ID_Nailgun",
+            "Label": "Ranged / Nailgun"
+          },
+          {
+            "Id": "ID_Ammo_Nailgun",
+            "Label": "Ammunition / Nails"
+          },
+          {
+            "Id": "ID_Bread",
+            "Label": "Consumable stats / Bread"
+          },
+          {
+            "Id": "ID_Scrap",
+            "Label": "Crafting ingredient / Scrap"
+          }
+        ],
+        "PrimaryAsset": "Inventory/Items/ExampleItem/DA_ExampleItem",
+        "AssetPaths": [
+          "Inventory/Items/ExampleItem/DA_ExampleItem",
+          "Inventory/Items/ExampleItem/DA_InventoryContent",
+          "Inventory/Items/ExampleItem/Pickup/B_ItemPickup"
+        ],
+        "NextSteps": [
+          "Open DA_ExampleItem to edit the name, inventory icons, initial stats and world model. Your copy has its own identity. Edit a copy of the visual asset in your mod if you want to change it.",
+          "Use Test in Playground or place Pickup/B_ItemPickup on a map. Open Equipment/DA_ItemEquipment for weapon actions. Throwing examples also include Throwing/B_ThrownItem.",
+          "Scrap is an ingredient for nails at a workbench. For your own nails, select the new definition in a custom magazine. Bread shows food stats. Supply your own use ability for healing."
+        ]
+      },
+      {
         "Id": "ElevatorCore.FloorBiome",
         "StarterPresetGroup": "RegularFloorPlacement",
         "SearchKeywords": [
@@ -1105,6 +1168,62 @@
           "Replace B_ExampleResource with your actor, or select Inventory Item Definition in DA_ExampleResource and choose a public item identity.",
           "DA_ExampleResourcePack guarantees one resource for the demo. Author chance, trial count and stock policy deliberately; Item Units and legacy object counts are different.",
           "Use Add Loot Contributions to modify an existing pack. Test placement failure, quantities and restored delivery without rerolls."
+        ]
+      },
+      {
+        "Id": "ElevatorCore.SpawnRules",
+        "Intent": "Modify",
+        "Category": "Floors & biomes",
+        "Label": "Spawn rules",
+        "Description": "Tune existing enemy, common event, curse, boss and resource pack rolls by floor, biome, depth, difficulty and party size.",
+        "Recipe": "Docs/Examples/CreateSpawnRules.py",
+        "RequiredPlugins": [
+          "ElevatorCore"
+        ],
+        "AddToExisting": {
+          "Registers": "a set of spawn rules for new floor rolls"
+        },
+        "SearchKeywords": [
+          "spawn",
+          "chance",
+          "enemy",
+          "curse",
+          "loot",
+          "distribution"
+        ],
+        "PrimaryAsset": "World/Pranks/Rules/DA_SpawnRules",
+        "AssetPaths": [
+          "World/Pranks/Rules/DA_SpawnRules"
+        ],
+        "NextSteps": [
+          "Open DA_SpawnRules. The example sets a 50% roll per eligible enemy event in Residential Block. Choose a floor or biome and optionally a single event ID.",
+          "Set Preview Context and click Preview 1,000 rolls. Compare identical seeds. Results cover this asset before the game applies exclusions, category limits and history.",
+          "Common and enemy chances replace the normal chance. A boss, curse or resource pack must pass this gate before normal selection. Highest priority wins, then content ID, asset path and row order.",
+          "Test on a new floor. Saved selections remain pinned. Use Add Floor Content > Change Floor Events for new candidates and Add Loot Contributions to edit a pack."
+        ]
+      },
+      {
+        "Id": "ElevatorCore.ItemProperties",
+        "Intent": "Modify",
+        "Category": "Items & crafting",
+        "Label": "Change an existing item's properties",
+        "Description": "Adjust weapon wear, trade quantities or bulk actions without replacing an item. The example doubles crowbar wear.",
+        "Recipe": "Docs/Examples/CreateItemPropertyPatch.py",
+        "RequiredPlugins": [
+          "ElevatorCore",
+          "AtlasInventorySystem"
+        ],
+        "AddToExisting": {
+          "Registers": "an Inventory Content Set with item property patches"
+        },
+        "PrimaryAsset": "Inventory/Patches/DA_ItemProperties",
+        "AssetPaths": [
+          "Inventory/Patches/DA_ItemProperties"
+        ],
+        "NextSteps": [
+          "Open DA_ItemProperties and edit Item Property Patches. Use the published Item Id without the InventoryItem: prefix.",
+          "Set, Add or Multiply changes the selected quantity. For Blocked Operations, Append or Remove an extra bulk restriction.",
+          "Try a crowbar hit in game and compare wear with the mod disabled. Saved items keep their original definition and remaining durability."
         ]
       },
       {

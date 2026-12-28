@@ -90,6 +90,10 @@ def audition(u, asset):
         room = field(asset, "target") == u.LeSoundtrackTarget.ROOM
         target = field(asset, "room_package" if room else "biome_id")
         label = "Music target " + (str(target) if room else str(field(target, "primary_asset_name")))
+    elif kind == "AtlasSoundPatchSet":
+        rows = list(field(asset, "patches"))
+        sounds = [field(row, "recording") for row in rows]
+        label = "Replacement for " + str(field(rows[0], "target")) if rows else "No targets"
     elif kind == "RoRadioTrackDataAsset":
         sounds = [field(asset, "sound")]
         label = str(field(asset, "track_display_name"))

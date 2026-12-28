@@ -63,6 +63,51 @@
     "SchemaVersion": 1,
     "Templates": [
       {
+        "Id": "AtlasCosmeticsSystem.SoundPatch",
+        "Intent": "Modify",
+        "SearchKeywords": [
+          "sound",
+          "audio",
+          "cassette",
+          "tape",
+          "radio",
+          "music",
+          "SFX",
+          "WAV"
+        ],
+        "AddToExisting": {
+          "Folder": "Audio",
+          "Assets": [
+            "Recordings/S_{name}",
+            "Definitions/DA_{name}"
+          ],
+          "Action": {
+            "Class": "/Script/AtlasCosmeticsSystemRuntime.AtlasGameFeatureAction_PatchSounds",
+            "Property": "replacements",
+            "Array": false
+          },
+          "PrimaryAsset": "DA_{name}"
+        },
+        "BaseTemplate": "CosmeticPack",
+        "Category": "Audio & music",
+        "Label": "Replace sounds",
+        "Description": "Change an existing cassette or sound effect. Choose a published sound by name and supply your own recording.",
+        "Recipe": "Documentation/Examples/CreateSoundPatch.py",
+        "RequiredPlugins": [
+          "AtlasCosmeticsSystem"
+        ],
+        "PrimaryAsset": "Audio/SoundReplacements/Definitions/DA_SoundReplacements",
+        "AssetPaths": [
+          "Audio/SoundReplacements/Recordings/S_SoundReplacements",
+          "Audio/SoundReplacements/Definitions/DA_SoundReplacements"
+        ],
+        "NextSteps": [
+          "Open DA_SoundReplacements. Change the sample row in Patches. Search Target by cassette number or the sound name the game plays. Pick the cue if it plays several waves.",
+          "Import your WAV into the mod and assign the Sound Wave to Recording. Match the original looping setting. Use one row per target.",
+          "Preview the recording, then cook and enable the mod. Restart playback in game. Disable the mod and replay to hear the original."
+        ]
+      },
+      {
         "Id": "AtlasCosmeticsSystem.MeshVisualPatch",
         "Intent": "Modify",
         "PresetLabel": "Choose any object",

@@ -1,0 +1,138 @@
+{
+  "ID_Coggy": {
+    "name": "Coggy",
+    "kind": "throw",
+    "mesh": "/ElevatorCore/Inventory/Weapons/Coggy/Visuals/StaticMeshes/SM_Coggy_New",
+    "icon": "/Game/UI/Common/Icons/Weapons/T_Icon_Eshka",
+    "stack": 10,
+    "categories": [
+      "Inventory.Item.Category.Weapon"
+    ],
+    "tags": [],
+    "stats": {},
+    "grip": "Throwable",
+    "attack": {
+      "MaxRange": 32000,
+      "SweepRadius": 0,
+      "RoundsPerMinute": 120,
+      "damage": 8
+    },
+    "ballistics": {
+      "InitialSpeed": 2900,
+      "MaxSpeed": 3200,
+      "GravityScale": 0.3
+    }
+  },
+  "ID_Crowbar": {
+    "name": "Crowbar",
+    "kind": "melee",
+    "mesh": "/ElevatorCore/Inventory/Weapons/Crowbar/Visuals/StaticMeshes/SM_Crowbar",
+    "icon": "/Game/UI/Common/Icons/Weapons/T_Icon_Crowbar",
+    "stack": 1,
+    "categories": [
+      "Inventory.Item.Category.Weapon"
+    ],
+    "tags": [
+      "Inventory.Item.Gameplay.Crafting.Enchantable",
+      "Inventory.Item.Gameplay.Crafting.Repairable"
+    ],
+    "stats": {
+      "Inventory.Item.Stat.Durability": 180,
+      "Inventory.Item.Stat.Equipment.ArmorSlotIndex": 5,
+      "Inventory.Item.Stat.Weight": 200
+    },
+    "grip": "One-Handed",
+    "attack": {
+      "MaxRange": 240,
+      "SweepRadius": 30,
+      "RoundsPerMinute": 120,
+      "damage": 7,
+      "SweepHalfHeight": 30,
+      "MinimumBaseWear": 3,
+      "MaximumBaseWear": 5,
+      "RecoveryDurationSeconds": 0.4
+    }
+  },
+  "ID_Nailgun": {
+    "name": "Nailgun",
+    "kind": "firearm",
+    "mesh": "/ElevatorCore/Inventory/Weapons/Nailgun/Visuals/StaticMeshes/SM_Nailgun",
+    "icon": "/Game/UI/Common/Icons/Weapons/T_Icon_Nailgun",
+    "stack": 1,
+    "categories": [
+      "Inventory.Item.Category.Weapon"
+    ],
+    "tags": [
+      "Inventory.Item.Gameplay.Crafting.Enchantable",
+      "Inventory.Item.Gameplay.Crafting.Repairable"
+    ],
+    "stats": {
+      "Inventory.Item.Stat.Weight": 1800,
+      "Inventory.Item.Stat.Weapon.Ammo.Reserve": 0,
+      "Inventory.Item.Stat.Durability": 180,
+      "Inventory.Item.Stat.DurabilityMax": 180
+    },
+    "grip": "Rifle",
+    "attack": {
+      "MaxRange": 8600,
+      "SweepRadius": 30,
+      "RoundsPerMinute": 600,
+      "damage": 3
+    },
+    "magazine": {
+      "Capacity": 50,
+      "InitialRounds": 50,
+      "ammo": "InventoryItem:item_61D3BA244617840D9BA07CAF651DC581"
+    }
+  },
+  "ID_Ammo_Nailgun": {
+    "name": "Nails",
+    "kind": "ammo",
+    "mesh": "/ElevatorCore/Inventory/Weapons/Nailgun/Visuals/StaticMeshes/SM_Ammo_Nailgun",
+    "icon": "/Game/UI/Common/Icons/T_Icon_Nails",
+    "stack": 120,
+    "categories": [
+      "Inventory.Item.Category.Ammo"
+    ],
+    "tags": [
+      "Inventory.Item.Gameplay.Family.Ammo"
+    ],
+    "stats": {
+      "Inventory.Item.Stat.Equipment.ArmorSlotIndex": 11
+    }
+  },
+  "ID_Bread": {
+    "name": "Loaf of Bread",
+    "kind": "consumable",
+    "mesh": "/ElevatorCore/Inventory/Consumables/Bread/Visuals/StaticMeshes/m_bulka1",
+    "icon": "/Game/UI/Common/Icons/Supplies/T_Icon_Bread",
+    "stack": 6,
+    "categories": [
+      "Inventory.Item.Category.Resource"
+    ],
+    "tags": [],
+    "stats": {
+      "Inventory.Item.Stat.Consumable.HealAmount": 12,
+      "Inventory.Item.Stat.Fuel.Amount": 5,
+      "Inventory.Item.Stat.Weight": 250
+    },
+    "grip": "Small Object"
+  },
+  "ID_Scrap": {
+    "name": "Scrap",
+    "kind": "ingredient",
+    "mesh": "/ElevatorCore/Inventory/Ingredients/Scrap/Visuals/StaticMeshes/SM_Scrap",
+    "icon": "/Game/UI/Common/Icons/T_Icon_TrashAmmo",
+    "stack": 20,
+    "categories": [
+      "Inventory.Item.Category.Ammo",
+      "Inventory.Item.Category.Resource.Crafting"
+    ],
+    "tags": [],
+    "stats": {
+      "Inventory.Item.Stat.Weight": 500
+    },
+    "grip": "Small Object",
+    "product": "InventoryItem:item_61D3BA244617840D9BA07CAF651DC581"
+  }
+}

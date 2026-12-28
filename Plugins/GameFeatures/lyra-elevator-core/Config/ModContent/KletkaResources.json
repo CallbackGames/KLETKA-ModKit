@@ -667,6 +667,14 @@
 			"rarity": "None"
 		},
 		{
+			"id": "Resource:resource_012A39244FCF695B379EE2A293A8D333",
+			"displayName": "DAR_Nagan",
+			"description": "",
+			"ownerMount": "GastronomCore",
+			"resourceType": "Resource.Type.Loot.Tool.Weapon",
+			"rarity": "Resource.Rarity.Rare"
+		},
+		{
 			"id": "Resource:resource_049791574D4CA1139E6A4BA9D79EB0EF",
 			"displayName": "DAR_ChainSaw",
 			"description": "",

@@ -6,7 +6,7 @@ import runpy
 import unreal
 
 
-def add_mesh(actor, name, parent_name, mesh, material):
+def add_mesh(actor, name, parent_name, mesh, material, *, shared=False, scale=None):
     subsystem = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
     lib = unreal.SubobjectDataBlueprintFunctionLibrary
     handles = subsystem.k2_gather_subobject_data_for_blueprint(actor)
@@ -20,10 +20,12 @@ def add_mesh(actor, name, parent_name, mesh, material):
         raise RuntimeError(str(failure))
     subsystem.rename_subobject(handle, name)
     component = lib.get_object_for_blueprint(lib.get_data(handle), actor)
+    if shared:
+        component.set_editor_property("component_tags", ["Atlas.ItemVisual"])
     component.set_static_mesh(mesh)
     if material:
         component.set_material(0, material)
-    component.set_editor_property("relative_scale3d", unreal.Vector(0.18, 0.10, 0.10))
+    component.set_editor_property("relative_scale3d", scale or unreal.Vector(0.18, 0.10, 0.10))
     component.set_collision_profile_name("NoCollision" if parent_name else "BlockAllDynamic")
 
 
@@ -89,7 +91,7 @@ def create_material(folder, parent):
     return material
 
 
-def create_equipment(folder, mesh, material):
+def create_equipment(folder, mesh, material, *, source=None, scale=None):
     tools = unreal.AssetToolsHelpers.get_asset_tools()
     factory = unreal.BlueprintFactory()
     factory.set_editor_property("parent_class", unreal.AtlasEquipmentActor)
@@ -97,7 +99,14 @@ def create_equipment(folder, mesh, material):
     if not held:
         raise RuntimeError("Could not create the equipment visual.")
     for role in ("WorldView", "FirstPersonView"):
-        add_mesh(held, "Item" + role, role, mesh, material)
+        add_mesh(held, "Item" + role, role, mesh, material, shared=source is not None, scale=scale)
+    if source is not None:
+        subsystem = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
+        root = subsystem.k2_gather_subobject_data_for_blueprint(held)[0]
+        _, error = subsystem.add_new_subobject(unreal.AddNewSubobjectParams(
+            parent_handle=root, new_class=unreal.AtlasFirstPersonItemComponent, blueprint_context=held))
+        if str(error):
+            raise RuntimeError(f"Unable to create first-person placement: {error}")
     if not unreal.BlueprintEditorLibrary.compile_blueprint(held):
         raise RuntimeError("Could not compile the equipment visual.")
     factory = unreal.DataAssetFactory()
@@ -109,6 +118,8 @@ def create_equipment(folder, mesh, material):
     if not hosts.import_text('(GameplayTags=((TagName="Equipment.Capability.Host.Hands")))'):
         raise RuntimeError("The public hands equipment capability is unavailable.")
     equipment.set_editor_property("host_capabilities", hosts)
+    if source is not None:
+        equipment.set_editor_property("item_visual_source", source)
     rule = unreal.AtlasEquipmentActorToSpawn()
     rule.set_editor_property("actor_class", held.generated_class())
     rule.set_editor_property("attachment_source", unreal.AtlasEquipmentAttachmentSource.SPAWN_RULE)
@@ -117,11 +128,11 @@ def create_equipment(folder, mesh, material):
     return held, equipment
 
 
-def equip_item(item, equipment, catalog_firearm):
+def equip_item(item, equipment, catalog_firearm, ammo_id=None):
     if catalog_firearm:
         ammo = unreal.PrimaryAssetId()
-        if not ammo.import_text('InventoryItem:item_405F01E94523CC28DEAAA5A00AAF8BB7'):
-            raise RuntimeError('Could not read the Boltspitter ammunition ID.')
+        if not ammo.import_text(ammo_id or "InventoryItem:item_405F01E94523CC28DEAAA5A00AAF8BB7"):
+            raise RuntimeError('Could not read the published ammunition ID.')
         if not unreal.AtlasEquipmentKitFactory.configure_catalog_firearm(item, equipment, ammo, 'Rifle'):
             raise RuntimeError('Could not create the mod rifle and its host animation bindings.')
     equippable = unreal.new_object(unreal.InventoryFragment_Equippable, outer=item)
@@ -129,16 +140,29 @@ def equip_item(item, equipment, catalog_firearm):
     item.set_editor_property("fragments", [*item.get_editor_property("fragments"), equippable])
 
 
-def set_pickup_material(pickup, material):
+def set_pickup_material(pickup, material, *, shared=False, model=None):
     sub = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
     lib = unreal.SubobjectDataBlueprintFunctionLibrary
     meshes = [lib.get_object_for_blueprint(lib.get_data(h), pickup) for h in sub.k2_gather_subobject_data_for_blueprint(pickup)]
     pickup_mesh = next(c for c in meshes if isinstance(c, unreal.StaticMeshComponent) and c.get_name().startswith("PickupMesh"))
-    pickup_mesh.set_material(0, material)
+    if model:
+        pickup_mesh.set_static_mesh(model)
+    if shared:
+        # The item owns import scale. Avoid applying the placeholder scale a second time.
+        pickup_mesh.set_editor_property("relative_scale3d", unreal.Vector(1, 1, 1))
+        # A placed pickup stays on its authored anchor. A simulated child would detach from
+        # it and stop following the ground offset. This does not affect runtime drops.
+        unreal.get_default_object(pickup.generated_class()).set_editor_property("simulate_physics", False)
+    if material:
+        pickup_mesh.set_material(0, material)
+    # Rebuild the generated class's defaults copy list before the very first spawn.
+    # Saving the CDO alone only refreshes that list after reopening the package.
+    if (shared or model) and not unreal.BlueprintEditorLibrary.compile_blueprint(pickup):
+        raise RuntimeError("Could not compile the placed pickup with shared item visuals.")
 
 
-def draft_item(plugin_name, name, content_id, plan, options, catalog_firearm):
-    mesh = unreal.load_asset("/Engine/BasicShapes/Cube")
+def draft_item(plugin_name, name, content_id, plan, options, catalog_firearm, *, model=None, ammo_id=None):
+    mesh = model or unreal.load_asset("/Engine/BasicShapes/Cube")
     parent = unreal.load_asset("/ElevatorCore/ModKit/Presentation/Materials/Item/MI_ModItem") if "Visuals" in options else None
     if not mesh or ("Visuals" in options and not parent):
         raise RuntimeError("Missing the requested item material or the engine starter mesh.")
@@ -155,18 +179,29 @@ def draft_item(plugin_name, name, content_id, plan, options, catalog_firearm):
     assets = inventory_owner()["draft_starter"](plugin_name, name, content_id, plan, catalog_ingredient=scrap)
     folder = "/" + plugin_name + "/" + plan["assets"][0].rsplit("/", 1)[0]
     item = assets[0]
+    visual = next(f for f in item.get_editor_property("fragments") if isinstance(f, unreal.InventoryFragment_WorldActor))
+    scale = unreal.Vector(1, 1, 1) if model else None
+    if model:
+        visual.set_editor_property("static_mesh", model)
+        visual.set_editor_property("use_shared_item_visuals", True)
+    equips = catalog_firearm or "Equippable" in options or "Throwable" in options
     material = None
     if parent:
         material = create_material(folder + "/Visuals", parent)
         assets.append(material)
-        visual = next(f for f in item.get_editor_property("fragments") if isinstance(f, unreal.InventoryFragment_WorldActor))
         visual.set_editor_property("material_overrides", [material])
-        if "Pickup" in options:
-            set_pickup_material(next(a for a in assets if a.get_name() == "B_ItemPickup"), material)
-    if catalog_firearm or "Equippable" in options or "Throwable" in options:
-        held, equipment = create_equipment(folder + "/Equipment", mesh, material)
+    if "Pickup" in options and (equips or material or model):
+        set_pickup_material(next(a for a in assets if a.get_name() == "B_ItemPickup"), material, shared=equips or bool(model), model=model)
+    if equips:
+        visual.set_editor_property("use_shared_item_visuals", True)
+        if not model:
+            visual.set_editor_property("mesh_scales", {mesh: unreal.Vector(0.18, 0.10, 0.10)})
+        grips = runpy.run_path(str(Path(__file__).with_name("ItemGripPresets.py")))
+        style = grips["apply_grip_presets"](visual, "Throwable" in options, catalog_firearm)
+        held, equipment = create_equipment(folder + "/Equipment", mesh, material, source=item, scale=scale)
+        equipment.set_editor_property("presentation_style", style)
         assets.extend([held, equipment])
-        equip_item(item, equipment, catalog_firearm)
+        equip_item(item, equipment, catalog_firearm, ammo_id)
         if "Throwable" in options:
             factory = unreal.BlueprintFactory()
             factory.set_editor_property("parent_class", projectile)
@@ -174,7 +209,7 @@ def draft_item(plugin_name, name, content_id, plan, options, catalog_firearm):
                 "B_ThrownItem", folder + "/Throwing", unreal.Blueprint, factory)
             if not thrown:
                 raise RuntimeError("Could not create the thrown projectile.")
-            add_mesh(thrown, "ItemMesh", "Collision", mesh, material)
+            add_mesh(thrown, "ItemMesh", "Collision", mesh, material, shared=True, scale=scale)
             if not unreal.BlueprintEditorLibrary.compile_blueprint(thrown):
                 raise RuntimeError("Could not compile the thrown projectile.")
             if not unreal.AtlasEquipmentKitFactory.configure_throwable(equipment, thrown.generated_class()):

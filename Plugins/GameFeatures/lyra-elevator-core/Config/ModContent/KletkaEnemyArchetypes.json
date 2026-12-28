@@ -3,6 +3,12 @@
 	"primaryAssetType": "EnemyArchetype",
 	"entries": [
 		{
+			"id": "EnemyArchetype:enemy_057E50EA43B39191CACC48A100988BE0",
+			"displayName": "КРОТ",
+			"description": "",
+			"ownerMount": "GastronomCore"
+		},
+		{
 			"id": "EnemyArchetype:enemy_1B4E2E99411D932A72760C8527F16CF0",
 			"displayName": "Rover",
 			"description": "In the past, people who hadn't found their place in life would often, without much thought, take jobs as security guards in grocery stores; but with the arrival of these rovers, many of them have had to reinvent themselves—as shoplifters. Claims that you \"forgot to pay\" won't convince this turret on wheels of your innocence.",

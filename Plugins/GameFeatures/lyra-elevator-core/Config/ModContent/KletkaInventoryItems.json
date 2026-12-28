@@ -277,6 +277,17 @@
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
 		{
+			"id": "InventoryItem:item_2B360F6F406111DE78F744B261E64992",
+			"displayName": "Toothspitter",
+			"description": "Comrade Zubov’s latest experiment: the honored dentist turned the gun he was awarded into a monstrosity.",
+			"role": "Inventory.Item.Category.Weapon",
+			"ownerMount": "GastronomCore",
+			"assetName": "ID_Nagan",
+			"gameplayRevision": 1,
+			"editContract": "InventoryContent.ItemEdits.TargetId",
+			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
+		},
+		{
 			"id": "InventoryItem:item_2CB19800498A3A446F536DB7E918F434",
 			"displayName": "Samosbor Grenade",
 			"description": "A capsule filled with concentrated Samosbor smoke. Harmful to health and coordination.",

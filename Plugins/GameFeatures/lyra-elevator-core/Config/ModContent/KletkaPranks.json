@@ -699,12 +699,28 @@
 			"ownerMount": "GastronomCore"
 		},
 		{
+			"id": "Prank:prank_45CEF54F441D36714195FD80AA55A853",
+			"displayName": "Krot",
+			"assetName": "DAP_Krot_Debug",
+			"description": "Krot - debug spawn only",
+			"role": "Enemies",
+			"ownerMount": "GastronomCore"
+		},
+		{
 			"id": "Prank:prank_4E260C6F48C99A399B06E9A084E3671E",
 			"displayName": "Abracadabrius",
 			"assetName": "DAP_Abracadabius_Boss",
 			"description": "After fighting your way through hordes of pestering consultants and mall cops, you will finally come face-to-face with the reigning king of entertainment in this cursed shopping mall—a menacing figure who seems to hover in mid-air. The program features mind-bending illusions with his own private hall of mirrors, along with magic tricks that involve the vanishing of your vital organs.\r\nThe curtains will drop only once there is no one left in the hall to applaud.",
 			"role": "Boss",
 			"ownerMount": "GastronomCore"
+		},
+		{
+			"id": "Prank:prank_52B8282B4D592AA9736513AF336520B5",
+			"displayName": "Spider",
+			"assetName": "DAP_Spider",
+			"description": "",
+			"role": "Enemies",
+			"ownerMount": "ElevatorCore"
 		},
 		{
 			"id": "Prank:prank_66F3925C4B26D6C7684148862302477A",
@@ -726,7 +742,7 @@
 			"id": "Prank:prank_B48668274871F340A3E8EE833358ED74",
 			"displayName": "Arachnidosis",
 			"assetName": "DAP_Arachnidosis",
-			"description": "The cleaners took the day off. The spiders covered the whole floor in silk. If the little ones scatter, listen for heavier footsteps. The Fleshweaver might be home.",
+			"description": "The cleaners took the day off. The spiders covered the whole floor in silk. If the little ones scatter, listen for heavier footsteps.",
 			"role": "Curse",
 			"ownerMount": "ElevatorCore"
 		},

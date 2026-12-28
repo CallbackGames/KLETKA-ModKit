@@ -30,7 +30,9 @@ Set its <b>Parent</b> to <code>M_OpaqueMaterial_Base</code> or <code>M_OpaqueTri
 from <code>Content/Materials/Surfaces/MainMaterial</code>. The frozen effect uses a generated mask for its editor preview.
 The installed game supplies its original mask.</p>
 <p>Choose <b>Create new content → Items &amp; crafting → ElevatorCore → New item</b>. Edit World Presentation on <code>DA_ExampleItem</code>.
-By default, edit the held mesh in <code>Equipment/B_HeldItem</code> and layer zero's <b>Tex</b> in <code>Visuals/MI_Item</code>.
+In <code>Equipment/B_HeldItem</code> set both <code>ItemWorldView</code> and <code>ItemFirstPersonView</code>.
+For a camera offset and right-hand grip follow <a href="index.html#AtlasEquipment">the throwable weapon guide</a>.
+If you selected Editable material, edit layer zero's <b>Tex</b> in <code>Visuals/MI_Item</code>.
 Select <b>Throwable</b> for a projectile. Enable <b>Placeable pickup</b> to place <code>B_ItemPickup</code> on your map, or add a shop offer or recipe.</p><h3>Static hats and accessories</h3><ol>
 <li>Open <strong>Tools → Atlas: Mod Wizard → Create new content → Cosmetics → Mod cosmetic</strong>.
 Name your mod and click <strong>Create Mod → Open Generated Assets</strong>.
@@ -73,7 +75,9 @@ then choose <strong>Cook &amp; Test → Test in Game</strong>. Enable the mod an
 из <code>Content/Materials/Surfaces/MainMaterial</code>. Для предпросмотра заморозки редактор использует сгенерированную маску.
 В установленной игре применяется оригинальная маска.</p>
 <p>Выбери <b>Create new content → Items &amp; crafting → ElevatorCore → New item</b>. Назначь меш в World Presentation у <code>DA_ExampleItem</code>.
-По умолчанию модель в руках задаётся в <code>Equipment/B_HeldItem</code>, а текстура <b>Tex</b> в нулевом слое <code>Visuals/MI_Item</code>.
+В <code>Equipment/B_HeldItem</code> задай модель для <code>ItemWorldView</code> и <code>ItemFirstPersonView</code>.
+Положение в правой руке и у камеры описано в <a href="index.html#AtlasEquipment">инструкции по созданию метательного оружия</a>.
+Если выбрал Editable material, измени <b>Tex</b> в нулевом слое <code>Visuals/MI_Item</code>.
 Для метательного предмета включи <b>Throwable</b>. Чтобы разместить предмет на карте, выбери <b>Placeable pickup</b> и добавь <code>B_ItemPickup</code>. Можно также добавить товар в магазин или задать рецепт.</p><h3>Статические головные уборы и аксессуары</h3><ol>
 <li>Выбери <strong>Tools → Atlas: Mod Wizard → Create new content → Cosmetics → Mod cosmetic</strong>.
 Назови мод и нажми <strong>Create Mod → Open Generated Assets</strong>. Шаблон создаст Blueprint и описание косметики

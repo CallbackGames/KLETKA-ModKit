@@ -122,6 +122,11 @@
       "Description": "Looping in-place gait for the included quadruped skeleton."
     },
     {
+      "Source": "Build/ModKit/Catalogs/Sounds/SoundReplacementTargets.txt",
+      "Destination": "Config/SoundReplacementTargets.txt",
+      "Description": "Direct playback targets and cassette numbers for Replace sounds. No original recordings are included."
+    },
+    {
       "Source": "Build/ModKit/Catalogs/RoomSoundtrackTargets.txt",
       "Destination": "Config/RoomSoundtrackTargets.txt",
       "Description": "Original room map package names for soundtrack selection."
@@ -374,6 +379,264 @@
       "RequireClosedDependencies": true
     },
     {
+      "Source": "Build/ModKit/Templates/Config/Tags/KletkaPublicItemTags.ini",
+      "Destination": "Config/Tags/KletkaPublicItemTags.ini",
+      "Description": "Crafting and consumption tags used by the stock item examples."
+    },
+    {
+      "Source": "Build/ModKit/Templates/Content/Marketplace/Stylized_VFX_StPack/Textures/T_EquiR_Clouds.uasset",
+      "Destination": "Content/Marketplace/Stylized_VFX_StPack/Textures/T_EquiR_Clouds.uasset",
+      "Description": "Neutral preview mask generated from the existing public mask. The game supplies its original cloud texture.",
+      "RequireClosedDependencies": true,
+      "GeneratedPlaceholderSha256": "e231a8ca11bdc331d8336877d42420b72d6b729173898a3b109a26f748b507c8"
+    },
+    {
+      "Source": "Content/Materials/Surfaces/MainMaterial/Blendable/Functions/ML_Item_Base.uasset",
+      "Destination": "Content/Materials/Surfaces/MainMaterial/Blendable/Functions/ML_Item_Base.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/Materials/Surfaces/MainMaterial/Blendable/Layers/MLI_Acid.uasset",
+      "Destination": "Content/Materials/Surfaces/MainMaterial/Blendable/Layers/MLI_Acid.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/Materials/Surfaces/MainMaterial/Blendable/Layers/MLI_Burn.uasset",
+      "Destination": "Content/Materials/Surfaces/MainMaterial/Blendable/Layers/MLI_Burn.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/Materials/Surfaces/MainMaterial/Blendable/Layers/MLI_Freeze.uasset",
+      "Destination": "Content/Materials/Surfaces/MainMaterial/Blendable/Layers/MLI_Freeze.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/Materials/Surfaces/MainMaterial/Blendable/Layers/MLI_Shock.uasset",
+      "Destination": "Content/Materials/Surfaces/MainMaterial/Blendable/Layers/MLI_Shock.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/Materials/Surfaces/MainMaterial/Blendable/Layers/MLI_Spoil.uasset",
+      "Destination": "Content/Materials/Surfaces/MainMaterial/Blendable/Layers/MLI_Spoil.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/Materials/Surfaces/MainMaterial/Blendable/Layers/ML_Acid.uasset",
+      "Destination": "Content/Materials/Surfaces/MainMaterial/Blendable/Layers/ML_Acid.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/Materials/Surfaces/MainMaterial/Blendable/Layers/ML_Burn.uasset",
+      "Destination": "Content/Materials/Surfaces/MainMaterial/Blendable/Layers/ML_Burn.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/Materials/Surfaces/MainMaterial/Blendable/Layers/ML_Freeze.uasset",
+      "Destination": "Content/Materials/Surfaces/MainMaterial/Blendable/Layers/ML_Freeze.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/Materials/Surfaces/MainMaterial/Blendable/Layers/ML_Shock.uasset",
+      "Destination": "Content/Materials/Surfaces/MainMaterial/Blendable/Layers/ML_Shock.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/Materials/Surfaces/MainMaterial/Blendable/Layers/ML_Spoil.uasset",
+      "Destination": "Content/Materials/Surfaces/MainMaterial/Blendable/Layers/ML_Spoil.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/Materials/Surfaces/MainMaterial/Blendable/Materials/MI_Blendable_Item_Base.uasset",
+      "Destination": "Content/Materials/Surfaces/MainMaterial/Blendable/Materials/MI_Blendable_Item_Base.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/Materials/Surfaces/MainMaterial/Blendable/Materials/M_Blendable_Item_Base.uasset",
+      "Destination": "Content/Materials/Surfaces/MainMaterial/Blendable/Materials/M_Blendable_Item_Base.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/Materials/Surfaces/Textures/T_Canister.uasset",
+      "Destination": "Content/Materials/Surfaces/Textures/T_Canister.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/Materials/Surfaces/Textures/t_checker.uasset",
+      "Destination": "Content/Materials/Surfaces/Textures/t_checker.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/Materials/Surfaces/Textures/t_rustmetal.uasset",
+      "Destination": "Content/Materials/Surfaces/Textures/t_rustmetal.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/UI/Common/Icons/Supplies/T_Icon_Bread.uasset",
+      "Destination": "Content/UI/Common/Icons/Supplies/T_Icon_Bread.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/UI/Common/Icons/T_Icon_Nails.uasset",
+      "Destination": "Content/UI/Common/Icons/T_Icon_Nails.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/UI/Common/Icons/T_Icon_TrashAmmo.uasset",
+      "Destination": "Content/UI/Common/Icons/T_Icon_TrashAmmo.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/UI/Common/Icons/Weapons/T_Icon_Crowbar.uasset",
+      "Destination": "Content/UI/Common/Icons/Weapons/T_Icon_Crowbar.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/UI/Common/Icons/Weapons/T_Icon_Eshka.uasset",
+      "Destination": "Content/UI/Common/Icons/Weapons/T_Icon_Eshka.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Content/UI/Common/Icons/Weapons/T_Icon_Nailgun.uasset",
+      "Destination": "Content/UI/Common/Icons/Weapons/T_Icon_Nailgun.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Consumables/Bread/Visuals/Materials/MI_Bread.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Consumables/Bread/Visuals/Materials/MI_Bread.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Consumables/Bread/Visuals/StaticMeshes/m_bulka1.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Consumables/Bread/Visuals/StaticMeshes/m_bulka1.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Consumables/Bread/Visuals/Textures/t_bread.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Consumables/Bread/Visuals/Textures/t_bread.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Ingredients/Scrap/Visuals/Materials/MI_Scrap.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Ingredients/Scrap/Visuals/Materials/MI_Scrap.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Ingredients/Scrap/Visuals/Materials/MI_Scrap1.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Ingredients/Scrap/Visuals/Materials/MI_Scrap1.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Ingredients/Scrap/Visuals/StaticMeshes/SM_Scrap.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Ingredients/Scrap/Visuals/StaticMeshes/SM_Scrap.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Ingredients/Scrap/Visuals/Textures/t_scrap.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Ingredients/Scrap/Visuals/Textures/t_scrap.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Ingredients/Scrap/Visuals/Textures/t_scrapDetails.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Ingredients/Scrap/Visuals/Textures/t_scrapDetails.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Weapons/Coggy/Visuals/Materials/MI_Coggy_New1.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Weapons/Coggy/Visuals/Materials/MI_Coggy_New1.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Weapons/Coggy/Visuals/StaticMeshes/SM_Coggy_New.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Weapons/Coggy/Visuals/StaticMeshes/SM_Coggy_New.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Weapons/Common/Ammunition/Visuals/Textures/t_patrons.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Weapons/Common/Ammunition/Visuals/Textures/t_patrons.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Weapons/Crowbar/Visuals/Materials/MI_Crowbar1.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Weapons/Crowbar/Visuals/Materials/MI_Crowbar1.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Weapons/Crowbar/Visuals/StaticMeshes/SM_Crowbar.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Weapons/Crowbar/Visuals/StaticMeshes/SM_Crowbar.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Weapons/Crowbar/Visuals/Textures/crowbar_baseColor.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Weapons/Crowbar/Visuals/Textures/crowbar_baseColor.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Weapons/Nailgun/Visuals/Materials/MI_Ammo_Nailgun.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Weapons/Nailgun/Visuals/Materials/MI_Ammo_Nailgun.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Weapons/Nailgun/Visuals/Materials/MI_Nailgun.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Weapons/Nailgun/Visuals/Materials/MI_Nailgun.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Weapons/Nailgun/Visuals/StaticMeshes/SM_Ammo_Nailgun.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Weapons/Nailgun/Visuals/StaticMeshes/SM_Ammo_Nailgun.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Weapons/Nailgun/Visuals/StaticMeshes/SM_Nailgun.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Weapons/Nailgun/Visuals/StaticMeshes/SM_Nailgun.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
+      "Source": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Weapons/Nailgun/Visuals/Textures/T_Nailgun.uasset",
+      "Destination": "Plugins/GameFeatures/lyra-elevator-core/Content/Inventory/Weapons/Nailgun/Visuals/Textures/T_Nailgun.uasset",
+      "Description": "Model, icon or material dependency for an ElevatorCore item example.",
+      "RequireClosedDependencies": true
+    },
+    {
       "Source": "Build/ModKit/Templates/Content/Marketplace/PipeSystem/Textures/T_DirtMask_M.uasset",
       "Destination": "Content/Marketplace/PipeSystem/Textures/T_DirtMask_M.uasset",
       "GeneratedPlaceholderSha256": "1614c60ffd879f9e140094f06167dbfcfafffe65a80fe7d9aac943fd3dfdeadc",
@@ -391,6 +654,18 @@
       "Destination": "Content/Materials/Functions/MF_Frozen.uasset",
       "RequireClosedDependencies": true,
       "Description": "Game frozen surface material function, with its input parameters and package identity."
+    },
+    {
+      "Source": "Content/Materials/Functions/MF_SurfaceCoverage.uasset",
+      "Destination": "Content/Materials/Functions/MF_SurfaceCoverage.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Optional per-primitive coverage used by both opaque environment materials."
+    },
+    {
+      "Source": "Content/Materials/Surfaces/Textures/T_SurfaceTufts_M.uasset",
+      "Destination": "Content/Materials/Surfaces/Textures/T_SurfaceTufts_M.uasset",
+      "RequireClosedDependencies": true,
+      "Description": "Packed height, slopes and color variation for procedural surface coverage."
     },
     {
       "Source": "Build/ModKit/Templates/Content/Materials/PostProcess/CelShader/Textures/flatwhite.uasset",
@@ -3444,6 +3719,66 @@
       "Source": "Build/ModKit/CookingBase/shipping-20261224-cl7976-965b7922-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
       "Destination": "Releases/shipping-20261224-cl7976-965b7922-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
       "Description": "Verified Linux Shipping cooking base for KLETKA CL 7976."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261227-cl8185-89e43cc0-win64/cooking-base.json",
+      "Destination": "Releases/shipping-20261227-cl8185-89e43cc0-win64/cooking-base.json",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 8185."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261227-cl8185-89e43cc0-win64/Windows/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261227-cl8185-89e43cc0-win64/Windows/AssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 8185."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261227-cl8185-89e43cc0-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261227-cl8185-89e43cc0-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 8185."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261227-cl8185-248a6a83-linux/cooking-base.json",
+      "Destination": "Releases/shipping-20261227-cl8185-248a6a83-linux/cooking-base.json",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 8185."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261227-cl8185-248a6a83-linux/Linux/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261227-cl8185-248a6a83-linux/Linux/AssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 8185."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261227-cl8185-248a6a83-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261227-cl8185-248a6a83-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 8185."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261228-cl8285-d6fceee9-win64/cooking-base.json",
+      "Destination": "Releases/shipping-20261228-cl8285-d6fceee9-win64/cooking-base.json",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 8285."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261228-cl8285-d6fceee9-win64/Windows/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261228-cl8285-d6fceee9-win64/Windows/AssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 8285."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261228-cl8285-d6fceee9-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261228-cl8285-d6fceee9-win64/Windows/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Win64 Shipping cooking base for KLETKA CL 8285."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261228-cl8285-b9741228-linux/cooking-base.json",
+      "Destination": "Releases/shipping-20261228-cl8285-b9741228-linux/cooking-base.json",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 8285."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261228-cl8285-b9741228-linux/Linux/AssetRegistry.bin",
+      "Destination": "Releases/shipping-20261228-cl8285-b9741228-linux/Linux/AssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 8285."
+    },
+    {
+      "Source": "Build/ModKit/CookingBase/shipping-20261228-cl8285-b9741228-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Destination": "Releases/shipping-20261228-cl8285-b9741228-linux/Linux/Metadata/DevelopmentAssetRegistry.bin",
+      "Description": "Verified Linux Shipping cooking base for KLETKA CL 8285."
     }
   ]
 }

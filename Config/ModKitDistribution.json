@@ -1,6 +1,6 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.70",
+  "ReleaseVersion": "0.1.0-rc.71",
   "PublicPerkAbilityTags": [
     "Ability.Perk.Acrobat",
     "Ability.Perk.BankRobber",
@@ -39,7 +39,7 @@
   ],
   "CookingBases": {
     "Channel": "beta-test",
-    "DefaultReleases": ["shipping-20261224-cl7976-9a1d0398-win64", "shipping-20261224-cl7976-965b7922-linux"]
+    "DefaultReleases": ["shipping-20261228-cl8285-d6fceee9-win64", "shipping-20261228-cl8285-b9741228-linux"]
   },
   "PublicApiVersion": "0.8.0",
   "Engine": {
@@ -929,6 +929,7 @@
         "Source/AtlasInventorySystemUI",
         "Source/AtlasInventorySystemEditor",
         "Docs/Examples/CreateInventoryModExample.py",
+        "Docs/Examples/ItemProperties.txt",
         "Docs/Examples/WorldItemBehaviors.txt",
         "Docs/PublicApiSurface.json"
       ]
@@ -1134,6 +1135,7 @@
         "Resources",
         "Documentation/Examples/CreateCosmeticsExample.py",
         "Documentation/Examples/CreateCosmeticModExample.py",
+        "Documentation/Examples/CreateSoundPatch.py",
         "Documentation/Examples/CreateMeshVisualPatch.py",
         "Source/AtlasCosmeticsSystemUI"
       ],
@@ -1159,6 +1161,7 @@
         "Source/AtlasCosmeticsSystemRuntime/Tags/AtlasGameplayTags.h",
         "Source/AtlasCosmeticsSystemRuntime/Contributions/AtlasModCosmeticRegistry.h",
         "Source/AtlasCosmeticsSystemRuntime/GameFeatures/AtlasGameFeatureAction_AddModCosmetics.h",
+        "Source/AtlasCosmeticsSystemRuntime/GameFeatures/AtlasGameFeatureAction_PatchSounds.h",
         "Source/AtlasCosmeticsSystemRuntime/GameFeatures/AtlasGameFeatureAction_PatchMeshVisuals.h",
         "Source/AtlasCosmeticsSystemRuntime/Subsystems/AtlasVisualPatchSubsystem.h",
         "Source/AtlasCosmeticsSystemUI/Wardrobe/AtlasModCosmeticMenu.h"
@@ -1383,6 +1386,7 @@
         "Source/ElevatorCoreContent/Core/TerritorySystem/Contributions/LeSoundtrack.h",
         "Source/ElevatorCoreContent/Core/TerritorySystem/Contributions/LeGameFeatureAction_AddFloorContent.h",
         "Source/ElevatorCoreContent/Core/TerritorySystem/Contributions/LePrankPoolComposition.h",
+        "Source/ElevatorCoreContent/Core/TerritorySystem/Contributions/LeSpawnRules.h",
         "Source/ElevatorCoreContent/Core/TerritorySystem/Definitions/LeFloorBundleDefinition.h",
         "Source/ElevatorCoreContent/Core/TerritorySystem/Definitions/LeFloorBundleEntry.h",
         "Source/ElevatorCoreContent/Core/TerritorySystem/Definitions/LeFloorDefinition.h",
@@ -1498,12 +1502,17 @@
         "Docs/Examples/CreateBodyModExample.py",
         "Docs/Examples/CreateArenaMode.py",
         "Docs/Examples/CreateBiomeSoundtrack.py",
+        "Docs/Examples/CreateSpawnRules.py",
+        "Docs/Examples/CreateItemPropertyPatch.py",
         "Docs/Examples/CreateRoomSoundtrack.py",
         "Docs/Examples/CreatePlayableCassetteExample.py",
         "Docs/Examples/ModKitSampleAudio.py",
         "Docs/Examples/CreateReadableNoteExample.py",
         "Docs/Examples/CreateNoteVisualPatch.py",
         "Docs/Examples/CreateItemSurfaceModExample.py",
+        "Docs/Examples/CreateStockItemExample.py",
+        "Docs/Examples/StockItems.json",
+        "Docs/Examples/ItemGripPresets.py",
         "Resources/AtlasClassIcons.json",
         "Resources/DataAssetIcons/LeFloorBossPrankDataAsset.svg",
         "Resources/DataAssetIcons/LeFloorBossPrankDataAsset.png",

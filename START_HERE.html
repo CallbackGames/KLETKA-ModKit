@@ -6,6 +6,8 @@
 <p><a href="Docs/Authoring/first-mod.html">First mod · Первый мод</a> — change a visible actor, inspect its placement, cook for your game and upload it.
 Follow the walkthrough in English or Russian.</p>
 <p>For other types of mods, see the <a href="Docs/Authoring/recipes.html">Authoring recipes</a> catalogue and the assets each template creates.</p>
+<p><a href="Docs/Authoring/index.html">Search the authoring guide</a> by task, field or class.
+For a throwable, start with <a href="Docs/Authoring/index.html#AtlasEquipment">the right-hand setup</a>.</p>
 <p><a href="Docs/Authoring/cosmetics.html">Cosmetic mod · Косметический мод</a> — make a wearable model and test it in the wardrobe.</p>
 <h2>Update this installation</h2>
 <p>On Windows choose <strong>Tools → Atlas: Check for ModKit Updates</strong> in Unreal Editor.
@@ -58,8 +60,31 @@ Search for <b>Job Application</b> to open <b>Notes and clipboards</b>. In <code>
 assign your artwork to the paper and board separately. Delete any row you want to leave unchanged.
 These changes affect matching surfaces wherever those meshes appear. For the elevator, <b>Cabin surfaces (always on)</b>
 offers metal, wood and brick. To add an optional skin to the storage menu, choose <b>Selectable cabin skin</b> instead.</li>
+<li><b>Change an existing item's properties</b> — open <code>DA_ItemProperties</code>.
+The example multiplies crowbar wear by two. Use the item ID from the inventory catalogue without
+<code>InventoryItem:</code>. Set, Add and Multiply affect costs or trade quantities.
+Append and Remove change extra bulk operation restrictions. Test an action with the mod on and off,
+including on an existing item. Its stored durability is preserved when the mod loads.</li>
+<li><b>Spawn rules</b> — choose an existing candidate, a floor or biome, and the eligible depth and party size in
+<code>DA_SpawnRules</code>. Set Preview Context, then choose <b>Preview 1,000 rolls</b>.
+This counts chance checks for eligible candidates. Enemy and common event rules replace the normal chance.
+Other rules filter candidates before selection. The game still applies its own limits and exclusions.
+Test a new floor roll, as loading an existing floor does not reroll it.</li>
+<li><b>Modify existing content → Audio &amp; music → Replace sounds</b> — open <code>DA_SoundReplacements</code>.
+In the sample row, search <b>Target</b> by name or cassette number (<code>DA_RadioTrack_00</code> to <code>DA_RadioTrack_33</code>).
+Import a WAV into your mod, assign it to <b>Recording</b> and leave Looping off for tapes.
+Each row affects every new playback of the same sound. Select the cue for a sound played through a cue.
+See the <a href="Config/SoundReplacementTargets.txt">full target list</a>. Preview plays your first recording.
+Cook and enable the mod, then restart playback in game. The cassette keeps its original title and unlock state.
+If the original still plays, check Looping, per-sound concurrency overrides and tied priorities in Replace Sounds.</li>
 <li><b>Playable cassette</b> — replace the three-tone sample with your recording, set the title and artist, then try the cassette in the elevator tape deck.</li>
 <li><b>Biome soundtrack</b> or <b>Room soundtrack</b> — select the biome or room and replace the example sound with your playlist.</li></ul>
+<p>Use <b>Content, Cook &amp; Publish...</b> to save the current metadata and enter the workspace.
+<b>More → Mod contents...</b> opens the contents without saving metadata.
+In Mod contents, combine a folder and type with words from a name or path.
+<b>Back to mod settings</b> returns to the same mod. Use <b>Editor Playtest</b> and
+<b>Tools → Atlas: Mod Inspector</b> to inspect active contributions and their owners in PIE.
+Use <b>Cook &amp; Test</b> to check a build before choosing <b>Store &amp; Export</b>.</p>
 <p>For a variant based on an existing Experience, search for <strong>Game mode / challenge...</strong>.</p>
 <p>Choose <strong>Mod Folder Name</strong> when you create a Game Feature. Unreal uses it in asset paths.
 To change the name players see later, edit <strong>Display Name</strong>.</p>

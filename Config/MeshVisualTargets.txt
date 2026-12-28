@@ -15,20 +15,26 @@ Material	/ElevatorCore/Characters/Bosses/MotherOfConcrete/Visuals/Materials/MI_M
 Material	/ElevatorCore/Characters/Bosses/Potato/Visuals/Materials/MI_Potato.MI_Potato
 Material	/ElevatorCore/Characters/Bosses/Rustbucket/Visuals/Materials/MI_Volga_Body.MI_Volga_Body
 Material	/ElevatorCore/Characters/Bosses/ShackledOne/Visuals/Materials/MI_ShackledOne.MI_ShackledOne
+Material	/ElevatorCore/Characters/Cosmetics/Arrow/Visuals/Materials/MI_Arrow.MI_Arrow
+Material	/ElevatorCore/Characters/Cosmetics/Bagel/Visuals/Materials/MI_Bagel.MI_Bagel
 Material	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Materials/MI_Hero_Bebber_Head.MI_Hero_Bebber_Head
 Material	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Materials/MI_Hero_Bebber_Head1.MI_Hero_Bebber_Head1
 Material	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Materials/MI_Hero_Bebber_Jacket.MI_Hero_Bebber_Jacket
 Material	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Materials/MI_Hero_Bebber_Jacket1.MI_Hero_Bebber_Jacket1
 Material	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Materials/MI_Hero_Bebber_Shirt.MI_Hero_Bebber_Shirt
 Material	/ElevatorCore/Characters/Cosmetics/Bitard/Visuals/Materials/MI_Hero_Bitard.MI_Hero_Bitard
+Material	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Materials/MI_Hero_ButcherApron.MI_Hero_ButcherApron
+Material	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Materials/MI_Hero_ButcherBody.MI_Hero_ButcherBody
 Material	/ElevatorCore/Characters/Cosmetics/Clown/Visuals/Materials/MI_Hero_Clown.MI_Hero_Clown
 Material	/ElevatorCore/Characters/Cosmetics/Commoner/Visuals/Materials/MI_Hero_Commoner_Head.MI_Hero_Commoner_Head
 Material	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Materials/MI_ConstructionHelmet.MI_ConstructionHelmet
+Material	/ElevatorCore/Characters/Cosmetics/Fawkes/Visuals/Materials/MI_Hero_Fawkes.MI_Hero_Fawkes
 Material	/ElevatorCore/Characters/Cosmetics/Gaser/Visuals/Materials/MI_Hero_Gaser.MI_Hero_Gaser
 Material	/ElevatorCore/Characters/Cosmetics/Gentleman/Visuals/Materials/MI_Hero_Gentleman_Head_Black.MI_Hero_Gentleman_Head_Black
 Material	/ElevatorCore/Characters/Cosmetics/Gentleman/Visuals/Materials/MI_Hero_Gentleman_Head_Red.MI_Hero_Gentleman_Head_Red
 Material	/ElevatorCore/Characters/Cosmetics/Hero_Naked_00/Visuals/Materials/MI_Hero_Naked.MI_Hero_Naked
 Material	/ElevatorCore/Characters/Cosmetics/Hero_Naked_01/Visuals/Materials/MI_Hero_Naked_01.MI_Hero_Naked_01
+Material	/ElevatorCore/Characters/Cosmetics/Hockey/Visuals/Materials/MI_Hero_Hockey.MI_Hero_Hockey
 Material	/ElevatorCore/Characters/Cosmetics/Knight/Visuals/Materials/MI_Hero_Knight.MI_Hero_Knight
 Material	/ElevatorCore/Characters/Cosmetics/Leatherface/Visuals/Materials/MI_Hero_Letherface.MI_Hero_Letherface
 Material	/ElevatorCore/Characters/Cosmetics/Leatherface/Visuals/Materials/MI_Hero_Letherface_Head.MI_Hero_Letherface_Head
@@ -37,9 +43,11 @@ Material	/ElevatorCore/Characters/Cosmetics/Medico/Visuals/Materials/MI_Hero_Pla
 Material	/ElevatorCore/Characters/Cosmetics/Miner/Visuals/Materials/MI_Miner_Head.MI_Miner_Head
 Material	/ElevatorCore/Characters/Cosmetics/Musician/Visuals/Materials/MI_Hero_Musician_Headphones.MI_Hero_Musician_Headphones
 Material	/ElevatorCore/Characters/Cosmetics/Musician/Visuals/Materials/MI_Hero_Musician_Player.MI_Hero_Musician_Player
+Material	/ElevatorCore/Characters/Cosmetics/Overalls/Visuals/Materials/MI_Hero_OverallsBody.MI_Hero_OverallsBody
 Material	/ElevatorCore/Characters/Cosmetics/Pioneer/Visuals/Materials/MI_Hero_Pioneer.MI_Hero_Pioneer
 Material	/ElevatorCore/Characters/Cosmetics/Pioneer/Visuals/Materials/MI_Hero_Pioneer_GasMask.MI_Hero_Pioneer_GasMask
 Material	/ElevatorCore/Characters/Cosmetics/Prisoner/Visuals/Materials/MI_Hero_Prisoner.MI_Hero_Prisoner
+Material	/ElevatorCore/Characters/Cosmetics/Sack013/Visuals/Materials/MI_Hero_Sack013.MI_Hero_Sack013
 Material	/ElevatorCore/Characters/Cosmetics/Santa/Visuals/Materials/MI_Hero_Santa.MI_Hero_Santa
 Material	/ElevatorCore/Characters/Cosmetics/Tester/Visuals/Materials/MI_Hero_Tester.MI_Hero_Tester
 Material	/ElevatorCore/Characters/Cosmetics/Theorist/Visuals/Materials/MI_Hero_Theorist.MI_Hero_Theorist
@@ -692,6 +700,9 @@ Material	/ElevatorCore/World/Pranks/Airdrop/AirdropCrate/Visuals/Materials/MI_Pa
 Material	/ElevatorCore/World/Pranks/Airdrop/BlackCrate/Visuals/Materials/MI_BlackCrate.MI_BlackCrate
 Material	/ElevatorCore/World/Pranks/Airdrop/CargoPlane/Visuals/Materials/MI_BlackTwoSided.MI_BlackTwoSided
 Material	/ElevatorCore/World/Pranks/Airdrop/CargoPlane/Visuals/Materials/MI_CragoPlane.MI_CragoPlane
+Material	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/Materials/M_WebFilaments.M_WebFilaments
+Material	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/Materials/M_WebHanging.M_WebHanging
+Material	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/Materials/M_WebVariants.M_WebVariants
 Material	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/BodyPanels/Visuals/Materials/m_zhiguli.m_zhiguli
 Material	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/BodyPanels/Visuals/Materials/m_zhiguli_alphas.m_zhiguli_alphas
 Material	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/Visuals/Materials/MI_Kopeyka_Body.MI_Kopeyka_Body
@@ -1513,6 +1524,7 @@ Material	/GastronomCore/Characters/Enemies/Cloppy/Visuals/Materials/MI_Cloppy.MI
 Material	/GastronomCore/Characters/Enemies/Deadstock/Visuals/Materials/MI_Deadstock_Female.MI_Deadstock_Female
 Material	/GastronomCore/Characters/Enemies/Deadstock/Visuals/Materials/MI_Deadstock_Male.MI_Deadstock_Male
 Material	/GastronomCore/Characters/Enemies/Flewfish/Visuals/Materials/MI_Flewfish.MI_Flewfish
+Material	/GastronomCore/Characters/Enemies/Krot/Visuals/Materials/MI_Krot.MI_Krot
 Material	/GastronomCore/Characters/Enemies/Rover/Visuals/Materials/MI_RoverBase.MI_RoverBase
 Material	/GastronomCore/Characters/Enemies/Rover/Visuals/Materials/MI_RoverHead.MI_RoverHead
 Material	/GastronomCore/Characters/Enemies/SalesConsultant/Visuals/Materials/MI_SalesConsultant.MI_SalesConsultant
@@ -1523,6 +1535,7 @@ Material	/GastronomCore/Inventory/Weapons/ChainSaw/Visuals/Materials/M_ChainSaw_
 Material	/GastronomCore/Inventory/Weapons/Fork/Visuals/Materials/MI_Fork.MI_Fork
 Material	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/Materials/MI_GoldBar.MI_GoldBar
 Material	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Materials/MI_MeatHammer.MI_MeatHammer
+Material	/GastronomCore/Inventory/Weapons/Nagan/Visuals/Materials/MI_Nagan.MI_Nagan
 Material	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/MI_Molar.MI_Molar
 Material	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/MI_PPZ32.MI_PPZ32
 Material	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/M_Denture.M_Denture
@@ -1566,6 +1579,7 @@ Material	/GastronomCore/World/Environment/Shops/Market/Visuals/Materials/MI_numb
 Material	/GastronomCore/World/Environment/Shops/Market/Visuals/Materials/MI_raz777m.MI_raz777m
 Material	/GastronomCore/World/Environment/Shops/Market/Visuals/Materials/MI_wet_floor_sign.MI_wet_floor_sign
 Material	/GastronomCore/World/Floors/Anomalies/Souls/Visuals/Materials/MI_Sword.MI_Sword
+Material	/GastronomCore/World/Pranks/Curses/Overgrowth/M_Creeper.M_Creeper
 Material	/GastronomCore/World/Vehicles/Drivable/BumperCar/Visuals/Materials/MI_BumperCarBody.MI_BumperCarBody
 Material	/PCG/BP_Elements/Resources/MaterialsAndRTs/WorldNormalsPP.WorldNormalsPP
 Material	/PCG/SampleContent/Grammar/Materials/PCG_Glass.PCG_Glass
@@ -1601,14 +1615,19 @@ Mesh	/ElevatorCore/Characters/Bosses/Potato/Visuals/StaticMeshes/SM_Potato_Three
 Mesh	/ElevatorCore/Characters/Bosses/Potato/Visuals/StaticMeshes/SM_Potato_Two.SM_Potato_Two
 Mesh	/ElevatorCore/Characters/Bosses/Rustbucket/Visuals/Skeletal/SKM_Volga.SKM_Volga
 Mesh	/ElevatorCore/Characters/Bosses/ShackledOne/Visuals/Skeletal/SKM_ShackledOne.SKM_ShackledOne
+Mesh	/ElevatorCore/Characters/Cosmetics/Arrow/Visuals/Skeletal/SKMP_Hero_00_Arrow.SKMP_Hero_00_Arrow
+Mesh	/ElevatorCore/Characters/Cosmetics/Bagel/Visuals/Static/SM_Bagel.SM_Bagel
 Mesh	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Skeletal/SKMP_Hero_Bebber_Body.SKMP_Hero_Bebber_Body
 Mesh	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Skeletal/SKMP_Hero_Bebber_Body_01.SKMP_Hero_Bebber_Body_01
 Mesh	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Skeletal/SKMP_Hero_Bebber_Head.SKMP_Hero_Bebber_Head
 Mesh	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Skeletal/SKMP_Hero_Bebber_Head_01.SKMP_Hero_Bebber_Head_01
 Mesh	/ElevatorCore/Characters/Cosmetics/Bitard/Visuals/Skeletal/SKMP_Bitard_Head.SKMP_Bitard_Head
+Mesh	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Skeletal/SKMP_Hero_Butcher_Body.SKMP_Hero_Butcher_Body
+Mesh	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Skeletal/SKMP_Hero_Butcher_Body_FP.SKMP_Hero_Butcher_Body_FP
 Mesh	/ElevatorCore/Characters/Cosmetics/Clown/Visuals/Skeletal/SKMP_Clown_Hat.SKMP_Clown_Hat
 Mesh	/ElevatorCore/Characters/Cosmetics/Commoner/Visuals/Skeletal/SKMP_Hero_Commoner_Head.SKMP_Hero_Commoner_Head
 Mesh	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Skeletal/SKMP_Hero_00_ConstructionHead.SKMP_Hero_00_ConstructionHead
+Mesh	/ElevatorCore/Characters/Cosmetics/Fawkes/Visuals/Skeletal/SKMP_Hero_Fawkes_Head.SKMP_Hero_Fawkes_Head
 Mesh	/ElevatorCore/Characters/Cosmetics/Fungus/Visuals/Skeletal/SKMP_Hero_Fungus_Head.SKMP_Hero_Fungus_Head
 Mesh	/ElevatorCore/Characters/Cosmetics/Gaser/Visuals/Skeletal/SKMP_Hero_Gaser_Body.SKMP_Hero_Gaser_Body
 Mesh	/ElevatorCore/Characters/Cosmetics/Gaser/Visuals/Skeletal/SKMP_Hero_Gaser_Body_FP.SKMP_Hero_Gaser_Body_FP
@@ -1622,6 +1641,7 @@ Mesh	/ElevatorCore/Characters/Cosmetics/Hero_Naked_00/Visuals/Skeletal/SKMP_Hero
 Mesh	/ElevatorCore/Characters/Cosmetics/Hero_Naked_00/Visuals/Skeletal/SKMP_Hero_Naked_00_Body.SKMP_Hero_Naked_00_Body
 Mesh	/ElevatorCore/Characters/Cosmetics/Hero_Naked_01/Visuals/Skeletal/SKMP_Hero_Body_Naked_01_FP.SKMP_Hero_Body_Naked_01_FP
 Mesh	/ElevatorCore/Characters/Cosmetics/Hero_Naked_01/Visuals/Skeletal/SKMP_Hero_Naked_01_Body.SKMP_Hero_Naked_01_Body
+Mesh	/ElevatorCore/Characters/Cosmetics/Hockey/Visuals/Skeletal/SKMP_Hero_Hockey_Head.SKMP_Hero_Hockey_Head
 Mesh	/ElevatorCore/Characters/Cosmetics/Knight/Visuals/Skeletal/SKMP_Hero_Knight_Hat.SKMP_Hero_Knight_Hat
 Mesh	/ElevatorCore/Characters/Cosmetics/Leatherface/Visuals/Skeletal/SKMP_Hero_Leatherface_Body.SKMP_Hero_Leatherface_Body
 Mesh	/ElevatorCore/Characters/Cosmetics/Leatherface/Visuals/Skeletal/SKMP_Hero_Leatherface_Body_FP.SKMP_Hero_Leatherface_Body_FP
@@ -1634,12 +1654,15 @@ Mesh	/ElevatorCore/Characters/Cosmetics/Medico/Visuals/Skeletal/SKMP_Hero_Plague
 Mesh	/ElevatorCore/Characters/Cosmetics/Medico/Visuals/Skeletal/SKMP_Hero_Plague_Head.SKMP_Hero_Plague_Head
 Mesh	/ElevatorCore/Characters/Cosmetics/Miner/Visuals/Skeletal/SKMP_Hero_Miner_Head.SKMP_Hero_Miner_Head
 Mesh	/ElevatorCore/Characters/Cosmetics/Musician/Visuals/Skeletal/SKMP_Hero_Musician_Head.SKMP_Hero_Musician_Head
+Mesh	/ElevatorCore/Characters/Cosmetics/Overalls/Visuals/Skeletal/SKMP_Hero_Overalls_Body.SKMP_Hero_Overalls_Body
+Mesh	/ElevatorCore/Characters/Cosmetics/Overalls/Visuals/Skeletal/SKMP_Hero_Overalls_Body_FP.SKMP_Hero_Overalls_Body_FP
 Mesh	/ElevatorCore/Characters/Cosmetics/Pioneer/Visuals/Skeletal/SKMP_Hero_Pioneer_Body.SKMP_Hero_Pioneer_Body
 Mesh	/ElevatorCore/Characters/Cosmetics/Pioneer/Visuals/Skeletal/SKMP_Hero_Pioneer_Body_FP.SKMP_Hero_Pioneer_Body_FP
 Mesh	/ElevatorCore/Characters/Cosmetics/Pioneer/Visuals/Skeletal/SKMP_Hero_Pioneer_Head.SKMP_Hero_Pioneer_Head
 Mesh	/ElevatorCore/Characters/Cosmetics/Prisoner/Visuals/Skeletal/SKMP_Hero_Prisoner_Body.SKMP_Hero_Prisoner_Body
 Mesh	/ElevatorCore/Characters/Cosmetics/Prisoner/Visuals/Skeletal/SKMP_Hero_Prisoner_Body_FP.SKMP_Hero_Prisoner_Body_FP
 Mesh	/ElevatorCore/Characters/Cosmetics/Punk/Visuals/Skeletal/SKMP_Hero_Punk_Hat.SKMP_Hero_Punk_Hat
+Mesh	/ElevatorCore/Characters/Cosmetics/Sack013/Visuals/Skeletal/SKMP_Hero_Sack013_Head.SKMP_Hero_Sack013_Head
 Mesh	/ElevatorCore/Characters/Cosmetics/Santa/Visuals/Skeletal/SKMP_Hero_Santa_Body.SKMP_Hero_Santa_Body
 Mesh	/ElevatorCore/Characters/Cosmetics/Santa/Visuals/Skeletal/SKMP_Hero_Santa_Body_FP.SKMP_Hero_Santa_Body_FP
 Mesh	/ElevatorCore/Characters/Cosmetics/Santa/Visuals/Skeletal/SKMP_Hero_Santa_Head.SKMP_Hero_Santa_Head
@@ -3133,7 +3156,19 @@ Mesh	/ElevatorCore/World/Pranks/Airdrop/CrashedPlane/Visuals/StaticMeshes/SM_Pla
 Mesh	/ElevatorCore/World/Pranks/Airdrop/CrashedPlane/Visuals/StaticMeshes/SM_Planefragment6.SM_Planefragment6
 Mesh	/ElevatorCore/World/Pranks/Airdrop/CrashedPlane/Visuals/StaticMeshes/SM_Planefragment7.SM_Planefragment7
 Mesh	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_Spiderling.SM_Spiderling
+Mesh	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebCorner.SM_WebCorner
+Mesh	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebCorner_Cross.SM_WebCorner_Cross
+Mesh	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebCorner_Sling.SM_WebCorner_Sling
+Mesh	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebCorner_Wedge.SM_WebCorner_Wedge
+Mesh	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebCorner_Wheel.SM_WebCorner_Wheel
+Mesh	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebDrape.SM_WebDrape
+Mesh	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebDrape_Fringe.SM_WebDrape_Fringe
+Mesh	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebDrape_Loops.SM_WebDrape_Loops
+Mesh	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebDrape_Sail.SM_WebDrape_Sail
+Mesh	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebDrape_Spindle.SM_WebDrape_Spindle
+Mesh	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebFilaments.SM_WebFilaments
 Mesh	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebNest.SM_WebNest
+Mesh	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebThread.SM_WebThread
 Mesh	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/Visuals/Skeletal/SKM_Kopeyka.SKM_Kopeyka
 Mesh	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/Visuals/StaticMeshes/pzhiguli_body.pzhiguli_body
 Mesh	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/Visuals/StaticMeshes/pzhiguli_body_dam.pzhiguli_body_dam
@@ -3947,6 +3982,7 @@ Mesh	/GastronomCore/Characters/Enemies/Cloppy/Visuals/Skeletal/SKM_Cloppy.SKM_Cl
 Mesh	/GastronomCore/Characters/Enemies/Deadstock/Visuals/Skeletal/SKM_Deadstock_Female.SKM_Deadstock_Female
 Mesh	/GastronomCore/Characters/Enemies/Deadstock/Visuals/Skeletal/SKM_Deadstock_Male.SKM_Deadstock_Male
 Mesh	/GastronomCore/Characters/Enemies/Flewfish/Visuals/Skeletal/SKM_Flewfish.SKM_Flewfish
+Mesh	/GastronomCore/Characters/Enemies/Krot/Visuals/Skeletal/SKM_Krot.SKM_Krot
 Mesh	/GastronomCore/Characters/Enemies/Rover/Visuals/StaticMeshes/SM_Rover_Parts_Base.SM_Rover_Parts_Base
 Mesh	/GastronomCore/Characters/Enemies/Rover/Visuals/StaticMeshes/SM_Rover_Parts_Head.SM_Rover_Parts_Head
 Mesh	/GastronomCore/Characters/Enemies/Rover/Visuals/StaticMeshes/SM_Rover_Parts_Rotator.SM_Rover_Parts_Rotator
@@ -3966,6 +4002,8 @@ Mesh	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/StaticMeshes/SM_GoldBar.SM
 Mesh	/GastronomCore/Inventory/Weapons/Hook/Visuals/Skeletal/SKM_Hook.SKM_Hook
 Mesh	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Skeletal/SKM_MeatHammer.SKM_MeatHammer
 Mesh	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/StaticMeshes/SM_MeatHammer.SM_MeatHammer
+Mesh	/GastronomCore/Inventory/Weapons/Nagan/Visuals/Skeletal/SKM_Nagan.SKM_Nagan
+Mesh	/GastronomCore/Inventory/Weapons/Nagan/Visuals/StaticMeshes/SM_Nagan.SM_Nagan
 Mesh	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Skeletal/SKM_PPZ32.SKM_PPZ32
 Mesh	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/StaticMeshes/SM_Ammo_Denture.SM_Ammo_Denture
 Mesh	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/StaticMeshes/SM_Molar.SM_Molar
@@ -4088,6 +4126,8 @@ Mesh	/GastronomCore/World/Environment/Shops/Market/Visuals/StaticMeshes/SM_merin
 Mesh	/GastronomCore/World/Environment/Shops/Market/Visuals/StaticMeshes/SM_raz777m.SM_raz777m
 Mesh	/GastronomCore/World/Environment/Shops/Market/Visuals/StaticMeshes/SM_wet_floor_sign.SM_wet_floor_sign
 Mesh	/GastronomCore/World/Floors/Anomalies/Souls/Visuals/StaticMeshes/SM_Sword.SM_Sword
+Mesh	/GastronomCore/World/Pranks/Curses/Overgrowth/SM_TangledRoot.SM_TangledRoot
+Mesh	/GastronomCore/World/Pranks/Curses/Overgrowth/SM_TrailingIvy.SM_TrailingIvy
 Mesh	/GastronomCore/World/Vehicles/Drivable/BumperCar/Visuals/Skeletal/SK_BumperCar.SK_BumperCar
 Mesh	/GastronomCore/World/Vehicles/Drivable/BumperCar/Visuals/StaticMeshes/SM_BumperCar.SM_BumperCar
 Mesh	/GastronomCore/World/Vehicles/Scenery/Jiguli/Visuals/StaticMeshes/zhiguli_evil.zhiguli_evil
@@ -4144,6 +4184,9 @@ Slot	/ElevatorCore/Characters/Bosses/Potato/Visuals/StaticMeshes/SM_Potato_Three
 Slot	/ElevatorCore/Characters/Bosses/Potato/Visuals/StaticMeshes/SM_Potato_Two.SM_Potato_Two	Material_007	/ElevatorCore/Characters/Bosses/Potato/Visuals/Materials/MI_Potato.MI_Potato
 Slot	/ElevatorCore/Characters/Bosses/Rustbucket/Visuals/Skeletal/SKM_Volga.SKM_Volga	m_bosscar	/ElevatorCore/Characters/Bosses/Rustbucket/Visuals/Materials/MI_Volga_Body.MI_Volga_Body
 Slot	/ElevatorCore/Characters/Bosses/ShackledOne/Visuals/Skeletal/SKM_ShackledOne.SKM_ShackledOne	Material_013	/ElevatorCore/Characters/Bosses/ShackledOne/Visuals/Materials/MI_ShackledOne.MI_ShackledOne
+Slot	/ElevatorCore/Characters/Cosmetics/Arrow/Visuals/Skeletal/SKMP_Hero_00_Arrow.SKMP_Hero_00_Arrow	Arrow	/ElevatorCore/Characters/Cosmetics/Arrow/Visuals/Materials/MI_Arrow.MI_Arrow
+Slot	/ElevatorCore/Characters/Cosmetics/Arrow/Visuals/Skeletal/SKMP_Hero_00_Arrow.SKMP_Hero_00_Arrow	Mask	/ElevatorCore/Characters/Player/Parts/Visuals/Materials/MI_Hero_00.MI_Hero_00
+Slot	/ElevatorCore/Characters/Cosmetics/Bagel/Visuals/Static/SM_Bagel.SM_Bagel	Bagel	/ElevatorCore/Characters/Cosmetics/Bagel/Visuals/Materials/MI_Bagel.MI_Bagel
 Slot	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Skeletal/SKMP_Hero_Bebber_Body.SKMP_Hero_Bebber_Body	MI_ElevatorHero_Body_001	/ElevatorCore/Characters/Player/Parts/Visuals/Materials/MI_Hero_00.MI_Hero_00
 Slot	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Skeletal/SKMP_Hero_Bebber_Body.SKMP_Hero_Bebber_Body	MI_Klim_Jacket_Cel	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Materials/MI_Hero_Bebber_Jacket.MI_Hero_Bebber_Jacket
 Slot	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Skeletal/SKMP_Hero_Bebber_Body_01.SKMP_Hero_Bebber_Body_01	MI_ElevatorHero_Body_001	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Materials/MI_Hero_Bebber_Shirt.MI_Hero_Bebber_Shirt
@@ -4154,12 +4197,17 @@ Slot	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Skeletal/SKMP_Hero_Bebber
 Slot	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Skeletal/SKMP_Hero_Bebber_Head_01.SKMP_Hero_Bebber_Head_01	MI_Hero_00_013	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Materials/MI_Hero_Bebber_Head1.MI_Hero_Bebber_Head1
 Slot	/ElevatorCore/Characters/Cosmetics/Bitard/Visuals/Skeletal/SKMP_Bitard_Head.SKMP_Bitard_Head	MI_Hero_00_002	/ElevatorCore/Characters/Player/Parts/Visuals/Materials/MI_Hero_00.MI_Hero_00
 Slot	/ElevatorCore/Characters/Cosmetics/Bitard/Visuals/Skeletal/SKMP_Bitard_Head.SKMP_Bitard_Head	M_PSX_Stockpot	/ElevatorCore/Characters/Cosmetics/Bitard/Visuals/Materials/MI_Hero_Bitard.MI_Hero_Bitard
+Slot	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Skeletal/SKMP_Hero_Butcher_Body.SKMP_Hero_Butcher_Body	MI_Hero_00	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Materials/MI_Hero_ButcherBody.MI_Hero_ButcherBody
+Slot	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Skeletal/SKMP_Hero_Butcher_Body.SKMP_Hero_Butcher_Body	M_ButcherApron	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Materials/MI_Hero_ButcherApron.MI_Hero_ButcherApron
+Slot	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Skeletal/SKMP_Hero_Butcher_Body_FP.SKMP_Hero_Butcher_Body_FP	MI_Hero_ButcherBody	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Materials/MI_Hero_ButcherBody.MI_Hero_ButcherBody
 Slot	/ElevatorCore/Characters/Cosmetics/Clown/Visuals/Skeletal/SKMP_Clown_Hat.SKMP_Clown_Hat	MI_Hero_00_003	/ElevatorCore/Characters/Player/Parts/Visuals/Materials/MI_Hero_00.MI_Hero_00
 Slot	/ElevatorCore/Characters/Cosmetics/Clown/Visuals/Skeletal/SKMP_Clown_Hat.SKMP_Clown_Hat	Material_028	/ElevatorCore/Characters/Cosmetics/Clown/Visuals/Materials/MI_Hero_Clown.MI_Hero_Clown
 Slot	/ElevatorCore/Characters/Cosmetics/Commoner/Visuals/Skeletal/SKMP_Hero_Commoner_Head.SKMP_Hero_Commoner_Head	MI_Hero_00_005	/ElevatorCore/Characters/Player/Parts/Visuals/Materials/MI_Hero_00.MI_Hero_00
 Slot	/ElevatorCore/Characters/Cosmetics/Commoner/Visuals/Skeletal/SKMP_Hero_Commoner_Head.SKMP_Hero_Commoner_Head	Ushanka	/ElevatorCore/Characters/Cosmetics/Commoner/Visuals/Materials/MI_Hero_Commoner_Head.MI_Hero_Commoner_Head
 Slot	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Skeletal/SKMP_Hero_00_ConstructionHead.SKMP_Hero_00_ConstructionHead	Helmet	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Materials/MI_ConstructionHelmet.MI_ConstructionHelmet
 Slot	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Skeletal/SKMP_Hero_00_ConstructionHead.SKMP_Hero_00_ConstructionHead	Mask	/ElevatorCore/Characters/Player/Parts/Visuals/Materials/MI_Hero_00.MI_Hero_00
+Slot	/ElevatorCore/Characters/Cosmetics/Fawkes/Visuals/Skeletal/SKMP_Hero_Fawkes_Head.SKMP_Hero_Fawkes_Head	MI_Fawkes	/ElevatorCore/Characters/Cosmetics/Fawkes/Visuals/Materials/MI_Hero_Fawkes.MI_Hero_Fawkes
+Slot	/ElevatorCore/Characters/Cosmetics/Fawkes/Visuals/Skeletal/SKMP_Hero_Fawkes_Head.SKMP_Hero_Fawkes_Head	MI_Hero_00	/ElevatorCore/Characters/Player/Parts/Visuals/Materials/MI_Hero_00.MI_Hero_00
 Slot	/ElevatorCore/Characters/Cosmetics/Fungus/Visuals/Skeletal/SKMP_Hero_Fungus_Head.SKMP_Hero_Fungus_Head	MI_Hero_00_008	/ElevatorCore/Characters/Player/Parts/Visuals/Materials/MI_Hero_00.MI_Hero_00
 Slot	/ElevatorCore/Characters/Cosmetics/Fungus/Visuals/Skeletal/SKMP_Hero_Fungus_Head.SKMP_Hero_Fungus_Head	Material_046	/ElevatorCore/Characters/Enemies/Fungus/Visuals/Materials/MI_Fungus_00.MI_Fungus_00
 Slot	/ElevatorCore/Characters/Cosmetics/Gaser/Visuals/Skeletal/SKMP_Hero_Gaser_Body.SKMP_Hero_Gaser_Body	Material_018	/ElevatorCore/Characters/Cosmetics/Gaser/Visuals/Materials/MI_Hero_Gaser.MI_Hero_Gaser
@@ -4177,6 +4225,8 @@ Slot	/ElevatorCore/Characters/Cosmetics/Hero_Naked_00/Visuals/Skeletal/SKMP_Hero
 Slot	/ElevatorCore/Characters/Cosmetics/Hero_Naked_00/Visuals/Skeletal/SKMP_Hero_Naked_00_Body.SKMP_Hero_Naked_00_Body	lambert3	/ElevatorCore/Characters/Cosmetics/Hero_Naked_00/Visuals/Materials/MI_Hero_Naked.MI_Hero_Naked
 Slot	/ElevatorCore/Characters/Cosmetics/Hero_Naked_01/Visuals/Skeletal/SKMP_Hero_Body_Naked_01_FP.SKMP_Hero_Body_Naked_01_FP	lambert3	/ElevatorCore/Characters/Cosmetics/Hero_Naked_01/Visuals/Materials/MI_Hero_Naked_01.MI_Hero_Naked_01
 Slot	/ElevatorCore/Characters/Cosmetics/Hero_Naked_01/Visuals/Skeletal/SKMP_Hero_Naked_01_Body.SKMP_Hero_Naked_01_Body	lambert3	/ElevatorCore/Characters/Cosmetics/Hero_Naked_01/Visuals/Materials/MI_Hero_Naked_01.MI_Hero_Naked_01
+Slot	/ElevatorCore/Characters/Cosmetics/Hockey/Visuals/Skeletal/SKMP_Hero_Hockey_Head.SKMP_Hero_Hockey_Head	MI_Hero_00	/ElevatorCore/Characters/Player/Parts/Visuals/Materials/MI_Hero_00.MI_Hero_00
+Slot	/ElevatorCore/Characters/Cosmetics/Hockey/Visuals/Skeletal/SKMP_Hero_Hockey_Head.SKMP_Hero_Hockey_Head	MI_Hockey	/ElevatorCore/Characters/Cosmetics/Hockey/Visuals/Materials/MI_Hero_Hockey.MI_Hero_Hockey
 Slot	/ElevatorCore/Characters/Cosmetics/Knight/Visuals/Skeletal/SKMP_Hero_Knight_Hat.SKMP_Hero_Knight_Hat	MI_Hero_00	/ElevatorCore/Characters/Player/Parts/Visuals/Materials/MI_Hero_00.MI_Hero_00
 Slot	/ElevatorCore/Characters/Cosmetics/Knight/Visuals/Skeletal/SKMP_Hero_Knight_Hat.SKMP_Hero_Knight_Hat	MI_Knight_Hat	/ElevatorCore/Characters/Cosmetics/Knight/Visuals/Materials/MI_Hero_Knight.MI_Hero_Knight
 Slot	/ElevatorCore/Characters/Cosmetics/Leatherface/Visuals/Skeletal/SKMP_Hero_Leatherface_Body.SKMP_Hero_Leatherface_Body	Material_021	/ElevatorCore/Characters/Cosmetics/Leatherface/Visuals/Materials/MI_Hero_Letherface.MI_Hero_Letherface
@@ -4195,6 +4245,8 @@ Slot	/ElevatorCore/Characters/Cosmetics/Miner/Visuals/Skeletal/SKMP_Hero_Miner_H
 Slot	/ElevatorCore/Characters/Cosmetics/Musician/Visuals/Skeletal/SKMP_Hero_Musician_Head.SKMP_Hero_Musician_Head	Headphones3	/ElevatorCore/Characters/Cosmetics/Musician/Visuals/Materials/MI_Hero_Musician_Headphones.MI_Hero_Musician_Headphones
 Slot	/ElevatorCore/Characters/Cosmetics/Musician/Visuals/Skeletal/SKMP_Hero_Musician_Head.SKMP_Hero_Musician_Head	MI_ElevatorHero_Body4	/ElevatorCore/Characters/Player/Parts/Visuals/Materials/MI_Hero_00.MI_Hero_00
 Slot	/ElevatorCore/Characters/Cosmetics/Musician/Visuals/Skeletal/SKMP_Hero_Musician_Head.SKMP_Hero_Musician_Head	Player4	/ElevatorCore/Characters/Cosmetics/Musician/Visuals/Materials/MI_Hero_Musician_Player.MI_Hero_Musician_Player
+Slot	/ElevatorCore/Characters/Cosmetics/Overalls/Visuals/Skeletal/SKMP_Hero_Overalls_Body.SKMP_Hero_Overalls_Body	MI_Hero_OverallsBody	/ElevatorCore/Characters/Cosmetics/Overalls/Visuals/Materials/MI_Hero_OverallsBody.MI_Hero_OverallsBody
+Slot	/ElevatorCore/Characters/Cosmetics/Overalls/Visuals/Skeletal/SKMP_Hero_Overalls_Body_FP.SKMP_Hero_Overalls_Body_FP	MI_Hero_OverallsBody	/ElevatorCore/Characters/Cosmetics/Overalls/Visuals/Materials/MI_Hero_OverallsBody.MI_Hero_OverallsBody
 Slot	/ElevatorCore/Characters/Cosmetics/Pioneer/Visuals/Skeletal/SKMP_Hero_Pioneer_Body.SKMP_Hero_Pioneer_Body	Elevator_hero	/ElevatorCore/Characters/Cosmetics/Pioneer/Visuals/Materials/MI_Hero_Pioneer.MI_Hero_Pioneer
 Slot	/ElevatorCore/Characters/Cosmetics/Pioneer/Visuals/Skeletal/SKMP_Hero_Pioneer_Body.SKMP_Hero_Pioneer_Body	lambert2	/ElevatorCore/Characters/Cosmetics/Pioneer/Visuals/Materials/MI_Hero_Pioneer.MI_Hero_Pioneer
 Slot	/ElevatorCore/Characters/Cosmetics/Pioneer/Visuals/Skeletal/SKMP_Hero_Pioneer_Body_FP.SKMP_Hero_Pioneer_Body_FP	Elevator_hero	/ElevatorCore/Characters/Cosmetics/Pioneer/Visuals/Materials/MI_Hero_Pioneer.MI_Hero_Pioneer
@@ -4202,6 +4254,8 @@ Slot	/ElevatorCore/Characters/Cosmetics/Pioneer/Visuals/Skeletal/SKMP_Hero_Pione
 Slot	/ElevatorCore/Characters/Cosmetics/Prisoner/Visuals/Skeletal/SKMP_Hero_Prisoner_Body.SKMP_Hero_Prisoner_Body	lambert2	/ElevatorCore/Characters/Cosmetics/Prisoner/Visuals/Materials/MI_Hero_Prisoner.MI_Hero_Prisoner
 Slot	/ElevatorCore/Characters/Cosmetics/Prisoner/Visuals/Skeletal/SKMP_Hero_Prisoner_Body_FP.SKMP_Hero_Prisoner_Body_FP	MI_ElevatorHero_Body	/ElevatorCore/Characters/Cosmetics/Prisoner/Visuals/Materials/MI_Hero_Prisoner.MI_Hero_Prisoner
 Slot	/ElevatorCore/Characters/Cosmetics/Punk/Visuals/Skeletal/SKMP_Hero_Punk_Hat.SKMP_Hero_Punk_Hat	MI_Hero_00_001	/ElevatorCore/Characters/Player/Parts/Visuals/Materials/MI_Hero_00.MI_Hero_00
+Slot	/ElevatorCore/Characters/Cosmetics/Sack013/Visuals/Skeletal/SKMP_Hero_Sack013_Head.SKMP_Hero_Sack013_Head	MI_Hero_00	/ElevatorCore/Characters/Player/Parts/Visuals/Materials/MI_Hero_00.MI_Hero_00
+Slot	/ElevatorCore/Characters/Cosmetics/Sack013/Visuals/Skeletal/SKMP_Hero_Sack013_Head.SKMP_Hero_Sack013_Head	MI_Sack013	/ElevatorCore/Characters/Cosmetics/Sack013/Visuals/Materials/MI_Hero_Sack013.MI_Hero_Sack013
 Slot	/ElevatorCore/Characters/Cosmetics/Santa/Visuals/Skeletal/SKMP_Hero_Santa_Body.SKMP_Hero_Santa_Body	Material_040	/ElevatorCore/Characters/Cosmetics/Santa/Visuals/Materials/MI_Hero_Santa.MI_Hero_Santa
 Slot	/ElevatorCore/Characters/Cosmetics/Santa/Visuals/Skeletal/SKMP_Hero_Santa_Body_FP.SKMP_Hero_Santa_Body_FP	Material_040	/ElevatorCore/Characters/Cosmetics/Santa/Visuals/Materials/MI_Hero_Santa.MI_Hero_Santa
 Slot	/ElevatorCore/Characters/Cosmetics/Santa/Visuals/Skeletal/SKMP_Hero_Santa_Head.SKMP_Hero_Santa_Head	MI_Hero_00_007	/ElevatorCore/Characters/Player/Parts/Visuals/Materials/MI_Hero_00.MI_Hero_00
@@ -6436,7 +6490,19 @@ Slot	/ElevatorCore/World/Pranks/Airdrop/CrashedPlane/Visuals/StaticMeshes/SM_Pla
 Slot	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_Spiderling.SM_Spiderling	MaterialSlot	/ElevatorCore/Characters/Shared/Locomotion/Spider/Visuals/Materials/MI_SpiderPurple.MI_SpiderPurple
 Slot	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_Spiderling.SM_Spiderling	MaterialSlot_1	/ElevatorCore/Characters/Shared/Locomotion/Spider/Visuals/Materials/MI_SpiderPurple.MI_SpiderPurple
 Slot	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_Spiderling.SM_Spiderling	Material_0	/ElevatorCore/Characters/Shared/Locomotion/Spider/Visuals/Materials/MI_SpiderPurple.MI_SpiderPurple
+Slot	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebCorner.SM_WebCorner	Material_0	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/Materials/M_WebHanging.M_WebHanging
+Slot	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebCorner_Cross.SM_WebCorner_Cross	Material_0	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/Materials/M_WebVariants.M_WebVariants
+Slot	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebCorner_Sling.SM_WebCorner_Sling	Material_0	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/Materials/M_WebVariants.M_WebVariants
+Slot	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebCorner_Wedge.SM_WebCorner_Wedge	Material_0	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/Materials/M_WebVariants.M_WebVariants
+Slot	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebCorner_Wheel.SM_WebCorner_Wheel	Material_0	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/Materials/M_WebVariants.M_WebVariants
+Slot	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebDrape.SM_WebDrape	Material_0	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/Materials/M_WebHanging.M_WebHanging
+Slot	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebDrape_Fringe.SM_WebDrape_Fringe	Material_0	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/Materials/M_WebVariants.M_WebVariants
+Slot	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebDrape_Loops.SM_WebDrape_Loops	Material_0	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/Materials/M_WebVariants.M_WebVariants
+Slot	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebDrape_Sail.SM_WebDrape_Sail	Material_0	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/Materials/M_WebVariants.M_WebVariants
+Slot	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebDrape_Spindle.SM_WebDrape_Spindle	Material_0	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/Materials/M_WebVariants.M_WebVariants
+Slot	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebFilaments.SM_WebFilaments	Material_0	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/Materials/M_WebFilaments.M_WebFilaments
 Slot	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebNest.SM_WebNest	Material_0	/ElevatorCore/Characters/Shared/Locomotion/Spider/Visuals/Materials/M_Web.M_Web
+Slot	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebThread.SM_WebThread	Material_0	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/Materials/M_WebFilaments.M_WebFilaments
 Slot	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/Visuals/Skeletal/SKM_Kopeyka.SKM_Kopeyka	m_zhiguli2	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/Visuals/Materials/MI_Kopeyka_Body.MI_Kopeyka_Body
 Slot	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/Visuals/Skeletal/SKM_Kopeyka.SKM_Kopeyka	m_zhiguli_alphas2	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/Visuals/Materials/MI_Kopeyka_Glass.MI_Kopeyka_Glass
 Slot	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/Visuals/StaticMeshes/pzhiguli_body.pzhiguli_body	m_zhiguli	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/BodyPanels/Visuals/Materials/m_zhiguli.m_zhiguli
@@ -8215,6 +8281,7 @@ Slot	/GastronomCore/Characters/Enemies/Cloppy/Visuals/Skeletal/SKM_Cloppy.SKM_Cl
 Slot	/GastronomCore/Characters/Enemies/Deadstock/Visuals/Skeletal/SKM_Deadstock_Female.SKM_Deadstock_Female	M_MannequinF	/GastronomCore/Characters/Enemies/Deadstock/Visuals/Materials/MI_Deadstock_Female.MI_Deadstock_Female
 Slot	/GastronomCore/Characters/Enemies/Deadstock/Visuals/Skeletal/SKM_Deadstock_Male.SKM_Deadstock_Male	M_MannequinM	/GastronomCore/Characters/Enemies/Deadstock/Visuals/Materials/MI_Deadstock_Male.MI_Deadstock_Male
 Slot	/GastronomCore/Characters/Enemies/Flewfish/Visuals/Skeletal/SKM_Flewfish.SKM_Flewfish	M_Bream	/GastronomCore/Characters/Enemies/Flewfish/Visuals/Materials/MI_Flewfish.MI_Flewfish
+Slot	/GastronomCore/Characters/Enemies/Krot/Visuals/Skeletal/SKM_Krot.SKM_Krot	MI_KROT_07	/GastronomCore/Characters/Enemies/Krot/Visuals/Materials/MI_Krot.MI_Krot
 Slot	/GastronomCore/Characters/Enemies/Rover/Visuals/StaticMeshes/SM_Rover_Parts_Base.SM_Rover_Parts_Base	Base	/GastronomCore/Characters/Enemies/Rover/Visuals/Materials/MI_RoverBase.MI_RoverBase
 Slot	/GastronomCore/Characters/Enemies/Rover/Visuals/StaticMeshes/SM_Rover_Parts_Base.SM_Rover_Parts_Base	Head	/GastronomCore/Characters/Enemies/Rover/Visuals/Materials/MI_RoverHead.MI_RoverHead
 Slot	/GastronomCore/Characters/Enemies/Rover/Visuals/StaticMeshes/SM_Rover_Parts_Head.SM_Rover_Parts_Head	Head	/GastronomCore/Characters/Enemies/Rover/Visuals/Materials/MI_RoverHead.MI_RoverHead
@@ -8236,6 +8303,8 @@ Slot	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/StaticMeshes/SM_GoldBar.SM
 Slot	/GastronomCore/Inventory/Weapons/Hook/Visuals/Skeletal/SKM_Hook.SKM_Hook	Material_014	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/Materials/MI_Chainbearer_MetalParts.MI_Chainbearer_MetalParts
 Slot	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Skeletal/SKM_MeatHammer.SKM_MeatHammer	MeatHammer	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Materials/MI_MeatHammer.MI_MeatHammer
 Slot	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/StaticMeshes/SM_MeatHammer.SM_MeatHammer	MeatHammer	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Materials/MI_MeatHammer.MI_MeatHammer
+Slot	/GastronomCore/Inventory/Weapons/Nagan/Visuals/Skeletal/SKM_Nagan.SKM_Nagan	M_Nagan	/GastronomCore/Inventory/Weapons/Nagan/Visuals/Materials/MI_Nagan.MI_Nagan
+Slot	/GastronomCore/Inventory/Weapons/Nagan/Visuals/StaticMeshes/SM_Nagan.SM_Nagan	M_Nagan	/GastronomCore/Inventory/Weapons/Nagan/Visuals/Materials/MI_Nagan.MI_Nagan
 Slot	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Skeletal/SKM_PPZ32.SKM_PPZ32	m_ppsh	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/MI_PPZ32.MI_PPZ32
 Slot	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/StaticMeshes/SM_Ammo_Denture.SM_Ammo_Denture	M_Denture	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/M_Denture.M_Denture
 Slot	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/StaticMeshes/SM_Molar.SM_Molar	M_Molar	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/MI_Molar.MI_Molar
@@ -8421,6 +8490,8 @@ Slot	/GastronomCore/World/Environment/Shops/Market/Visuals/StaticMeshes/SM_raz77
 Slot	/GastronomCore/World/Environment/Shops/Market/Visuals/StaticMeshes/SM_raz777m.SM_raz777m	m_zhiguli	/ElevatorCore/World/Vehicles/Drivable/Jiguli/Visuals/Materials/MI_Jiguli_Wheel.MI_Jiguli_Wheel
 Slot	/GastronomCore/World/Environment/Shops/Market/Visuals/StaticMeshes/SM_wet_floor_sign.SM_wet_floor_sign	material_0	/GastronomCore/World/Environment/Shops/Market/Visuals/Materials/MI_wet_floor_sign.MI_wet_floor_sign
 Slot	/GastronomCore/World/Floors/Anomalies/Souls/Visuals/StaticMeshes/SM_Sword.SM_Sword	Material__27_002	/GastronomCore/World/Floors/Anomalies/Souls/Visuals/Materials/MI_Sword.MI_Sword
+Slot	/GastronomCore/World/Pranks/Curses/Overgrowth/SM_TangledRoot.SM_TangledRoot	Material_0	/ElevatorCore/Marketplace/Stylized_Forest/Materials/trees/MI_tree_bark_01_Inst.MI_tree_bark_01_Inst
+Slot	/GastronomCore/World/Pranks/Curses/Overgrowth/SM_TrailingIvy.SM_TrailingIvy	Material_0	/GastronomCore/World/Pranks/Curses/Overgrowth/M_Creeper.M_Creeper
 Slot	/GastronomCore/World/Vehicles/Drivable/BumperCar/Visuals/Skeletal/SK_BumperCar.SK_BumperCar	M_BumperCar_Unified	/GastronomCore/World/Vehicles/Drivable/BumperCar/Visuals/Materials/MI_BumperCarBody.MI_BumperCarBody
 Slot	/GastronomCore/World/Vehicles/Drivable/BumperCar/Visuals/StaticMeshes/SM_BumperCar.SM_BumperCar	M_BumperCar_Unified	/GastronomCore/World/Vehicles/Drivable/BumperCar/Visuals/Materials/MI_BumperCarBody.MI_BumperCarBody
 Slot	/GastronomCore/World/Vehicles/Scenery/Jiguli/Visuals/StaticMeshes/zhiguli_evil.zhiguli_evil	m_zhiguli	/ElevatorCore/World/Vehicles/Drivable/Jiguli/Visuals/Materials/MI_Jiguli_Body.MI_Jiguli_Body
@@ -8469,14 +8540,19 @@ TargetKind	/ElevatorCore/Characters/Bosses/Potato/Visuals/StaticMeshes/SM_Potato
 TargetKind	/ElevatorCore/Characters/Bosses/Potato/Visuals/StaticMeshes/SM_Potato_Two.SM_Potato_Two	StaticMesh
 TargetKind	/ElevatorCore/Characters/Bosses/Rustbucket/Visuals/Skeletal/SKM_Volga.SKM_Volga	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Bosses/ShackledOne/Visuals/Skeletal/SKM_ShackledOne.SKM_ShackledOne	SkeletalMesh
+TargetKind	/ElevatorCore/Characters/Cosmetics/Arrow/Visuals/Skeletal/SKMP_Hero_00_Arrow.SKMP_Hero_00_Arrow	SkeletalMesh
+TargetKind	/ElevatorCore/Characters/Cosmetics/Bagel/Visuals/Static/SM_Bagel.SM_Bagel	StaticMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Skeletal/SKMP_Hero_Bebber_Body.SKMP_Hero_Bebber_Body	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Skeletal/SKMP_Hero_Bebber_Body_01.SKMP_Hero_Bebber_Body_01	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Skeletal/SKMP_Hero_Bebber_Head.SKMP_Hero_Bebber_Head	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Skeletal/SKMP_Hero_Bebber_Head_01.SKMP_Hero_Bebber_Head_01	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Bitard/Visuals/Skeletal/SKMP_Bitard_Head.SKMP_Bitard_Head	SkeletalMesh
+TargetKind	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Skeletal/SKMP_Hero_Butcher_Body.SKMP_Hero_Butcher_Body	SkeletalMesh
+TargetKind	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Skeletal/SKMP_Hero_Butcher_Body_FP.SKMP_Hero_Butcher_Body_FP	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Clown/Visuals/Skeletal/SKMP_Clown_Hat.SKMP_Clown_Hat	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Commoner/Visuals/Skeletal/SKMP_Hero_Commoner_Head.SKMP_Hero_Commoner_Head	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Skeletal/SKMP_Hero_00_ConstructionHead.SKMP_Hero_00_ConstructionHead	SkeletalMesh
+TargetKind	/ElevatorCore/Characters/Cosmetics/Fawkes/Visuals/Skeletal/SKMP_Hero_Fawkes_Head.SKMP_Hero_Fawkes_Head	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Fungus/Visuals/Skeletal/SKMP_Hero_Fungus_Head.SKMP_Hero_Fungus_Head	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Gaser/Visuals/Skeletal/SKMP_Hero_Gaser_Body.SKMP_Hero_Gaser_Body	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Gaser/Visuals/Skeletal/SKMP_Hero_Gaser_Body_FP.SKMP_Hero_Gaser_Body_FP	SkeletalMesh
@@ -8490,6 +8566,7 @@ TargetKind	/ElevatorCore/Characters/Cosmetics/Hero_Naked_00/Visuals/Skeletal/SKM
 TargetKind	/ElevatorCore/Characters/Cosmetics/Hero_Naked_00/Visuals/Skeletal/SKMP_Hero_Naked_00_Body.SKMP_Hero_Naked_00_Body	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Hero_Naked_01/Visuals/Skeletal/SKMP_Hero_Body_Naked_01_FP.SKMP_Hero_Body_Naked_01_FP	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Hero_Naked_01/Visuals/Skeletal/SKMP_Hero_Naked_01_Body.SKMP_Hero_Naked_01_Body	SkeletalMesh
+TargetKind	/ElevatorCore/Characters/Cosmetics/Hockey/Visuals/Skeletal/SKMP_Hero_Hockey_Head.SKMP_Hero_Hockey_Head	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Knight/Visuals/Skeletal/SKMP_Hero_Knight_Hat.SKMP_Hero_Knight_Hat	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Leatherface/Visuals/Skeletal/SKMP_Hero_Leatherface_Body.SKMP_Hero_Leatherface_Body	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Leatherface/Visuals/Skeletal/SKMP_Hero_Leatherface_Body_FP.SKMP_Hero_Leatherface_Body_FP	SkeletalMesh
@@ -8502,12 +8579,15 @@ TargetKind	/ElevatorCore/Characters/Cosmetics/Medico/Visuals/Skeletal/SKMP_Hero_
 TargetKind	/ElevatorCore/Characters/Cosmetics/Medico/Visuals/Skeletal/SKMP_Hero_Plague_Head.SKMP_Hero_Plague_Head	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Miner/Visuals/Skeletal/SKMP_Hero_Miner_Head.SKMP_Hero_Miner_Head	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Musician/Visuals/Skeletal/SKMP_Hero_Musician_Head.SKMP_Hero_Musician_Head	SkeletalMesh
+TargetKind	/ElevatorCore/Characters/Cosmetics/Overalls/Visuals/Skeletal/SKMP_Hero_Overalls_Body.SKMP_Hero_Overalls_Body	SkeletalMesh
+TargetKind	/ElevatorCore/Characters/Cosmetics/Overalls/Visuals/Skeletal/SKMP_Hero_Overalls_Body_FP.SKMP_Hero_Overalls_Body_FP	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Pioneer/Visuals/Skeletal/SKMP_Hero_Pioneer_Body.SKMP_Hero_Pioneer_Body	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Pioneer/Visuals/Skeletal/SKMP_Hero_Pioneer_Body_FP.SKMP_Hero_Pioneer_Body_FP	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Pioneer/Visuals/Skeletal/SKMP_Hero_Pioneer_Head.SKMP_Hero_Pioneer_Head	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Prisoner/Visuals/Skeletal/SKMP_Hero_Prisoner_Body.SKMP_Hero_Prisoner_Body	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Prisoner/Visuals/Skeletal/SKMP_Hero_Prisoner_Body_FP.SKMP_Hero_Prisoner_Body_FP	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Punk/Visuals/Skeletal/SKMP_Hero_Punk_Hat.SKMP_Hero_Punk_Hat	SkeletalMesh
+TargetKind	/ElevatorCore/Characters/Cosmetics/Sack013/Visuals/Skeletal/SKMP_Hero_Sack013_Head.SKMP_Hero_Sack013_Head	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Santa/Visuals/Skeletal/SKMP_Hero_Santa_Body.SKMP_Hero_Santa_Body	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Santa/Visuals/Skeletal/SKMP_Hero_Santa_Body_FP.SKMP_Hero_Santa_Body_FP	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Cosmetics/Santa/Visuals/Skeletal/SKMP_Hero_Santa_Head.SKMP_Hero_Santa_Head	SkeletalMesh
@@ -10001,7 +10081,19 @@ TargetKind	/ElevatorCore/World/Pranks/Airdrop/CrashedPlane/Visuals/StaticMeshes/
 TargetKind	/ElevatorCore/World/Pranks/Airdrop/CrashedPlane/Visuals/StaticMeshes/SM_Planefragment6.SM_Planefragment6	StaticMesh
 TargetKind	/ElevatorCore/World/Pranks/Airdrop/CrashedPlane/Visuals/StaticMeshes/SM_Planefragment7.SM_Planefragment7	StaticMesh
 TargetKind	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_Spiderling.SM_Spiderling	StaticMesh
+TargetKind	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebCorner.SM_WebCorner	StaticMesh
+TargetKind	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebCorner_Cross.SM_WebCorner_Cross	StaticMesh
+TargetKind	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebCorner_Sling.SM_WebCorner_Sling	StaticMesh
+TargetKind	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebCorner_Wedge.SM_WebCorner_Wedge	StaticMesh
+TargetKind	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebCorner_Wheel.SM_WebCorner_Wheel	StaticMesh
+TargetKind	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebDrape.SM_WebDrape	StaticMesh
+TargetKind	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebDrape_Fringe.SM_WebDrape_Fringe	StaticMesh
+TargetKind	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebDrape_Loops.SM_WebDrape_Loops	StaticMesh
+TargetKind	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebDrape_Sail.SM_WebDrape_Sail	StaticMesh
+TargetKind	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebDrape_Spindle.SM_WebDrape_Spindle	StaticMesh
+TargetKind	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebFilaments.SM_WebFilaments	StaticMesh
 TargetKind	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebNest.SM_WebNest	StaticMesh
+TargetKind	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/StaticMeshes/SM_WebThread.SM_WebThread	StaticMesh
 TargetKind	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/Visuals/Skeletal/SKM_Kopeyka.SKM_Kopeyka	SkeletalMesh
 TargetKind	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/Visuals/StaticMeshes/pzhiguli_body.pzhiguli_body	StaticMesh
 TargetKind	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/Visuals/StaticMeshes/pzhiguli_body_dam.pzhiguli_body_dam	StaticMesh
@@ -10815,6 +10907,7 @@ TargetKind	/GastronomCore/Characters/Enemies/Cloppy/Visuals/Skeletal/SKM_Cloppy.
 TargetKind	/GastronomCore/Characters/Enemies/Deadstock/Visuals/Skeletal/SKM_Deadstock_Female.SKM_Deadstock_Female	SkeletalMesh
 TargetKind	/GastronomCore/Characters/Enemies/Deadstock/Visuals/Skeletal/SKM_Deadstock_Male.SKM_Deadstock_Male	SkeletalMesh
 TargetKind	/GastronomCore/Characters/Enemies/Flewfish/Visuals/Skeletal/SKM_Flewfish.SKM_Flewfish	SkeletalMesh
+TargetKind	/GastronomCore/Characters/Enemies/Krot/Visuals/Skeletal/SKM_Krot.SKM_Krot	SkeletalMesh
 TargetKind	/GastronomCore/Characters/Enemies/Rover/Visuals/StaticMeshes/SM_Rover_Parts_Base.SM_Rover_Parts_Base	StaticMesh
 TargetKind	/GastronomCore/Characters/Enemies/Rover/Visuals/StaticMeshes/SM_Rover_Parts_Head.SM_Rover_Parts_Head	StaticMesh
 TargetKind	/GastronomCore/Characters/Enemies/Rover/Visuals/StaticMeshes/SM_Rover_Parts_Rotator.SM_Rover_Parts_Rotator	StaticMesh
@@ -10834,6 +10927,8 @@ TargetKind	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/StaticMeshes/SM_Gold
 TargetKind	/GastronomCore/Inventory/Weapons/Hook/Visuals/Skeletal/SKM_Hook.SKM_Hook	SkeletalMesh
 TargetKind	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Skeletal/SKM_MeatHammer.SKM_MeatHammer	SkeletalMesh
 TargetKind	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/StaticMeshes/SM_MeatHammer.SM_MeatHammer	StaticMesh
+TargetKind	/GastronomCore/Inventory/Weapons/Nagan/Visuals/Skeletal/SKM_Nagan.SKM_Nagan	SkeletalMesh
+TargetKind	/GastronomCore/Inventory/Weapons/Nagan/Visuals/StaticMeshes/SM_Nagan.SM_Nagan	StaticMesh
 TargetKind	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Skeletal/SKM_PPZ32.SKM_PPZ32	SkeletalMesh
 TargetKind	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/StaticMeshes/SM_Ammo_Denture.SM_Ammo_Denture	StaticMesh
 TargetKind	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/StaticMeshes/SM_Molar.SM_Molar	StaticMesh
@@ -10956,6 +11051,8 @@ TargetKind	/GastronomCore/World/Environment/Shops/Market/Visuals/StaticMeshes/SM
 TargetKind	/GastronomCore/World/Environment/Shops/Market/Visuals/StaticMeshes/SM_raz777m.SM_raz777m	StaticMesh
 TargetKind	/GastronomCore/World/Environment/Shops/Market/Visuals/StaticMeshes/SM_wet_floor_sign.SM_wet_floor_sign	StaticMesh
 TargetKind	/GastronomCore/World/Floors/Anomalies/Souls/Visuals/StaticMeshes/SM_Sword.SM_Sword	StaticMesh
+TargetKind	/GastronomCore/World/Pranks/Curses/Overgrowth/SM_TangledRoot.SM_TangledRoot	StaticMesh
+TargetKind	/GastronomCore/World/Pranks/Curses/Overgrowth/SM_TrailingIvy.SM_TrailingIvy	StaticMesh
 TargetKind	/GastronomCore/World/Vehicles/Drivable/BumperCar/Visuals/Skeletal/SK_BumperCar.SK_BumperCar	SkeletalMesh
 TargetKind	/GastronomCore/World/Vehicles/Drivable/BumperCar/Visuals/StaticMeshes/SM_BumperCar.SM_BumperCar	StaticMesh
 TargetKind	/GastronomCore/World/Vehicles/Scenery/Jiguli/Visuals/StaticMeshes/zhiguli_evil.zhiguli_evil	StaticMesh
@@ -10986,6 +11083,12 @@ Texture	/ElevatorCore/Characters/Bosses/Rustbucket/Visuals/Textures/t_bosscar.t_
 Texture	/ElevatorCore/Characters/Bosses/Rustbucket/Visuals/Textures/t_bosscar_ems.t_bosscar_ems
 Texture	/ElevatorCore/Characters/Bosses/Rustbucket/Visuals/Textures/t_bosscar_ems_rear.t_bosscar_ems_rear
 Texture	/ElevatorCore/Characters/Bosses/ShackledOne/Visuals/Textures/Karlik_Material_Diffuse.Karlik_Material_Diffuse
+Texture	/ElevatorCore/Characters/Cosmetics/Arrow/Visuals/Icons/T_ArrowHead.T_ArrowHead
+Texture	/ElevatorCore/Characters/Cosmetics/Arrow/Visuals/Textures/T_Arrow_D.T_Arrow_D
+Texture	/ElevatorCore/Characters/Cosmetics/Arrow/Visuals/Textures/T_Arrow_Mask.T_Arrow_Mask
+Texture	/ElevatorCore/Characters/Cosmetics/Bagel/Visuals/Icons/T_BagelHead.T_BagelHead
+Texture	/ElevatorCore/Characters/Cosmetics/Bagel/Visuals/Textures/T_Bagel_D.T_Bagel_D
+Texture	/ElevatorCore/Characters/Cosmetics/Bagel/Visuals/Textures/T_Bagel_Mask.T_Bagel_Mask
 Texture	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Icons/T_BebbersHead.T_BebbersHead
 Texture	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Icons/T_BebbersJacket.T_BebbersJacket
 Texture	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Icons/T_SKMP_Hero_Bebber_Body-removebg-preview.T_SKMP_Hero_Bebber_Body-removebg-preview
@@ -10998,6 +11101,11 @@ Texture	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Textures/t_ggBebber__1
 Texture	/ElevatorCore/Characters/Cosmetics/Bitard/Visuals/Icons/T_SKMP_Bitard_Head-removebg-preview.T_SKMP_Bitard_Head-removebg-preview
 Texture	/ElevatorCore/Characters/Cosmetics/Bitard/Visuals/Icons/T_ShyGuy.T_ShyGuy
 Texture	/ElevatorCore/Characters/Cosmetics/Bitard/Visuals/Textures/PSX_Texture_Stockpot_0__2_.PSX_Texture_Stockpot_0__2_
+Texture	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Icons/T_Butcher.T_Butcher
+Texture	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Textures/T_ButcherApron_D.T_ButcherApron_D
+Texture	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Textures/T_ButcherApron_Mask.T_ButcherApron_Mask
+Texture	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Textures/T_ButcherBody_D.T_ButcherBody_D
+Texture	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Textures/T_ButcherBody_Mask.T_ButcherBody_Mask
 Texture	/ElevatorCore/Characters/Cosmetics/Clown/Visuals/Icons/T_ClownHat.T_ClownHat
 Texture	/ElevatorCore/Characters/Cosmetics/Clown/Visuals/Icons/T_SKMP_Clown_Hat-removebg-preview.T_SKMP_Clown_Hat-removebg-preview
 Texture	/ElevatorCore/Characters/Cosmetics/Commoner/Visuals/Icons/T_SKMP_Hero_Commoner_Head-removebg-preview.T_SKMP_Hero_Commoner_Head-removebg-preview
@@ -11006,6 +11114,9 @@ Texture	/ElevatorCore/Characters/Cosmetics/Commoner/Visuals/Textures/t_head_usha
 Texture	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Icons/T_PrisonersHardHat.T_PrisonersHardHat
 Texture	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Textures/T_ConstructionHelmet_D.T_ConstructionHelmet_D
 Texture	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Textures/T_ConstructionHelmet_Mask.T_ConstructionHelmet_Mask
+Texture	/ElevatorCore/Characters/Cosmetics/Fawkes/Visuals/Icons/T_Anonymous.T_Anonymous
+Texture	/ElevatorCore/Characters/Cosmetics/Fawkes/Visuals/Textures/T_Fawkes_D.T_Fawkes_D
+Texture	/ElevatorCore/Characters/Cosmetics/Fawkes/Visuals/Textures/T_Fawkes_Mask.T_Fawkes_Mask
 Texture	/ElevatorCore/Characters/Cosmetics/Fungus/Visuals/Icons/T_FungusHat.T_FungusHat
 Texture	/ElevatorCore/Characters/Cosmetics/Fungus/Visuals/Icons/T_SKMP_Hero_Fungus_Head-removebg-preview.T_SKMP_Hero_Fungus_Head-removebg-preview
 Texture	/ElevatorCore/Characters/Cosmetics/Gaser/Visuals/Icons/T_GaserHead.T_GaserHead
@@ -11026,6 +11137,9 @@ Texture	/ElevatorCore/Characters/Cosmetics/Hero_Naked_00/Visuals/Textures/t_ggTe
 Texture	/ElevatorCore/Characters/Cosmetics/Hero_Naked_01/Visuals/Icons/T_NakedBody2.T_NakedBody2
 Texture	/ElevatorCore/Characters/Cosmetics/Hero_Naked_01/Visuals/Icons/T_SKMP_Hero_Naked_01_Body-removebg-preview.T_SKMP_Hero_Naked_01_Body-removebg-preview
 Texture	/ElevatorCore/Characters/Cosmetics/Hero_Naked_01/Visuals/Textures/t_ggTextures4.t_ggTextures4
+Texture	/ElevatorCore/Characters/Cosmetics/Hockey/Visuals/Icons/T_HockeyMask.T_HockeyMask
+Texture	/ElevatorCore/Characters/Cosmetics/Hockey/Visuals/Textures/T_Hockey_D.T_Hockey_D
+Texture	/ElevatorCore/Characters/Cosmetics/Hockey/Visuals/Textures/T_Hockey_Mask.T_Hockey_Mask
 Texture	/ElevatorCore/Characters/Cosmetics/Knight/Visuals/Icons/T_KnightsHelmet.T_KnightsHelmet
 Texture	/ElevatorCore/Characters/Cosmetics/Knight/Visuals/Icons/T_SKMP_Hero_Knight_Hat-removebg-preview.T_SKMP_Hero_Knight_Hat-removebg-preview
 Texture	/ElevatorCore/Characters/Cosmetics/Knight/Visuals/Textures/TX_Knight_Hat.TX_Knight_Hat
@@ -11047,6 +11161,9 @@ Texture	/ElevatorCore/Characters/Cosmetics/Musician/Visuals/Icons/T_SKMP_Hero_Mu
 Texture	/ElevatorCore/Characters/Cosmetics/Musician/Visuals/Icons/T_Schizophones.T_Schizophones
 Texture	/ElevatorCore/Characters/Cosmetics/Musician/Visuals/Textures/player.player
 Texture	/ElevatorCore/Characters/Cosmetics/Musician/Visuals/Textures/t_headphones__2_.t_headphones__2_
+Texture	/ElevatorCore/Characters/Cosmetics/Overalls/Visuals/Icons/T_HillbillySuit.T_HillbillySuit
+Texture	/ElevatorCore/Characters/Cosmetics/Overalls/Visuals/Textures/T_OverallsBody_D.T_OverallsBody_D
+Texture	/ElevatorCore/Characters/Cosmetics/Overalls/Visuals/Textures/T_OverallsBody_Mask.T_OverallsBody_Mask
 Texture	/ElevatorCore/Characters/Cosmetics/Pioneer/Visuals/Icons/T_PioneersGasMask.T_PioneersGasMask
 Texture	/ElevatorCore/Characters/Cosmetics/Pioneer/Visuals/Icons/T_PioneersSuit.T_PioneersSuit
 Texture	/ElevatorCore/Characters/Cosmetics/Pioneer/Visuals/Icons/T_SKMP_Hero_Pioneer_Body.T_SKMP_Hero_Pioneer_Body
@@ -11054,6 +11171,9 @@ Texture	/ElevatorCore/Characters/Cosmetics/Pioneer/Visuals/Icons/T_SM_Hero_Pione
 Texture	/ElevatorCore/Characters/Cosmetics/Prisoner/Visuals/Textures/t_ggPrisoner.t_ggPrisoner
 Texture	/ElevatorCore/Characters/Cosmetics/Punk/Visuals/Icons/T_SKMP_Hero_Punk_Hat-removebg-preview.T_SKMP_Hero_Punk_Hat-removebg-preview
 Texture	/ElevatorCore/Characters/Cosmetics/Punk/Visuals/Icons/T_TheHeadOfAnarchy.T_TheHeadOfAnarchy
+Texture	/ElevatorCore/Characters/Cosmetics/Sack013/Visuals/Icons/T_Baghead.T_Baghead
+Texture	/ElevatorCore/Characters/Cosmetics/Sack013/Visuals/Textures/T_Sack013_D.T_Sack013_D
+Texture	/ElevatorCore/Characters/Cosmetics/Sack013/Visuals/Textures/T_Sack013_Mask.T_Sack013_Mask
 Texture	/ElevatorCore/Characters/Cosmetics/Santa/Visuals/Icons/T_SKMP_Hero_Santa_Body-removebg-preview.T_SKMP_Hero_Santa_Body-removebg-preview
 Texture	/ElevatorCore/Characters/Cosmetics/Santa/Visuals/Icons/T_SKMP_Hero_Santa_Head-removebg-preview.T_SKMP_Hero_Santa_Head-removebg-preview
 Texture	/ElevatorCore/Characters/Cosmetics/Santa/Visuals/Icons/T_SantasHead.T_SantasHead
@@ -12520,6 +12640,9 @@ Texture	/ElevatorCore/World/Pranks/Airdrop/AirdropCrate/Visuals/Textures/T_Airdr
 Texture	/ElevatorCore/World/Pranks/Airdrop/AirdropCrate/Visuals/Textures/T_Parachute.T_Parachute
 Texture	/ElevatorCore/World/Pranks/Airdrop/BlackCrate/Visuals/Textures/T_BlackCrate.T_BlackCrate
 Texture	/ElevatorCore/World/Pranks/Airdrop/CargoPlane/Visuals/Textures/T_CragoPlane.T_CragoPlane
+Texture	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/Textures/T_WebFilaments.T_WebFilaments
+Texture	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/Textures/T_WebHanging.T_WebHanging
+Texture	/ElevatorCore/World/Pranks/Curses/Arachnidosis/Visuals/Textures/T_WebVariants.T_WebVariants
 Texture	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/Visuals/Textures/T_Jiguli_Glass.T_Jiguli_Glass
 Texture	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/Visuals/Textures/T_Kopeyka_FrontLights_Emissive.T_Kopeyka_FrontLights_Emissive
 Texture	/ElevatorCore/World/Vehicles/Bodies/Kopeyka/Visuals/Textures/T_Kopeyka_Panel_Emissive.T_Kopeyka_Panel_Emissive
@@ -16349,6 +16472,7 @@ Texture	/Game/Materials/Surfaces/Textures/T_Rotten_Normal.T_Rotten_Normal
 Texture	/Game/Materials/Surfaces/Textures/T_Rough_Concrete_Floor_ulmmbiuo_4K_N.T_Rough_Concrete_Floor_ulmmbiuo_4K_N
 Texture	/Game/Materials/Surfaces/Textures/T_Soda_can_psx_DefaultMaterial_BaseColor.T_Soda_can_psx_DefaultMaterial_BaseColor
 Texture	/Game/Materials/Surfaces/Textures/T_Stars.T_Stars
+Texture	/Game/Materials/Surfaces/Textures/T_SurfaceTufts_M.T_SurfaceTufts_M
 Texture	/Game/Materials/Surfaces/Textures/T_WharehouseProps_03_256px.T_WharehouseProps_03_256px
 Texture	/Game/Materials/Surfaces/Textures/T_cabletube.T_cabletube
 Texture	/Game/Materials/Surfaces/Textures/T_niiWall_noColor.T_niiWall_noColor
@@ -17397,6 +17521,7 @@ Texture	/GastronomCore/Characters/Enemies/Flewfish/Visuals/Textures/T_Flewfish_E
 Texture	/GastronomCore/Characters/Enemies/Flewfish/Visuals/Textures/T_Flewfish_Head.T_Flewfish_Head
 Texture	/GastronomCore/Characters/Enemies/Flewfish/Visuals/Textures/T_Flewfish_Mouth.T_Flewfish_Mouth
 Texture	/GastronomCore/Characters/Enemies/Flewfish/Visuals/Textures/T_Flewfish_Teeth.T_Flewfish_Teeth
+Texture	/GastronomCore/Characters/Enemies/Krot/Visuals/Textures/T_Krot_D.T_Krot_D
 Texture	/GastronomCore/Characters/Enemies/Rover/Visuals/Textures/T_Rover.T_Rover
 Texture	/GastronomCore/Characters/Enemies/Rover/Visuals/Textures/T_RoverHead.T_RoverHead
 Texture	/GastronomCore/Characters/Enemies/SalesConsultant/Visuals/Textures/t_consultant.t_consultant
@@ -17413,6 +17538,8 @@ Texture	/GastronomCore/Inventory/Weapons/GoldBar/Visuals/Textures/T_GoldBar.T_Go
 Texture	/GastronomCore/Inventory/Weapons/Hook/Visuals/Icons/T_Icon_Hook.T_Icon_Hook
 Texture	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Icons/T_Icon_MeatHammer.T_Icon_MeatHammer
 Texture	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Textures/t_MeatHammer.t_MeatHammer
+Texture	/GastronomCore/Inventory/Weapons/Nagan/Visuals/Icons/T_Icon_Nagan.T_Icon_Nagan
+Texture	/GastronomCore/Inventory/Weapons/Nagan/Visuals/Textures/T_Nagan_Atlas.T_Nagan_Atlas
 Texture	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Icons/T_Icon_Denture.T_Icon_Denture
 Texture	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Icons/T_Icon_PPZ32.T_Icon_PPZ32
 Texture	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Textures/T_Denture.T_Denture
@@ -17661,6 +17788,20 @@ TextureParameter	/ElevatorCore/Characters/Bosses/ShackledOne/Visuals/Materials/M
 TextureParameter	/ElevatorCore/Characters/Bosses/ShackledOne/Visuals/Materials/MI_ShackledOne.MI_ShackledOne	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
 TextureParameter	/ElevatorCore/Characters/Bosses/ShackledOne/Visuals/Materials/MI_ShackledOne.MI_ShackledOne	Unique Color Mask	/ElevatorCore/Characters/Player/Visuals/Textures/t_ggTextures_colorMap.t_ggTextures_colorMap
 TextureParameter	/ElevatorCore/Characters/Bosses/ShackledOne/Visuals/Materials/MI_ShackledOne.MI_ShackledOne	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Arrow/Visuals/Materials/MI_Arrow.MI_Arrow	Diffuse Texture	/ElevatorCore/Characters/Cosmetics/Arrow/Visuals/Textures/T_Arrow_D.T_Arrow_D
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Arrow/Visuals/Materials/MI_Arrow.MI_Arrow	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Arrow/Visuals/Materials/MI_Arrow.MI_Arrow	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Arrow/Visuals/Materials/MI_Arrow.MI_Arrow	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Arrow/Visuals/Materials/MI_Arrow.MI_Arrow	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Arrow/Visuals/Materials/MI_Arrow.MI_Arrow	Unique Color Mask	/ElevatorCore/Characters/Cosmetics/Arrow/Visuals/Textures/T_Arrow_Mask.T_Arrow_Mask
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Arrow/Visuals/Materials/MI_Arrow.MI_Arrow	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Bagel/Visuals/Materials/MI_Bagel.MI_Bagel	Diffuse Texture	/ElevatorCore/Characters/Cosmetics/Bagel/Visuals/Textures/T_Bagel_D.T_Bagel_D
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Bagel/Visuals/Materials/MI_Bagel.MI_Bagel	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Bagel/Visuals/Materials/MI_Bagel.MI_Bagel	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Bagel/Visuals/Materials/MI_Bagel.MI_Bagel	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Bagel/Visuals/Materials/MI_Bagel.MI_Bagel	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Bagel/Visuals/Materials/MI_Bagel.MI_Bagel	Unique Color Mask	/ElevatorCore/Characters/Cosmetics/Bagel/Visuals/Textures/T_Bagel_Mask.T_Bagel_Mask
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Bagel/Visuals/Materials/MI_Bagel.MI_Bagel	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Materials/MI_Hero_Bebber_Head.MI_Hero_Bebber_Head	Diffuse Texture	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Textures/t_bebberHead.t_bebberHead
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Materials/MI_Hero_Bebber_Head.MI_Hero_Bebber_Head	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Bebber/Visuals/Materials/MI_Hero_Bebber_Head.MI_Hero_Bebber_Head	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
@@ -17703,6 +17844,20 @@ TextureParameter	/ElevatorCore/Characters/Cosmetics/Bitard/Visuals/Materials/MI_
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Bitard/Visuals/Materials/MI_Hero_Bitard.MI_Hero_Bitard	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Bitard/Visuals/Materials/MI_Hero_Bitard.MI_Hero_Bitard	Unique Color Mask	/ElevatorCore/Characters/Player/Visuals/Textures/t_ggTextures_colorMap.t_ggTextures_colorMap
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Bitard/Visuals/Materials/MI_Hero_Bitard.MI_Hero_Bitard	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Materials/MI_Hero_ButcherApron.MI_Hero_ButcherApron	Diffuse Texture	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Textures/T_ButcherApron_D.T_ButcherApron_D
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Materials/MI_Hero_ButcherApron.MI_Hero_ButcherApron	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Materials/MI_Hero_ButcherApron.MI_Hero_ButcherApron	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Materials/MI_Hero_ButcherApron.MI_Hero_ButcherApron	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Materials/MI_Hero_ButcherApron.MI_Hero_ButcherApron	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Materials/MI_Hero_ButcherApron.MI_Hero_ButcherApron	Unique Color Mask	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Textures/T_ButcherApron_Mask.T_ButcherApron_Mask
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Materials/MI_Hero_ButcherApron.MI_Hero_ButcherApron	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Materials/MI_Hero_ButcherBody.MI_Hero_ButcherBody	Diffuse Texture	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Textures/T_ButcherBody_D.T_ButcherBody_D
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Materials/MI_Hero_ButcherBody.MI_Hero_ButcherBody	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Materials/MI_Hero_ButcherBody.MI_Hero_ButcherBody	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Materials/MI_Hero_ButcherBody.MI_Hero_ButcherBody	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Materials/MI_Hero_ButcherBody.MI_Hero_ButcherBody	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Materials/MI_Hero_ButcherBody.MI_Hero_ButcherBody	Unique Color Mask	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Textures/T_ButcherBody_Mask.T_ButcherBody_Mask
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Butcher/Visuals/Materials/MI_Hero_ButcherBody.MI_Hero_ButcherBody	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Clown/Visuals/Materials/MI_Hero_Clown.MI_Hero_Clown	Diffuse Texture	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Clown/Visuals/Materials/MI_Hero_Clown.MI_Hero_Clown	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Clown/Visuals/Materials/MI_Hero_Clown.MI_Hero_Clown	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
@@ -17724,6 +17879,13 @@ TextureParameter	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Materia
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Materials/MI_ConstructionHelmet.MI_ConstructionHelmet	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Materials/MI_ConstructionHelmet.MI_ConstructionHelmet	Unique Color Mask	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Textures/T_ConstructionHelmet_Mask.T_ConstructionHelmet_Mask
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Construction/Visuals/Materials/MI_ConstructionHelmet.MI_ConstructionHelmet	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Fawkes/Visuals/Materials/MI_Hero_Fawkes.MI_Hero_Fawkes	Diffuse Texture	/ElevatorCore/Characters/Cosmetics/Fawkes/Visuals/Textures/T_Fawkes_D.T_Fawkes_D
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Fawkes/Visuals/Materials/MI_Hero_Fawkes.MI_Hero_Fawkes	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Fawkes/Visuals/Materials/MI_Hero_Fawkes.MI_Hero_Fawkes	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Fawkes/Visuals/Materials/MI_Hero_Fawkes.MI_Hero_Fawkes	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Fawkes/Visuals/Materials/MI_Hero_Fawkes.MI_Hero_Fawkes	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Fawkes/Visuals/Materials/MI_Hero_Fawkes.MI_Hero_Fawkes	Unique Color Mask	/ElevatorCore/Characters/Cosmetics/Fawkes/Visuals/Textures/T_Fawkes_Mask.T_Fawkes_Mask
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Fawkes/Visuals/Materials/MI_Hero_Fawkes.MI_Hero_Fawkes	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Gaser/Visuals/Materials/MI_Hero_Gaser.MI_Hero_Gaser	Diffuse Texture	/ElevatorCore/Characters/Cosmetics/Gaser/Visuals/Textures/Gasmask_DefaultMaterial_Diffuse.Gasmask_DefaultMaterial_Diffuse
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Gaser/Visuals/Materials/MI_Hero_Gaser.MI_Hero_Gaser	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Gaser/Visuals/Materials/MI_Hero_Gaser.MI_Hero_Gaser	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
@@ -17759,6 +17921,13 @@ TextureParameter	/ElevatorCore/Characters/Cosmetics/Hero_Naked_01/Visuals/Materi
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Hero_Naked_01/Visuals/Materials/MI_Hero_Naked_01.MI_Hero_Naked_01	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Hero_Naked_01/Visuals/Materials/MI_Hero_Naked_01.MI_Hero_Naked_01	Unique Color Mask	/ElevatorCore/Characters/Player/Visuals/Textures/t_ggTextures_colorMap.t_ggTextures_colorMap
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Hero_Naked_01/Visuals/Materials/MI_Hero_Naked_01.MI_Hero_Naked_01	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Hockey/Visuals/Materials/MI_Hero_Hockey.MI_Hero_Hockey	Diffuse Texture	/ElevatorCore/Characters/Cosmetics/Hockey/Visuals/Textures/T_Hockey_D.T_Hockey_D
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Hockey/Visuals/Materials/MI_Hero_Hockey.MI_Hero_Hockey	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Hockey/Visuals/Materials/MI_Hero_Hockey.MI_Hero_Hockey	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Hockey/Visuals/Materials/MI_Hero_Hockey.MI_Hero_Hockey	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Hockey/Visuals/Materials/MI_Hero_Hockey.MI_Hero_Hockey	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Hockey/Visuals/Materials/MI_Hero_Hockey.MI_Hero_Hockey	Unique Color Mask	/ElevatorCore/Characters/Cosmetics/Hockey/Visuals/Textures/T_Hockey_Mask.T_Hockey_Mask
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Hockey/Visuals/Materials/MI_Hero_Hockey.MI_Hero_Hockey	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Knight/Visuals/Materials/MI_Hero_Knight.MI_Hero_Knight	Diffuse Texture	/ElevatorCore/Characters/Cosmetics/Knight/Visuals/Textures/TX_Knight_Hat.TX_Knight_Hat
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Knight/Visuals/Materials/MI_Hero_Knight.MI_Hero_Knight	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Knight/Visuals/Materials/MI_Hero_Knight.MI_Hero_Knight	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
@@ -17815,6 +17984,13 @@ TextureParameter	/ElevatorCore/Characters/Cosmetics/Musician/Visuals/Materials/M
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Musician/Visuals/Materials/MI_Hero_Musician_Player.MI_Hero_Musician_Player	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Musician/Visuals/Materials/MI_Hero_Musician_Player.MI_Hero_Musician_Player	Unique Color Mask	/Game/Materials/Surfaces/M_MS_Glass_Material/Textures/Black.Black
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Musician/Visuals/Materials/MI_Hero_Musician_Player.MI_Hero_Musician_Player	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Overalls/Visuals/Materials/MI_Hero_OverallsBody.MI_Hero_OverallsBody	Diffuse Texture	/ElevatorCore/Characters/Cosmetics/Overalls/Visuals/Textures/T_OverallsBody_D.T_OverallsBody_D
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Overalls/Visuals/Materials/MI_Hero_OverallsBody.MI_Hero_OverallsBody	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Overalls/Visuals/Materials/MI_Hero_OverallsBody.MI_Hero_OverallsBody	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Overalls/Visuals/Materials/MI_Hero_OverallsBody.MI_Hero_OverallsBody	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Overalls/Visuals/Materials/MI_Hero_OverallsBody.MI_Hero_OverallsBody	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Overalls/Visuals/Materials/MI_Hero_OverallsBody.MI_Hero_OverallsBody	Unique Color Mask	/ElevatorCore/Characters/Cosmetics/Overalls/Visuals/Textures/T_OverallsBody_Mask.T_OverallsBody_Mask
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Overalls/Visuals/Materials/MI_Hero_OverallsBody.MI_Hero_OverallsBody	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Pioneer/Visuals/Materials/MI_Hero_Pioneer.MI_Hero_Pioneer	Diffuse Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/licvidator_DefaultMaterial_Diffuse.licvidator_DefaultMaterial_Diffuse
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Pioneer/Visuals/Materials/MI_Hero_Pioneer.MI_Hero_Pioneer	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Pioneer/Visuals/Materials/MI_Hero_Pioneer.MI_Hero_Pioneer	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
@@ -17836,6 +18012,13 @@ TextureParameter	/ElevatorCore/Characters/Cosmetics/Prisoner/Visuals/Materials/M
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Prisoner/Visuals/Materials/MI_Hero_Prisoner.MI_Hero_Prisoner	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Prisoner/Visuals/Materials/MI_Hero_Prisoner.MI_Hero_Prisoner	Unique Color Mask	/ElevatorCore/Characters/Player/Visuals/Textures/t_ggTextures_colorMap.t_ggTextures_colorMap
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Prisoner/Visuals/Materials/MI_Hero_Prisoner.MI_Hero_Prisoner	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Sack013/Visuals/Materials/MI_Hero_Sack013.MI_Hero_Sack013	Diffuse Texture	/ElevatorCore/Characters/Cosmetics/Sack013/Visuals/Textures/T_Sack013_D.T_Sack013_D
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Sack013/Visuals/Materials/MI_Hero_Sack013.MI_Hero_Sack013	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Sack013/Visuals/Materials/MI_Hero_Sack013.MI_Hero_Sack013	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Sack013/Visuals/Materials/MI_Hero_Sack013.MI_Hero_Sack013	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Sack013/Visuals/Materials/MI_Hero_Sack013.MI_Hero_Sack013	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Sack013/Visuals/Materials/MI_Hero_Sack013.MI_Hero_Sack013	Unique Color Mask	/ElevatorCore/Characters/Cosmetics/Sack013/Visuals/Textures/T_Sack013_Mask.T_Sack013_Mask
+TextureParameter	/ElevatorCore/Characters/Cosmetics/Sack013/Visuals/Materials/MI_Hero_Sack013.MI_Hero_Sack013	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Santa/Visuals/Materials/MI_Hero_Santa.MI_Hero_Santa	Diffuse Texture	/ElevatorCore/Characters/Cosmetics/Santa/Visuals/Textures/t_ggSanta.t_ggSanta
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Santa/Visuals/Materials/MI_Hero_Santa.MI_Hero_Santa	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
 TextureParameter	/ElevatorCore/Characters/Cosmetics/Santa/Visuals/Materials/MI_Hero_Santa.MI_Hero_Santa	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
@@ -25495,6 +25678,13 @@ TextureParameter	/GastronomCore/Characters/Enemies/Flewfish/Visuals/Materials/MI
 TextureParameter	/GastronomCore/Characters/Enemies/Flewfish/Visuals/Materials/MI_Flewfish.MI_Flewfish	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
 TextureParameter	/GastronomCore/Characters/Enemies/Flewfish/Visuals/Materials/MI_Flewfish.MI_Flewfish	Unique Color Mask	/ElevatorCore/Characters/Player/Visuals/Textures/t_ggTextures_colorMap.t_ggTextures_colorMap
 TextureParameter	/GastronomCore/Characters/Enemies/Flewfish/Visuals/Materials/MI_Flewfish.MI_Flewfish	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
+TextureParameter	/GastronomCore/Characters/Enemies/Krot/Visuals/Materials/MI_Krot.MI_Krot	Diffuse Texture	/GastronomCore/Characters/Enemies/Krot/Visuals/Textures/T_Krot_D.T_Krot_D
+TextureParameter	/GastronomCore/Characters/Enemies/Krot/Visuals/Materials/MI_Krot.MI_Krot	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/GastronomCore/Characters/Enemies/Krot/Visuals/Materials/MI_Krot.MI_Krot	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/GastronomCore/Characters/Enemies/Krot/Visuals/Materials/MI_Krot.MI_Krot	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/GastronomCore/Characters/Enemies/Krot/Visuals/Materials/MI_Krot.MI_Krot	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/GastronomCore/Characters/Enemies/Krot/Visuals/Materials/MI_Krot.MI_Krot	Unique Color Mask	/ElevatorCore/Characters/Player/Visuals/Textures/t_ggTextures_colorMap.t_ggTextures_colorMap
+TextureParameter	/GastronomCore/Characters/Enemies/Krot/Visuals/Materials/MI_Krot.MI_Krot	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
 TextureParameter	/GastronomCore/Characters/Enemies/Rover/Visuals/Materials/MI_RoverBase.MI_RoverBase	Diffuse Texture	/GastronomCore/Characters/Enemies/Rover/Visuals/Textures/T_Rover.T_Rover
 TextureParameter	/GastronomCore/Characters/Enemies/Rover/Visuals/Materials/MI_RoverBase.MI_RoverBase	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
 TextureParameter	/GastronomCore/Characters/Enemies/Rover/Visuals/Materials/MI_RoverBase.MI_RoverBase	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
@@ -25553,6 +25743,12 @@ TextureParameter	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Materials/M
 TextureParameter	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Materials/MI_MeatHammer.MI_MeatHammer	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
 TextureParameter	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Materials/MI_MeatHammer.MI_MeatHammer	Tex	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Textures/t_MeatHammer.t_MeatHammer
 TextureParameter	/GastronomCore/Inventory/Weapons/MeatHammer/Visuals/Materials/MI_MeatHammer.MI_MeatHammer	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
+TextureParameter	/GastronomCore/Inventory/Weapons/Nagan/Visuals/Materials/MI_Nagan.MI_Nagan	Emissive Texture	/Game/Materials/PostProcess/CelShader/Textures/flatwhite.flatwhite
+TextureParameter	/GastronomCore/Inventory/Weapons/Nagan/Visuals/Materials/MI_Nagan.MI_Nagan	Roughness Texture	/Game/Materials/PostProcess/CelShader/Textures/flatwhite.flatwhite
+TextureParameter	/GastronomCore/Inventory/Weapons/Nagan/Visuals/Materials/MI_Nagan.MI_Nagan	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/GastronomCore/Inventory/Weapons/Nagan/Visuals/Materials/MI_Nagan.MI_Nagan	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/GastronomCore/Inventory/Weapons/Nagan/Visuals/Materials/MI_Nagan.MI_Nagan	Tex	/GastronomCore/Inventory/Weapons/Nagan/Visuals/Textures/T_Nagan_Atlas.T_Nagan_Atlas
+TextureParameter	/GastronomCore/Inventory/Weapons/Nagan/Visuals/Materials/MI_Nagan.MI_Nagan	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
 TextureParameter	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/MI_Molar.MI_Molar	Emissive Texture	/Game/Materials/PostProcess/CelShader/Textures/flatwhite.flatwhite
 TextureParameter	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/MI_Molar.MI_Molar	Roughness Texture	/Game/Materials/PostProcess/CelShader/Textures/flatwhite.flatwhite
 TextureParameter	/GastronomCore/Inventory/Weapons/PPZ32/Visuals/Materials/MI_Molar.MI_Molar	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M

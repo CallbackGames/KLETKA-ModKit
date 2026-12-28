@@ -1,0 +1,56 @@
+Change one property of an existing item
+
+Use an Inventory Content Set and Add Inventory Content on your Game Feature.
+Keep the set's Content Id stable and unique, for example MyMod.Tools.Wear.
+The Item Properties template already registers the set. Add another row to
+Item Property Patches for each additional change.
+
+Choose an item
+
+Find the concrete item in the published inventory catalog. For an address
+such as InventoryItem:Example.Tool, enter Example.Tool in Item Id. Enable
+the owning plugin as a dependency. A replacement has its own Item Id.
+A patch for the original does not follow a replacement.
+
+Change a cost
+
+Choose Durability Cost, Multiply and 0.5. A combat action that normally
+spends 8 durability now spends 4 before character bonuses. The same item
+keeps its current durability when you enable or disable the mod. Attacks
+that cause no wear remain free. Scripted damage to a dropped item uses
+the script's own amount.
+
+Choose Buy Quantity or Sell Quantity to change each payment or return
+line of the default Trade Offer. Read the result through Get Buy Costs,
+Get Sell Returns or Get Single Sell Return Quantity. The raw fragment
+arrays retain their authored values. Shops using their own prices keep
+their own rules.
+
+Set replaces the amount, Add accepts a signed change and Multiply scales it.
+Set and Multiply require a positive operand. Each step stays within the
+positive 32-bit integer range. The final amount rounds to the nearest
+whole unit, with halves rounded up.
+
+Change a bulk action
+
+Choose Blocked Operations, Append and Quick Stack to keep the item out of
+that operation. Remove clears an extra restriction from an earlier patch.
+It cannot lift the definition's own restriction or a player's entry policy.
+Available operations are Loot All, Quick Stack, Compact and Sort.
+
+Check the result
+
+Lower action priorities run first. Ties use ascending set Content Id and
+then authored row order. For an initial cost of 5, Add 2 then Multiply 3
+gives 21. Reversing the operations gives 17. A later Set discards earlier
+changes to the same quantity.
+
+Inspect Item properties in the editor after content preparation. Active
+means a rule is ready for its next matching use. A missing target or offer
+and a private or undeclared dependency leave that rule inactive. Check the
+Item Id, the owner's availability and your plugin dependencies.
+
+Use a new session when changing the mod list. A committed session keeps
+its rules until it ends. Compare an identical action with the mod enabled
+and disabled. Loading a saved item does not rerun grants, reset durability
+or change the item definition.

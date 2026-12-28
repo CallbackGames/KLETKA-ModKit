@@ -293,12 +293,25 @@ def store_history(project, feature, state, platform):
         read = publishing["read"]
         manifest = read(root / "ams_manifest.json")
         pin = ""
+        shown = manifest
         if state.get("package"):
             package = Path(read(state["job"])["Package"])
             cooked = read(package / "ams_manifest.json")
             if (manifest["contentId"] == cooked["contentId"]
                     and manifest["release"]["version"] == cooked["release"]["version"]):
                 pin = publishing["digest"](package / "ams_cooked.json")
+                shown = cooked
+        profile = shown["profile"]
+        card = profile["card"]
+        desc = card.get("shortDescription", "").strip()
+        missing = [k for k, v in (("author", card.get("author")), ("tags", card.get("tags")),
+                   ("description", desc and "created by Advanced Modding System" not in desc),
+                   ("preview image", card.get("iconPath") or card.get("bannerPath"))) if not v]
+        lines = [("Cooked card" if pin else "Draft card") + "  /  " + profile["displayName"] + "  /  " + shown["release"]["version"],
+                 desc[:240], "By " + (card.get("author") or "-") + "  /  " + ", ".join(card.get("tags", []))]
+        if missing:
+            lines.append("Review before publishing: " + ", ".join(missing) + ". Edit in Settings and cook again.")
+        state["store_card"] = "\n".join(lines)
         panel = publishing["release_panel"](project, manifest, platform, pin)
         lines = [f'Release {panel["Version"]}   ·   {platform}   ·   Last verified uploads on this computer']
         for provider, row in panel["Stores"].items():
@@ -407,7 +420,10 @@ class Authoring:
             if "Registers" in addition:
                 # Owners with multiple destinations or structured actions supply one
                 # deterministic plan to preview, collision checks and draft creation.
-                self.addition_plan = self.owner["plan_addition"](self.feature_name, self.name, **selection)
+                # The selected variant may change the package list (for example, a projectile).
+                planner = self.owner["plan_addition"]
+                self.addition_plan = planner(self.feature_name, self.name,
+                                             **preset_args(template, self.preset, planner), **selection)
                 self.names = self.addition_plan["assets"]
                 folders[self.recipe] = ""
                 root = self.descriptor_paths[self.feature_name].parent.resolve()
@@ -562,6 +578,7 @@ class Authoring:
             self.message(warning, asset, "warning")
         if state == unreal.DataValidationResult.INVALID and not errors:
             self.message("Owner validator rejected this asset; inspect Data Validation log.", asset, "error")
+        return state
 
     def create_data(self, name, cls, factory=None):
         if factory is None:
@@ -754,7 +771,7 @@ class Authoring:
         self.write_journal()
         if self.journal.get("primary_asset") in self.journal["assets"]:
             self.result["primary_asset"] = self.journal["primary_asset"]
-        self.result.update(success=True, summary="Linked assets saved. Validate Feature with a test Experience before play.")
+        self.result.update(success=True, summary="Linked assets saved. Choose Test to configure the playtest or validate with a Test Experience.")
 
     def resume(self):
         self.feature = load(self.request.get("feature"), unreal.GameFeatureData)
@@ -1151,6 +1168,21 @@ class Authoring:
             raise ValueError(f"Could not update {plugin.name}: {error}")
         return True
 
+    def check_item(self):
+        self.feature = load(self.request["feature"], unreal.GameFeatureData)
+        name = self.feature.get_path_name().split("/")[1]
+        path = self.request.get("item_subject", "")
+        if name in ("Game", "Engine") or not path.startswith(f"/{name}/"):
+            raise ValueError("Select an item in this mod first.")
+        item = load(path, self.require("AtlasInventoryItemDefinition"))
+        if item.get_path_name() != path:
+            raise ValueError("The item moved. Refresh Content and select it again.")
+        state = self.validate_asset(item)
+        self.fail_if_errors()
+        if state != unreal.DataValidationResult.VALID:
+            raise ValueError("No validation verdict for this item. Run Validate Feature and test in Playground.")
+        self.result.update(success=True, summary=f"{path} checked. Other assets, host mode and gameplay were not tested.")
+
     def validate(self, allow_repair=True):
         self.feature = load(self.request.get("feature"), unreal.GameFeatureData)
         self.feature_name = self.feature.get_path_name().split("/")[1]
@@ -1196,10 +1228,11 @@ class Authoring:
             if self.feature_name not in activated and self.request.get("operation") != "preview_mod":
                 self.message("Selected Experience does not activate this feature. Add its independent Game Features pack before play.", experience, "error")
             self.message("Host-policy plan resolved. This does not prove actor capabilities, station reachability or gameplay execution.", experience)
-        else:
-            self.message("No test Experience selected: host composition was not checked.", self.feature, "warning")
         self.fail_if_errors()
-        self.result.update(success=True, summary="Asset/selected composition validation completed. Runtime behavior still needs a playtest.")
+        summary = ("Assets and host composition checked. Test gameplay in the editor."
+                   if self.request.get("test_experience") else
+                   "Assets checked. Host mode and gameplay were not tested. Choose Check host mode to verify a Test Experience.")
+        self.result.update(success=True, summary=summary)
 
     def play(self):
         self.validate()
@@ -1243,8 +1276,14 @@ class Authoring:
                      "AtlasGameplayExperienceLaunchDefinition", "World")
         selected = {a.get_path_name(): a for a in unreal.EditorUtilityLibrary.get_selected_assets()
                     if a.get_path_name().startswith(mount) and a != self.feature}
+        item_path = self.request.get("item_subject", "")
         if self.request.get("enemy_subject"):
             selected = {self.request["enemy_subject"]: None}
+        elif item_path:
+            # An explicit Studio selection wins over unrelated Content Browser selections.
+            if not item_path.startswith(mount):
+                raise ValueError("Select an inventory item in the current mod.")
+            selected = {item_path: None}
         if len(selected) > 1:
             raise ValueError(f"Select just one asset in {mount} to preview. Selected: " + ", ".join(sorted(selected)))
         selected_packages = {path.split(".", 1)[0] for path in selected}
@@ -1262,6 +1301,8 @@ class Authoring:
         chosen = [entry for entry in candidates if entry[1].get_path_name() in selected]
         if self.request.get("enemy_subject") and (not chosen or chosen[0][0] != "Enemy"):
             raise ValueError("The selected enemy is absent from the active mod.")
+        if item_path and (len(chosen) != 1 or chosen[0][0] != "AtlasInventoryItemDefinition"):
+            raise ValueError("This item is missing or has changed. Refresh Content and select the item again.")
         probe = None
         if selected:
             path, asset = next(iter(selected.items()))
@@ -1306,7 +1347,7 @@ class Authoring:
             if len(outputs) == 1:
                 chosen = outputs
         if len(chosen) > 1:
-            names = ", ".join(sorted(obj.get_name() for _, obj in chosen))
+            names = ", ".join(sorted(obj.get_path_name() for _, obj in chosen))
             raise ValueError(f"Select one asset in {mount} in the Content Browser to playtest: {names}")
         kind, subject = chosen[0] if chosen else ("", None)
         map_path = self.request.get("test_map") or ""
@@ -1327,6 +1368,8 @@ class Authoring:
             map_path = subject.get_path_name()
         playground = "/Game/AtlasExamples/Playground/"
         map_path = map_path or playground + "L_Playground.L_Playground"
+        if item_path and not unreal.EditorAssetLibrary.does_asset_exist(playground + "BP_IngredientPickup"):
+            raise ValueError("The Playground pickup is missing. Run this item test in a generated ModKit with the Playground installed.")
         if not experience and not self.request.get("test_map") and kind != "World":
             experience = unreal.load_asset(playground + "DA_PlaygroundExperience")
         exp_id = unreal.SystemLibrary.get_primary_asset_id_from_object(experience) if experience else unreal.PrimaryAssetId()
@@ -1400,7 +1443,10 @@ class Authoring:
                 if not self.request.get("headless"):
                     unreal.EditorDialog.show_message("Mod playtest", message, unreal.AppMsgType.OK)
         handle = unreal.register_slate_post_tick_callback(watch)
-        self.result.update(success=True, summary=f"Starting {self.feature_name} on {map_path}.")
+        summary = f"Starting {self.feature_name} on {map_path}."
+        if kind == "AtlasInventoryItemDefinition":
+            summary += f" Pick up {subject.get_name()} in front of you. Check the icon, held mesh and item action."
+        self.result.update(success=True, summary=summary)
 
     def update_preview_rigs(self, worlds, host, rigs, subject):
         # The stock fitting assets live in the public kit. Keep all changes on PIE pawns.
@@ -1976,7 +2022,7 @@ class Authoring:
             operation = self.request.get("operation", "preview")
             if operation == "preview":
                 self.preflight()
-                self.result.update(success=True, summary="Preflight passed. Planned assets are listed below; nothing was created.")
+                self.result.update(success=True, summary="Preview only. No files created.")
             elif operation in ("save_enemy", "preview_enemy", "open_enemy_behavior", "open_enemy_attack", "open_enemy_pawn"):
                 self.edit_enemy(operation)
             elif operation == "craft_exchange":
@@ -1992,7 +2038,7 @@ class Authoring:
             elif operation in ("export_source", "export_saved", "select_release", "exclude_release", "check_modio_target", "workshop_listing", "release_summary", "cook_mod", "test_in_game", "cook_status", "install_mod", "launch_mod", "playtest_pass", "playtest_fail", "prepare_publish", "publish_mod", "publish_all", "update_release",
                                "mod_doctor", "check_release", "cook_desktop", "test_report", "launch_guest", "compare_profile", "export_profile", "compare_download"):
                 self.packaged()
-            elif operation in ("create", "resume", "validate", "play", "preview_mod", "test_enemy_client"):
+            elif operation in ("create", "resume", "validate", "check_item", "play", "preview_mod", "test_enemy_client"):
                 getattr(self, operation)()
             else:
                 raise ValueError("Unknown operation: " + operation)
