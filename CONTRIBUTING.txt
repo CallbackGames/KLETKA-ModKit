@@ -1,0 +1,105 @@
+Contributing to AtlasLuaFramework
+
+Use OpenSource/AtlasLuaFramework/ for code review and a separate NativeSdk
+installation for builds. The release exporter generates the review tree from
+Legal/AtlasLuaFramework-source.zip. Unreal loads the plugin under Plugins/.
+
+Choose a matching release
+
+1. Download KLETKA-ModKit-NativeSdk.zip and modkit-release.json from the same
+   release at
+   https://github.com/CallbackGames/KLETKA-ModKit/releases
+   Compare the ZIP's SHA-256 with the NativeSdk entry in modkit-release.json.
+   Extract the ZIP into an empty, short path, such as C:\LuaTest\Kit. Keep the
+   checkout elsewhere. BlueprintBinary lacks the native build inputs.
+2. Check ReleaseVersion, DistributionKind and Engine.MajorMinor in
+   Config/ModKitReleaseManifest.json. Match the repository revision to this
+   release. Before editing, run python OpenSource/VerifySource.py from the
+   repository root with Python 3.11. The Python bundled with UE 5.8 works.
+   Compare the SHA-256 of Legal/AtlasLuaFramework-source.zip
+   in both locations with its Files entry in the NativeSdk manifest. Stop on a
+   mismatch. In PowerShell, use Get-FileHash -Algorithm SHA256 -LiteralPath
+   followed by the path to the ZIP.
+3. Use the matching Windows Unreal Engine installation, Visual Studio with
+   Game development with C++, a supported MSVC toolset and Windows SDK.
+   The examples below use UE 5.8. Adjust the engine path to your installation.
+   The BuildId in Engine/Binaries/Win64/UnrealEditor.modules should match
+   Binaries/Win64/UnrealEditor.modules in the kit.
+
+Prepare a source build
+
+Close the editor. In the fresh NativeSdk copy, move the entire folder
+Plugins/Framework/AtlasLuaFramework to C:\LuaTest\StockLua, outside the project.
+Use an unused destination. This takes the precompiled Lua modules and build
+rules out of the build. Leave the other plugins, Binaries and Intermediate in
+place. AtlasVariantDataFramework and AtlasGameplayMessagesFramework supply
+the Atlas headers, generated files, import libraries and DLLs this plugin uses.
+
+Run these commands once in PowerShell 7 from the NativeSdk project root.
+The ZIP contains the plugin descriptor at its root. The door recipe ships
+separately in the SDK, so copy its helper back into the source plugin.
+
+    $ErrorActionPreference = 'Stop'
+    $project = (Resolve-Path -LiteralPath '.\KLETKA_ModKit.uproject').Path
+    $ue = 'C:\Program Files\Epic Games\UE_5.8'
+    $lua = Join-Path (Split-Path -Parent $project) 'Plugins\Framework\AtlasLuaFramework'
+    if (Test-Path -LiteralPath $lua) { throw 'Move the stock Lua plugin first.' }
+    Expand-Archive -LiteralPath '.\Legal\AtlasLuaFramework-source.zip' -DestinationPath $lua
+    $files = Get-Content -LiteralPath "$lua\Sources.json" -Raw | ConvertFrom-Json
+    foreach ($entry in $files.Files) {
+        $hash = Get-FileHash -LiteralPath (Join-Path $lua $entry.Path) -Algorithm SHA256
+        if ($hash.Hash -ne $entry.Sha256) { throw "Source mismatch in $($entry.Path)" }
+    }
+    New-Item -ItemType Directory -Path "$lua\Docs\Examples" -Force | Out-Null
+    Copy-Item -LiteralPath 'C:\LuaTest\StockLua\Docs\Examples\CreateLuaDoorExample.py' -Destination "$lua\Docs\Examples"
+
+Build and open the editor
+
+Run the following in the same shell for the baseline and after each change.
+Close the editor before recompiling. A successful first build produces both
+module DLLs in the replacement plugin. Keep this copy separate from updates.
+
+    & "$ue\Engine\Build\BatchFiles\Build.bat" UnrealEditor Win64 Development "-Project=$project" -WaitMutex -NoHotReload
+    if ($LASTEXITCODE -ne 0) { throw 'Editor build failed.' }
+    Get-Item -LiteralPath "$lua\Binaries\Win64\UnrealEditor-AtlasLuaFrameworkRuntime.dll"
+    Get-Item -LiteralPath "$lua\Binaries\Win64\UnrealEditor-AtlasLuaFrameworkEditor.dll"
+    & "$ue\Engine\Binaries\Win64\UnrealEditor.exe" $project
+
+Check the saved door
+
+In Unreal Editor, choose Tools > Execute Python Script and select
+OpenSource/CheckLuaDoor.py from the checkout. Expect the Output Log to show
+activations 1 and 2, signals 1 and 0, and rejection of invalid JSON. This
+uses the Lua API 2 preview with the script from the SDK's door recipe.
+
+Follow OpenSource/LuaDoor.txt to create the linked script and actor, then
+call TriggerScript twice on the placed actor in single-player Play In Editor.
+The panel should open to 90 degrees and return to 0. Report the preview and
+the in-level result separately. Neither check exercises disk saves or network
+replication.
+
+Propose a change
+
+Fork https://github.com/CallbackGames/KLETKA-ModKit and create a branch.
+Edit the relevant files in OpenSource/AtlasLuaFramework/. Copy only those
+edits to the same relative paths in the source plugin under $lua. Rebuild
+and repeat the checks. For a fix, include steps that fail before the change.
+
+Open a pull request against main with the release version, engine version,
+compiler, steps, expected and actual results, and any checks you skipped.
+Include a minimal Lua example or a short redacted log when useful. Keep
+credentials, local paths, private game code and player data out of reports.
+https://github.com/CallbackGames/KLETKA-ModKit/compare
+
+Limit the patch to reviewable source changes. Leave Sources.json, the ZIP,
+the installed plugin, generated assets, binaries and release inventories out
+of the diff. Maintainers need to integrate accepted changes into the source
+used to build the plugin and regenerate the exported tree at release time.
+
+License boundaries
+
+Keep LICENSE.txt and ThirdParty/Lua/LICENSE.txt with the source. The Callback
+MIT grant covers its portions of the descriptor, Runtime and Editor modules,
+build rules and Lua wrappers. Lua has its own MIT notice. The grant excludes
+Unreal Engine, other Atlas plugins, tests and game content. See the two
+notices and SOURCE-DISTRIBUTION.txt under OpenSource/AtlasLuaFramework/.

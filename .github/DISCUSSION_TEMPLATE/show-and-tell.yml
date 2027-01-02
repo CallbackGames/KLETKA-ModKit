@@ -1,0 +1,17 @@
+body:
+  - type: textarea
+    id: demo
+    attributes:
+      label: What did you make?
+      description: Share a demo, screenshot, mod page or a few lines of code you can publish.
+    validations:
+      required: true
+  - type: textarea
+    id: recipe
+    attributes:
+      label: How does it work?
+      description: Mention the ModKit version, tools or components. For Lua, a small script and its inputs and outputs are useful.
+  - type: input
+    id: feedback
+    attributes:
+      label: What feedback would help?

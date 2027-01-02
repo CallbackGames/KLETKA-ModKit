@@ -1,0 +1,16 @@
+name: Request a feature
+description: Describe a specific improvement to the tools or modding API.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What would you like to build?
+      description: Give one example and tell us where the current workflow gets in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What would success look like?
+      description: A small example, expected behavior or link to a discussion helps.

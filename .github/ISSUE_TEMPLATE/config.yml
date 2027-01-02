@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask a modding question
+    url: https://github.com/CallbackGames/KLETKA-ModKit/discussions/categories/q-a
+    about: Get help with setup, authoring, packaging or Lua. Mark the answer that worked.
+  - name: Share your mod or a working example
+    url: https://github.com/CallbackGames/KLETKA-ModKit/discussions/categories/show-and-tell
+    about: Show what you built and help other authors learn from it.
+  - name: Modding guides
+    url: https://callbackgames.com/wiki/index.php/KLETKA/Modding
+    about: Read the KLETKA modding wiki and follow a worked example.

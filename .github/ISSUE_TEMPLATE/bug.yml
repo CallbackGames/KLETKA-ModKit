@@ -1,0 +1,24 @@
+name: Report a bug
+description: Something broke in the ModKit or in a mod running in KLETKA.
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: What are you using?
+      description: Include the kit, release tag or game build and platform if known.
+      placeholder: BlueprintBinary, beta-test, Windows
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce it?
+      description: List the shortest steps, what you expected and what happened. For multiplayer, mention host or client.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Example, screenshot or relevant log lines
+      description: Remove secrets, personal details and private paths. For a regression, include the last working version.

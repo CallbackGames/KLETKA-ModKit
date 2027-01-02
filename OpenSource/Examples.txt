@@ -1,0 +1,87 @@
+AtlasLuaFramework in the KLETKA ModKit
+======================================
+
+How the official door example uses Lua
+
+The ModKit's Lua behavior recipe creates a script asset (DA_LuaBehavior)
+and a Blueprint actor (B_LuaActor). In the generated graph, TriggerScript
+checks server authority and passes the current door state to the Lua handler.
+The handler counts activations and emits a number. The Blueprint checks the
+event tag and asks the door component to open on 1 or close on 0.
+
+Follow the recipe from the editor to the handler in ModKit 0.1.0-rc.71.
+https://github.com/CallbackGames/KLETKA-ModKit/blob/55ba50f9a69c28502ff4b043a310c685135ab201/Source/AtlasGame/Framework/AtlasContent/AtlasContentEditor/Resources/atlas_authoring.py#L880-L886
+https://github.com/CallbackGames/KLETKA-ModKit/blob/55ba50f9a69c28502ff4b043a310c685135ab201/Plugins/Framework/AtlasLuaFramework/Docs/Examples/CreateLuaDoorExample.py#L9-L15
+https://github.com/CallbackGames/KLETKA-ModKit/blob/55ba50f9a69c28502ff4b043a310c685135ab201/Plugins/Framework/AtlasLuaFramework/Docs/Examples/CreateLuaDoorExample.py#L114-L153
+
+Checks on the published Windows kits, 2027-01-02
+
+We used the rc.71 assets from the beta-test release for build 27721803
+and Unreal Engine 5.8.4. One test used the stock BlueprintBinary DLLs.
+For the other we replaced the precompiled Lua plugin in a fresh NativeSdk
+copy with its source ZIP, restored the recipe and built both modules.
+
+In both editors, CheckLuaDoor.py ran the recipe in Test Event. The first
+call returned one activation and signal 1. The second returned two
+activations and signal 0. Malformed JSON returned an error with no signals.
+
+We then generated the script and actor from the recipe, saved them, reopened
+each project and called TriggerScript twice in standalone Play In Editor.
+The panel yaw moved from 0 to 90 degrees and back to 0. The actor counted
+two activations. These checks cover one player in the editor. Network
+replication and restoring a checkpoint need separate game tests.
+
+To repeat the checks, follow LuaDoor.txt. For save and multiplayer steps see
+https://callbackgames.com/wiki/index.php?title=KLETKA/Lua_modding&uselang=en
+
+Changes you can inspect in the source archives
+
+Each linked release tag identifies a ModKit prerelease. Open the corresponding
+commit and compare Legal/AtlasLuaFramework-source.zip across versions.
+
+2026-12-10    0.1.0-rc.37
+The editor gained Test Event and Use Result as Input. In the archive, see
+Source/AtlasLuaFrameworkEditor/Assets/AtlasLuaEventPreview.cpp for the call
+that passes the starting state and API 2 context to the runtime.
+https://github.com/CallbackGames/KLETKA-ModKit/releases/tag/kletka-beta-test-27285934
+https://github.com/CallbackGames/KLETKA-ModKit/commit/6aa60811f804f5c7ab71a677636a2faee47cf0bd
+
+2026-12-20    0.1.0-rc.63
+The runtime added atlas.json.encode, atlas.json.decode and atlas.query.
+In Source/AtlasLuaFrameworkRuntime/Internal/AtlasLuaExecution.cpp,
+QueryContract looks up the requested name and version in AllowedModQueries.
+A name outside the list returns nil and "NotAllowed". The KLETKA 2.0.5
+announcement describes the JSON and inter-mod features for mod authors.
+https://github.com/CallbackGames/KLETKA-ModKit/releases/tag/kletka-beta-test-27555019
+https://github.com/CallbackGames/KLETKA-ModKit/commit/8d5563bfc05d40e3ddde74d375059dc49bcf354b
+https://steamcommunity.com/games/1699480/announcements/detail/233787838991172701
+
+2026-12-28    0.1.0-rc.71
+The rc.63 and rc.71 source archives have the same SHA-256 digest.
+2d76e1f20e807fe1a9f3d3ca8ba925ee09e4b20d75126f8675af963cf1992064
+https://github.com/CallbackGames/KLETKA-ModKit/releases/tag/kletka-beta-test-27721803
+https://github.com/CallbackGames/KLETKA-ModKit/blob/55ba50f9a69c28502ff4b043a310c685135ab201/Legal/AtlasLuaFramework-source.zip
+
+Reviewing an API change
+
+Codex compared the rc.37 and rc.63 source bundles. To repeat the review,
+compare RunProtected in Internal/AtlasLuaExecution.cpp under the Runtime
+module. Both versions call API 1 handlers with four arguments. API 2 adds
+a fifth argument for the input context used by the door.
+
+In Components/AtlasLuaComponent.cpp, ExecuteEvent returns on failure
+before committing StateJson or broadcasting OnSignal. In rc.63 it also
+checks whether a query removed the component before committing state.
+This was a source comparison. The editor runs above used rc.71.
+
+Trace a report through a release
+
+Share a working mod in Show and tell. Include a link to the script or asset
+that uses AtlasLuaFramework, its inputs, expected result and kit version.
+https://github.com/CallbackGames/KLETKA-ModKit/discussions/categories/show-and-tell
+
+For a regression, open an issue with the last working version and a minimal
+example. Link the issue in the pull request. Reviewers can run the same
+case before and after the change, then link the release that shipped it.
+https://github.com/CallbackGames/KLETKA-ModKit/issues/new/choose
+https://github.com/CallbackGames/KLETKA-ModKit/pulls

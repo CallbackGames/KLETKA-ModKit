@@ -1,0 +1,47 @@
+Check the Lua door in KLETKA ModKit
+
+Use a fresh, writable copy of either complete Win64 kit. Open KLETKA_ModKit.uproject
+in the matching Unreal Editor. The kit enables Python Script Plugin and Editor
+Scripting Utilities. Leave AtlasLuaFramework, AtlasGameplayMessagesFramework
+and AtlasVariantDataFramework enabled. The actor recipe also uses AtlasContentEditor,
+AtlasInteraction and AtlasSaveGameFramework.
+
+Check the script without creating assets
+
+Choose Tools > Execute Python Script and select CheckLuaDoor.py. The check reads
+SOURCE from Plugins/Framework/AtlasLuaFramework/Docs/Examples/CreateLuaDoorExample.py
+in the open project and runs Lua API 2 in the script editor's test environment.
+Look in Output Log for this line.
+
+    AtlasLua door preview PASS | activations 1, 2 | signals 1, 0 | invalid JSON rejected
+
+This checks the Lua inputs and outputs. The preview sends no commands to actors.
+
+Create the door and inspect it
+
+1. Open Tools > Create Atlas Content... > Linked Assets. Set Recipe to
+   "Lua behavior: saved door example". The similarly named Mod Wizard template
+   creates a standalone script.
+2. Leave Game Feature empty. Use an unused New Feature Name such as DoorLab and
+   set Name to FirstDoor. For this local test select Interaction.Focus as Lua Event
+   and KLETKA.Run.World as World Save Group. The group comes from
+   Config/AtlasSaveHostCatalog.ini. Use Preview and then Create Linked Assets.
+3. Open /DoorLab/System/Scripts/FirstDoor/DA_LuaBehavior. In Test Event, set Event
+   to Interaction.Focus, Starting State to {} and Context to a single entry keyed
+   by Interaction.Focus with type Bool and value false. Run Test Event. Expect
+   activations 1 and one signal on that channel with number 1.
+4. Choose Use Result as Input. Set the same Bool to true and run again. Expect
+   activations 2 and one signal with number 0. Enter bad json as Starting State
+   and run once more. Expect a JSON error with no previous result.
+
+Check the actor in a disposable level
+
+Place B_LuaActor from the same folder in view. In the Level Blueprint, reference
+this instance and wire Event BeginPlay to Delay (1 s), Trigger Script, Delay (2 s)
+and Trigger Script again. Target the same instance both times. Compile and play
+in a single-player editor session. The panel should turn from 0 to 90 degrees
+and back to 0. The actor's own BeginPlay only displays its starting pose.
+
+For gameplay call TriggerScript from an authorized interaction on the server.
+The sample uses a local signal to request a door change. A checkpoint save,
+reload and multiplayer replication each require a separate in-game check.
