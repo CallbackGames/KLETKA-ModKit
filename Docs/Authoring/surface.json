@@ -121,7 +121,8 @@
       "NativeSdkModules": [
         "AtlasUISystemTypes",
         "AtlasUISystemExtensions",
-        "AtlasUISystemGameFeatures"
+        "AtlasUISystemGameFeatures",
+        "AtlasUISystemRuntime"
       ]
     },
     {
@@ -336,6 +337,16 @@
       ]
     },
     {
+      "Name": "ArenaCore",
+      "Owner": "KLETKA mode rule contributions",
+      "Modules": [
+        "ArenaCoreContent"
+      ],
+      "NativeSdkModules": [
+        "ArenaCoreContent"
+      ]
+    },
+    {
       "Name": "ElevatorCore",
       "Owner": "KLETKA floor content",
       "Modules": [
@@ -455,7 +466,8 @@
         "AtlasEquipmentEditor"
       ],
       "NativeSdkModules": [
-        "AtlasEquipment"
+        "AtlasEquipment",
+        "AtlasEquipmentUI"
       ]
     },
     {
@@ -479,7 +491,8 @@
         "AtlasSettingsAudio"
       ],
       "NativeSdkModules": [
-        "AtlasSettingsPresentation"
+        "AtlasSettingsPresentation",
+        "AtlasSettingsUI"
       ]
     },
     {
@@ -491,7 +504,8 @@
         "AtlasCombatEditor"
       ],
       "NativeSdkModules": [
-        "AtlasCombat"
+        "AtlasCombat",
+        "AtlasCombatUI"
       ]
     },
     {

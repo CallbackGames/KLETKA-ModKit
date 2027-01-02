@@ -1,0 +1,27 @@
+Arena rules for a second Game Feature
+
+Start with one visible change
+
+1. Create a Gameplay GameFeature. Add ArenaCore to your mod's enabled plugin dependencies.
+2. Open your own Game Feature Data. Add the action Add Arena Rules. Keep the profile LeArenaRules:DA_Doomed.
+3. Set Priority to 101. Add one round setting to Changes. Select Rest Seconds and enter 37.
+4. Save the mod and enable it for a new session in that mode. Complete a wave and check the rest timer. Disable the mod before starting a fresh session to check that the original timer returns.
+5. For a scripted example, see Examples/ConfigureRound.py beside this file. Calling add_rest_period(feature) edits the supplied asset in memory. Review it before saving. Use either the editor action or the script for this first change.
+
+What you can target
+
+The key for a round setting is the setting itself. The highest priority wins per key. Duplicate keys at the same priority are rejected. You can keep unrelated edits together in one Changes array.
+
+An enemy edit requires a registered additional enemy, a matching role and a permitted content package for the whole session. Select its first wave and optionally a final inclusive wave. Zero means no upper limit. This rule cannot unlock extra content or turn a summoned-only creature into a wave enemy.
+
+Use a perk ID for an existing rank effect. To add a distinct variant, enter a unique Variant ID and localized Display Name. A variant may inherit the operation or select a response and cadence. Override Links replaces the prerequisite and synergy together. Leave either link empty to clear it. A missing dependency or cycle invalidates the profile.
+
+A market edit targets a product ID. Price zero uses the mode formula. Operation From copies another existing product's operation and purchase limit. Healing applies only to healing offers. A display edit verifies the previous product before switching it. Choose offers that preserve access to all evolution choices. The host checks eligibility, debits the wallet and issues the receipt.
+
+To sell a variant, set Add Variant on a market transaction, choose a new Product ID and set Operation From to a published product. Add a Market Display entry for this new ID. Specify a valid display index and its expected original product. Keep required evolution offers reachable. An unknown source, duplicate product ID or unreachable variant invalidates the run copy. Discounts never create separate purchase limits.
+
+Round settings also control monument travel time and the purchase delay in milliseconds, interaction range and label visibility in centimetres. These affect the chosen profile only.
+
+Ranks select a weapon slot by its role. Evolution edits select a path and weapon style. Use an existing source path for the same style, then optionally tune contact count, frequency of blasts or shotgun pellet count. Zero inherits the source setting. Unsupported combinations fail validation.
+
+The ModKit contains the rule interface. Do not copy the mode's private level, actor classes or profile asset into your mod. Test the final session with matching mod versions on host and client. A running match retains its own rule snapshot until the session ends.

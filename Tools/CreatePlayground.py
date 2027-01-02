@@ -25,6 +25,53 @@ def prepare_playground_world(world):
         raise RuntimeError("The Playground player start has no walkable navigation.")
 
 
+def add_playground_receiver(blueprint):
+    """Keep the original HUD, pickup and NPC classes and opt their sample instances into Game Features."""
+    E, P = unreal.BlueprintEditorLibrary, unreal.BlueprintGraphPin
+    graph = unreal.BlueprintGraphEditor.get_graph_editor(E.find_event_graph(blueprint))
+    actions = [str(action) for action in graph.list_available_nodes([])
+               if str(action).replace(" ", "").lower().endswith("getgameframeworkcomponentmanager")]
+    if len(actions) != 1:
+        raise RuntimeError("Cannot resolve Game Framework Component Manager: " + str(actions))
+
+    def pin(node, name):
+        return next(p for p in E.list_all_pins(node) if str(P.get_pin_name(p)) == name)
+
+    def wire(source, output, target, key):
+        if not P.try_create_connection(pin(source, output), pin(target, key)):
+            raise RuntimeError("Could not connect receiver graph: " + output + " -> " + key)
+
+    # Native modular parents handle the other actors. Only extend the example Blueprints
+    # whose original owners have no component manager registration of their own.
+    bottom = max((E.get_node_pos(node).y for node in graph.list_all_nodes()), default=0) + 480
+    for event_name, calls in (("ReceiveBeginPlay", ("AddReceiver", "SendExtensionEvent")),
+                              ("ReceiveEndPlay", ("RemoveReceiver",))):
+        previous = E.add_event_override(
+            blueprint, event_name, unreal.IntPoint(0, bottom))
+        if not previous or P.list_connected_pins(pin(previous, "then")):
+            raise RuntimeError("Expected an unused " + event_name + " in " + blueprint.get_path_name())
+        E.set_node_pos(previous, unreal.IntPoint(0, bottom))
+        for index, method in enumerate(calls):
+            x = 432 * (index + 1)
+            manager = graph.create_node_from_name(actions[0], unreal.Vector2D(x - 384, bottom + 192), [])
+            call = graph.add_call_function_node("/Script/ModularGameplay.GameFrameworkComponentManager:" + method)
+            E.set_node_pos(call, unreal.IntPoint(x, bottom))
+            wire(previous, "then", call, "execute")
+            wire(manager, "ReturnValue", call, "self")
+            if method == "SendExtensionEvent" and not P.set_pin_value(pin(call, "EventName"), "GameActorReady"):
+                raise RuntimeError("Could not set the GameActorReady event")
+            previous = call
+        bottom += 384
+    if not E.compile_blueprint(blueprint):
+        raise RuntimeError("Receiver graph does not compile: " + blueprint.get_path_name())
+
+
+def set_playground_state_classes(game_mode):
+    defaults = unreal.get_default_object(game_mode.generated_class())
+    defaults.set_editor_property("game_state_class", unreal.AtlasModularGameStateBase)
+    defaults.set_editor_property("player_state_class", unreal.AtlasModularPlayerState)
+
+
 def add_npc_loot(blueprint, pickup_class, item):
     """Bind the public NPC death event to authoritative, ledger-backed loot delivery."""
     sub = unreal.get_engine_subsystem(unreal.SubobjectDataSubsystem)
@@ -425,8 +472,11 @@ def create_playground(folder="/Game/AtlasExamples/Playground"):
     add_npc_loot(npc_bp, pickup.generated_class(), ingredient)
     assets.extend(add_pickup_progress(controller, folder))
     add_progress_hud(hud)
+    for receiver in (npc_bp, hud, pickup):
+        add_playground_receiver(receiver)
 
     game_mode = blueprint("BP_PlaygroundGameMode", unreal.AtlasGameplayGameModeBase)
+    set_playground_state_classes(game_mode)
     mode_defaults = unreal.get_default_object(game_mode.generated_class())
     mode_defaults.set_editor_property("player_controller_class", controller.generated_class())
     mode_defaults.set_editor_property("hud_class", hud.generated_class())

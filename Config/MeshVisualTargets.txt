@@ -70,12 +70,15 @@ Material	/ElevatorCore/Characters/Enemies/Caveman/Visuals/Materials/MI_Caveman.M
 Material	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/Materials/MI_Chainbearer.MI_Chainbearer
 Material	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/Materials/MI_Chainbearer_ChainPlane.MI_Chainbearer_ChainPlane
 Material	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/Materials/MI_Chainbearer_MetalParts.MI_Chainbearer_MetalParts
+Material	/ElevatorCore/Characters/Enemies/Chernobog/Acolyte/Visuals/Materials/MI_ChernobogAcolyte.MI_ChernobogAcolyte
+Material	/ElevatorCore/Characters/Enemies/Chernobog/Preacher/Visuals/Materials/MI_ChernobogPreacher.MI_ChernobogPreacher
 Material	/ElevatorCore/Characters/Enemies/Chernobog/Zealot/Visuals/Materials/MI_Zealot.MI_Zealot
 Material	/ElevatorCore/Characters/Enemies/DeadBeer/Visuals/Materials/M_DeadBeer.M_DeadBeer
 Material	/ElevatorCore/Characters/Enemies/ExplosiveCrawler/Visuals/Materials/MI_Mutant.MI_Mutant
 Material	/ElevatorCore/Characters/Enemies/EyeRoller/Visuals/Materials/MI_EyeRoller.MI_EyeRoller
 Material	/ElevatorCore/Characters/Enemies/Fungus/Visuals/Materials/MI_Fungus_00.MI_Fungus_00
 Material	/ElevatorCore/Characters/Enemies/Fungus/Visuals/Materials/MI_Fungus_01.MI_Fungus_01
+Material	/ElevatorCore/Characters/Enemies/Fungus/Visuals/Materials/MI_Fungus_Joint.MI_Fungus_Joint
 Material	/ElevatorCore/Characters/Enemies/Gasman/Visuals/Materials/MI_Gasman.MI_Gasman
 Material	/ElevatorCore/Characters/Enemies/Gasman/Visuals/Materials/MI_Gasman_Backpack.MI_Gasman_Backpack
 Material	/ElevatorCore/Characters/Enemies/Glooper/Visuals/Materials/MI_Glooper.MI_Glooper
@@ -104,6 +107,8 @@ Material	/ElevatorCore/Characters/Familiars/FlySucker/Visuals/Materials/MI_Neval
 Material	/ElevatorCore/Characters/Familiars/Grabber/Visuals/Materials/MI_Grabber_Body.MI_Grabber_Body
 Material	/ElevatorCore/Characters/Familiars/PooShooter/Visuals/Materials/MI_PooShooter_Body.MI_PooShooter_Body
 Material	/ElevatorCore/Characters/Player/Parts/Visuals/Materials/MI_Hero_00.MI_Hero_00
+Material	/ElevatorCore/Characters/Shared/Gore/Visuals/Materials/M_Entrails.M_Entrails
+Material	/ElevatorCore/Characters/Shared/Gore/Visuals/Materials/M_FallingBlood.M_FallingBlood
 Material	/ElevatorCore/Characters/Shared/Locomotion/Spider/Visuals/Materials/MI_SpiderPurple.MI_SpiderPurple
 Material	/ElevatorCore/Characters/Shared/Locomotion/Spider/Visuals/Materials/M_Web.M_Web
 Material	/ElevatorCore/Characters/Shared/Locomotion/Worm/Visuals/Materials/MI_GoldLow.MI_GoldLow
@@ -694,6 +699,8 @@ Material	/ElevatorCore/World/Environment/Vegetation/ProceduralGrowths/Visuals/Ma
 Material	/ElevatorCore/World/Environment/Vegetation/Tumbleweed/Visuals/Materials/MI_Tumbleweed.MI_Tumbleweed
 Material	/ElevatorCore/World/Environment/Visuals/Materials/CubeMaterial.CubeMaterial
 Material	/ElevatorCore/World/Environment/Visuals/Materials/M_Candy.M_Candy
+Material	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/M_HomageBrass.M_HomageBrass
+Material	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/M_HomageIron.M_HomageIron
 Material	/ElevatorCore/World/Floors/Biomes/Prison/Visuals/Materials/MI_PrisonBowl.MI_PrisonBowl
 Material	/ElevatorCore/World/Pranks/Airdrop/AirdropCrate/Visuals/Materials/MI_AirdropCrate.MI_AirdropCrate
 Material	/ElevatorCore/World/Pranks/Airdrop/AirdropCrate/Visuals/Materials/MI_Parachute.MI_Parachute
@@ -804,6 +811,7 @@ Material	/Game/Marketplace/CartoonCelShader/Materials/Instances/ForestDemo/MI_Ba
 Material	/Game/Marketplace/CartoonCelShader/Materials/Instances/ForestDemo/MI_Grass.MI_Grass
 Material	/Game/Marketplace/CartoonCelShader/Materials/Instances/ForestDemo/MI_Smoke.MI_Smoke
 Material	/Game/Marketplace/CartoonCelShader/Materials/Instances/ForestDemo/MI_UnlitLight.MI_UnlitLight
+Material	/Game/Marketplace/CartoonCelShader/Materials/Instances/ForestDemo/MI_UnlitLight_Inst.MI_UnlitLight_Inst
 Material	/Game/Marketplace/CartoonCelShader/Materials/Instances/ForestDemo/MI_Wind.MI_Wind
 Material	/Game/Marketplace/CartoonCelShader/Materials/Light/M_UnlitLight.M_UnlitLight
 Material	/Game/Marketplace/CartoonCelShader/Materials/Outline/OutlineInstances/Demo/MI_Outline_Demo_05.MI_Outline_Demo_05
@@ -1058,6 +1066,7 @@ Material	/Game/Marketplace/PB_MineCart/Track/Materials/MI_VPit_Top.MI_VPit_Top
 Material	/Game/Marketplace/PipeSystem/Materials/MI_InsulatedPipe.MI_InsulatedPipe
 Material	/Game/Marketplace/PipeSystem/Materials/MI_PipeVentilation_01.MI_PipeVentilation_01
 Material	/Game/Marketplace/PipeSystem/Materials/MI_Pipe_01.MI_Pipe_01
+Material	/Game/Marketplace/PipeSystem/Materials/MI_Pipe_04.MI_Pipe_04
 Material	/Game/Marketplace/PipeSystem/Materials/MI_Pipe_06.MI_Pipe_06
 Material	/Game/Marketplace/PipeSystem/Materials/MI_bricks_01.MI_bricks_01
 Material	/Game/Marketplace/PipeSystem/Materials/MI_concrete_01.MI_concrete_01
@@ -1262,6 +1271,7 @@ Material	/Game/Materials/Surfaces/Floor1/Rooms/Materials/MI_TV_00.MI_TV_00
 Material	/Game/Materials/Surfaces/Floor1/Rooms/Materials/MI_TV_01.MI_TV_01
 Material	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_BlueMetal_Locked1.M_BlueMetal_Locked1
 Material	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_BlueMetal_Locked5.M_BlueMetal_Locked5
+Material	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_BlueMetal_Static.M_BlueMetal_Static
 Material	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_Traile3.M_Traile3
 Material	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_Traile4.M_Traile4
 Material	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_bath.M_bath
@@ -1337,6 +1347,7 @@ Material	/Game/Materials/Surfaces/M_ceiling.M_ceiling
 Material	/Game/Materials/Surfaces/M_coil.M_coil
 Material	/Game/Materials/Surfaces/M_electropanel.M_electropanel
 Material	/Game/Materials/Surfaces/M_eye.M_eye
+Material	/Game/Materials/Surfaces/M_marbleblack.M_marbleblack
 Material	/Game/Materials/Surfaces/M_metalextra.M_metalextra
 Material	/Game/Materials/Surfaces/M_metalextra_Inst.M_metalextra_Inst
 Material	/Game/Materials/Surfaces/M_portalBox.M_portalBox
@@ -1373,6 +1384,7 @@ Material	/Game/Materials/Surfaces/MainMaterial/M_RottenMove_Flicker_Inst.M_Rotte
 Material	/Game/Materials/Surfaces/MainMaterial/M_RottenMove_NoPanning.M_RottenMove_NoPanning
 Material	/Game/Materials/Surfaces/MainMaterial/M_Tree_Base.M_Tree_Base
 Material	/Game/Materials/Surfaces/MainMaterial/m_transparentCage.m_transparentCage
+Material	/Game/Materials/Surfaces/Masonry/MI_Wall_RB_Concrete.MI_Wall_RB_Concrete
 Material	/Game/Materials/Surfaces/Masonry/M_brickwall.M_brickwall
 Material	/Game/Materials/Surfaces/Masonry/M_cleanConcreate.M_cleanConcreate
 Material	/Game/Materials/Surfaces/Masonry/M_concreate.M_concreate
@@ -1692,6 +1704,8 @@ Mesh	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/Skeletal/SKM_Chainbear
 Mesh	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/StaticMeshes/SM_Chainbearer_ChainPlane.SM_Chainbearer_ChainPlane
 Mesh	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/StaticMeshes/SM_Chainbearer_Hook.SM_Chainbearer_Hook
 Mesh	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/StaticMeshes/SM_Chainbearer_Hook_Chain.SM_Chainbearer_Hook_Chain
+Mesh	/ElevatorCore/Characters/Enemies/Chernobog/Acolyte/Visuals/Skeletal/SKM_ChernobogAcolyte.SKM_ChernobogAcolyte
+Mesh	/ElevatorCore/Characters/Enemies/Chernobog/Preacher/Visuals/Skeletal/SKM_ChernobogPreacher.SKM_ChernobogPreacher
 Mesh	/ElevatorCore/Characters/Enemies/Chernobog/Zealot/Visuals/Skeletal/SKM_ChernobogZealot.SKM_ChernobogZealot
 Mesh	/ElevatorCore/Characters/Enemies/DeadBeer/Visuals/Skeletal/SKM_DeadBeer_Body.SKM_DeadBeer_Body
 Mesh	/ElevatorCore/Characters/Enemies/DeadBeer/Visuals/Skeletal/SKM_DeadBeer_Leg.SKM_DeadBeer_Leg
@@ -1724,6 +1738,9 @@ Mesh	/ElevatorCore/Characters/Familiars/Grabber/Visuals/StaticMeshes/Chibi_hobo_
 Mesh	/ElevatorCore/Characters/Familiars/Grabber/Visuals/StaticMeshes/Chibi_hobo_Backpack_Roll.Chibi_hobo_Backpack_Roll
 Mesh	/ElevatorCore/Characters/Familiars/PooShooter/Visuals/Skeletal/SKM_PooShooter.SKM_PooShooter
 Mesh	/ElevatorCore/Characters/Player/Visuals/Skeletal/SKM_ElevatorHero.SKM_ElevatorHero
+Mesh	/ElevatorCore/Characters/Shared/Gore/Visuals/StaticMeshes/SM_BloodDrop.SM_BloodDrop
+Mesh	/ElevatorCore/Characters/Shared/Gore/Visuals/StaticMeshes/SM_Entrails.SM_Entrails
+Mesh	/ElevatorCore/Characters/Shared/Gore/Visuals/StaticMeshes/SM_GreenTissue.SM_GreenTissue
 Mesh	/ElevatorCore/Characters/Shared/Locomotion/Spider/Visuals/StaticMeshes/SM_BigSphere.SM_BigSphere
 Mesh	/ElevatorCore/Characters/Shared/Locomotion/Spider/Visuals/StaticMeshes/SM_Leg.SM_Leg
 Mesh	/ElevatorCore/Characters/Shared/Locomotion/Spider/Visuals/StaticMeshes/SM_LegV2.SM_LegV2
@@ -1762,6 +1779,7 @@ Mesh	/ElevatorCore/Inventory/Collectibles/Bottle/Visuals/StaticMeshes/SM_Bottle1
 Mesh	/ElevatorCore/Inventory/Collectibles/Bottle/Visuals/StaticMeshes/SM_Bottle5.SM_Bottle5
 Mesh	/ElevatorCore/Inventory/Collectibles/CarePackage/Visuals/Skeletal/SKM_CarePackage.SKM_CarePackage
 Mesh	/ElevatorCore/Inventory/Collectibles/CarePackage/Visuals/StaticMeshes/SM_CarePackage.SM_CarePackage
+Mesh	/ElevatorCore/Inventory/Collectibles/ChernobogBook/Visuals/StaticMeshes/SM_ChernobogBook.SM_ChernobogBook
 Mesh	/ElevatorCore/Inventory/Collectibles/HumanArm/Visuals/Skeletal/SKM_HumanArm.SKM_HumanArm
 Mesh	/ElevatorCore/Inventory/Collectibles/HumanArm/Visuals/StaticMeshes/SM_HumanArm.SM_HumanArm
 Mesh	/ElevatorCore/Inventory/Collectibles/HumanLeg/Visuals/Skeletal/SKM_HumanLeg.SKM_HumanLeg
@@ -3098,6 +3116,12 @@ Mesh	/ElevatorCore/World/Floors/Anomalies/Beach/Visuals/StaticMeshes/SM_BeachCha
 Mesh	/ElevatorCore/World/Floors/Anomalies/Beach/Visuals/StaticMeshes/SM_BeachUmbrealla.SM_BeachUmbrealla
 Mesh	/ElevatorCore/World/Floors/Anomalies/Beach/Visuals/StaticMeshes/SM_Palm1.SM_Palm1
 Mesh	/ElevatorCore/World/Floors/Anomalies/Disco/Visuals/StaticMeshes/SM_bar.SM_bar
+Mesh	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/SM_Alz26.SM_Alz26
+Mesh	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/SM_AwardFrame.SM_AwardFrame
+Mesh	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/SM_AwardPlaque.SM_AwardPlaque
+Mesh	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/SM_AwardShelf.SM_AwardShelf
+Mesh	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/SM_Coop.SM_Coop
+Mesh	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/SM_StreamersChoice.SM_StreamersChoice
 Mesh	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/StaticMeshes/m_statue.m_statue
 Mesh	/ElevatorCore/World/Floors/Anomalies/Omori/Visuals/StaticMeshes/SM_omoriBook.SM_omoriBook
 Mesh	/ElevatorCore/World/Floors/Anomalies/Omori/Visuals/StaticMeshes/SM_omoriLamp.SM_omoriLamp
@@ -3139,6 +3163,31 @@ Mesh	/ElevatorCore/World/Floors/Biomes/Prison/Visuals/StaticMeshes/m_PrisonDoor_
 Mesh	/ElevatorCore/World/Floors/Biomes/Prison/Visuals/StaticMeshes/m_PrisonWall_Broken.m_PrisonWall_Broken
 Mesh	/ElevatorCore/World/Floors/Biomes/ResearchFacility/Generation/Maps/_GENERATED/Professional/Stairs_11C879FF.Stairs_11C879FF
 Mesh	/ElevatorCore/World/Floors/Biomes/ResidentialBlock/Visuals/StaticMeshes/SM_musor.SM_musor
+Mesh	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Aerial.SM_RI_Aerial
+Mesh	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Catwalk.SM_RI_Catwalk
+Mesh	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_ChimneyStair.SM_RI_ChimneyStair
+Mesh	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_City.SM_RI_City
+Mesh	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_ConcreteStair.SM_RI_ConcreteStair
+Mesh	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Connector.SM_RI_Connector
+Mesh	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_DistrictHeat.SM_RI_DistrictHeat
+Mesh	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_FireEscape.SM_RI_FireEscape
+Mesh	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_FixedLadder.SM_RI_FixedLadder
+Mesh	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Girder.SM_RI_Girder
+Mesh	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Incline.SM_RI_Incline
+Mesh	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_LandingRail.SM_RI_LandingRail
+Mesh	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_LastStop.SM_RI_LastStop
+Mesh	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_LiftGate.SM_RI_LiftGate
+Mesh	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_MidTurn.SM_RI_MidTurn
+Mesh	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Overpass.SM_RI_Overpass
+Mesh	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Pad.SM_RI_Pad
+Mesh	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Panel.SM_RI_Panel
+Mesh	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Platform.SM_RI_Platform
+Mesh	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Post.SM_RI_Post
+Mesh	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_RoofWalk.SM_RI_RoofWalk
+Mesh	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Service.SM_RI_Service
+Mesh	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Truss.SM_RI_Truss
+Mesh	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_WeldedDoor.SM_RI_WeldedDoor
+Mesh	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Yard.SM_RI_Yard
 Mesh	/ElevatorCore/World/Floors/Bosses/HeartOfGigastructure/Visuals/StaticMeshes/SM_chain.SM_chain
 Mesh	/ElevatorCore/World/Floors/Bosses/HeartOfGigastructure/Visuals/StaticMeshes/SM_heart.SM_heart
 Mesh	/ElevatorCore/World/Generation/Spawning/Loot/Visuals/StaticMeshes/Xton_MeatBlob.Xton_MeatBlob
@@ -4300,6 +4349,8 @@ Slot	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/Skeletal/SKM_Chainbear
 Slot	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/StaticMeshes/SM_Chainbearer_ChainPlane.SM_Chainbearer_ChainPlane	openPBR_shader1	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/Materials/MI_Chainbearer_ChainPlane.MI_Chainbearer_ChainPlane
 Slot	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/StaticMeshes/SM_Chainbearer_Hook.SM_Chainbearer_Hook	Material_014	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/Materials/MI_Chainbearer_MetalParts.MI_Chainbearer_MetalParts
 Slot	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/StaticMeshes/SM_Chainbearer_Hook_Chain.SM_Chainbearer_Hook_Chain	Material_014	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/Materials/MI_Chainbearer_MetalParts.MI_Chainbearer_MetalParts
+Slot	/ElevatorCore/Characters/Enemies/Chernobog/Acolyte/Visuals/Skeletal/SKM_ChernobogAcolyte.SKM_ChernobogAcolyte	Robe	/ElevatorCore/Characters/Enemies/Chernobog/Acolyte/Visuals/Materials/MI_ChernobogAcolyte.MI_ChernobogAcolyte
+Slot	/ElevatorCore/Characters/Enemies/Chernobog/Preacher/Visuals/Skeletal/SKM_ChernobogPreacher.SKM_ChernobogPreacher	Robe	/ElevatorCore/Characters/Enemies/Chernobog/Preacher/Visuals/Materials/MI_ChernobogPreacher.MI_ChernobogPreacher
 Slot	/ElevatorCore/Characters/Enemies/Chernobog/Zealot/Visuals/Skeletal/SKM_ChernobogZealot.SKM_ChernobogZealot	Material_001	/ElevatorCore/Characters/Enemies/Chernobog/Zealot/Visuals/Materials/MI_Zealot.MI_Zealot
 Slot	/ElevatorCore/Characters/Enemies/DeadBeer/Visuals/Skeletal/SKM_DeadBeer_Body.SKM_DeadBeer_Body	MI_VendingMachine_Body1	/ElevatorCore/World/Environment/Shops/VendingMachine/Visuals/Materials/MI_VendingMachine_Body1.MI_VendingMachine_Body1
 Slot	/ElevatorCore/Characters/Enemies/DeadBeer/Visuals/Skeletal/SKM_DeadBeer_Body.SKM_DeadBeer_Body	MI_VendingMachine_Monster	/ElevatorCore/Characters/Enemies/DeadBeer/Visuals/Materials/M_DeadBeer.M_DeadBeer
@@ -4341,6 +4392,9 @@ Slot	/ElevatorCore/Characters/Familiars/Grabber/Visuals/StaticMeshes/Chibi_hobo_
 Slot	/ElevatorCore/Characters/Familiars/Grabber/Visuals/StaticMeshes/Chibi_hobo_Backpack_Roll.Chibi_hobo_Backpack_Roll	uv_checker_material_uv_grid_1024x1024_001	/ElevatorCore/Characters/Familiars/Grabber/Visuals/Materials/MI_Grabber_Body.MI_Grabber_Body
 Slot	/ElevatorCore/Characters/Familiars/PooShooter/Visuals/Skeletal/SKM_PooShooter.SKM_PooShooter	uv_checker_material_uv_grid_1024x1024	/ElevatorCore/Characters/Familiars/PooShooter/Visuals/Materials/MI_PooShooter_Body.MI_PooShooter_Body
 Slot	/ElevatorCore/Characters/Player/Visuals/Skeletal/SKM_ElevatorHero.SKM_ElevatorHero	Material	/ElevatorCore/Characters/Player/Parts/Visuals/Materials/MI_Hero_00.MI_Hero_00
+Slot	/ElevatorCore/Characters/Shared/Gore/Visuals/StaticMeshes/SM_BloodDrop.SM_BloodDrop	M_FallingBlood	/ElevatorCore/Characters/Shared/Gore/Visuals/Materials/M_FallingBlood.M_FallingBlood
+Slot	/ElevatorCore/Characters/Shared/Gore/Visuals/StaticMeshes/SM_Entrails.SM_Entrails	Material_0	/ElevatorCore/Characters/Shared/Gore/Visuals/Materials/M_Entrails.M_Entrails
+Slot	/ElevatorCore/Characters/Shared/Gore/Visuals/StaticMeshes/SM_GreenTissue.SM_GreenTissue	M_RottenMove_NoPanning	/ElevatorCore/Characters/Enemies/Fungus/Visuals/Materials/MI_Fungus_Joint.MI_Fungus_Joint
 Slot	/ElevatorCore/Characters/Shared/Locomotion/Spider/Visuals/StaticMeshes/SM_BigSphere.SM_BigSphere	MaterialSlot	/Engine/EditorMeshes/ColorCalibrator/M_ClearCoat.M_ClearCoat
 Slot	/ElevatorCore/Characters/Shared/Locomotion/Spider/Visuals/StaticMeshes/SM_Leg.SM_Leg	MaterialSlot	/ElevatorCore/Characters/Shared/Locomotion/Spider/Visuals/Materials/MI_SpiderPurple.MI_SpiderPurple
 Slot	/ElevatorCore/Characters/Shared/Locomotion/Spider/Visuals/StaticMeshes/SM_LegV2.SM_LegV2	MaterialSlot	/ElevatorCore/Characters/Shared/Locomotion/Spider/Visuals/Materials/MI_SpiderPurple.MI_SpiderPurple
@@ -4407,6 +4461,7 @@ Slot	/ElevatorCore/Inventory/Collectibles/Bottle/Visuals/StaticMeshes/SM_Bottle1
 Slot	/ElevatorCore/Inventory/Collectibles/Bottle/Visuals/StaticMeshes/SM_Bottle5.SM_Bottle5	WorldGridMaterial	/ElevatorCore/Inventory/Collectibles/Bottle/Visuals/Materials/MI_Bottle_5.MI_Bottle_5
 Slot	/ElevatorCore/Inventory/Collectibles/CarePackage/Visuals/Skeletal/SKM_CarePackage.SKM_CarePackage	Material_005	/ElevatorCore/Inventory/Collectibles/CarePackage/Visuals/Materials/MI_CarePackage.MI_CarePackage
 Slot	/ElevatorCore/Inventory/Collectibles/CarePackage/Visuals/StaticMeshes/SM_CarePackage.SM_CarePackage	Material_005	/ElevatorCore/Inventory/Collectibles/CarePackage/Visuals/Materials/MI_CarePackage.MI_CarePackage
+Slot	/ElevatorCore/Inventory/Collectibles/ChernobogBook/Visuals/StaticMeshes/SM_ChernobogBook.SM_ChernobogBook	Cover	/ElevatorCore/Characters/Enemies/Chernobog/Preacher/Visuals/Materials/MI_ChernobogPreacher.MI_ChernobogPreacher
 Slot	/ElevatorCore/Inventory/Collectibles/HumanArm/Visuals/Skeletal/SKM_HumanArm.SKM_HumanArm	MI_ElevatorHero_Body_004	/ElevatorCore/Inventory/Collectibles/HumanLeg/Visuals/Materials/HI_HumanPart.HI_HumanPart
 Slot	/ElevatorCore/Inventory/Collectibles/HumanArm/Visuals/Skeletal/SKM_HumanArm.SKM_HumanArm	Meat	/ElevatorCore/Inventory/Collectibles/HumanArm/Visuals/Materials/MI_HumanArm.MI_HumanArm
 Slot	/ElevatorCore/Inventory/Collectibles/HumanArm/Visuals/StaticMeshes/SM_HumanArm.SM_HumanArm	MI_ElevatorHero_Body_004	/ElevatorCore/Inventory/Collectibles/HumanLeg/Visuals/Materials/HI_HumanPart.HI_HumanPart
@@ -6407,6 +6462,20 @@ Slot	/ElevatorCore/World/Floors/Anomalies/Beach/Visuals/StaticMeshes/SM_BeachUmb
 Slot	/ElevatorCore/World/Floors/Anomalies/Beach/Visuals/StaticMeshes/SM_Palm1.SM_Palm1	Palm	
 Slot	/ElevatorCore/World/Floors/Anomalies/Disco/Visuals/StaticMeshes/SM_bar.SM_bar	Материал_008	/Game/Materials/Surfaces/Wood/M_wood.M_wood
 Slot	/ElevatorCore/World/Floors/Anomalies/Disco/Visuals/StaticMeshes/SM_bar.SM_bar	Материал_009	/Game/Materials/Surfaces/M_metalextra.M_metalextra
+Slot	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/SM_Alz26.SM_Alz26	M_HomageBrass	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/M_HomageBrass.M_HomageBrass
+Slot	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/SM_Alz26.SM_Alz26	M_HomageIron	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/M_HomageIron.M_HomageIron
+Slot	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/SM_AwardFrame.SM_AwardFrame	M_HomageIron	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/M_HomageIron.M_HomageIron
+Slot	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/SM_AwardFrame.SM_AwardFrame	M_marbleblack	/Game/Materials/Surfaces/M_marbleblack.M_marbleblack
+Slot	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/SM_AwardFrame.SM_AwardFrame	Material_0	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/M_HomageBrass.M_HomageBrass
+Slot	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/SM_AwardPlaque.SM_AwardPlaque	M_HomageBrass	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/M_HomageBrass.M_HomageBrass
+Slot	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/SM_AwardPlaque.SM_AwardPlaque	M_HomageIron	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/M_HomageIron.M_HomageIron
+Slot	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/SM_AwardShelf.SM_AwardShelf	M_marbleblack	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/M_HomageIron.M_HomageIron
+Slot	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/SM_AwardShelf.SM_AwardShelf	M_whiteMarble	/Game/Materials/Surfaces/M_marbleblack.M_marbleblack
+Slot	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/SM_AwardShelf.SM_AwardShelf	Material_0	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/M_HomageBrass.M_HomageBrass
+Slot	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/SM_Coop.SM_Coop	M_marbleblack	/Game/Materials/Surfaces/M_marbleblack.M_marbleblack
+Slot	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/SM_Coop.SM_Coop	Material_0	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/M_HomageBrass.M_HomageBrass
+Slot	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/SM_StreamersChoice.SM_StreamersChoice	M_marbleblack	/Game/Materials/Surfaces/M_marbleblack.M_marbleblack
+Slot	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/SM_StreamersChoice.SM_StreamersChoice	Material_0	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/M_HomageBrass.M_HomageBrass
 Slot	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/StaticMeshes/m_statue.m_statue	Base	
 Slot	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/StaticMeshes/m_statue.m_statue	Statue	
 Slot	/ElevatorCore/World/Floors/Anomalies/Omori/Visuals/StaticMeshes/SM_omoriBook.SM_omoriBook	palette	/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial
@@ -6464,6 +6533,106 @@ Slot	/ElevatorCore/World/Floors/Biomes/Prison/Visuals/StaticMeshes/m_PrisonDoor_
 Slot	/ElevatorCore/World/Floors/Biomes/Prison/Visuals/StaticMeshes/m_PrisonWall_Broken.m_PrisonWall_Broken	MI_PrisonBars_01_Rust	/Game/World/Floors/Biomes/Prison/Visuals/Materials/MI_PrisonBars_01_Rust.MI_PrisonBars_01_Rust
 Slot	/ElevatorCore/World/Floors/Biomes/ResearchFacility/Generation/Maps/_GENERATED/Professional/Stairs_11C879FF.Stairs_11C879FF	Material_0	/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial
 Slot	/ElevatorCore/World/Floors/Biomes/ResidentialBlock/Visuals/StaticMeshes/SM_musor.SM_musor	WorldGridMaterial	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_greenMetal.M_greenMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Aerial.SM_RI_Aerial	Steel	/Game/Materials/Surfaces/MI_RMetal.MI_RMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Catwalk.SM_RI_Catwalk	Green	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_greenMetal.M_greenMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Catwalk.SM_RI_Catwalk	Rust	/Game/Materials/Surfaces/M_rustmetal_Inst.M_rustmetal_Inst
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Catwalk.SM_RI_Catwalk	Steel	/Game/Materials/Surfaces/MI_RMetal.MI_RMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Catwalk.SM_RI_Catwalk	Stripe	/Game/Materials/Surfaces/M_yellow.M_yellow
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_ChimneyStair.SM_RI_ChimneyStair	Green	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_greenMetal.M_greenMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_ChimneyStair.SM_RI_ChimneyStair	Rust	/Game/Materials/Surfaces/M_rustmetal_Inst.M_rustmetal_Inst
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_ChimneyStair.SM_RI_ChimneyStair	Steel	/Game/Materials/Surfaces/MI_RMetal.MI_RMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_City.SM_RI_City	Dark	/Game/Materials/Surfaces/MI_Black.MI_Black
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_City.SM_RI_City	LitWindow	/Game/Marketplace/CartoonCelShader/Materials/Instances/ForestDemo/MI_UnlitLight.MI_UnlitLight
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_City.SM_RI_City	Roof	/Game/Materials/Surfaces/M_asphalt.M_asphalt
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_City.SM_RI_City	Slab	/Game/Materials/Surfaces/Masonry/M_concreate.M_concreate
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_City.SM_RI_City	Trim	/Game/Materials/Surfaces/Masonry/M_cleanConcreate.M_cleanConcreate
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_ConcreteStair.SM_RI_ConcreteStair	Green	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_greenMetal.M_greenMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_ConcreteStair.SM_RI_ConcreteStair	Slab	/Game/Materials/Surfaces/Masonry/M_concreate.M_concreate
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_ConcreteStair.SM_RI_ConcreteStair	Steel	/Game/Materials/Surfaces/MI_RMetal.MI_RMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_ConcreteStair.SM_RI_ConcreteStair	Trim	/Game/Materials/Surfaces/Masonry/M_cleanConcreate.M_cleanConcreate
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Connector.SM_RI_Connector	Roof	/Game/Materials/Surfaces/M_asphalt.M_asphalt
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Connector.SM_RI_Connector	Slab	/Game/Materials/Surfaces/Masonry/M_concreate.M_concreate
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_DistrictHeat.SM_RI_DistrictHeat	Pipe	/Game/Marketplace/PipeSystem/Materials/MI_Pipe_04.MI_Pipe_04
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_DistrictHeat.SM_RI_DistrictHeat	Red	/Game/Materials/Surfaces/Floor1/Rooms/Materials/MI_RedMetal.MI_RedMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_DistrictHeat.SM_RI_DistrictHeat	Steel	/Game/Materials/Surfaces/MI_RMetal.MI_RMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_FireEscape.SM_RI_FireEscape	Green	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_greenMetal.M_greenMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_FireEscape.SM_RI_FireEscape	Rust	/Game/Materials/Surfaces/M_rustmetal_Inst.M_rustmetal_Inst
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_FireEscape.SM_RI_FireEscape	Steel	/Game/Materials/Surfaces/MI_RMetal.MI_RMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_FireEscape.SM_RI_FireEscape	Stripe	/Game/Materials/Surfaces/M_yellow.M_yellow
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_FixedLadder.SM_RI_FixedLadder	Rust	/Game/Materials/Surfaces/M_rustmetal_Inst.M_rustmetal_Inst
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_FixedLadder.SM_RI_FixedLadder	Stripe	/Game/Materials/Surfaces/M_yellow.M_yellow
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Girder.SM_RI_Girder	Rust	/Game/Materials/Surfaces/M_rustmetal_Inst.M_rustmetal_Inst
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Girder.SM_RI_Girder	Steel	/Game/Materials/Surfaces/MI_RMetal.MI_RMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Incline.SM_RI_Incline	Rust	/Game/Materials/Surfaces/M_rustmetal_Inst.M_rustmetal_Inst
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Incline.SM_RI_Incline	Steel	/Game/Materials/Surfaces/MI_RMetal.MI_RMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Incline.SM_RI_Incline	Stripe	/Game/Materials/Surfaces/M_yellow.M_yellow
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_LandingRail.SM_RI_LandingRail	Green	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_greenMetal.M_greenMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_LastStop.SM_RI_LastStop	Green	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_greenMetal.M_greenMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_LastStop.SM_RI_LastStop	Lamp	/Game/Marketplace/CartoonCelShader/Materials/Instances/ForestDemo/MI_UnlitLight_Inst.MI_UnlitLight_Inst
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_LastStop.SM_RI_LastStop	Roof	/Game/Materials/Surfaces/M_asphalt.M_asphalt
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_LastStop.SM_RI_LastStop	Slab	/Game/Materials/Surfaces/Masonry/M_concreate.M_concreate
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_LastStop.SM_RI_LastStop	Steel	/Game/Materials/Surfaces/MI_RMetal.MI_RMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_LastStop.SM_RI_LastStop	Stripe	/Game/Materials/Surfaces/M_yellow.M_yellow
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_LastStop.SM_RI_LastStop	Trim	/Game/Materials/Surfaces/Masonry/M_cleanConcreate.M_cleanConcreate
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_LastStop.SM_RI_LastStop	Wood	/Game/Materials/Surfaces/M_woodplank.M_woodplank
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_LiftGate.SM_RI_LiftGate	Dark	/Game/Materials/Surfaces/MI_Black.MI_Black
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_LiftGate.SM_RI_LiftGate	Lamp	/Game/Marketplace/CartoonCelShader/Materials/Instances/ForestDemo/MI_UnlitLight_Inst.MI_UnlitLight_Inst
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_LiftGate.SM_RI_LiftGate	Red	/Game/Materials/Surfaces/Floor1/Rooms/Materials/MI_RedMetal.MI_RedMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_LiftGate.SM_RI_LiftGate	Roof	/Game/Materials/Surfaces/M_asphalt.M_asphalt
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_LiftGate.SM_RI_LiftGate	Rust	/Game/Materials/Surfaces/M_rustmetal_Inst.M_rustmetal_Inst
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_LiftGate.SM_RI_LiftGate	Steel	/Game/Materials/Surfaces/MI_RMetal.MI_RMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_LiftGate.SM_RI_LiftGate	Stripe	/Game/Materials/Surfaces/M_yellow.M_yellow
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_MidTurn.SM_RI_MidTurn	Rust	/Game/Materials/Surfaces/M_rustmetal_Inst.M_rustmetal_Inst
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_MidTurn.SM_RI_MidTurn	Steel	/Game/Materials/Surfaces/MI_RMetal.MI_RMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Overpass.SM_RI_Overpass	Dark	/Game/Materials/Surfaces/MI_Black.MI_Black
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Overpass.SM_RI_Overpass	LitWindow	/Game/Marketplace/CartoonCelShader/Materials/Instances/ForestDemo/MI_UnlitLight.MI_UnlitLight
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Overpass.SM_RI_Overpass	Roof	/Game/Materials/Surfaces/M_asphalt.M_asphalt
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Overpass.SM_RI_Overpass	Slab	/Game/Materials/Surfaces/Masonry/M_concreate.M_concreate
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Overpass.SM_RI_Overpass	Steel	/Game/Materials/Surfaces/MI_RMetal.MI_RMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Overpass.SM_RI_Overpass	Trim	/Game/Materials/Surfaces/Masonry/M_cleanConcreate.M_cleanConcreate
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Overpass.SM_RI_Overpass	Wall	/Game/Materials/Surfaces/Masonry/MI_Wall_RB_Concrete.MI_Wall_RB_Concrete
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Overpass.SM_RI_Overpass	Window	/Game/Materials/Surfaces/MI_MS_Basic_Metal.MI_MS_Basic_Metal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Pad.SM_RI_Pad	Roof	/Game/Materials/Surfaces/M_asphalt.M_asphalt
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Pad.SM_RI_Pad	Slab	/Game/Materials/Surfaces/Masonry/M_concreate.M_concreate
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Pad.SM_RI_Pad	Steel	/Game/Materials/Surfaces/MI_RMetal.MI_RMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Pad.SM_RI_Pad	Stripe	/Game/Materials/Surfaces/M_yellow.M_yellow
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Panel.SM_RI_Panel	Dark	/Game/Materials/Surfaces/MI_Black.MI_Black
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Panel.SM_RI_Panel	LitWindow	/Game/Marketplace/CartoonCelShader/Materials/Instances/ForestDemo/MI_UnlitLight.MI_UnlitLight
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Panel.SM_RI_Panel	Roof	/Game/Materials/Surfaces/M_asphalt.M_asphalt
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Panel.SM_RI_Panel	Slab	/Game/Materials/Surfaces/Masonry/M_concreate.M_concreate
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Panel.SM_RI_Panel	Trim	/Game/Materials/Surfaces/Masonry/M_cleanConcreate.M_cleanConcreate
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Panel.SM_RI_Panel	Wall	/Game/Materials/Surfaces/Masonry/MI_Wall_RB_Concrete.MI_Wall_RB_Concrete
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Panel.SM_RI_Panel	Window	/Game/Materials/Surfaces/MI_MS_Basic_Metal.MI_MS_Basic_Metal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Platform.SM_RI_Platform	Roof	/Game/Materials/Surfaces/M_asphalt.M_asphalt
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Platform.SM_RI_Platform	Slab	/Game/Materials/Surfaces/Masonry/M_concreate.M_concreate
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Platform.SM_RI_Platform	Steel	/Game/Materials/Surfaces/MI_RMetal.MI_RMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Post.SM_RI_Post	Slab	/Game/Materials/Surfaces/Masonry/M_concreate.M_concreate
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Post.SM_RI_Post	Steel	/Game/Materials/Surfaces/MI_RMetal.MI_RMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_RoofWalk.SM_RI_RoofWalk	Green	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_greenMetal.M_greenMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_RoofWalk.SM_RI_RoofWalk	Roof	/Game/Materials/Surfaces/M_asphalt.M_asphalt
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_RoofWalk.SM_RI_RoofWalk	Slab	/Game/Materials/Surfaces/Masonry/M_concreate.M_concreate
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Service.SM_RI_Service	Blue	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_BlueMetal_Static.M_BlueMetal_Static
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Service.SM_RI_Service	Green	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_greenMetal.M_greenMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Service.SM_RI_Service	Lamp	/Game/Marketplace/CartoonCelShader/Materials/Instances/ForestDemo/MI_UnlitLight_Inst.MI_UnlitLight_Inst
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Service.SM_RI_Service	Roof	/Game/Materials/Surfaces/M_asphalt.M_asphalt
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Service.SM_RI_Service	Slab	/Game/Materials/Surfaces/Masonry/M_concreate.M_concreate
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Service.SM_RI_Service	Steel	/Game/Materials/Surfaces/MI_RMetal.MI_RMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Service.SM_RI_Service	Wall	/Game/Materials/Surfaces/Masonry/MI_Wall_RB_Concrete.MI_Wall_RB_Concrete
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Truss.SM_RI_Truss	Rust	/Game/Materials/Surfaces/M_rustmetal_Inst.M_rustmetal_Inst
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Truss.SM_RI_Truss	Steel	/Game/Materials/Surfaces/MI_RMetal.MI_RMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_WeldedDoor.SM_RI_WeldedDoor	Lamp	/Game/Marketplace/CartoonCelShader/Materials/Instances/ForestDemo/MI_UnlitLight_Inst.MI_UnlitLight_Inst
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_WeldedDoor.SM_RI_WeldedDoor	Roof	/Game/Materials/Surfaces/M_asphalt.M_asphalt
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_WeldedDoor.SM_RI_WeldedDoor	Rust	/Game/Materials/Surfaces/M_rustmetal_Inst.M_rustmetal_Inst
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_WeldedDoor.SM_RI_WeldedDoor	Slab	/Game/Materials/Surfaces/Masonry/M_concreate.M_concreate
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_WeldedDoor.SM_RI_WeldedDoor	Steel	/Game/Materials/Surfaces/MI_RMetal.MI_RMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_WeldedDoor.SM_RI_WeldedDoor	Wall	/Game/Materials/Surfaces/Masonry/MI_Wall_RB_Concrete.MI_Wall_RB_Concrete
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Yard.SM_RI_Yard	Green	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_greenMetal.M_greenMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Yard.SM_RI_Yard	Red	/Game/Materials/Surfaces/Floor1/Rooms/Materials/MI_RedMetal.MI_RedMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Yard.SM_RI_Yard	Rust	/Game/Materials/Surfaces/M_rustmetal_Inst.M_rustmetal_Inst
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Yard.SM_RI_Yard	Sand	/Game/Materials/Surfaces/MI_Sand.MI_Sand
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Yard.SM_RI_Yard	Steel	/Game/Materials/Surfaces/MI_RMetal.MI_RMetal
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Yard.SM_RI_Yard	Stripe	/Game/Materials/Surfaces/M_yellow.M_yellow
+Slot	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Yard.SM_RI_Yard	Wood	/Game/Materials/Surfaces/M_woodplank.M_woodplank
 Slot	/ElevatorCore/World/Floors/Bosses/HeartOfGigastructure/Visuals/StaticMeshes/SM_chain.SM_chain	WorldGridMaterial	/Engine/EngineMaterials/WorldGridMaterial.WorldGridMaterial
 Slot	/ElevatorCore/World/Floors/Bosses/HeartOfGigastructure/Visuals/StaticMeshes/SM_heart.SM_heart	Heart Atrium	
 Slot	/ElevatorCore/World/Floors/Bosses/HeartOfGigastructure/Visuals/StaticMeshes/SM_heart.SM_heart	Material_001	
@@ -8617,6 +8786,8 @@ TargetKind	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/Skeletal/SKM_Cha
 TargetKind	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/StaticMeshes/SM_Chainbearer_ChainPlane.SM_Chainbearer_ChainPlane	StaticMesh
 TargetKind	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/StaticMeshes/SM_Chainbearer_Hook.SM_Chainbearer_Hook	StaticMesh
 TargetKind	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/StaticMeshes/SM_Chainbearer_Hook_Chain.SM_Chainbearer_Hook_Chain	StaticMesh
+TargetKind	/ElevatorCore/Characters/Enemies/Chernobog/Acolyte/Visuals/Skeletal/SKM_ChernobogAcolyte.SKM_ChernobogAcolyte	SkeletalMesh
+TargetKind	/ElevatorCore/Characters/Enemies/Chernobog/Preacher/Visuals/Skeletal/SKM_ChernobogPreacher.SKM_ChernobogPreacher	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Enemies/Chernobog/Zealot/Visuals/Skeletal/SKM_ChernobogZealot.SKM_ChernobogZealot	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Enemies/DeadBeer/Visuals/Skeletal/SKM_DeadBeer_Body.SKM_DeadBeer_Body	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Enemies/DeadBeer/Visuals/Skeletal/SKM_DeadBeer_Leg.SKM_DeadBeer_Leg	SkeletalMesh
@@ -8649,6 +8820,9 @@ TargetKind	/ElevatorCore/Characters/Familiars/Grabber/Visuals/StaticMeshes/Chibi
 TargetKind	/ElevatorCore/Characters/Familiars/Grabber/Visuals/StaticMeshes/Chibi_hobo_Backpack_Roll.Chibi_hobo_Backpack_Roll	StaticMesh
 TargetKind	/ElevatorCore/Characters/Familiars/PooShooter/Visuals/Skeletal/SKM_PooShooter.SKM_PooShooter	SkeletalMesh
 TargetKind	/ElevatorCore/Characters/Player/Visuals/Skeletal/SKM_ElevatorHero.SKM_ElevatorHero	SkeletalMesh
+TargetKind	/ElevatorCore/Characters/Shared/Gore/Visuals/StaticMeshes/SM_BloodDrop.SM_BloodDrop	StaticMesh
+TargetKind	/ElevatorCore/Characters/Shared/Gore/Visuals/StaticMeshes/SM_Entrails.SM_Entrails	StaticMesh
+TargetKind	/ElevatorCore/Characters/Shared/Gore/Visuals/StaticMeshes/SM_GreenTissue.SM_GreenTissue	StaticMesh
 TargetKind	/ElevatorCore/Characters/Shared/Locomotion/Spider/Visuals/StaticMeshes/SM_BigSphere.SM_BigSphere	StaticMesh
 TargetKind	/ElevatorCore/Characters/Shared/Locomotion/Spider/Visuals/StaticMeshes/SM_Leg.SM_Leg	StaticMesh
 TargetKind	/ElevatorCore/Characters/Shared/Locomotion/Spider/Visuals/StaticMeshes/SM_LegV2.SM_LegV2	StaticMesh
@@ -8687,6 +8861,7 @@ TargetKind	/ElevatorCore/Inventory/Collectibles/Bottle/Visuals/StaticMeshes/SM_B
 TargetKind	/ElevatorCore/Inventory/Collectibles/Bottle/Visuals/StaticMeshes/SM_Bottle5.SM_Bottle5	StaticMesh
 TargetKind	/ElevatorCore/Inventory/Collectibles/CarePackage/Visuals/Skeletal/SKM_CarePackage.SKM_CarePackage	SkeletalMesh
 TargetKind	/ElevatorCore/Inventory/Collectibles/CarePackage/Visuals/StaticMeshes/SM_CarePackage.SM_CarePackage	StaticMesh
+TargetKind	/ElevatorCore/Inventory/Collectibles/ChernobogBook/Visuals/StaticMeshes/SM_ChernobogBook.SM_ChernobogBook	StaticMesh
 TargetKind	/ElevatorCore/Inventory/Collectibles/HumanArm/Visuals/Skeletal/SKM_HumanArm.SKM_HumanArm	SkeletalMesh
 TargetKind	/ElevatorCore/Inventory/Collectibles/HumanArm/Visuals/StaticMeshes/SM_HumanArm.SM_HumanArm	StaticMesh
 TargetKind	/ElevatorCore/Inventory/Collectibles/HumanLeg/Visuals/Skeletal/SKM_HumanLeg.SKM_HumanLeg	SkeletalMesh
@@ -10023,6 +10198,12 @@ TargetKind	/ElevatorCore/World/Floors/Anomalies/Beach/Visuals/StaticMeshes/SM_Be
 TargetKind	/ElevatorCore/World/Floors/Anomalies/Beach/Visuals/StaticMeshes/SM_BeachUmbrealla.SM_BeachUmbrealla	StaticMesh
 TargetKind	/ElevatorCore/World/Floors/Anomalies/Beach/Visuals/StaticMeshes/SM_Palm1.SM_Palm1	StaticMesh
 TargetKind	/ElevatorCore/World/Floors/Anomalies/Disco/Visuals/StaticMeshes/SM_bar.SM_bar	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/SM_Alz26.SM_Alz26	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/SM_AwardFrame.SM_AwardFrame	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/SM_AwardPlaque.SM_AwardPlaque	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/SM_AwardShelf.SM_AwardShelf	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/SM_Coop.SM_Coop	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/SM_StreamersChoice.SM_StreamersChoice	StaticMesh
 TargetKind	/ElevatorCore/World/Floors/Anomalies/Homage/Visuals/StaticMeshes/m_statue.m_statue	StaticMesh
 TargetKind	/ElevatorCore/World/Floors/Anomalies/Omori/Visuals/StaticMeshes/SM_omoriBook.SM_omoriBook	StaticMesh
 TargetKind	/ElevatorCore/World/Floors/Anomalies/Omori/Visuals/StaticMeshes/SM_omoriLamp.SM_omoriLamp	StaticMesh
@@ -10064,6 +10245,31 @@ TargetKind	/ElevatorCore/World/Floors/Biomes/Prison/Visuals/StaticMeshes/m_Priso
 TargetKind	/ElevatorCore/World/Floors/Biomes/Prison/Visuals/StaticMeshes/m_PrisonWall_Broken.m_PrisonWall_Broken	StaticMesh
 TargetKind	/ElevatorCore/World/Floors/Biomes/ResearchFacility/Generation/Maps/_GENERATED/Professional/Stairs_11C879FF.Stairs_11C879FF	StaticMesh
 TargetKind	/ElevatorCore/World/Floors/Biomes/ResidentialBlock/Visuals/StaticMeshes/SM_musor.SM_musor	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Aerial.SM_RI_Aerial	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Catwalk.SM_RI_Catwalk	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_ChimneyStair.SM_RI_ChimneyStair	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_City.SM_RI_City	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_ConcreteStair.SM_RI_ConcreteStair	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Connector.SM_RI_Connector	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_DistrictHeat.SM_RI_DistrictHeat	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_FireEscape.SM_RI_FireEscape	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_FixedLadder.SM_RI_FixedLadder	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Girder.SM_RI_Girder	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Incline.SM_RI_Incline	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_LandingRail.SM_RI_LandingRail	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_LastStop.SM_RI_LastStop	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_LiftGate.SM_RI_LiftGate	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_MidTurn.SM_RI_MidTurn	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Overpass.SM_RI_Overpass	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Pad.SM_RI_Pad	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Panel.SM_RI_Panel	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Platform.SM_RI_Platform	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Post.SM_RI_Post	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_RoofWalk.SM_RI_RoofWalk	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Service.SM_RI_Service	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Truss.SM_RI_Truss	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_WeldedDoor.SM_RI_WeldedDoor	StaticMesh
+TargetKind	/ElevatorCore/World/Floors/Biomes/RoofInterchange/Prototype/Kit/SM_RI_Yard.SM_RI_Yard	StaticMesh
 TargetKind	/ElevatorCore/World/Floors/Bosses/HeartOfGigastructure/Visuals/StaticMeshes/SM_chain.SM_chain	StaticMesh
 TargetKind	/ElevatorCore/World/Floors/Bosses/HeartOfGigastructure/Visuals/StaticMeshes/SM_heart.SM_heart	StaticMesh
 TargetKind	/ElevatorCore/World/Generation/Spawning/Loot/Visuals/StaticMeshes/Xton_MeatBlob.Xton_MeatBlob	StaticMesh
@@ -11209,6 +11415,8 @@ Texture	/ElevatorCore/Characters/Enemies/Caveman/Visuals/Textures/t_caveman.t_ca
 Texture	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/Textures/Chained_Diffuse.Chained_Diffuse
 Texture	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/Textures/chain.chain
 Texture	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/Textures/chain2.chain2
+Texture	/ElevatorCore/Characters/Enemies/Chernobog/Acolyte/Visuals/Textures/T_ChernobogAcolyte.T_ChernobogAcolyte
+Texture	/ElevatorCore/Characters/Enemies/Chernobog/Preacher/Visuals/Textures/T_ChernobogPreacher.T_ChernobogPreacher
 Texture	/ElevatorCore/Characters/Enemies/Chernobog/Zealot/Visuals/Textures/T_Zealot_Body.T_Zealot_Body
 Texture	/ElevatorCore/Characters/Enemies/DeadBeer/Visuals/Textures/T_DeadBeer.T_DeadBeer
 Texture	/ElevatorCore/Characters/Enemies/ExplosiveCrawler/Visuals/Textures/t_mutantTextures.t_mutantTextures
@@ -11262,6 +11470,10 @@ Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_
 Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_headphones.t_headphones
 Texture	/ElevatorCore/Characters/Player/Visuals/Textures/licvidator_DefaultMaterial_ColorMask.licvidator_DefaultMaterial_ColorMask
 Texture	/ElevatorCore/Characters/Player/Visuals/Textures/t_ggTextures_colorMap.t_ggTextures_colorMap
+Texture	/ElevatorCore/Characters/Shared/Gore/Visuals/Textures/T_BloodFlecks.T_BloodFlecks
+Texture	/ElevatorCore/Characters/Shared/Gore/Visuals/Textures/T_BloodMist.T_BloodMist
+Texture	/ElevatorCore/Characters/Shared/Gore/Visuals/Textures/T_BloodPool.T_BloodPool
+Texture	/ElevatorCore/Characters/Shared/Gore/Visuals/Textures/T_BloodStreak.T_BloodStreak
 Texture	/ElevatorCore/Characters/Shared/ProceduralMonster/Visuals/Textures/T_Veins.T_Veins
 Texture	/ElevatorCore/Characters/Wildlife/Rabbit/Visuals/Textures/T_Rabbit_Body_D.T_Rabbit_Body_D
 Texture	/ElevatorCore/Characters/Wildlife/Rabbit/Visuals/Textures/T_Rabbit_Body_N.T_Rabbit_Body_N
@@ -11296,6 +11508,7 @@ Texture	/ElevatorCore/Development/Tests/Creatures/WormLocomotion/Visuals/Texture
 Texture	/ElevatorCore/Inventory/Collectibles/Bottle/Visuals/Textures/Material_Base_Color.Material_Base_Color
 Texture	/ElevatorCore/Inventory/Collectibles/Bottle/Visuals/Textures/Material_Base_Color1.Material_Base_Color1
 Texture	/ElevatorCore/Inventory/Collectibles/CarePackage/Visuals/Textures/t_paperBag.t_paperBag
+Texture	/ElevatorCore/Inventory/Collectibles/ChernobogBook/Visuals/Icons/T_Icon_ChernobogBook.T_Icon_ChernobogBook
 Texture	/ElevatorCore/Inventory/Collectibles/HumanArm/Visuals/Textures/t_handMeat.t_handMeat
 Texture	/ElevatorCore/Inventory/Consumables/Berries/Visuals/Textures/T_Blueberries.T_Blueberries
 Texture	/ElevatorCore/Inventory/Consumables/BloodPack/Visuals/Textures/T_BloodPack.T_BloodPack
@@ -12447,6 +12660,8 @@ Texture	/ElevatorCore/UI/FrontEnd/Startup/WeeklyDigest/T_News_Gastronom.T_News_G
 Texture	/ElevatorCore/UI/FrontEnd/Startup/WeeklyDigest/T_News_Publisher.T_News_Publisher
 Texture	/ElevatorCore/UI/HUD/Interact/Visuals/Textures/Input_E.Input_E
 Texture	/ElevatorCore/UI/HUD/Interact/Visuals/Textures/prompt_default.prompt_default
+Texture	/ElevatorCore/UI/HUD/StatusEffects/Icons/fist.fist
+Texture	/ElevatorCore/UI/HUD/StatusEffects/Icons/health-normal.health-normal
 Texture	/ElevatorCore/UI/HUD/TabMenu/Wardrobe/Visuals/Textures/1525t2ywyh.1525t2ywyh
 Texture	/ElevatorCore/UI/Loading/Visuals/Textures/BetonWall/betonWall_00.betonWall_00
 Texture	/ElevatorCore/UI/Loading/Visuals/Textures/BetonWall/betonWall_01.betonWall_01
@@ -12504,6 +12719,10 @@ Texture	/ElevatorCore/UI/Loading/Visuals/Textures/Totem/T_Chort_Purple.T_Chort_P
 Texture	/ElevatorCore/UI/Loading/Visuals/Textures/Totem/T_Totem_Blue.T_Totem_Blue
 Texture	/ElevatorCore/UI/Loading/Visuals/Textures/Totem/T_Totem_Dust.T_Totem_Dust
 Texture	/ElevatorCore/UI/Loading/Visuals/Textures/Totem/T_Totem_Purple.T_Totem_Purple
+Texture	/ElevatorCore/UI/Modes/T_Mode_Demo.T_Mode_Demo
+Texture	/ElevatorCore/UI/Modes/T_Mode_Endless.T_Mode_Endless
+Texture	/ElevatorCore/UI/Modes/T_Mode_Heart.T_Mode_Heart
+Texture	/ElevatorCore/UI/Modes/T_Mode_Turbostruct.T_Mode_Turbostruct
 Texture	/ElevatorCore/World/Cage/Mouth/Visuals/Textures/t_mouth__2_.t_mouth__2_
 Texture	/ElevatorCore/World/Cage/Mouth/Visuals/Textures/t_tongue.t_tongue
 Texture	/ElevatorCore/World/Cage/Pranks/LooneyTunes/Visuals/Textures/T_LooneyTunes.T_LooneyTunes
@@ -16406,40 +16625,118 @@ Texture	/Game/Materials/Surfaces/Prison/Textures/t_tilePrison.t_tilePrison
 Texture	/Game/Materials/Surfaces/Prison/Textures/t_woodFloorPrison2.t_woodFloorPrison2
 Texture	/Game/Materials/Surfaces/ProtoTools/Textures/T_ProtoTools_Mask_Grid1.T_ProtoTools_Mask_Grid1
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/TIM_00.TIM_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_AlimotsBad_00.T_AlimotsBad_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Argunta_00.T_Argunta_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Art42_00.T_Art42_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Bebber_00.T_Bebber_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_BloomingSakura_00.T_BloomingSakura_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_BoLTheEye_00.T_BoLTheEye_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Bozhiy_00.T_Bozhiy_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Bratel0_00.T_Bratel0_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Bubbblick_00.T_Bubbblick_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Bugantik_00.T_Bugantik_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_BuzheninaSOvoshchami_00.T_BuzheninaSOvoshchami_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_BuzheninaSOvoshchami_01.T_BuzheninaSOvoshchami_01
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_CoffeDG_00.T_CoffeDG_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_DarkInjection_00.T_DarkInjection_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Double_12_00.T_Double_12_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Double_12_01.T_Double_12_01
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Dr04iLa_00.T_Dr04iLa_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Dr04iLa_01.T_Dr04iLa_01
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Dr04iLa_02.T_Dr04iLa_02
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Dr04iLa_03.T_Dr04iLa_03
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_EndiBlue_00.T_EndiBlue_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_EndiBlue_01.T_EndiBlue_01
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_EndiBlue_02.T_EndiBlue_02
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Ersh_00.T_Ersh_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_EtoJokerVlad_00.T_EtoJokerVlad_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_GEROINZO_00.T_GEROINZO_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_GaryVolkovich_00.T_GaryVolkovich_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Glitch_00.T_Glitch_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_GopnikMantis_00.T_GopnikMantis_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_HD4N0_00.T_HD4N0_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_HD4N0_01.T_HD4N0_01
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_HJRhinestone_00.T_HJRhinestone_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Harawi_00.T_Harawi_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_HiveEV_00.T_HiveEV_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_IgorRogachev_00.T_IgorRogachev_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_KONDUKTOR_00.T_KONDUKTOR_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_KONDUKTOR_01.T_KONDUKTOR_01
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_KONDUKTOR_02.T_KONDUKTOR_02
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_KONDUKTOR_03.T_KONDUKTOR_03
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Kijanka_00.T_Kijanka_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Kolbak_00.T_Kolbak_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_KrutPaul_00.T_KrutPaul_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_KrutPaul_01.T_KrutPaul_01
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_KrutPaul_02.T_KrutPaul_02
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Ksenonchik_00.T_Ksenonchik_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_KuryuGovnyakKajdiyDen_00.T_KuryuGovnyakKajdiyDen_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_LenardWill_00.T_LenardWill_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_LenardWill_01.T_LenardWill_01
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Lorry_00.T_Lorry_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_M0rtr1x_00.T_M0rtr1x_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_MDwB_00.T_MDwB_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Maks_00.T_Maks_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Mei_00.T_Mei_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Moonbeast_00.T_Moonbeast_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_NECO_00.T_NECO_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_NatashkaZavalko_00.T_NatashkaZavalko_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Obsyas_00.T_Obsyas_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Olsu_00.T_Olsu_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Pie_00.T_Pie_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Pledische_00.T_Pledische_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_RancWr_00.T_RancWr_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Rogatich_00.T_Rogatich_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_SAME_00.T_SAME_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Satoru1301_00.T_Satoru1301_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_SheepStep_00.T_SheepStep_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Shyshaz_00.T_Shyshaz_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_SleepyOpossum_00.T_SleepyOpossum_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Sova_00.T_Sova_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Sova_01.T_Sova_01
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Sova_02.T_Sova_02
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Sova_03.T_Sova_03
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_SpaceDogJoe_00.T_SpaceDogJoe_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Ssora_00.T_Ssora_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Sumper_00.T_Sumper_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Supsun_00.T_Supsun_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_TabbyAbby_00.T_TabbyAbby_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_TheDecentArtist_00.T_TheDecentArtist_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_TiborgStuff_00.T_TiborgStuff_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Tormentedx3JollyDesigns_00.T_Tormentedx3JollyDesigns_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Towningo_00.T_Towningo_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Tsukerka_00.T_Tsukerka_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_TsunamiToshiharu_00.T_TsunamiToshiharu_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_TsunamiToshiharu_01.T_TsunamiToshiharu_01
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Tuman_00.T_Tuman_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_UnderDan_00.T_UnderDan_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_VACUUM_00.T_VACUUM_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Veles_00.T_Veles_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Veles_01.T_Veles_01
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Veles_02.T_Veles_02
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Viktor_00.T_Viktor_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Yulyok_00.T_Yulyok_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_Zeliboba_00.T_Zeliboba_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_croissantov_00.T_croissantov_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_dull_ahan_00.T_dull_ahan_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_floret_00.T_floret_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_furrylungs_00.T_furrylungs_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_furrylungs_01.T_furrylungs_01
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_furrylungs_02.T_furrylungs_02
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_grafonchik_1707_00.T_grafonchik_1707_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_gu9rdian_00.T_gu9rdian_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_kijanka0_0_00.T_kijanka0_0_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_kks_00.T_kks_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_mira_fade_00.T_mira_fade_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_pvstrpvstr_00.T_pvstrpvstr_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_pvstrpvstr_01.T_pvstrpvstr_01
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_quasso_00.T_quasso_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_shelld1_00.T_shelld1_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_sleepyopossum_01.T_sleepyopossum_01
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_snowfactory_00.T_snowfactory_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_suomi_00.T_suomi_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_sypvaryu_00.T_sypvaryu_00
+Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_sypvaryu_01.T_sypvaryu_01
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_tdebug_00.T_tdebug_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_the_snow_factory_00.T_the_snow_factory_00
 Texture	/Game/Materials/Surfaces/ShowcaseArtworks/T_the_snow_factory_01.T_the_snow_factory_01
@@ -18166,6 +18463,20 @@ TextureParameter	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/Materials/
 TextureParameter	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/Materials/MI_Chainbearer_MetalParts.MI_Chainbearer_MetalParts	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
 TextureParameter	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/Materials/MI_Chainbearer_MetalParts.MI_Chainbearer_MetalParts	Unique Color Mask	/ElevatorCore/Characters/Player/Visuals/Textures/t_ggTextures_colorMap.t_ggTextures_colorMap
 TextureParameter	/ElevatorCore/Characters/Enemies/Chainbearer/Visuals/Materials/MI_Chainbearer_MetalParts.MI_Chainbearer_MetalParts	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
+TextureParameter	/ElevatorCore/Characters/Enemies/Chernobog/Acolyte/Visuals/Materials/MI_ChernobogAcolyte.MI_ChernobogAcolyte	Diffuse Texture	/ElevatorCore/Characters/Enemies/Chernobog/Acolyte/Visuals/Textures/T_ChernobogAcolyte.T_ChernobogAcolyte
+TextureParameter	/ElevatorCore/Characters/Enemies/Chernobog/Acolyte/Visuals/Materials/MI_ChernobogAcolyte.MI_ChernobogAcolyte	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Enemies/Chernobog/Acolyte/Visuals/Materials/MI_ChernobogAcolyte.MI_ChernobogAcolyte	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Enemies/Chernobog/Acolyte/Visuals/Materials/MI_ChernobogAcolyte.MI_ChernobogAcolyte	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/ElevatorCore/Characters/Enemies/Chernobog/Acolyte/Visuals/Materials/MI_ChernobogAcolyte.MI_ChernobogAcolyte	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/ElevatorCore/Characters/Enemies/Chernobog/Acolyte/Visuals/Materials/MI_ChernobogAcolyte.MI_ChernobogAcolyte	Unique Color Mask	/ElevatorCore/Characters/Player/Visuals/Textures/t_ggTextures_colorMap.t_ggTextures_colorMap
+TextureParameter	/ElevatorCore/Characters/Enemies/Chernobog/Acolyte/Visuals/Materials/MI_ChernobogAcolyte.MI_ChernobogAcolyte	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
+TextureParameter	/ElevatorCore/Characters/Enemies/Chernobog/Preacher/Visuals/Materials/MI_ChernobogPreacher.MI_ChernobogPreacher	Diffuse Texture	/ElevatorCore/Characters/Enemies/Chernobog/Preacher/Visuals/Textures/T_ChernobogPreacher.T_ChernobogPreacher
+TextureParameter	/ElevatorCore/Characters/Enemies/Chernobog/Preacher/Visuals/Materials/MI_ChernobogPreacher.MI_ChernobogPreacher	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Enemies/Chernobog/Preacher/Visuals/Materials/MI_ChernobogPreacher.MI_ChernobogPreacher	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
+TextureParameter	/ElevatorCore/Characters/Enemies/Chernobog/Preacher/Visuals/Materials/MI_ChernobogPreacher.MI_ChernobogPreacher	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/ElevatorCore/Characters/Enemies/Chernobog/Preacher/Visuals/Materials/MI_ChernobogPreacher.MI_ChernobogPreacher	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/ElevatorCore/Characters/Enemies/Chernobog/Preacher/Visuals/Materials/MI_ChernobogPreacher.MI_ChernobogPreacher	Unique Color Mask	/ElevatorCore/Characters/Player/Visuals/Textures/t_ggTextures_colorMap.t_ggTextures_colorMap
+TextureParameter	/ElevatorCore/Characters/Enemies/Chernobog/Preacher/Visuals/Materials/MI_ChernobogPreacher.MI_ChernobogPreacher	Wave Tex	/Game/Effects/Particles/Lightning/T_Electrisity_01.T_Electrisity_01
 TextureParameter	/ElevatorCore/Characters/Enemies/Chernobog/Zealot/Visuals/Materials/MI_Zealot.MI_Zealot	Diffuse Texture	/ElevatorCore/Characters/Enemies/Chernobog/Zealot/Visuals/Textures/T_Zealot_Body.T_Zealot_Body
 TextureParameter	/ElevatorCore/Characters/Enemies/Chernobog/Zealot/Visuals/Materials/MI_Zealot.MI_Zealot	Emissive Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
 TextureParameter	/ElevatorCore/Characters/Enemies/Chernobog/Zealot/Visuals/Materials/MI_Zealot.MI_Zealot	Opacity Texture	/ElevatorCore/Characters/Player/Parts/Visuals/Textures/t_gg_Whiteback.t_gg_Whiteback
@@ -23477,6 +23788,13 @@ TextureParameter	/Game/Marketplace/PipeSystem/Materials/MI_Pipe_01.MI_Pipe_01	No
 TextureParameter	/Game/Marketplace/PipeSystem/Materials/MI_Pipe_01.MI_Pipe_01	ORMH Texture	/Game/Marketplace/PipeSystem/Textures/T_Pipe_M.T_Pipe_M
 TextureParameter	/Game/Marketplace/PipeSystem/Materials/MI_Pipe_01.MI_Pipe_01	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
 TextureParameter	/Game/Marketplace/PipeSystem/Materials/MI_Pipe_01.MI_Pipe_01	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/Game/Marketplace/PipeSystem/Materials/MI_Pipe_04.MI_Pipe_04	BaseColor	/Game/Marketplace/PipeSystem/Textures/T_Pipe_BC.T_Pipe_BC
+TextureParameter	/Game/Marketplace/PipeSystem/Materials/MI_Pipe_04.MI_Pipe_04	Color Mask Texture	/Game/Marketplace/PipeSystem/Textures/T_BricksType2_M2.T_BricksType2_M2
+TextureParameter	/Game/Marketplace/PipeSystem/Materials/MI_Pipe_04.MI_Pipe_04	Dirt Texture	/Game/Marketplace/PipeSystem/Textures/T_Dirt1_M.T_Dirt1_M
+TextureParameter	/Game/Marketplace/PipeSystem/Materials/MI_Pipe_04.MI_Pipe_04	Normal Texture	/Game/Marketplace/PipeSystem/Textures/T_Pipe_N.T_Pipe_N
+TextureParameter	/Game/Marketplace/PipeSystem/Materials/MI_Pipe_04.MI_Pipe_04	ORMH Texture	/Game/Marketplace/PipeSystem/Textures/T_Pipe_M.T_Pipe_M
+TextureParameter	/Game/Marketplace/PipeSystem/Materials/MI_Pipe_04.MI_Pipe_04	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/Game/Marketplace/PipeSystem/Materials/MI_Pipe_04.MI_Pipe_04	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
 TextureParameter	/Game/Marketplace/PipeSystem/Materials/MI_Pipe_06.MI_Pipe_06	BaseColor	/Game/Marketplace/PipeSystem/Textures/T_Pipe_BC.T_Pipe_BC
 TextureParameter	/Game/Marketplace/PipeSystem/Materials/MI_Pipe_06.MI_Pipe_06	Color Mask Texture	/Game/Marketplace/PipeSystem/Textures/T_BricksType2_M2.T_BricksType2_M2
 TextureParameter	/Game/Marketplace/PipeSystem/Materials/MI_Pipe_06.MI_Pipe_06	Dirt Texture	/Game/Marketplace/PipeSystem/Textures/T_Dirt1_M.T_Dirt1_M
@@ -24178,6 +24496,13 @@ TextureParameter	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_BlueMetal_Loc
 TextureParameter	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_BlueMetal_Locked5.M_BlueMetal_Locked5	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
 TextureParameter	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_BlueMetal_Locked5.M_BlueMetal_Locked5	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
 TextureParameter	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_BlueMetal_Locked5.M_BlueMetal_Locked5	Tex	/Game/Materials/Surfaces/Floor1/Rooms/Textures/T_GreyedMetal.T_GreyedMetal
+TextureParameter	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_BlueMetal_Static.M_BlueMetal_Static	Alpha Texture	/Game/Materials/PostProcess/CelShader/Textures/flatwhite.flatwhite
+TextureParameter	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_BlueMetal_Static.M_BlueMetal_Static	Emissive Texture	/Engine/EngineResources/Black.Black
+TextureParameter	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_BlueMetal_Static.M_BlueMetal_Static	Normal Texture	/Engine/EngineMaterials/BaseFlattenNormalMap.BaseFlattenNormalMap
+TextureParameter	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_BlueMetal_Static.M_BlueMetal_Static	Roughness Texture	/Engine/EngineMaterials/DefaultWhiteGrid.DefaultWhiteGrid
+TextureParameter	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_BlueMetal_Static.M_BlueMetal_Static	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_BlueMetal_Static.M_BlueMetal_Static	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_BlueMetal_Static.M_BlueMetal_Static	Tex	/Game/Materials/Surfaces/Floor1/Rooms/Textures/t_blueMetal.t_blueMetal
 TextureParameter	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_Traile3.M_Traile3	Alpha Texture	/Game/Materials/PostProcess/CelShader/Textures/flatwhite.flatwhite
 TextureParameter	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_Traile3.M_Traile3	Emissive Texture	/Engine/EngineResources/Black.Black
 TextureParameter	/Game/Materials/Surfaces/Floor1/Rooms/Materials/M_Traile3.M_Traile3	Normal Texture	/Engine/EngineMaterials/BaseFlattenNormalMap.BaseFlattenNormalMap
@@ -24694,6 +25019,14 @@ TextureParameter	/Game/Materials/Surfaces/M_eye.M_eye	Roughness Texture	/Engine/
 TextureParameter	/Game/Materials/Surfaces/M_eye.M_eye	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
 TextureParameter	/Game/Materials/Surfaces/M_eye.M_eye	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
 TextureParameter	/Game/Materials/Surfaces/M_eye.M_eye	Tex	/ElevatorCore/Characters/Enemies/EyeRoller/Visuals/Textures/t_eye.t_eye
+TextureParameter	/Game/Materials/Surfaces/M_marbleblack.M_marbleblack	MacroVariationTex	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/Game/Materials/Surfaces/M_marbleblack.M_marbleblack	Normal	/Engine/EngineMaterials/BaseFlattenNormalMap.BaseFlattenNormalMap
+TextureParameter	/Game/Materials/Surfaces/M_marbleblack.M_marbleblack	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/Game/Materials/Surfaces/M_marbleblack.M_marbleblack	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/Game/Materials/Surfaces/M_marbleblack.M_marbleblack	Tex	/Game/Materials/Surfaces/Textures/t_blackmarrble.T_blackmarrble
+TextureParameter	/Game/Materials/Surfaces/M_marbleblack.M_marbleblack	Tex2	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/Game/Materials/Surfaces/M_marbleblack.M_marbleblack	TexColorMask	/Game/Materials/Surfaces/Floor1/Textures/t_floor1_wall_colormask.t_floor1_wall_colormask
+TextureParameter	/Game/Materials/Surfaces/M_marbleblack.M_marbleblack	VariationTex	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
 TextureParameter	/Game/Materials/Surfaces/M_metalextra.M_metalextra	MacroVariationTex	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
 TextureParameter	/Game/Materials/Surfaces/M_metalextra.M_metalextra	Normal	/Engine/EngineMaterials/BaseFlattenNormalMap.BaseFlattenNormalMap
 TextureParameter	/Game/Materials/Surfaces/M_metalextra.M_metalextra	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
@@ -24925,6 +25258,14 @@ TextureParameter	/Game/Materials/Surfaces/MainMaterial/m_transparentCage.m_trans
 TextureParameter	/Game/Materials/Surfaces/MainMaterial/m_transparentCage.m_transparentCage	Normal	/Game/Materials/Surfaces/Masonry/Textures/T_StoneBig_N.T_StoneBig_N
 TextureParameter	/Game/Materials/Surfaces/MainMaterial/m_transparentCage.m_transparentCage	Tex	/Game/Materials/Surfaces/Mines_Asset/grid.grid
 TextureParameter	/Game/Materials/Surfaces/MainMaterial/m_transparentCage.m_transparentCage	VariationTex	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/Game/Materials/Surfaces/Masonry/MI_Wall_RB_Concrete.MI_Wall_RB_Concrete	MacroVariationTex	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/Game/Materials/Surfaces/Masonry/MI_Wall_RB_Concrete.MI_Wall_RB_Concrete	Normal	/Engine/EngineMaterials/BaseFlattenNormalMap.BaseFlattenNormalMap
+TextureParameter	/Game/Materials/Surfaces/Masonry/MI_Wall_RB_Concrete.MI_Wall_RB_Concrete	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/Game/Materials/Surfaces/Masonry/MI_Wall_RB_Concrete.MI_Wall_RB_Concrete	Snow2	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
+TextureParameter	/Game/Materials/Surfaces/Masonry/MI_Wall_RB_Concrete.MI_Wall_RB_Concrete	Tex	/Game/Materials/Surfaces/Textures/t_oldconcreate.T_oldconcreate
+TextureParameter	/Game/Materials/Surfaces/Masonry/MI_Wall_RB_Concrete.MI_Wall_RB_Concrete	Tex2	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M
+TextureParameter	/Game/Materials/Surfaces/Masonry/MI_Wall_RB_Concrete.MI_Wall_RB_Concrete	TexColorMask	/Game/Materials/Surfaces/Floor1/Textures/t_floor1_wall_colormask.t_floor1_wall_colormask
+TextureParameter	/Game/Materials/Surfaces/Masonry/MI_Wall_RB_Concrete.MI_Wall_RB_Concrete	VariationTex	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
 TextureParameter	/Game/Materials/Surfaces/Masonry/M_brickwall.M_brickwall	MacroVariationTex	/Game/Materials/Surfaces/Textures/T_MacroVariation.T_MacroVariation
 TextureParameter	/Game/Materials/Surfaces/Masonry/M_brickwall.M_brickwall	Normal	/Engine/EngineMaterials/BaseFlattenNormalMap.BaseFlattenNormalMap
 TextureParameter	/Game/Materials/Surfaces/Masonry/M_brickwall.M_brickwall	Snow1	/Game/Marketplace/PipeSystem/Textures/T_DirtMask_M.T_DirtMask_M

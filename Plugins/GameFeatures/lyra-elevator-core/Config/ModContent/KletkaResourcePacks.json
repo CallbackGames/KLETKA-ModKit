@@ -81,6 +81,36 @@
 			"ownerMount": "ElevatorCore"
 		},
 		{
+			"id": "ResourcePack:resource_bundle_15894D8749F788F32AED798B6980CEB9",
+			"displayName": "DARB_GS_Greenhouse",
+			"description": "",
+			"ownerMount": "GastronomCore"
+		},
+		{
+			"id": "ResourcePack:resource_bundle_168172E64765B527DC5911A87910B1DB",
+			"displayName": "DARB_GS_Institute",
+			"description": "",
+			"ownerMount": "GastronomCore"
+		},
+		{
+			"id": "ResourcePack:resource_bundle_6EA2F7F34A92F9C2B00ACD97735D33EA",
+			"displayName": "DARB_GS_Factory",
+			"description": "",
+			"ownerMount": "GastronomCore"
+		},
+		{
+			"id": "ResourcePack:resource_bundle_79C459494C1F1256A973199DDC6D48B3",
+			"displayName": "DARB_GS_Fleshmine",
+			"description": "",
+			"ownerMount": "GastronomCore"
+		},
+		{
+			"id": "ResourcePack:resource_bundle_972D6BA84F9724F49586CA855C5CB9EF",
+			"displayName": "DARB_GS_Residential",
+			"description": "",
+			"ownerMount": "GastronomCore"
+		},
+		{
 			"id": "ResourcePack:resource_bundle_A70F438D4F99C2A1C6C2F2A8527B106A",
 			"displayName": "DARB_Prison_SmallFloor",
 			"description": "",
@@ -89,6 +119,12 @@
 		{
 			"id": "ResourcePack:resource_bundle_CA659AA94318E8384C652EA6B1E57004",
 			"displayName": "DARB_Gastronom",
+			"description": "",
+			"ownerMount": "GastronomCore"
+		},
+		{
+			"id": "ResourcePack:resource_bundle_D4319D824FB055CB668A5083087CA553",
+			"displayName": "DARB_GS_Snack",
 			"description": "",
 			"ownerMount": "GastronomCore"
 		}

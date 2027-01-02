@@ -72,6 +72,16 @@
       "Description": "Mark an active objective."
     },
     {
+      "Source": "Scripts/Distribution/ModTools/LICENSE.txt",
+      "Destination": "Legal/ModTools/LICENSE.txt",
+      "Description": "MIT license for the standalone Mod tools."
+    },
+    {
+      "Source": "Scripts/Distribution/ModTools/NOTICE.txt",
+      "Destination": "Legal/ModTools/NOTICE.txt",
+      "Description": "List of files covered by the Mod tools license."
+    },
+    {
       "Source": "Scripts/Distribution/Update-ModKit.ps1",
       "Destination": "Update-ModKit.ps1",
       "Description": "Launch the safe in-place SDK update from PowerShell."
@@ -1300,6 +1310,21 @@
       "Source": "Scripts/ModKit/PreviewSelection.py",
       "Destination": "Tools/PreviewSelection.py",
       "Description": "Selected gameplay asset checks in the authoring playground."
+    },
+    {
+      "Source": "Scripts/ModKit/ModValidator.py",
+      "Destination": "Tools/ModValidator.py",
+      "Description": "Check saved mod sources and dependency declarations without Unreal."
+    },
+    {
+      "Source": "Scripts/ModKit/ModPlaytest.py",
+      "Destination": "Tools/ModPlaytest.py",
+      "Description": "Compare exported test profiles and plan multiplayer checks offline."
+    },
+    {
+      "Source": "Scripts/ModKit/ModPublisher.py",
+      "Destination": "Tools/ModPublisher.py",
+      "Description": "Review publication targets without making any store requests."
     },
     {
       "Source": "Scripts/ModKit/ModDoctor.py",

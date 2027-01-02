@@ -92,6 +92,10 @@
       ],
       "Check": "Activate the feature and trigger the ability on a matching actor. Check an unrelated actor, then deactivate and reactivate. Each trigger should produce one effect.",
       "Trouble": "If the ability is granted but silent, check the avatar binding, activation tags and input route. If gameplay succeeds and only the visual is missing, inspect the cue tag and cue directory.",
+      "Notes": [
+        "In a feature with access to the required gameplay contracts, create a Gameplay Effect using a supported attribute or gameplay tag. Give the effect a duration and choose its stacking behavior.",
+        "Apply it through the owning ability on authority. Decide how cancellation and feature removal should clear any remaining effect."
+      ],
       "Modules": [
         "AtlasAbilitiesSystemRuntime"
       ],
@@ -1249,6 +1253,7 @@
         "References/AtlasPlayerCameraSystem.txt"
       ],
       "Related": [
+        "AtlasEquipment",
         "AtlasViewpointSystem",
         "AtlasWorldIndicatorSystem"
       ]
@@ -1338,6 +1343,7 @@
       ],
       "Related": [
         "AtlasRewards",
+        "AtlasAbilitiesSystem",
         "AtlasGameplayPhaseFramework"
       ]
     },
@@ -2714,7 +2720,10 @@
         "Choose a grip before fitting the item. The placement editor saves offsets relative to the grip. Scrubbing an animation only changes the preview. To provide a new pose, edit the grip preset in `Advanced rig settings`.",
         "The new template links `Equippable → Equipment Definition` to `DA_ItemEquipment`. Its `Item Visual Source` points back to the item. The generated mesh components carry the `Atlas.ItemVisual` tag. Enabling the checkbox alone does not convert an older actor.",
         "For older equipment, check `Actor Class = B_HeldItem`, `Attachment Source = This Spawn Rule`, `Attachment Role = MainHand` and `Perspective Policy = Any`. Keep `ItemFirstPersonView` under `FirstPersonView` and `ItemWorldView` under `WorldView`. Keep collision disabled on both.",
-        "The projectile and the held model are separate actors even when they share a mesh. To change what happens on throw, inspect the action's projectile class, stack cost and animation settings in the equipment definition."
+        "The projectile and the held model are separate actors even when they share a mesh. To change what happens on throw, inspect the action's projectile class, stack cost and animation settings in the equipment definition.",
+        "Inspect the equipment presentation profile, the attachment mode and the owning mesh visibility in both perspectives.",
+        "For a generated equippable item, open `DA_ExampleItem → World Presentation → Visual Settings`. Choose a `Grip` and check `Show Player Hands`. Open `Preview & Edit Placement → First person` to align the model. For older actors with their own meshes, check `First Person Item Presentation → Camera Item Transform` on the held Blueprint.",
+        "For the third-person model, check the equipment spawn rule and its role on the rig. The first-person camera offset and third-person socket alignment are independent."
       ],
       "Modules": [
         "AtlasEquipment",
@@ -2845,6 +2854,7 @@
       "Related": [
         "AtlasCombat",
         "AtlasInventorySystem",
+        "AtlasPlayerCameraSystem",
         "Game Feature action authoring",
         "AtlasCosmeticsSystem"
       ]

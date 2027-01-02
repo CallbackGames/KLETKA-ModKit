@@ -18,10 +18,14 @@ _metadata = importlib.util.module_from_spec(_metadata_spec); _metadata_spec.load
 bind_manifest = _metadata.bind_manifest
 MEDIA_SUFFIXES = runpy.run_path(str(Path(__file__).with_name("ExportContentModSource.py")))["MEDIA_SUFFIXES"]
 
+_targets = runpy.run_path(str(Path(__file__).with_name("ModPublisher.py")))
+STORE_LABELS = _targets["STORE_LABELS"]
+numeric_id = _targets["numeric_id"]
+batch_targets = _targets["batch_targets"]
+
 STORE_PLATFORMS = {"Win64": "windows", "Linux": "linux", "PS4": "ps4", "PS5": "ps5", "XB1": "xboxone",
                    "XSX": "xboxseriesx", "Switch": "switch", "Switch2": "switch2"}
 STORE_ALIASES = {"ModIo": {"mod.io", "modio", "mod_io", "mod-io"}, "SteamWorkshop": {"steamworkshop", "steam", "workshop"}}
-STORE_LABELS = {"SteamWorkshop": "Steam Workshop", "ModIo": "mod.io"}
 VERIFIED_UPLOADS = {"SteamWorkshop": {"upload-metadata-verified"}, "ModIo": {"file-verified", "private-file-verified"}}
 
 
@@ -81,15 +85,6 @@ def contained(root, relative):
     if not path.is_relative_to(root.resolve()) or not path.is_file():
         raise ValueError("Package file escapes its root: " + relative)
     return path
-
-
-def numeric_id(value, label, optional=False):
-    value = str(value).strip()
-    if optional and not value:
-        return ""
-    if not re.fullmatch(r"[1-9][0-9]{0,19}", value) or int(value) > 2**64-1:
-        raise ValueError(label + " must be a positive numeric store ID.")
-    return value
 
 
 def load_workflow():
@@ -440,11 +435,7 @@ def prepare_studio(job_path, modio_id, output):
 
 
 def store_target_path(project, settings, provider, content, platform):
-    # Keep the original StoreTargets keys. mod.io shares a page across platforms.
-    namespace = provider + ":" + settings[provider]["GameId"] + ":" + content
-    if provider == "SteamWorkshop" and platform != "Win64":
-        namespace += ":" + platform
-    key = hashlib.sha256(namespace.encode()).hexdigest()
+    key = _targets["target_key"](settings, provider, content, platform)
     return Path(project) / "Saved/AtlasAuthoring/StoreTargets" / (key + ".json")
 
 
@@ -510,24 +501,7 @@ def release_panel(project, manifest, platform, pin=""):
         path = store_target_path(project, settings, store, content, platform)
         saved, _ = store_target(path, store, content)
         bindings = store_bindings(manifest, platform, store)
-        if saved:
-            bindings.add(saved)
-        if uploaded_item:
-            bindings.add(uploaded_item)
-        conflict = len(bindings) > 1
-        item = "" if conflict else next(iter(bindings), "")
-        current = bool(previous and previous == version and pin and pin == previous_pin and not conflict)
-        if conflict:
-            status = "Check conflicting item IDs"
-        elif not previous:
-            status = "No local upload receipt"
-        elif current:
-            status = "This build uploaded"
-        elif previous != version:
-            status = "Different version"
-        else:
-            status = "Different build, increase version" if pin else "Version matches, cook unverified"
-        rows[store] = dict(Item=item, Version=previous, Current=current, Status=status, Conflict=conflict)
+        rows[store] = _targets["review_target"](bindings, saved, uploaded_item, previous, previous_pin, version, pin)
     return dict(ContentId=content, Version=version, Platform=platform, Receipt=pin, Stores=rows)
 
 

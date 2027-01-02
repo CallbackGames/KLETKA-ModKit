@@ -1,4 +1,5 @@
-# Copyright Callback LLP. All Rights Reserved.
+# Copyright (c) 2026-2027 Callback LLP
+# SPDX-License-Identifier: MIT
 [CmdletBinding()]
 param(
     [string]$Directory,

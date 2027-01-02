@@ -1,3 +1,21 @@
+Contributing to the Mod tools
+
+Choose ModDoctor, ModPlaytest, ModPublisher or ModUpdater in OpenSource/.
+Use Python 3.11 or later. From the repository root, run
+python -I -B OpenSource/VerifyModTools.py before editing. In the chosen
+folder, run python -I -B Test.py. Each test uses only temporary fixtures.
+
+Propose changes in that review folder, add a regression case and describe
+the expected CLI and editor results. Never include a real account, access
+token, upload history or player save. The review files are regenerated
+from the certified SDK archives. Maintainers integrate accepted changes
+into the authoring source and verify both distributions before export.
+
+Each of these four folders ships under MIT. Keep its LICENSE.txt and
+the copyright and SPDX headers when sharing a change. Check the exact
+SDK file list in Legal/ModTools/NOTICE.txt. Keep editor and store code
+outside the standalone tool folders.
+
 Contributing to AtlasLuaFramework
 
 Use OpenSource/AtlasLuaFramework/ for code review and a separate NativeSdk

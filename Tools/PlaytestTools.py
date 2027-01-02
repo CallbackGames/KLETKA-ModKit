@@ -10,7 +10,15 @@ import time
 import uuid
 from pathlib import Path
 
-SCENARIOS = {"Single", "Pair", "HostOnly", "MissingDependency", "LateJoin", "Upgrade"}
+_profiles = runpy.run_path(str(Path(__file__).with_name("ModPlaytest.py")))
+SCENARIOS = _profiles["SCENARIOS"]
+key = _profiles["key"]
+differences = _profiles["differences"]
+scenarios_for = _profiles["scenarios_for"]
+
+
+def read_profile(tools, path):
+    return _profiles["read_profile"](path, tools["read"])
 
 
 def package_info(tools, root):
@@ -36,59 +44,10 @@ def package_info(tools, root):
                 Requires=package.get("dependencies", []), Entitlement=package.get("entitlementType", "Unknown"))
 
 
-def key(row):
-    return row["ContentId"].casefold()
-
-
 def profile(tools, name, packages):
     rows = [package_info(tools, package) for package in packages]
     return dict(Format="AtlasTestProfile/1", Name=name.strip() or rows[-1]["ContentId"],
                 Target=rows[-1]["ContentId"], Platform=rows[-1]["Platform"], Mods=rows)
-
-
-def read_profile(tools, path):
-    path = Path(path)
-    if path.stat().st_size > 4 * 1024 * 1024:
-        raise ValueError("This file is too large for a test profile.")
-    plan = tools["read"](path)
-    if (not isinstance(plan, dict) or plan.get("Format") != "AtlasTestProfile/1"
-            or not isinstance(plan.get("Mods"), list) or not isinstance(plan.get("Target"), str)
-            or not isinstance(plan.get("Platform"), str) or not plan["Platform"]):
-        raise ValueError("Select a JSON file created with Export Profile.")
-    seen = set()
-    for row in plan["Mods"]:
-        if (not isinstance(row, dict) or not isinstance(row.get("ContentId"), str)
-                or not re.fullmatch(r"[a-zA-Z0-9_.-]+", row["ContentId"])
-                or key(row) in seen or not isinstance(row.get("Version"), str)
-                or row.get("Platform") != plan["Platform"]
-                or not isinstance(row.get("Receipts"), dict)
-                or not isinstance(row["Receipts"].get(plan["Platform"]), str)
-                or not re.fullmatch("[a-f0-9]{64}", row["Receipts"][plan["Platform"]])):
-            raise ValueError("Malformed or duplicate package in the profile.")
-        seen.add(key(row))
-    if not seen or plan["Target"].casefold() not in seen:
-        raise ValueError("Missing profile target.")
-    return plan
-
-
-def differences(expected, actual):
-    changes = []
-    for field in ("Target", "Platform"):
-        if expected[field] != actual[field]:
-            changes.append(f"{field}: expected {expected[field]}, got {actual[field]}")
-    before, after = ({key(m): m for m in plan["Mods"]} for plan in (expected, actual))
-    for identity, row in before.items():
-        local = after.get(identity)
-        if not local:
-            changes.append(f"{identity} {row['Version']} missing locally")
-        elif row["Version"] != local["Version"]:
-            changes.append(f"{identity}: expected {row['Version']}, got {local['Version']}")
-        elif row["Receipts"][row["Platform"]] != local["Receipts"][local["Platform"]]:
-            changes.append(f"{identity}: same version, different package receipt")
-        elif row.get("Requires") != local["Requires"] or row.get("Entitlement") != local["Entitlement"]:
-            changes.append(f"{identity}: dependency or entitlement requirements changed")
-    changes.extend(f"{i}: additional local package" for i in sorted(after.keys() - before.keys()))
-    return changes
 
 
 def resolve(tools, project, job, request, *, exporting=False, admission=True):

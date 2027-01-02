@@ -223,6 +223,10 @@
       "Enabled": true
     },
     {
+      "Name": "ArenaCore",
+      "Enabled": true
+    },
+    {
       "Name": "ElevatorCore",
       "Enabled": true
     },
@@ -264,6 +268,10 @@
     },
     {
       "Name": "AtlasContentCuratorSystem",
+      "Enabled": true
+    },
+    {
+      "Name": "ProceduralMeshComponent",
       "Enabled": true
     },
     {

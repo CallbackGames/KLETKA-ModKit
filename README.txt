@@ -6,6 +6,7 @@ Build a mod with Blueprints, add Lua behavior or develop a C++ plugin.
   DOWNLOAD    https://github.com/CallbackGames/KLETKA-ModKit/releases
   GUIDES      https://callbackgames.com/wiki/index.php/KLETKA/Modding
   COMMUNITY   https://github.com/CallbackGames/KLETKA-ModKit/discussions
+  MIT TOOLS   https://github.com/CallbackGames/KLETKA-ModKit/tree/main/OpenSource
 
 01   Choose your kit
 -------------------------------------------------------------------
@@ -66,3 +67,26 @@ content. Each retains its own terms.
 
 https://github.com/CallbackGames/KLETKA-ModKit/blob/main/OpenSource/AtlasLuaFramework/LICENSE.txt
 https://github.com/CallbackGames/KLETKA-ModKit/blob/main/OpenSource/AtlasLuaFramework/ThirdParty/Lua/LICENSE.txt
+
+05   MIT tools for Python and CI
+-------------------------------------------------------------------
+
+Use Python 3.11 or later. You can run each tool without Unreal. Each
+folder includes its MIT license, examples, offline tests and a VERSION.txt
+matching the files shipped in both SDKs.
+
+  OpenSource/ModDoctor      Check saved mod sources and dependencies.
+  OpenSource/ModPlaytest    Compare two exported test profiles.
+  OpenSource/ModPublisher   Review store IDs without uploading.
+  OpenSource/ModUpdater     Check, update or roll back an SDK.
+
+Start with python -I -B OpenSource/ModDoctor/Test.py for an offline demo.
+Run python -I -B OpenSource/VerifyModTools.py to compare the review files
+with the SDK manifest.
+
+The MIT license covers the four folders above and their listed SDK files.
+ModDoctor shares ModValidator.py with the SDK. The full Tools/ModDoctor.py
+diagnostic, editor adapters and store integrations keep their own terms.
+
+https://github.com/CallbackGames/KLETKA-ModKit/blob/main/Legal/ModTools/NOTICE.txt
+https://github.com/CallbackGames/KLETKA-ModKit/blob/main/Legal/ModTools/LICENSE.txt

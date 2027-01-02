@@ -1,0 +1,8 @@
+ModUpdater changes
+
+First standalone review export
+
+Published the tool, tests and documentation under MIT.
+
+Exposed the existing single-file installer and PowerShell wrapper with
+a local transaction test. Kept the update journal, inventory and flags.

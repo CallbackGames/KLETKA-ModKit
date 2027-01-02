@@ -45,6 +45,18 @@
 			"ownerMount": "ElevatorCore"
 		},
 		{
+			"id": "EnemyArchetype:enemy_67B61EDF42A4CE3317A48A849894C85C",
+			"displayName": "B_Bot_ChernobogPreacher",
+			"description": "",
+			"ownerMount": "ElevatorCore"
+		},
+		{
+			"id": "EnemyArchetype:enemy_770E9F294C60EE27F3DFB7B6E423A7C7",
+			"displayName": "B_Bot_ChernobogAcolyte",
+			"description": "",
+			"ownerMount": "ElevatorCore"
+		},
+		{
 			"id": "EnemyArchetype:enemy_96939F654675CA9F8BD0B2B5243A2807",
 			"displayName": "Deadstock",
 			"description": "An absolutely ordinary mannequin. Not some horror-movie type that comes to life. Not a monster, not an apparition. Don’t believe it? Just turn your back on it.",

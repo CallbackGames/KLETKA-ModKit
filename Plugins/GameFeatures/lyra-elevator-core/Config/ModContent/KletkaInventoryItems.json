@@ -1121,6 +1121,17 @@
 			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
 		},
 		{
+			"id": "InventoryItem:item_AFE4AAFD43F86BA633F36CB0821F6138",
+			"displayName": "Book",
+			"description": "",
+			"role": "Inventory.Item.Category.Resource",
+			"ownerMount": "ElevatorCore",
+			"assetName": "ID_ChernobogBook",
+			"gameplayRevision": 1,
+			"editContract": "InventoryContent.ItemEdits.TargetId",
+			"persistence": "Future grants/loot use the selection; existing instances and transfers retain their exact definition."
+		},
+		{
 			"id": "InventoryItem:item_B50B50894E14A055C756238DD3997210",
 			"displayName": "Trial Amulet",
 			"description": "This glowing thing contains symbols you do not recognize. You may be able to figure out their meaning.",

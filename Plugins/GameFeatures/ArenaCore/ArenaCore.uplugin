@@ -1,0 +1,39 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0",
+  "FriendlyName": "ArenaCore",
+  "Description": "Doomed wave survival mode, arena and leaderboard.",
+  "Category": "Game Features",
+  "CreatedBy": "Callback Games",
+  "EnabledByDefault": false,
+  "CanContainContent": false,
+  "ExplicitlyLoaded": false,
+  "BuiltInInitialFeatureState": "Installed",
+  "Plugins": [
+    {
+      "Name": "GameFeatures",
+      "Enabled": true
+    },
+    {
+      "Name": "AtlasGameFeaturesFramework",
+      "Enabled": true
+    },
+    {
+      "Name": "AtlasInputFramework",
+      "Enabled": true
+    },
+    {
+      "Name": "AtlasPlayerCameraSystem",
+      "Enabled": true
+    }
+  ],
+  "Modules": [
+    {
+      "Name": "ArenaCoreContent",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ],
+  "Installed": true
+}

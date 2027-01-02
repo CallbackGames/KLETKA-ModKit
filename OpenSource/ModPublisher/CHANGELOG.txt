@@ -1,0 +1,8 @@
+ModPublisher changes
+
+First standalone review export
+
+Published the tool, tests and documentation under MIT.
+
+Shared item ID validation, stable store keys, binding conflict handling
+and batch review with the publisher and wizard. Kept uploads in the SDK.

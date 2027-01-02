@@ -4,38 +4,17 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path, PureWindowsPath
-import re
+from pathlib import Path
 import runpy
 import stat
 import tempfile
 import zipfile
 
 
-MEDIA_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".gif"}
-
-
-def source_file(name, plugin):
-    parts = name.split("/")
-    if any(not p or p in (".", "..") or p.endswith((" ", ".")) or PureWindowsPath(p).is_reserved()
-           or re.search(r'[<>:"\\|?*\x00-\x1f]', p) for p in parts):
-        return False
-    suffix = Path(parts[-1]).suffix.lower()
-    return (name in (plugin + ".uplugin", "ams_manifest.json", "Config/AtlasSaveSchemas.json", "Media/README.txt")
-            or (len(parts) == 3 and parts[:2] == ["Config", "Tags"] and suffix == ".ini")
-            or (len(parts) > 1 and parts[0] == "Content" and suffix in {".uasset", ".umap", ".ubulk", ".uexp", ".uptnl"})
-            or (len(parts) > 1 and parts[0] == "Media" and suffix in MEDIA_SUFFIXES))
-
-
-def validate_identity(plugin, descriptor, manifest):
-    if (not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", plugin) or not descriptor.get("ExplicitlyLoaded")
-            or not descriptor.get("CanContainContent") or descriptor.get("Modules")
-            or descriptor.get("PreBuildSteps") or descriptor.get("PostBuildSteps")):
-        raise ValueError("A source build requires a content-only, explicitly loaded Game Feature with no build scripts.")
-    package = manifest["package"]
-    if (package["pluginName"] != plugin or package["contentClass"] != "CreatorContent"
-            or package["runtimeFormat"] != "GameFeaturePlugin" or not manifest["contentId"] or not manifest["release"]["version"]):
-        raise ValueError("The creator manifest must identify this Game Feature, content ID and version.")
+_rules = runpy.run_path(str(Path(__file__).with_name("ModValidator.py")))
+MEDIA_SUFFIXES = _rules["MEDIA_SUFFIXES"]
+source_file = _rules["source_file"]
+validate_identity = _rules["validate_identity"]
 
 
 def digest(path):

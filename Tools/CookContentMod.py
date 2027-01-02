@@ -5,6 +5,7 @@ Uses Unreal's DLC cooker and IoStore writer. A successful cook alone is not
 runtime certification; retain the receipt and test the result in its base game.
 """
 import argparse
+import runpy
 import hashlib
 import json
 import os
@@ -15,9 +16,11 @@ import shutil
 import subprocess
 
 
-COOK_FOLDERS = {"Win64": "Windows", "Linux": "Linux", "PS4": "PS4", "PS5": "PS5",
-                "XB1": "XB1", "XSX": "XSX", "Switch": "Switch", "Switch2": "Switch2"}
-CONSOLE_PLATFORMS = frozenset(COOK_FOLDERS) - {"Win64", "Linux"}
+_rules = runpy.run_path(str(Path(__file__).with_name("ModValidator.py")))
+COOK_FOLDERS = _rules["COOK_FOLDERS"]
+CONSOLE_PLATFORMS = _rules["CONSOLE_PLATFORMS"]
+dependency_specs = _rules["dependency_specs"]
+target_artifact = _rules["target_artifact"]
 UAT_TARGET_ALIASES = {"XboxOneGDK": "XB1", "Scarlett": "XSX"}
 
 
@@ -317,26 +320,6 @@ def save_provider_index(project, plugin, platform, package, cooked_assets, conte
     os.replace(tmp.name, index)
 
 
-def dependency_specs(package):
-    """Match the runtime's content ID and optional exact release version."""
-    result = {}
-    dependencies = package.get("dependencies", [])
-    if not isinstance(dependencies, list):
-        raise ValueError("Content dependencies must be a list of IDs or ID@version strings.")
-    for value in dependencies:
-        if not isinstance(value, str):
-            raise ValueError(f"Invalid content dependency: {value!r}. Expected an ID or ID@version.")
-        parts = value.strip().rsplit("@", 1)
-        identity = parts[0].strip().casefold()
-        version = parts[1].strip() if len(parts) == 2 else ""
-        if not identity or (len(parts) == 2 and not version):
-            raise ValueError("Invalid content dependency: " + value)
-        if version and result.get(identity) and result[identity] != version:
-            raise ValueError(f"Conflicting versions of {identity}: {result[identity]} and {version}.")
-        result[identity] = version or result.get(identity, "")
-    return result
-
-
 def checked_provider(project, provider, mount, platform, base_hash, version):
     external = {}
     source_manifest = provider / "ams_manifest.json"
@@ -404,15 +387,6 @@ def find_cooked_providers(project, plugin, manifest, declared_plugins, platform,
         if missing:
             raise ValueError(f"{mount} did not export {', '.join(sorted(missing))}. Cook the provider with those assets first.")
     return external
-
-
-def target_artifact(manifest, platform):
-    artifacts = manifest["package"]["artifacts"]
-    if platform in artifacts:
-        return dict(artifacts[platform])
-    if platform == "Linux" or platform in CONSOLE_PLATFORMS:
-        return {"format": "GameFeaturePlugin", "provider": "Filesystem", "providerId": "", "providerReferences": []}
-    raise ValueError(f"No artifact declared for {platform}.")
 
 
 def main():

@@ -109,7 +109,7 @@
       "BeforeMultiplayerSession"
     ],
     "bEnabledByDefault": true,
-    "compatibilityHash": "aaaf494d8540fce49bdf1fdccff4dd233f8e0fa5100ca785ed33fe99d6fd19f2",
+    "compatibilityHash": "a9fb1038a72357b980e11952caf265fc72d489c015fb7a6db622f336dcbb42f2",
     "network": {
       "bServerRequired": true,
       "bClientRequired": true,

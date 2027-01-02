@@ -1,6 +1,6 @@
 {
   "SchemaVersion": 1,
-  "ReleaseVersion": "0.1.0-rc.71",
+  "ReleaseVersion": "0.1.0-rc.72",
   "PublicPerkAbilityTags": [
     "Ability.Perk.Acrobat",
     "Ability.Perk.BankRobber",
@@ -85,6 +85,7 @@
     "AtlasUISystem",
     "AtlasViewpointSystem",
     "AtlasWorldIndicatorSystem",
+    "ArenaCore",
     "ElevatorCore",
     "AtlasVehicleSystem",
     "AtlasAgentControlSystem",
@@ -149,6 +150,7 @@
     "Steamworks"
   ],
   "EnginePluginAllowList": [
+    "ProceduralMeshComponent",
     "OnlineSubsystem",
     "OnlineSubsystemUtils",
     "OnlineSubsystemNull",
@@ -191,6 +193,8 @@
     "DataValidation"
   ],
   "EngineModuleAllowList": [
+    "ProceduralMeshComponent",
+    "TargetPlatform",
     "EditorFramework",
     "InterchangeEngine",
     "PythonScriptPlugin",
@@ -298,6 +302,7 @@
         "AtlasSettingsFrameworkRuntime"
       ],
       "NativeSdkHeaders": [
+        "Source/AtlasSettingsFrameworkRuntime/Bindings/AtlasCultureBinding.h",
         "Source/AtlasSettingsFrameworkRuntime/Options/AtlasOptionTypes.h",
         "Source/AtlasSettingsFrameworkRuntime/Types/AtlasBundle.h",
         "Source/AtlasSettingsFrameworkRuntime/Types/AtlasTypes.h",
@@ -624,7 +629,8 @@
       "NativeSdkModules": [
         "AtlasUISystemTypes",
         "AtlasUISystemExtensions",
-        "AtlasUISystemGameFeatures"
+        "AtlasUISystemGameFeatures",
+        "AtlasUISystemRuntime"
       ],
       "DescriptorModulesExcluded": [
         "AtlasUISystemStartup",
@@ -650,11 +656,18 @@
         "Source/AtlasUISystemTypes/Frontend/AtlasLobbyBackground.h",
         "Source/AtlasUISystemTypes/Loading/AtlasLoadingReasonConfig.h",
         "Source/AtlasUISystemTypes/Messaging/AtlasSystemMessageConfig.h",
+        "Source/AtlasUISystemExtensions/Extensions/AtlasUIExtensionContext.h",
+        "Source/AtlasUISystemExtensions/Extensions/AtlasUIExtensionPointWidget.h",
+        "Source/AtlasUISystemExtensions/CommonUIExtensions.h",
+        "Source/AtlasUISystemExtensions/Layers/AtlasPrimaryGameLayout.h",
+        "Source/AtlasUISystemExtensions/Extensions/AtlasUIExtensionSystem.h",
         "Source/AtlasUISystemExtensions/Screens/AtlasUIScreenRoleRegistry.h",
         "Source/AtlasUISystemGameFeatures/GameFeatures/AtlasGameFeatureAction_ReplaceScreens.h",
         "Source/AtlasUISystemExtensions/Loading/AtlasLoadingScreenDefinition.h",
         "Source/AtlasUISystemExtensions/Loading/AtlasLoadingScreenCatalog.h",
-        "Source/AtlasUISystemGameFeatures/GameFeatures/AtlasGameFeatureAction_AddLoadingScreens.h"
+        "Source/AtlasUISystemGameFeatures/GameFeatures/AtlasGameFeatureAction_AddLoadingScreens.h",
+        "Source/AtlasUISystemRuntime/Subsystems/AtlasTextRoleComponent.h",
+        "Source/AtlasUISystemGameFeatures/GameFeatures/AtlasGameFeatureAction_AddWidgets.h"
       ]
     },
     {
@@ -823,7 +836,8 @@
         "Source/AtlasGameplayExperienceFrameworkRuntime/Subsystems/AtlasGameplayExperienceWorldSubsystem.h",
         "Source/AtlasGameplayExperienceFrameworkRuntime/Types/AtlasGameplayLifecycleTypes.h",
         "Source/AtlasGameplayExperienceFrameworkRuntime/Types/AtlasGameplayTypes.h",
-        "Source/AtlasGameplayExperienceFrameworkRuntime/World/AtlasGameplayWorldSettings.h"
+        "Source/AtlasGameplayExperienceFrameworkRuntime/World/AtlasGameplayWorldSettings.h",
+        "Source/AtlasGameplayExperienceFrameworkRuntime/Definitions/AtlasLaunchChannelRequirement.h"
       ],
       "DescriptorModulesExcluded": [
         "AtlasGameplayExperienceFrameworkTests"
@@ -1190,6 +1204,8 @@
         "Resources"
       ],
       "NativeSdkHeaders": [
+        "Source/AtlasLocomotionSystemRuntime/Traversal/AtlasTraversalGeometry.h",
+        "Source/AtlasLocomotionSystemRuntime/Ragdoll/AtlasRagdollComponent.h",
         "Source/AtlasLocomotionSystemRuntime/Flight/AtlasFlightProfile.h",
         "Source/AtlasLocomotionSystemRuntime/Surface/AtlasSurfaceProfile.h",
         "Source/AtlasLocomotionSystemRuntime/Traversal/AtlasTraversalProfile.h",
@@ -1330,7 +1346,12 @@
       ],
       "NativeSdkHeaders": [
         "Source/AtlasTeamSystemRuntime/Core/AtlasTeamTypes.h",
-        "Source/AtlasTeamSystemRuntime/Membership/AtlasTeamAgentComponent.h"
+        "Source/AtlasTeamSystemRuntime/Membership/AtlasTeamAgentComponent.h",
+        "Source/AtlasTeamSystemRuntime/Setup/AtlasTeamSetupComponent.h",
+        "Source/AtlasTeamSystemRuntime/Setup/AtlasTeamAssignmentPolicy.h",
+        "Source/AtlasTeamSystemRuntime/Teams/AtlasTeamState.h",
+        "Source/AtlasTeamSystemRuntime/Teams/AtlasTeamDisplayAsset.h",
+        "Source/AtlasTeamSystemRuntime/Teams/AtlasTeamSubsystem.h"
       ]
     },
     {
@@ -1367,6 +1388,55 @@
       ]
     },
     {
+      "Name": "ArenaCore",
+      "Path": "Plugins/GameFeatures/ArenaCore",
+      "Owner": "KLETKA mode rule contributions",
+      "Disposition": "PublicProductContent",
+      "Modules": [
+        "ArenaCoreContent"
+      ],
+      "NativeSdkModules": [
+        "ArenaCoreContent"
+      ],
+      "NativeSdkHeaders": [
+        "Source/ArenaCoreContent/ArGameFeatureAction_AddRules.h"
+      ],
+      "DescriptorModulesExcluded": [
+        "ArenaCoreRuntime",
+        "ArenaCoreTests"
+      ],
+      "DescriptorPluginDependenciesExcluded": [
+        "AtlasAISystem",
+        "AtlasAbilitiesSystem",
+        "AtlasAssetManagementFramework",
+        "AtlasGameplayExperienceFramework",
+        "AtlasGameplayMessagesFramework",
+        "AtlasGameplayPhaseFramework",
+        "AtlasInventorySystem",
+        "AtlasLocomotionSystem",
+        "AtlasModdingSystem",
+        "AtlasSettingsFramework",
+        "AtlasUISystem",
+        "ElevatorCore",
+        "GameplayAbilities",
+        "Niagara",
+        "RoguelikeCore",
+        "AtlasGameplayActorsFramework",
+        "AtlasLootSystem",
+        "AtlasOnlineServicesFramework",
+        "ModularGameplay",
+        "StateTree",
+        "GameplayStateTree"
+      ],
+      "DescriptorAuthoringOnly": true,
+      "IncludeRoots": [
+        "ArenaCore.uplugin",
+        "Source/ArenaCoreContent",
+        "Docs/ArenaRules.txt",
+        "Docs/Examples/ConfigureRound.py"
+      ]
+    },
+    {
       "Name": "ElevatorCore",
       "Path": "Plugins/GameFeatures/lyra-elevator-core",
       "Owner": "KLETKA floor content",
@@ -1379,6 +1449,8 @@
         "ElevatorCoreContent"
       ],
       "NativeSdkHeaders": [
+        "Source/ElevatorCoreContent/Experience/LeEncounterDefinition.h",
+        "Source/ElevatorCoreContent/Experience/LeCommunityGoals.h",
         "Source/ElevatorCoreContent/Core/QuestSystem/LeQuestFloorCandidate.h",
         "Source/ElevatorCoreContent/Core/TerritorySystem/Contributions/LeFloorContentRegistrySubsystem.h",
         "Source/ElevatorCoreContent/Core/TerritorySystem/Contributions/LeFloorContentSnapshot.h",
@@ -1387,6 +1459,7 @@
         "Source/ElevatorCoreContent/Core/TerritorySystem/Contributions/LeGameFeatureAction_AddFloorContent.h",
         "Source/ElevatorCoreContent/Core/TerritorySystem/Contributions/LePrankPoolComposition.h",
         "Source/ElevatorCoreContent/Core/TerritorySystem/Contributions/LeSpawnRules.h",
+        "Source/ElevatorCoreContent/Core/TerritorySystem/Contributions/LeFloorRuleSet.h",
         "Source/ElevatorCoreContent/Core/TerritorySystem/Definitions/LeFloorBundleDefinition.h",
         "Source/ElevatorCoreContent/Core/TerritorySystem/Definitions/LeFloorBundleEntry.h",
         "Source/ElevatorCoreContent/Core/TerritorySystem/Definitions/LeFloorDefinition.h",
@@ -1425,7 +1498,12 @@
         "Source/ElevatorCoreContent/Shop/LeGameFeatureAction_AddShopContent.h",
         "Source/ElevatorCoreContent/Cage/LeCageDeviceContentLibrary.h",
         "Source/ElevatorCoreContent/Cage/LeCageCatalog.h",
-        "Source/ElevatorCoreContent/Cage/LeCageProgressComponent.h"
+        "Source/ElevatorCoreContent/Cage/LeCageProgressComponent.h",
+        "Source/ElevatorCoreContent/Experience/LeActionText.h",
+        "Source/ElevatorCoreContent/Experience/LePawnSelection.h",
+        "Source/ElevatorCoreContent/Core/Run/LePlayerLoadout.h",
+        "Source/ElevatorCoreContent/Cage/LeCageRules.h",
+        "Source/ElevatorCoreContent/Character/Components/LeBloodPaletteOverride.h"
       ],
       "DescriptorModulesExcluded": [
         "ElevatorCoreRuntime",
@@ -1448,9 +1526,7 @@
         "AtlasGameplayExperienceFramework",
         "AtlasStatisticsSystem",
         "AtlasGameplayPhaseFramework",
-        "AtlasFirstPerson",
         "ModularGameplay",
-        "AtlasStatusEffects",
         "AtlasWaterCore",
         "DungeonArchitect",
         "AtlasOnlineServicesFramework",
@@ -1530,6 +1606,7 @@
         "Config/Tags/PublicContent/ElevatorInventoryFamilies.ini",
         "Config/Tags/PublicContent/ElevatorSessionSettings.ini",
         "Config/Tags/PublicContent/ElevatorPerkPoolTags.ini",
+        "Config/Tags/PublicContent/ElevatorEnemyRoleTags.ini",
         "Docs/Examples/CreateRespawnPolicyExample.py",
         "Docs/Examples/CreateQuestFloorExample.py",
         "Docs/Examples/AddQuestCompletionPhase.py",
@@ -1560,7 +1637,8 @@
         "Docs/Examples/CreatePlayerVehicleModExample.py",
         "Docs/Examples/CreateSettingsScreenModExample.py",
         "Docs/Examples/ModSettings.txt",
-        "Docs/Examples/CreateSubtitleModExample.py"
+        "Docs/Examples/CreateSubtitleModExample.py",
+        "Docs/Examples/CreateFirstPersonMotionExample.py"
       ]
     },
     {
@@ -1686,9 +1764,15 @@
         "Source/RoguelikeCoreContent/Core/Perks/RoguelikeGameFeatureAction_AddPerkContent.h",
         "Source/RoguelikeCoreComponents/Familiars/RoFamiliarComponent.h",
         "Source/RoguelikeCoreComponents/Bosses/RoBossEncounterComponent.h",
+        "Source/RoguelikeCoreComponents/Character/RoMovement.h",
         "Source/RoguelikeCoreComponents/Bosses/RoBossEncounterTypes.h",
         "Source/RoguelikeCoreComponents/Bosses/RoBossEncounterDefinition.h",
-        "Source/RoguelikeCoreComponents/Perks/RoPerkSelectionComponent.h"
+        "Source/RoguelikeCoreContent/Core/Perks/RoguelikePerkLocalGrantFragment.h",
+        "Source/RoguelikeCoreComponents/Music/RoMusicSource.h",
+        "Source/RoguelikeCoreComponents/Character/RoCreatureBehavior.h",
+        "Source/RoguelikeCoreComponents/Perks/RoPerkSelectionComponent.h",
+        "Source/RoguelikeCoreComponents/Character/RoHeroAttributes.h",
+        "Source/RoguelikeCoreComponents/Music/RoMusicRequestComponent.h"
       ],
       "DescriptorModulesExcluded": [
         "RoguelikeCoreRuntime",
@@ -1718,7 +1802,6 @@
         "AtlasLootSystem",
         "AtlasWorldIndicatorSystem",
         "AtlasUISystem",
-        "AtlasFirstPerson",
         "ModularGameplay",
         "AtlasOnlineServicesFramework",
         "ChaosVehiclesPlugin",
@@ -1866,8 +1949,7 @@
         "ElevatorCore",
         "RoguelikeCore",
         "DungeonArchitect",
-        "AtlasUISystem",
-        "AtlasFirstPerson"
+        "AtlasUISystem"
       ],
       "IncludeRoots": [
         "GastronomCore.uplugin"
@@ -1915,7 +1997,8 @@
         "AtlasEquipmentEditor"
       ],
       "NativeSdkModules": [
-        "AtlasEquipment"
+        "AtlasEquipment",
+        "AtlasEquipmentUI"
       ],
       "NativeSdkHeaders": [
         "AtlasEquipment/Actions/Abilities/AtlasEquipmentGameplayAbility.h",
@@ -1965,7 +2048,9 @@
         "AtlasEquipment/Upgrades/AtlasEquipmentUpgradeCrafting.h",
         "AtlasEquipment/Upgrades/AtlasEquipmentUpgradeDefinition.h",
         "AtlasEquipment/Upgrades/AtlasEquipmentUpgradeOperations.h",
-        "AtlasEquipment/Upgrades/AtlasEquipmentUpgradeTypes.h"
+        "AtlasEquipment/Upgrades/AtlasEquipmentUpgradeTypes.h",
+        "AtlasEquipment/Presentation/AtlasFirstPersonItemComponent.h",
+        "AtlasEquipmentUI/Features/AtlasReticleOverride.h"
       ],
       "DescriptorModulesExcluded": [
         "AtlasEquipmentTests"
@@ -2014,6 +2099,7 @@
         "AtlasInteraction/Actions/AtlasInteractionActionComponent.h",
         "AtlasInteraction/Actions/AtlasInteractionActionLibrary.h",
         "AtlasInteraction/Actions/AtlasInteractionActionOwner.h",
+        "AtlasInteraction/Actions/AtlasInteractionPrediction.h",
         "AtlasInteraction/AtlasInteractionTypes.h",
         "AtlasInteraction/Capabilities/AtlasInteractionCapability.h",
         "AtlasInteraction/Capabilities/AtlasInteractionCapabilityComponent.h",
@@ -2099,7 +2185,8 @@
         "AtlasSettingsAudio"
       ],
       "NativeSdkModules": [
-        "AtlasSettingsPresentation"
+        "AtlasSettingsPresentation",
+        "AtlasSettingsUI"
       ],
       "NativeSdkHeaders": [
         "AtlasSettingsPresentation/Catalog/AtlasPresentationCatalog.h",
@@ -2113,7 +2200,9 @@
         "AtlasSettingsPresentation/Authoring/AtlasSessionSettingsSource.h",
         "AtlasSettingsPresentation/Targets/AtlasEditableTarget.h",
         "AtlasSettingsPresentation/Resolvers/AtlasPresentationResolver.h",
-        "AtlasSettingsPresentation/Conditions/AtlasPresentationCondition.h"
+        "AtlasSettingsPresentation/Conditions/AtlasPresentationCondition.h",
+        "AtlasSettingsPresentation/ViewModels/AtlasSettingViewModel.h",
+        "AtlasSettingsUI/Widgets/AtlasSettingsRowWidget.h"
       ],
       "DescriptorModulesExcluded": [
         "AtlasSettingsTests",
@@ -2161,9 +2250,15 @@
         "AtlasCombatEditor"
       ],
       "NativeSdkModules": [
-        "AtlasCombat"
+        "AtlasCombat",
+        "AtlasCombatUI"
       ],
       "NativeSdkHeaders": [
+        "AtlasCombat/Damage/AtlasCombatGameplayTags.h",
+        "AtlasCombat/Feedback/NumberPops/AtlasNumberPopComponent.h",
+        "AtlasCombat/Enchantment/AtlasEnchantmentVolley.h",
+        "AtlasCombat/Weapons/Fragments/InventoryFragment_Magazine.h",
+        "AtlasCombat/Weapons/AtlasEquipmentAmmoTransaction.h",
         "AtlasCombat/Abilities/AtlasGameplayAbility_FromCombatEquipment.h",
         "AtlasCombat/Blueprint/AtlasCombatBlueprintLibrary.h",
         "AtlasCombat/Blueprint/AtlasCombatEquipmentLibrary.h",
@@ -2195,6 +2290,8 @@
         "AtlasCombat/Weapons/AtlasCombatDeliveryTypes.h",
         "AtlasCombat/Weapons/AtlasCombatPresentationTypes.h",
         "AtlasCombat/Weapons/AtlasCombatResolvedAction.h",
+        "AtlasCombat/Parameters/AtlasCombatRuleRuntimeSubsystem.h",
+        "AtlasCombat/Parameters/AtlasCombatParameterScalingProfile.h",
         "AtlasCombat/Weapons/AtlasCombatResourcePolicy.h",
         "AtlasCombat/Weapons/AtlasWeaponAIHintsFeature.h",
         "AtlasCombat/Damage/AtlasCombatSet.h",
@@ -2211,7 +2308,9 @@
         "AtlasCombat/Presentation/AtlasWeaponActionPresentationComponent.h",
         "AtlasCombat/Impact/AtlasImpactTriggerComponent.h",
         "AtlasCombat/Presentation/AtlasWeaponActionPresentation.h",
-        "AtlasCombat/Persistence/AtlasHealthSaveComponent.h"
+        "AtlasCombat/Persistence/AtlasHealthSaveComponent.h",
+        "AtlasCombat/Damage/AtlasLimbThresholdOverride.h",
+        "AtlasCombatUI/Reticles/AtlasReticleWidgetBase.h"
       ],
       "DescriptorModulesExcluded": [
         "AtlasCombatTests"
@@ -2253,6 +2352,7 @@
         "AtlasAI"
       ],
       "NativeSdkHeaders": [
+        "AtlasAI/Decisions/AtlasAITargetPressure.h",
         "AtlasAI/Actions/AtlasAINavigateAction.h",
         "AtlasAI/Attacks/AtlasAIAttackComponent.h",
         "AtlasAI/Attacks/AtlasAIAttackCoordinationSubsystem.h",
@@ -2319,6 +2419,8 @@
         "AtlasGameplayAbilities"
       ],
       "NativeSdkHeaders": [
+        "AtlasGameplayAbilities/Player/AtlasPlayerQueryLibrary.h",
+        "AtlasGameplayAbilities/Experience/AtlasEquipmentPromptFragment.h",
         "AtlasGameplayAbilities/WorldEvents/AtlasWorldEventDefinition.h",
         "AtlasGameplayAbilities/ContextualActions/Inventory/AtlasInventoryTransferActionComponent.h",
         "AtlasGameplayAbilities/ContextualActions/Fragments/AtlasInventoryFragment_WorldSlotted.h",

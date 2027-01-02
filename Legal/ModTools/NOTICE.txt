@@ -1,0 +1,20 @@
+Mod tools under the MIT License
+
+The MIT License in LICENSE.txt applies to the following files in both
+the BlueprintBinary and NativeSdk distributions.
+
+  ModDoctor       Tools/ModValidator.py
+  ModPlaytest     Tools/ModPlaytest.py
+  ModPublisher    Tools/ModPublisher.py
+  ModUpdater      modkit_update.py
+                  Update-ModKit.ps1
+
+In the public repository, the corresponding OpenSource/ModDoctor,
+OpenSource/ModPlaytest, OpenSource/ModPublisher and OpenSource/ModUpdater
+directories include the same code, plus tests and documentation under MIT.
+Keep the copyright and permission notice with copies of the software.
+
+This grant covers only the files and directories listed above. The full
+SDK diagnostic adapter (Tools/ModDoctor.py), editor and store integrations,
+game content, Unreal Engine and other components keep their existing terms.
+AtlasLuaFramework has its own license and third-party notices.

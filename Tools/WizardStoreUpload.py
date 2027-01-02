@@ -163,20 +163,7 @@ def migration_prompt(item, title, replacement, content_id, platform):
             'Continue only if this is the same mod.')
 
 
-def batch_targets(panel, selected):
-    """Keep distinct page identities and force review for every destination."""
-    plan = []
-    for store, label in packages.STORE_LABELS.items():
-        if store not in selected:
-            continue
-        row = panel["Stores"][store]
-        item = packages.numeric_id(selected[store], label, optional=True)
-        if row["Conflict"] or (row["Item"] and row["Item"] != item):
-            raise ValueError(f"{label} has an existing binding. Check the item ID before continuing.")
-        plan.append((store, item))
-    if not plan:
-        raise ValueError("Choose at least one store.")
-    return plan
+batch_targets = packages.batch_targets
 
 
 def review_batch(args, panel, name):

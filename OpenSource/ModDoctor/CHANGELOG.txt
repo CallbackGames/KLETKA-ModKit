@@ -1,0 +1,9 @@
+ModDoctor changes
+
+First standalone review export
+
+Published the tool, tests and documentation under MIT.
+
+Shared source rules with the SDK cooker, source exporter and editor.
+Added an offline JSON command for source checks and a separate SDK
+command for local diagnostics. Kept the editor check entry point.

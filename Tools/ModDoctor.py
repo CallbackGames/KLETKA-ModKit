@@ -1,7 +1,6 @@
 # Copyright Callback LLP. All Rights Reserved.
 """Read-only diagnostics for saved authoring files and the selected local cook."""
 from pathlib import Path
-import re
 import runpy
 
 
@@ -12,42 +11,20 @@ def _tool(filename):
 workflow = _tool("ContentModWorkflow")
 cooker = _tool("CookContentMod")
 playtest = _tool("PlaytestTools")
-source = _tool("ExportContentModSource")
+validator = _tool("ModValidator")
+_public = validator["_public"]
 read = workflow["read"]
 digest = workflow["digest"]
 INPUT_ERRORS = (ValueError, KeyError, TypeError, AttributeError, IndexError, OSError, RuntimeError)
-
-
-def _public(detail):
-    """Keep local paths and URL parameters out of text copied to support."""
-    if isinstance(detail, KeyError):
-        detail = f"Missing required field {detail}."
-    text = re.sub(r"(?i)https?://\S+", "[link]", str(detail))
-    text = re.sub(r"(?i)([\\/](?:users|home)[\\/])[^\\/:?\r\n\x22<>|]+", r"\1[user]", text)
-    text = re.sub(r"(?i)(?:[a-z]:[\\/]|\\\\|/(?:users|home|tmp|private)/)(?:[^\\/:?\r\n\x22<>|]*[\\/])*", "[...]/", text)
-    return " ".join(text.split())[:600]
 
 
 def _source(project, plugin, platform, native_check, add):
     folder = plugin if plugin.is_dir() else plugin.parent
     if not folder.is_relative_to(project / "Plugins/GameFeatures"):
         raise ValueError("Choose a mod under Plugins/GameFeatures in this ModKit.")
-    manifest_path = folder / "ams_manifest.json"
-    manifest = read(manifest_path)
-    name = manifest["package"]["pluginName"]
-    if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", name):
-        raise ValueError("Invalid pluginName in ams_manifest.json.")
-    descriptor = folder / (name + ".uplugin")
-    if plugin not in (folder, descriptor):
-        raise ValueError(f"Manifest expects {descriptor.name}, selected {plugin.name}.")
-    if descriptor.is_symlink() or manifest_path.is_symlink():
-        raise ValueError("The manifest and descriptor must be local files.")
-    source["validate_identity"](name, read(descriptor), manifest)
-    if not re.fullmatch(r"[a-zA-Z0-9_.-]+", manifest["contentId"]):
-        raise ValueError("Invalid contentId in ams_manifest.json.")
-    cooker["target_artifact"](manifest, platform)
+    descriptor, manifest = validator["read_source"](plugin, platform)
     if native_check:
-        result = native_check(str(manifest_path))
+        result = native_check(str(folder / "ams_manifest.json"))
         if not result or not result.valid:
             reasons = [f"{m.message} {getattr(m, 'suggested_fix', '')}" for m in result.messages] if result else []
             raise ValueError(" ".join(reasons) or "The editor rejected ams_manifest.json.")
@@ -267,13 +244,7 @@ def diagnose(project, plugin, *, executable="", linux_receipt="", dependency_roo
     build = job = None
     stage = "Files"
     try:
-        if not any(p.is_file() for p in (descriptor.parent / "Content").rglob("*.uasset")):
-            raise ValueError("No saved Game Feature asset under Content.")
-        config = descriptor.parent / "Config"
-        for path in config.rglob("*"):
-            relative = path.relative_to(descriptor.parent).as_posix()
-            if path.is_file() and not source["source_file"](relative, descriptor.stem):
-                raise ValueError(f"Unsupported mod configuration: {relative}.")
+        validator["check_files"](descriptor)
         add("Files", "ok", "Saved content found.")
         stage = "Cook"
         build = _build(project, descriptor, manifest, executable, linux_receipt, add)
@@ -301,3 +272,20 @@ def diagnose(project, plugin, *, executable="", linux_receipt="", dependency_roo
     else:
         add("In game", "unverified", "No verified launch for this selection.")
     return finish()
+
+
+if __name__ == "__main__":
+    import argparse
+    import json
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("plugin", type=Path, help="Mod folder or .uplugin")
+    parser.add_argument("--project", type=Path, default=Path(__file__).resolve().parents[1])
+    target = parser.add_mutually_exclusive_group()
+    target.add_argument("--executable", default="")
+    target.add_argument("--linux-base", default="")
+    parser.add_argument("--dependency-root", action="append", type=Path, default=[])
+    args = parser.parse_args()
+    result = diagnose(args.project, args.plugin, executable=args.executable, linux_receipt=args.linux_base,
+                      dependency_roots=args.dependency_root)
+    print(json.dumps({key: result[key] for key in ("content_id", "status", "checks")}, sort_keys=True))
+    raise SystemExit({"ok": 0, "fail": 1, "warning": 2, "unverified": 3}[result["status"]])

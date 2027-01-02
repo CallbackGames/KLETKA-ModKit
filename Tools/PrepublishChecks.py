@@ -19,15 +19,7 @@ def _play_plans(project, job, request, add):
         add("Playtests", "unverified", "Verify gameplay on the target platform.")
         return
     main = tools["read"](Path(job["Package"]) / "ams_manifest.json")["package"]
-    network = main.get("network", {})
-    scenarios = ["Single"]
-    if main.get("multiplayerScope") != "OfflineOnly":
-        scenarios.extend(["Pair", "LateJoin"])
-        if network.get("bCosmeticOnly") and not network.get("bClientRequired") and not network.get("bServerRequired"):
-            scenarios.append("HostOnly")
-        if main.get("dependencies"):
-            scenarios.append("MissingDependency")
-    for scenario in scenarios:
+    for scenario in tests["scenarios_for"](main):
         try:
             guest, omitted = tests["guest_packages"](tools, scenario, packages)
         except ValueError as exc:

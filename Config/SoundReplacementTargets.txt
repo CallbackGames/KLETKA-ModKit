@@ -1020,6 +1020,7 @@ SoundWave | /ElevatorCore/Audio/Music/houp/SWM_WhiteSpace	/ElevatorCore/Audio/Mu
 SoundWave | /ElevatorCore/Audio/Music/kosteal/The_West_died_with_a_star	/ElevatorCore/Audio/Music/kosteal/The_West_died_with_a_star
 SoundWave | /ElevatorCore/Audio/Music/kosteal/The_end_is_inevitable	/ElevatorCore/Audio/Music/kosteal/The_end_is_inevitable
 SoundWave | /ElevatorCore/Audio/Music/looperman-l-5553512-0344862-christmas-melody-part-2	/ElevatorCore/Audio/Music/looperman-l-5553512-0344862-christmas-melody-part-2
+SoundWave | /ElevatorCore/Audio/Music/sever4user/SWM_Spiders_00	/ElevatorCore/Audio/Music/sever4user/SWM_Spiders_00
 SoundWave | /ElevatorCore/Audio/Music/sever4user/SWM_Voyager	/ElevatorCore/Audio/Music/sever4user/SWM_Voyager
 SoundWave | /ElevatorCore/Audio/Music/sever4user/SWM_WeepingHills	/ElevatorCore/Audio/Music/sever4user/SWM_WeepingHills
 SoundWave | /ElevatorCore/Audio/Music/sever4user/SWM_WeepingHills_Drums	/ElevatorCore/Audio/Music/sever4user/SWM_WeepingHills_Drums

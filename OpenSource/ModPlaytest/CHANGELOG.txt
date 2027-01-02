@@ -1,0 +1,8 @@
+ModPlaytest changes
+
+First standalone review export
+
+Published the tool, tests and documentation under MIT.
+
+Shared profile validation, comparison and scenario selection with
+PlaytestTools and PrepublishChecks. Kept the AtlasTestProfile/1 format.

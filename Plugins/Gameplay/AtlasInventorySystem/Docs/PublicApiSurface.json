@@ -1,8 +1,8 @@
 {
   "SchemaVersion": 1,
-  "ReviewedOn": "2026-12-13",
+  "ReviewedOn": "2027-01-01",
   "Meaning": "Upper bound for existing Blueprint exposure, not endorsement of every legacy entry or permission to remove serialized APIs. New entries require audience, authority, result and migration review.",
-  "MaxCallablePure": 349,
+  "MaxCallablePure": 354,
   "RequiredNativeSdkHeaders": [
     "Source/AtlasInventorySystemRuntime/Contributions/AtlasInventoryContentEdits.h",
     "Source/AtlasInventorySystemRuntime/Contributions/AtlasInventoryContentSet.h",
@@ -364,7 +364,12 @@
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemUI/UI/Interfaces/AtlasDragAndDropWidgetInterface.h::GetStackCount",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemUI/UI/Interfaces/AtlasDragAndDropWidgetInterface.h::OnTakeItem",
     "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemUI/UI/Interfaces/AtlasDragAndDropWidgetInterface.h::UpdateInstigatorStackCount",
-    "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemUI/UI/Interfaces/AtlasDragAndDropWidgetInterface.h::UpdateStackCount"
+    "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemUI/UI/Interfaces/AtlasDragAndDropWidgetInterface.h::UpdateStackCount",
+    "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Items/Fragments/World/InventoryFragment_WorldActor.h::ApplyItemVisual",
+    "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Containers/AtlasInventoryContainerComponent.h::GetPresentedItemViewAtSlot",
+    "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Containers/Specialized/QuickBar/AtlasQuickBarComponent.h::GetPresentedItemInSlot",
+    "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Containers/Specialized/QuickBar/AtlasQuickBarComponent.h::GetPresentedActiveItem",
+    "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Crafting/AtlasCraftingRecipeDefinition.h::GetIngredientsForContainer"
   ],
   "ReceiptCommands": [
     "RequestMoveEntry",
@@ -469,6 +474,46 @@
       "Result": "Returns the current item instance, materializing the same entry on first use. Returns null when unavailable or replaced.",
       "Migration": "Keep temporary state on the component. Use the existing stat or asset state setters on the instance for persistent changes.",
       "Validation": "Reviewed authority, transaction and entry identity checks in AtlasInventoryWorldCollectable.cpp."
+    },
+    {
+      "Entry": "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Items/Fragments/World/InventoryFragment_WorldActor.h::ApplyItemVisual",
+      "Audience": "World item presentation authors",
+      "Authority": "Modifies only the supplied mesh component. Caller must own the presentation. No inventory transaction.",
+      "Result": "False for missing assets, simulated bodies or failed mesh assignment. Otherwise applies materials and relative transform.",
+      "Migration": "Existing presentation can keep per-view assets. Enable shared visuals explicitly.",
+      "Validation": "Checked ApplyItemVisual and ResolveItemMesh."
+    },
+    {
+      "Entry": "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Containers/AtlasInventoryContainerComponent.h::GetPresentedItemViewAtSlot",
+      "Audience": "Inventory and quick bar interfaces",
+      "Authority": "Read only. Local preview can differ from replicated state. Never use as authority for a transfer.",
+      "Result": "Returns occupancy and the preview view, falling back to GetItemViewAtSlot.",
+      "Migration": "Keep GetItemViewAtSlot for gameplay and transaction entry references.",
+      "Validation": "Checked LocalSlotPreviews and GetEntryRefAtSlot."
+    },
+    {
+      "Entry": "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Containers/Specialized/QuickBar/AtlasQuickBarComponent.h::GetPresentedItemInSlot",
+      "Audience": "Quick bar interfaces",
+      "Authority": "Read only. May include local pickup prediction.",
+      "Result": "Preview item or null for a previewed empty slot. Otherwise returns GetItemInSlot.",
+      "Migration": "Keep GetItemInSlot for transactions.",
+      "Validation": "Checked preview fallback and the BeginPickupPreview authority guard."
+    },
+    {
+      "Entry": "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Containers/Specialized/QuickBar/AtlasQuickBarComponent.h::GetPresentedActiveItem",
+      "Audience": "Quick bar interfaces",
+      "Authority": "Read only. May include local pickup prediction.",
+      "Result": "GetPresentedItemInSlot for the active index. May return null.",
+      "Migration": "Keep existing active item queries for transactions.",
+      "Validation": "Checked the inline accessor and slot preview fallback."
+    },
+    {
+      "Entry": "Plugins/Gameplay/AtlasInventorySystem/Source/AtlasInventorySystemRuntime/Crafting/AtlasCraftingRecipeDefinition.h::GetIngredientsForContainer",
+      "Audience": "Recipe designers and crafting interfaces",
+      "Authority": "Read only. Authoritative matching resolves the recipe again using the source container.",
+      "Result": "Copy of execution ingredients. Active contributions adjust unique roles on referenceable AvailableList recipes. Ties keep authored quantities.",
+      "Migration": "GetExecutionIngredients remains the unmodified recipe. Use the container-aware query to preview costs.",
+      "Validation": "Checked matching owner, recipe ID, unique role, quantity and priority in AtlasCraftingRecipeDefinition.cpp and AtlasCraftingMatcher.cpp."
     }
   ]
 }
